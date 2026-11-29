@@ -13,10 +13,10 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import PERCENTAGE, UnitOfEnergy
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import PeriodBill
+from utility_tariffs_lib.tariff import RevisedBill
 
-from .bill import bill_so_far
-from .bill_lines import paid_lines, projected_total
+from .bill import revised_bill_so_far
+from .bill_lines import projected_total, revised_lines
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 
@@ -25,12 +25,12 @@ from .entity import TariffEntity
 class BillSensorDescription(SensorEntityDescription):
     """A figure of the bill so far."""
 
-    value: Callable[[PeriodBill], float]
+    value: Callable[[RevisedBill], float]
     money: bool = False  # the unit is the tariff's currency
 
 
-def _import_kwh(bill: PeriodBill) -> float:
-    return float(sum(bill.import_kwh_by_band.values()))
+def _import_kwh(bill: RevisedBill) -> float:
+    return float(sum(sum(piece.import_kwh_by_band.values()) for _, piece in bill.pieces))
 
 
 BILL_SENSORS = (
@@ -40,7 +40,7 @@ BILL_SENSORS = (
         device_class=SensorDeviceClass.MONETARY,
         suggested_display_precision=2,
         money=True,
-        value=lambda bill: float(bill.priced.total),
+        value=lambda bill: float(bill.total),
     ),
     BillSensorDescription(
         key="period_import",
@@ -74,11 +74,11 @@ class BillSensor(TariffEntity, SensorEntity):
         if description.money:
             self._attr_native_unit_of_measurement = coordinator.data.definition.currency
 
-    def _bill(self) -> PeriodBill | None:
+    def _bill(self) -> RevisedBill | None:
         accountant = self.coordinator.accountant
         if accountant is None:
             return None
-        return bill_so_far(
+        return revised_bill_so_far(
             accountant.store.history,
             self.coordinator.data,
             self.coordinator.fuel.options,
@@ -95,20 +95,25 @@ class BillSensor(TariffEntity, SensorEntity):
         bill = self._bill()
         if bill is None or self.entity_description.key != "bill_so_far":
             return None
+        first, latest = bill.pieces[0][1], bill.latest
+        days = sum(piece.days for _, piece in bill.pieces)
         return {
-            "period_start": bill.first_day.isoformat(),
-            "next_period_start": bill.next_first_day.isoformat(),
-            "days_priced": bill.days,
-            "days_in_period": bill.period_days,
-            "days_left": bill.period_days - bill.days,
+            "period_start": first.first_day.isoformat(),
+            "next_period_start": latest.next_first_day.isoformat(),
+            "days_priced": days,
+            "days_in_period": latest.period_days,
+            "days_left": latest.period_days - days,
             "projected_bill": self._projection(bill),
-            "lines": paid_lines(bill),
+            "lines": revised_lines([piece for _, piece in bill.pieces]),
         }
 
-    def _projection(self, bill: PeriodBill) -> float | None:
+    def _projection(self, bill: RevisedBill) -> float | None:
         accountant = self.coordinator.accountant
         if accountant is None:
             return None
         return projected_total(
-            accountant.store.history, self.coordinator.data, self.coordinator.fuel.options, bill
+            accountant.store.history,
+            self.coordinator.data,
+            self.coordinator.fuel.options,
+            bill,
         )

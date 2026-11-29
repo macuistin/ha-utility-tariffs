@@ -339,3 +339,37 @@ async def test_there_is_no_projection_before_a_whole_day_is_recorded(
 
     assert state is not None
     assert state.attributes["projected_bill"] is None
+
+
+async def test_a_period_split_in_two_pieces_adds_up_to_the_same_bill(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    from dataclasses import replace
+
+    from utility_tariffs_lib.tariff import Revision
+
+    await _setup_with_meters(hass, freezer)
+    entry = hass.config_entries.async_entries(DOMAIN)[0]
+    coordinator = _coordinator(entry)
+    _set(hass, METER, 103.0)
+    await _minute(hass, freezer)
+    whole = hass.states.get("sensor.electricity_tariff_bill_so_far")
+    assert whole is not None
+    data = coordinator.data
+    first = date.fromisoformat(whole.attributes["period_start"])
+    coordinator.data = replace(
+        data,
+        period_revisions=(
+            Revision(first, data.definition),
+            Revision(first + timedelta(days=1), data.definition),
+        ),
+    )
+
+    await _minute(hass, freezer)
+
+    split = hass.states.get("sensor.electricity_tariff_bill_so_far")
+    assert split is not None
+    assert float(split.state) == pytest.approx(float(whole.state), abs=0.01)
+    assert split.attributes["period_start"] == whole.attributes["period_start"]
+    lines = [line for line in split.attributes["lines"] if not line["included"]]
+    assert sum(line["paid"] for line in lines) == pytest.approx(float(split.state), abs=0.01)

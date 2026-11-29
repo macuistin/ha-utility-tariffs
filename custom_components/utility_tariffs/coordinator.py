@@ -33,6 +33,7 @@ from utility_tariffs_lib.tariff import (
     PriceStats,
     Revision,
     TariffDefinition,
+    bill_period_bounds,
     feed_of,
     known_until,
     marginal_prices,
@@ -44,6 +45,7 @@ from utility_tariffs_lib.tariff import (
 )
 from utility_tariffs_lib.tariffstore import StoreError
 
+from .bill_period import period_dates, period_rules
 from .const import (
     CONF_AREA,
     CONF_COUNTRY,
@@ -57,7 +59,7 @@ from .country_reason import reason_for
 from .freshness import STATUS_CURRENT, days_unreached, plan_ending, plan_status
 from .fuel import Fuel
 from .manual import definition_from, uses_holidays
-from .price_rebuild import PriceRebuilder
+from .price_rebuild import PriceRebuilder, revisions_since
 from .store import price_access, store_access
 
 if TYPE_CHECKING:
@@ -99,6 +101,7 @@ class TariffData:
     read_at: datetime | None = None  # when the store was last read, UTC. Unchanged on a failed read
     country_availability: str | None = None  # "available" or "partial", from the store's index
     country_reason: str | None = None  # what the store says is missing for a partial country
+    period_revisions: tuple[Revision, ...] = ()  # in force this bill period, if several
 
     @property
     def on_a_feed(self) -> bool:
@@ -378,7 +381,28 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         return TariffData(
             definition, slots, holidays_known, is_holiday, tuple(revisions),
             tuple(feed_of(name) for name in names), end, self._read_time(), availability, reason,
+            await self._period_revisions(definition, is_holiday, today, names),
         )
+
+    async def _period_revisions(
+        self, definition: TariffDefinition, is_holiday: Callable[[date], bool], today: date,
+        feeds: tuple[str, ...],
+    ) -> tuple[Revision, ...]:
+        """The definitions in force in this bill period, or none when it had only one."""
+        if CONF_MANUAL in self.fuel.data or feeds:
+            return ()
+        rules = period_rules(self.fuel.options, is_holiday)
+        start_day, months, start_month = period_dates(definition, rules)
+        first, _ = bill_period_bounds(start_day, today, months, start_month)
+        entry = self.fuel.data
+        where = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF])
+        try:
+            starts = await self._access.async_revision_starts(*where, first, today)
+            if not starts:  # one revision all period: it is the one in force now
+                return ()
+            return tuple(await revisions_since(self, first, today))
+        except StoreError:
+            return ()
 
     async def _country_status(self) -> tuple[str | None, str | None]:
         """How complete the store says this country is, and why. Nothing for own rates."""

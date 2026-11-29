@@ -144,15 +144,7 @@ class PriceRebuilder:
         return Rebuilt(hours, sensors, first_day)
 
     async def _revisions(self, first_day: date, today: date) -> list[Revision]:
-        """The definition in force on *first_day* and each one that started after it."""
-        entry = self._coordinator.fuel.data
-        access = self._coordinator.access
-        where = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF])
-        area = entry[CONF_AREA]
-        found = [Revision(first_day, await access.async_definition(*where, first_day, area=area))]
-        for day, _number in await access.async_revision_starts(*where, first_day, today):
-            found.append(Revision(day, await access.async_definition(*where, day, area=area)))
-        return found
+        return await revisions_since(self._coordinator, first_day, today)
 
     async def _write(self, key: str, prices: list[Any], end: datetime) -> int:
         """Replace the hours of one price sensor. A sensor with no history here is left alone."""
@@ -187,3 +179,17 @@ async def _recorder_metadata(hass: HomeAssistant, entity_id: str) -> StatisticMe
 
 
 __all__ = ["ISSUE_CORRECTED", "PriceRebuilder", "Rebuilt"]
+
+
+async def revisions_since(
+    coordinator: TariffCoordinator, first_day: date, today: date
+) -> list[Revision]:
+    """The definition in force on *first_day* and each one that started after it."""
+    entry = coordinator.fuel.data
+    access = coordinator.access
+    where = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF])
+    area = entry[CONF_AREA]
+    found = [Revision(first_day, await access.async_definition(*where, first_day, area=area))]
+    for day, _number in await access.async_revision_starts(*where, first_day, today):
+        found.append(Revision(day, await access.async_definition(*where, day, area=area)))
+    return found
