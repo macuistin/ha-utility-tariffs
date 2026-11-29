@@ -21,6 +21,29 @@ midnight, and held on disk so prices keep working with no network. Sensors move 
 without another read. A tariff on a half-hourly price feed is read every half hour from 16:00 until
 tomorrow's prices are held. Energy meters are read every minute, and only when you set them.
 
+## When the store corrects a tariff
+
+A price change is a new revision that starts today or later. A correction is different: the store
+found a published revision was wrong and replaced it with one that starts on the same day. The wrong
+revision is kept for the record, and nothing is priced against it again.
+
+Your **Import price** and **Export price** sensors keep long-term statistics, and the Energy
+dashboard reads them. After a correction, the hours saved from the first corrected day came from the
+wrong file. What the integration does is your choice, under **Tariff store** in the options:
+
+| Choice | What happens |
+| --- | --- |
+| Rebuild the saved prices automatically (default) | The right price for each hour, under the revision in force then, is written over the saved hours from the first corrected day. Other hours are not touched |
+| Ask me first | A repair names the first corrected day. Run the `utility_tariffs.rebuild_prices` action from that day when you are ready |
+| Leave the saved prices as they are | Nothing is written |
+
+Only this integration's price sensors are changed. A sensor or helper you built from them is not
+rewritten, so check any cost you computed yourself over the corrected days. A tariff priced from a
+half-hourly feed takes its prices from the feed, so a correction of the tariff file changes none of
+its past prices and nothing is rebuilt. The `rebuild_prices` action answers with `hours_written`,
+`sensors` and `first_day`. The bill so far and the savings are worked out from your meters' history
+each time, so they follow a corrected tariff without a rebuild.
+
 ## How the tariffs are kept current
 
 The integration never contacts a supplier. It reads only the open tariff store, which is

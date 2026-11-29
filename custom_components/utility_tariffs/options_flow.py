@@ -45,6 +45,7 @@ from .const import (
     CONF_CHEAP_RULE,
     CONF_CLEAR_CACHE,
     CONF_CONNECTED_LOAD,
+    CONF_CORRECTIONS,
     CONF_EXPORT_ENERGY,
     CONF_HISTORY_START,
     CONF_HOUSE_ENERGY,
@@ -61,6 +62,7 @@ from .const import (
     SERVICE_GAS,
     WINDOW_STEP_MINUTES,
 )
+from .correction import DEFAULT_MODE, MODES
 from .energy_suggest import energy_dashboard_meters, gas_dashboard_meter
 from .fuel import Fuel
 from .option_fields import (
@@ -152,6 +154,16 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
             if subentry.subentry_type == service:
                 return subentry
         return None
+
+    def _stage_corrections(self, mode: str) -> None:
+        """Keep the chosen mode for each followed fuel whose saved mode it differs from."""
+        for service in self._followed():
+            if self._options_of(service).get(CONF_CORRECTIONS, DEFAULT_MODE) != mode:
+                self._changes.setdefault(service, {})[CONF_CORRECTIONS] = mode
+
+    def _followed(self) -> list[str]:
+        """The fuels this entry follows, electricity first."""
+        return sorted({c.service for c in self.config_entry.runtime_data.values()})
 
     def _options_of(self, service: str) -> dict[str, Any]:
         """A followed fuel's settings with the changes made here."""
@@ -431,10 +443,16 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
             else:
                 self._refresh = bool(user_input.get(CONF_REFRESH_NOW))
                 self._clear = clear
+                self._stage_corrections(user_input[CONF_CORRECTIONS])
                 return await self.async_step_init()
+        followed = self._followed()
+        chosen = self._options_of(followed[0]).get(CONF_CORRECTIONS, DEFAULT_MODE)
         fields = {
             vol.Optional(CONF_REFRESH_NOW, default=self._refresh): bool,
             vol.Optional(CONF_CLEAR_CACHE, default=self._clear): bool,
+            vol.Required(CONF_CORRECTIONS, default=chosen): SelectSelector(
+                SelectSelectorConfig(options=list(MODES), translation_key="corrections")
+            ),
         }
         return self.async_show_form(step_id="store", data_schema=_schema(fields), errors=errors)
 

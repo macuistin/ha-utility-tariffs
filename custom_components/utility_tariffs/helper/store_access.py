@@ -153,6 +153,14 @@ class TariffStoreAccess:
         in_force = await self._run(lambda: self._store.tariffs(country, provider, on=on))
         return "current" if tariff in in_force else "ended"
 
+    async def async_revision_rows(
+        self, country: str, provider: str, tariff: str
+    ) -> dict[str, dict[str, Any]]:
+        """The index's row for each revision of a tariff, by number: dates, checksum and, for a
+        correction, `corrects` and `superseded_by`."""
+        block = await self._run(lambda: self._store.country(country))
+        return dict(block["providers"][provider]["tariffs"][tariff]["revisions"])
+
     async def async_is_holiday(
         self, country: str, region: str | None = None
     ) -> Callable[[date], bool]:

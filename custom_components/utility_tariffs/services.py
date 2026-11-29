@@ -27,6 +27,7 @@ SERVICE_FIND_WINDOW = "find_window"
 SERVICE_GET_PRICES = "get_prices"
 SERVICE_BILL_SUMMARY = "bill_summary"
 SERVICE_BACKFILL = "backfill"
+SERVICE_REBUILD_PRICES = "rebuild_prices"
 ATTR_ENTRY = "config_entry_id"
 ATTR_SERVICE = "service"
 FLOWS = ("import", "export")
@@ -66,6 +67,14 @@ BACKFILL_SCHEMA: Any = vol.Schema(
         vol.Required(ATTR_ENTRY): cv.string,
         vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(SERVICES),
         vol.Optional("start"): cv.date,
+    }
+)
+
+REBUILD_PRICES_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required(ATTR_ENTRY): cv.string,
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(SERVICES),
+        vol.Required("start"): cv.date,
     }
 )
 
@@ -196,6 +205,16 @@ async def _backfill(call: ServiceCall) -> ServiceResponse:
     }
 
 
+async def _rebuild_prices(call: ServiceCall) -> ServiceResponse:
+    """Write the price statistics again from a day, under the revision in force each hour."""
+    result = await _coordinator(call).rebuilder.async_rebuild(call.data["start"])
+    return {
+        "hours_written": result.hours,
+        "sensors": result.sensors,
+        "first_day": None if result.first_day is None else result.first_day.isoformat(),
+    }
+
+
 def async_register_services(hass: HomeAssistant) -> None:
     hass.services.async_register(
         DOMAIN,
@@ -223,5 +242,12 @@ def async_register_services(hass: HomeAssistant) -> None:
         SERVICE_BACKFILL,
         _backfill,
         schema=BACKFILL_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_REBUILD_PRICES,
+        _rebuild_prices,
+        schema=REBUILD_PRICES_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )

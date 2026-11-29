@@ -63,6 +63,8 @@ CONF_REFRESH_NOW = "refresh_now"
 CONF_CLEAR_CACHE = "clear_cache"
 CONF_BACKFILL_NOW = "backfill_now"  # fill the history from the meters' statistics when saved
 
+CONF_CORRECTIONS = "corrections"  # what to do with saved prices when the store corrects a tariff
+
 CONF_WINDOW_MINUTES = "window_minutes"  # length of the cheapest and dearest windows
 DEFAULT_WINDOW_MINUTES = 120
 MIN_WINDOW_MINUTES = 30
