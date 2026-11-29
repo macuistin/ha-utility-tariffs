@@ -11,7 +11,7 @@ from homeassistant.data_entry_flow import FlowResultType
 from utility_tariffs_lib.tariffstore import folder_reader
 
 from tests.options_support import configure, fill_page, open_menu
-from tests.test_sensor import NOON, _coordinator, _setup
+from tests.test_sensor import NOON, _coordinator, _options, _setup
 
 
 class CountingReader:
@@ -113,4 +113,17 @@ async def test_clear_is_refused_while_the_store_is_unreachable(
     assert result["step_id"] == "store"
     assert result["errors"] == {"base": "clear_while_offline"}
     assert hass.states.get("sensor.electricity_tariff_import_price").state == "0.3"
+    await _finish(hass, entry.entry_id)
+
+
+async def test_the_corrections_choice_is_saved_in_the_options(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    entry = await _setup(hass)
+
+    result = await configure(hass, entry.entry_id, store={"corrections": "ask"})
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert _options(entry)["corrections"] == "ask"
     await _finish(hass, entry.entry_id)

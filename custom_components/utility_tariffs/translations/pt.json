@@ -573,11 +573,13 @@
         "description": "Both happen when you choose Save changes.",
         "data": {
           "refresh_now": "Read the tariff store again now",
-          "clear_cache": "Delete the saved tariff files first"
+          "clear_cache": "Delete the saved tariff files first",
+          "corrections": "When the store corrects a tariff"
         },
         "data_description": {
           "refresh_now": "Reads the store's index and your plan again when you save, instead of waiting for tonight. Use it after the store has published a change.",
-          "clear_cache": "Deletes the saved copies of the tariff and its prices, then reads them again from the store. Use it if prices look wrong. It needs the store to be reachable."
+          "clear_cache": "Deletes the saved copies of the tariff and its prices, then reads them again from the store. Use it if prices look wrong. It needs the store to be reachable.",
+          "corrections": "A correction replaces a revision the store published wrongly. Automatic writes the prices your price sensors should have had since then over their saved history, so charts and the Energy dashboard follow. Ask raises a repair and waits for you to run Rebuild prices. Never leaves the saved history as it is."
         }
       },
       "country": {
@@ -847,6 +849,24 @@
           "description": "Opcional. O primeiro dia a preencher. Deixe vazio para usar o início do histórico das opções."
         }
       }
+    },
+    "rebuild_prices": {
+      "name": "Rebuild prices",
+      "description": "Writes the prices each hour should have had, under the revision of the tariff in force then, over the saved history of the Import price and Export price sensors from a day. A tariff priced from a feed is left alone, because its prices come from the feed.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff whose saved prices to rebuild."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+        },
+        "start": {
+          "name": "First day",
+          "description": "The first day to rebuild from."
+        }
+      }
     }
   },
   "selector": {
@@ -899,6 +919,13 @@
         "normal": "Como qualquer outro dia",
         "weekend": "Como um dia de fim de semana",
         "sunday": "Como um domingo"
+      }
+    },
+    "corrections": {
+      "options": {
+        "auto": "Rebuild the saved prices automatically",
+        "ask": "Ask me first",
+        "never": "Leave the saved prices as they are"
       }
     }
   },
@@ -962,6 +989,10 @@
     "plan_withdrawn": {
       "title": "O seu plano foi retirado",
       "description": "O repositório de tarifários já não lista {tariff}. Os preços já guardados nesta instalação continuam a ser usados e podem estar desatualizados. Confirme o plano com o seu fornecedor e use Reconfigurar para seguir um plano disponível."
+    },
+    "tariff_corrected": {
+      "title": "The store corrected the prices of {tariff}",
+      "description": "The saved prices of {tariff} from {date} came from a revision the store has since replaced. Run the Rebuild prices action from {date} to write the right prices over your saved history, or change what happens in the options under Tariff store."
     }
   }
 }

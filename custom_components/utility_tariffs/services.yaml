@@ -101,3 +101,23 @@ backfill:
     start:
       selector:
         date:
+
+rebuild_prices:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    service:
+      default: electricity
+      selector:
+        select:
+          options:
+            - electricity
+            - gas
+          translation_key: service
+    start:
+      required: true
+      selector:
+        date:

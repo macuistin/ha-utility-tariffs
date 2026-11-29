@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- When the store corrects a tariff it published wrongly, the saved history of the **Import price** and **Export price** sensors is written again from the first corrected day, so charts and the Energy dashboard show the right prices. Choose what happens under **Tariff store** in the options: rebuild automatically (the default), ask first with a repair, or leave the history alone. The new `utility_tariffs.rebuild_prices` action does it by hand from a day you give. A tariff priced from a half-hourly feed is not rebuilt, and a sensor or helper you built yourself from these prices is not rewritten.
 - A timed rate you type in can now apply on chosen days only, such as weekends, and can say how a public holiday is priced: as any other day, as a weekend day or as a Sunday. The holidays come from the store's calendar for your country. If the store has none for the year, the rate is priced on the days alone and the holiday rule is not applied.
 
 ## 1.6.0

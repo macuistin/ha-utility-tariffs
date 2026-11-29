@@ -21,6 +21,7 @@ from functools import cached_property
 from typing import TYPE_CHECKING, Literal
 
 from homeassistant.core import callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_change, async_track_utc_time_change
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
@@ -56,6 +57,7 @@ from .country_reason import reason_for
 from .freshness import STATUS_CURRENT, days_unreached, plan_ending, plan_status
 from .fuel import Fuel
 from .manual import definition_from, uses_holidays
+from .price_rebuild import PriceRebuilder
 from .store import price_access, store_access
 
 if TYPE_CHECKING:
@@ -172,6 +174,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self.ranker: PlanRanker | None = None
         # "ended" or "withdrawn" while the store can no longer give this plan's prices.
         self._gone: str | None = None
+        self.rebuilder = PriceRebuilder(hass, self)
 
     @property
     def service(self) -> str:
@@ -272,7 +275,17 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self._gone = None
         self._set_gone_issues()
         self._check_freshness(data)
+        self.fuel.async_create_background_task(
+            self.hass, self._check_corrections(), "utility_tariffs correction check"
+        )
         return data
+
+    async def _check_corrections(self) -> None:
+        """Look for a corrected revision and, by the chosen mode, rebuild the saved prices."""
+        try:
+            await self.rebuilder.async_check()
+        except (*STORE_ERRORS, HomeAssistantError) as err:
+            _LOGGER.warning("Could not check the tariff for a correction: %s", err)
 
     async def _gone_state(self, today: date) -> str | None:
         """"ended" or "withdrawn" when the store says the plan is no longer offered, else None.
