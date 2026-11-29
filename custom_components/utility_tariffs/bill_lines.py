@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
@@ -11,6 +11,7 @@ from typing import Any
 from utility_tariffs_lib.tariff import (
     DefinitionSavings,
     PeriodBill,
+    RevisedBill,
     SavingsOptions,
     SlotHistory,
     definition_savings,
@@ -45,6 +46,17 @@ def paid_lines(bill: PeriodBill) -> list[dict[str, Any]]:
         {"line": label, "paid": float(amount), "included": label in included}
         for label, amount in _amounts(bill).items()
     ]
+
+
+def revised_lines(bills: Sequence[PeriodBill]) -> list[dict[str, Any]]:
+    """The lines of every piece of a bill added by name, so they sum to the whole bill."""
+    merged: dict[str, dict[str, Any]] = {}
+    for bill in bills:
+        for line in paid_lines(bill):
+            kept = merged.setdefault(line["line"], {**line, "paid": 0.0})
+            kept["paid"] += line["paid"]
+            kept["included"] = kept["included"] or line["included"]
+    return list(merged.values())
 
 
 def compared_lines(saving: DefinitionSavings) -> list[dict[str, Any]]:
@@ -116,7 +128,7 @@ def _day_total(
 
 
 def projected_total(
-    history: SlotHistory, data: TariffData, options: Mapping[str, Any], bill: PeriodBill
+    history: SlotHistory, data: TariffData, options: Mapping[str, Any], bill: RevisedBill
 ) -> float | None:
     """The bill for the whole period if the rest of it costs what the recent days did.
 
@@ -124,17 +136,18 @@ def projected_total(
     bill so far. It is a pace, not a forecast: it knows nothing of the weather, a holiday or a
     price change still to come. None while no whole day before today is recorded.
     """
-    days_left = bill.period_days - bill.days
+    first_piece, latest = bill.pieces[0][1], bill.latest
+    days_left = latest.period_days - sum(piece.days for _, piece in bill.pieces)
     if days_left <= 0:
-        return float(bill.priced.total)
-    first = bill.priced_from or bill.first_day
+        return float(bill.total)
+    first = first_piece.priced_from or first_piece.first_day
     recent = [
         day.day
-        for day in history.between(first, bill.through - timedelta(days=1))
+        for day in history.between(first, latest.through - timedelta(days=1))
         if day.coverage > 0
     ][-PROJECTION_DAYS:]
     if not recent:
         return None
     total = sum((_day_total(history, data, options, d) for d in recent), Decimal(0))
     average = total / len(recent)
-    return float(bill.priced.total + average * days_left)
+    return float(bill.total + average * days_left)

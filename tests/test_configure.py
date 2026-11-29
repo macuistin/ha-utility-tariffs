@@ -181,6 +181,7 @@ async def test_a_plan_the_entry_already_follows_is_refused(
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
+    await hass.async_block_till_done()  # the reload the added fuel started finishes first
     await hass.config_entries.async_unload(entry.entry_id)
 
 

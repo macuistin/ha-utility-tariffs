@@ -30,7 +30,9 @@ as your smart meter's totals (kWh, Wh or MWh, only ever rising). Every minute th
 last reading is booked into a half-hourly history, which is saved and priced under the tariff for
 the current bill period. You get the bill so far, the energy imported this period and how much of
 the period the history covers. A meter that updates only every half hour or day books each step in
-the minute it appears, so the bill by rate band can differ slightly from your supplier's.
+the minute it appears, so the bill by rate band can differ slightly from your supplier's. When the
+tariff's prices change or are corrected inside the bill period, each day is priced under the
+prices in force on it.
 
 ## Cheap electricity used
 
