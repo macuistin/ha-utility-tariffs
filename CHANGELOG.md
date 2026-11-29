@@ -5,10 +5,14 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.7.0b1
+
+This is a beta. It handles a tariff the store has corrected: the saved price history and the bill follow the corrected prices. Tell us if a price or a bill looks wrong after a correction.
+
 **Added**
 
 - When the store corrects a tariff it published wrongly, the saved history of the **Import price** and **Export price** sensors is written again from the first corrected day, so charts and the Energy dashboard show the right prices. Choose what happens under **Tariff store** in the options: rebuild automatically (the default), ask first with a repair, or leave the history alone. The new `utility_tariffs.rebuild_prices` action does it by hand from a day you give. A tariff priced from a half-hourly feed is not rebuilt, and a sensor or helper you built yourself from these prices is not rewritten.
-- **Bill so far**, **Import this bill period** and the bill coverage price each day under the revision of the tariff that was in force on it, so a price change or a correction inside the bill period no longer reprices the days before it. The `lines` attribute adds the lines of every piece, so they still sum to the bill. The savings, cheap-share and bill summary figures still use today's prices for the whole period.
+- **Bill so far**, **Import this bill period** and the bill coverage price each day under the revision of the tariff that was in force on it, so a price change or a correction inside the bill period no longer reprices the days before it. The `lines` attribute adds the lines of every piece, so they still sum to the bill. The savings, cheap-share and bill summary figures still use today's prices for the whole period, so after a mid-period change they are not yet corrected day by day.
 - A timed rate you type in can now apply on chosen days only, such as weekends, and can say how a public holiday is priced: as any other day, as a weekend day or as a Sunday. The holidays come from the store's calendar for your country. If the store has none for the year, the rate is priced on the days alone and the holiday rule is not applied.
 
 ## 1.6.0
