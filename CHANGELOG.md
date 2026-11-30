@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.7.0b4
+
+This is a beta. It only adds detail to the log when the tariff store cannot be read.
+
 **Fixes**
 
 - When setup or Configure says the tariff store could not be read, the Home Assistant log now says why (the failing file or error), so the cause can be found.
