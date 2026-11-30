@@ -31,6 +31,16 @@
           "tariff": "Your electricity supplier and the plan you are on. Only plans with prices in force today are listed. Choose your supplier and plan, or choose Type in my own rates at the top of the list. Type to search the list."
         }
       },
+      "region": {
+        "title": "Choose your region",
+        "description": "Plans in {country} are sold by region. Pick the region you live in, and only the plans sold there are listed.",
+        "data": {
+          "region": "Region"
+        },
+        "data_description": {
+          "region": "The region code of your supply, such as AU-NSW. It is on your bill or the supplier's site."
+        }
+      },
       "area": {
         "title": "Choose an area",
         "description": "Step {step}. {plan} has different prices in different areas.",
@@ -600,6 +610,16 @@
         },
         "data_description": {
           "tariff": "Your electricity supplier and the plan you are on. Only plans with prices in force today are listed. Choose your supplier and plan, or choose Type in my own rates at the top of the list. Type to search the list."
+        }
+      },
+      "region": {
+        "title": "Choose your region",
+        "description": "Plans in {country} are sold by region. Pick the region you live in, and only the plans sold there are listed.",
+        "data": {
+          "region": "Region"
+        },
+        "data_description": {
+          "region": "The region code of your supply, such as AU-NSW. It is on your bill or the supplier's site."
         }
       },
       "area": {

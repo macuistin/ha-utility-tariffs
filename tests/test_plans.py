@@ -12,10 +12,17 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from utility_tariffs_lib.tariff import SlotEnergy
-from utility_tariffs_lib.tariffstore import StoreError
+from utility_tariffs_lib.tariffstore import AsyncMemoryCache, AsyncStore, StoreError, folder_reader
 
+from custom_components.utility_tariffs import coordinator as coordinator_module
+from custom_components.utility_tariffs import plan_steps
 from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY, DOMAIN
-from tests.test_sensor import NOON, _coordinator, _setup, _state
+from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
+from custom_components.utility_tariffs.plan_search import attributes
+from tests.helpers import async_reader
+from tests.support.building import build_store
+from tests.support.fixtures import country, flat, tariff, write_store
+from tests.test_sensor import DATA, NOON, _coordinator, _setup, _state
 
 METER = "sensor.meter_in"
 DUBLIN = ZoneInfo("Europe/Dublin")
@@ -127,3 +134,55 @@ async def test_a_store_that_cannot_be_read_keeps_the_last_ranking(
     assert kept is not None
     assert again is None
     assert coordinator.ranker.ranking == kept
+
+
+async def test_a_network_only_plan_is_not_ranked_against_a_whole_bill(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    files = {"p/plan/1.json": tariff(), "p/grid/1.json": flat("0.05", component="network")}
+    folder = write_store(tmp_path, files)
+    build_store(folder)
+    access = TariffStoreAccess(
+        hass, AsyncStore(async_reader(folder_reader(folder)), AsyncMemoryCache())
+    )
+    monkeypatch.setattr(plan_steps, "store_access", lambda _hass, _service="electricity": access)
+    monkeypatch.setattr(coordinator_module, "store_access", lambda _hass, _service="electricity": access)
+    entry = await _entry(hass, freezer)
+    coordinator = _coordinator(entry)
+    _fill_october(coordinator)
+
+    await coordinator.ranker.async_refresh(TODAY)
+
+    ranking = coordinator.ranker.ranking
+    assert ranking.compared == 1
+    assert ranking.saving == 0
+    assert ranking.other_kind == 1
+    assert attributes(ranking)["plans_of_another_kind_left_out"] == 1
+
+
+async def test_a_plan_not_sold_in_the_households_region_is_not_ranked(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    files = {"p/plan/1.json": tariff(regions=["IE-D"]), "p/flat/1.json": flat(regions=["IE-L"])}
+    block = {**country(), "regions": {"IE-D": {"name": "Dublin"}, "IE-L": {"name": "Leinster"}}}
+    folder = write_store(tmp_path, files, block=block)
+    build_store(folder)
+    access = TariffStoreAccess(
+        hass, AsyncStore(async_reader(folder_reader(folder)), AsyncMemoryCache())
+    )
+    monkeypatch.setattr(plan_steps, "store_access", lambda _hass, _service="electricity": access)
+    monkeypatch.setattr(coordinator_module, "store_access", lambda _hass, _service="electricity": access)
+    freezer.move_to(NOON)
+    hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
+    entry = await _setup(
+        hass, {**DATA, "region": "IE-D"}, options={CONF_IMPORT_ENERGY: METER}
+    )
+    coordinator = _coordinator(entry)
+    _fill_october(coordinator)
+
+    await coordinator.ranker.async_refresh(TODAY)
+
+    assert coordinator.ranker.ranking.compared == 1
+    assert coordinator.ranker.ranking.saving == 0

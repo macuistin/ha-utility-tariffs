@@ -31,6 +31,16 @@
           "tariff": "Votre fournisseur d'électricité et l'offre que vous avez souscrite. Seules les offres dont les prix sont en vigueur aujourd'hui sont listées. Choisissez votre fournisseur et votre offre, ou « Saisir mes propres tarifs » en haut de la liste. Saisissez du texte pour chercher dans la liste."
         }
       },
+      "region": {
+        "title": "Choisir votre région",
+        "description": "Les offres en {country} sont vendues par région. Choisissez votre région et seules les offres qui y sont vendues seront listées.",
+        "data": {
+          "region": "Région"
+        },
+        "data_description": {
+          "region": "Le code de la région de votre alimentation, par exemple AU-NSW. Il figure sur votre facture ou sur le site du fournisseur."
+        }
+      },
       "area": {
         "title": "Choisir une zone",
         "description": "Étape {step}. {plan} a des prix différents selon la zone.",
@@ -600,6 +610,16 @@
         },
         "data_description": {
           "tariff": "Votre fournisseur d'électricité et l'offre que vous avez souscrite. Seules les offres dont les prix sont en vigueur aujourd'hui sont listées. Choisissez votre fournisseur et votre offre, ou « Saisir mes propres tarifs » en haut de la liste. Saisissez du texte pour chercher dans la liste."
+        }
+      },
+      "region": {
+        "title": "Choisir votre région",
+        "description": "Les offres en {country} sont vendues par région. Choisissez votre région et seules les offres qui y sont vendues seront listées.",
+        "data": {
+          "region": "Région"
+        },
+        "data_description": {
+          "region": "Le code de la région de votre alimentation, par exemple AU-NSW. Il figure sur votre facture ou sur le site du fournisseur."
         }
       },
       "area": {

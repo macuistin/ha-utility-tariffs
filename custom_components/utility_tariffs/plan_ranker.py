@@ -21,7 +21,7 @@ from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariffranking import Candidate, Usage, ranges, search
 
 from .bill_period import period_dates, period_rules
-from .const import CONF_AREA, CONF_MANUAL, CONF_PROVIDER, CONF_TARIFF, DOMAIN
+from .const import CONF_AREA, CONF_MANUAL, CONF_PROVIDER, CONF_REGION, CONF_TARIFF, DOMAIN
 from .plan_search import (
     CURRENT,
     READ_ERRORS,
@@ -62,7 +62,10 @@ class PlanRanker:
         through = today - timedelta(days=1)
         try:
             await coordinator.access.async_refresh()
-            where = Where(definition.country, through, area, _current_key(entry.data))
+            where = Where(
+                definition.country, through, area, _current_key(entry.data),
+                entry.data.get(CONF_REGION),
+            )
             found = await gather(coordinator.access, where)
         except READ_ERRORS as err:
             _LOG.debug("The plan ranking could not read the store: %s", err)
@@ -79,7 +82,9 @@ class PlanRanker:
         result = await coordinator.hass.async_add_executor_job(search, usage, current, others)
         if result.days_recorded == 0:
             return self.ranking
-        self.ranking = summarise(result, found.other_area + found.unreadable)
+        self.ranking = summarise(
+            result, found.other_area + found.unreadable, found.other_kind
+        )
         self._report(self.ranking)
         return self.ranking
 

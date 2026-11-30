@@ -126,8 +126,34 @@ class TariffStoreAccess:
     async def async_providers(self, country: str) -> dict[str, str]:
         return await self._run(lambda: self._store.providers(country))
 
-    async def async_tariffs(self, country: str, provider: str, on: date) -> dict[str, str]:
-        return await self._run(lambda: self._store.tariffs(country, provider, on=on))
+    async def async_tariffs(  # noqa: PLR0913
+        self,
+        country: str,
+        provider: str,
+        on: date,
+        component: str | None = None,
+        region: str | None = None,
+    ) -> dict[str, str]:
+        """The tariffs in force on a day. A `component` ("network" or "supply") keeps those only,
+        and a `region` (ISO 3166-2) keeps those sold there and those sold everywhere."""
+        return await self._run(
+            lambda: self._store.tariffs(
+                country, provider, on=on, component=component, region=region
+            )
+        )
+
+    async def async_regions(self, country: str) -> dict[str, str]:
+        """The regions plans are sold by in a country, as code to name. Empty when it has none."""
+        block = await self._run(lambda: self._store.country(country))
+        return {code: str(row["name"]) for code, row in block.get("regions", {}).items()}
+
+    async def async_area_for_region(  # noqa: PLR0913
+        self, country: str, provider: str, tariff: str, on: date, region: str | None
+    ) -> str | None:
+        """The area key whose row names the region, or None when no row does."""
+        return await self._run(
+            lambda: self._store.area_for_region(country, provider, tariff, on, region)
+        )
 
     async def async_areas(
         self, country: str, provider: str, tariff: str, on: date
@@ -141,7 +167,9 @@ class TariffStoreAccess:
 
         "current" when a revision is in force, "ended" when the store lists it but no revision is
         in force (it was withdrawn or ran out), "withdrawn" when the store no longer lists it.
+        A store that cannot be read raises StoreError, so an unreachable store is not "withdrawn".
         """
+        await self._run(self._store.countries)
         try:
             listed = await self._run(
                 lambda: self._store.tariffs(country, provider, on=None)

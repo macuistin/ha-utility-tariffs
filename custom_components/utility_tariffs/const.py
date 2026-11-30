@@ -47,6 +47,7 @@ CONF_COUNTRY = "country"
 CONF_PROVIDER = "provider"
 CONF_TARIFF = "tariff"
 CONF_AREA = "area"
+CONF_REGION = "region"  # ISO 3166-2 code of where the household lives, when plans differ by region
 CONF_ENTITY_KEY = "entity_key"  # fixed when the entry is made, so a new plan keeps its entities
 CONF_MANUAL = "manual"  # the household's own rates, held in the entry, not read from the store
 CONF_NAME = "name"  # the title shown for the tariff, kept so a renamed plan does not rename it

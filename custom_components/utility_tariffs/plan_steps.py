@@ -32,6 +32,7 @@ from .const import (
     CONF_MANUAL,
     CONF_NAME,
     CONF_PROVIDER,
+    CONF_REGION,
     CONF_SERVICE,
     CONF_TARIFF,
     DOMAIN,
@@ -44,7 +45,9 @@ from .manual_templates import BLANK, TEMPLATES, Template, timed_periods
 from .store import store_access
 
 # What a plan stores, replaced when the plan changes. The rest of a fuel's settings is kept.
-PLAN_KEYS = (CONF_COUNTRY, CONF_PROVIDER, CONF_TARIFF, CONF_AREA, CONF_MANUAL, CONF_NAME)
+PLAN_KEYS = (
+    CONF_COUNTRY, CONF_REGION, CONF_PROVIDER, CONF_TARIFF, CONF_AREA, CONF_MANUAL, CONF_NAME
+)
 OWN_RATES = "own_rates"  # the key of the first choice label in the translations
 STORE_ERRORS = (StoreError, OSError, ValueError, KeyError, TypeError)
 SINGLE_AREA = "all"
@@ -142,11 +145,32 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
             return self.async_abort(reason="cannot_connect")
         if user_input is not None:
             self._chosen[CONF_COUNTRY] = user_input[CONF_COUNTRY]
-            return await self.async_step_plan()
+            self._chosen.pop(CONF_REGION, None)
+            return await self.async_step_region()
         return self.async_show_form(
             step_id="country",
             data_schema=self._country_schema(held),
             description_placeholders=_progress(2),
+            last_step=False,
+        )
+
+    async def async_step_region(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Where the household lives, only in a country whose plans are sold by region."""
+        access = store_access(self.hass, self._service)
+        try:
+            regions = await access.async_regions(self._chosen[CONF_COUNTRY])
+        except STORE_ERRORS:
+            return self.async_abort(reason="cannot_connect")
+        if user_input is not None:
+            self._chosen[CONF_REGION] = user_input[CONF_REGION]
+        if not regions or CONF_REGION in self._chosen:
+            return await self.async_step_plan()
+        return self.async_show_form(
+            step_id="region",
+            data_schema=_choice(CONF_REGION, regions),
+            description_placeholders={"country": self._chosen[CONF_COUNTRY]},
             last_step=False,
         )
 
@@ -213,7 +237,10 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         country = self._chosen[CONF_COUNTRY]
         plans: dict[str, _Plan] = {}
         for provider, provider_name in (await access.async_providers(country)).items():
-            for tariff, name in (await access.async_tariffs(country, provider, today)).items():
+            sold = await access.async_tariffs(
+                country, provider, today, region=self._chosen.get(CONF_REGION)
+            )
+            for tariff, name in sold.items():
                 plans[f"{provider}/{tariff}"] = _Plan(provider, tariff, provider_name, name)
         return plans
 
@@ -239,6 +266,9 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
             return self.async_abort(reason="cannot_connect")
         if user_input is None and len(areas) == 1:
             user_input = {CONF_AREA: next(iter(areas))}
+        elif user_input is None:
+            named = await self._area_of_region(access)
+            user_input = {CONF_AREA: named} if named in areas else None
         if user_input is None:
             return self.async_show_form(
                 step_id="area",
@@ -257,6 +287,19 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         if self._service != SERVICE_ELECTRICITY:
             unique = f"{self._service}/{unique}"
         return await self._plan_ready(unique, title, dict(self._chosen))
+
+    async def _area_of_region(self, access: TariffStoreAccess) -> str | None:
+        """The area the chosen region names, so a household is not asked what it already said."""
+        region = self._chosen.get(CONF_REGION)
+        if region is None:
+            return None
+        try:
+            return await access.async_area_for_region(
+                self._chosen[CONF_COUNTRY], self._chosen[CONF_PROVIDER],
+                self._chosen[CONF_TARIFF], dt_util.now().date(), region,
+            )
+        except STORE_ERRORS:
+            return None
 
     async def async_step_manual_template(
         self, user_input: dict[str, Any] | None = None

@@ -31,6 +31,16 @@
           "tariff": "Do sholáthraí leictreachais agus an plean atá agat. Ní liostaítear ach pleananna a bhfuil praghsanna i bhfeidhm inniu acu. Roghnaigh do sholáthraí agus do phlean, nó roghnaigh Cuir isteach mo phraghsanna féin ag barr an liosta. Clóscríobh chun cuardach a dhéanamh ar an liosta."
         }
       },
+      "region": {
+        "title": "Roghnaigh do réigiún",
+        "description": "Díoltar pleananna in {country} de réir réigiúin. Roghnaigh an réigiún ina gcónaíonn tú agus ní liostófar ach na pleananna a dhíoltar ann.",
+        "data": {
+          "region": "Réigiún"
+        },
+        "data_description": {
+          "region": "Cód réigiúin do sholáthair, mar shampla AU-NSW. Tá sé ar do bhille nó ar shuíomh gréasáin an tsoláthraí."
+        }
+      },
       "area": {
         "title": "Roghnaigh ceantar",
         "description": "Céim {step}. Tá praghsanna éagsúla ag {plan} i gceantair éagsúla.",
@@ -600,6 +610,16 @@
         },
         "data_description": {
           "tariff": "Do sholáthraí leictreachais agus an plean atá agat. Ní liostaítear ach pleananna a bhfuil praghsanna i bhfeidhm inniu acu. Roghnaigh do sholáthraí agus do phlean, nó roghnaigh Cuir isteach mo phraghsanna féin ag barr an liosta. Clóscríobh chun cuardach a dhéanamh ar an liosta."
+        }
+      },
+      "region": {
+        "title": "Roghnaigh do réigiún",
+        "description": "Díoltar pleananna in {country} de réir réigiúin. Roghnaigh an réigiún ina gcónaíonn tú agus ní liostófar ach na pleananna a dhíoltar ann.",
+        "data": {
+          "region": "Réigiún"
+        },
+        "data_description": {
+          "region": "Cód réigiúin do sholáthair, mar shampla AU-NSW. Tá sé ar do bhille nó ar shuíomh gréasáin an tsoláthraí."
         }
       },
       "area": {

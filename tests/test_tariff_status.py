@@ -5,14 +5,18 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 
+import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant_custom_component.common import MockConfigEntry
-from utility_tariffs_lib.tariffstore import folder_reader
+from utility_tariffs_lib.tariffstore import AsyncMemoryCache, AsyncStore, folder_reader
 
+from custom_components.utility_tariffs import coordinator
 from custom_components.utility_tariffs.const import DOMAIN
+from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
+from tests.helpers import async_reader
 from tests.support.building import build_store
 from tests.support.fixtures import flat, tariff, write_store
 from tests.test_sensor import DATA, NOON, _coordinator, _setup, _sub_id
@@ -141,7 +145,7 @@ async def test_a_store_that_cannot_be_reached_does_not_call_the_plan_gone(
     await hass.config_entries.async_unload(entry.entry_id)
 
 
-async def test_a_plan_that_has_ended_at_start_retries_and_says_why(
+async def test_a_plan_that_has_ended_at_start_leaves_the_entry_loaded_and_says_why(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path],
     tmp_path: Path,
 ) -> None:
@@ -152,8 +156,31 @@ async def test_a_plan_that_has_ended_at_start_retries_and_says_why(
     entry = MockConfigEntry(domain=DOMAIN, unique_id="IE/p/plan/urban", data=DATA, title=DATA["name"])
     entry.add_to_hass(hass)
 
-    assert not await hass.config_entries.async_setup(entry.entry_id)
+    assert await hass.config_entries.async_setup(entry.entry_id)
 
-    assert entry.state is ConfigEntryState.SETUP_RETRY
-    assert "no longer prices" in (entry.reason or "")
+    assert entry.state is ConfigEntryState.LOADED
     assert _issue(hass, "plan_ended", entry) is not None
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_a_fuel_whose_plan_has_ended_does_not_stop_the_other_fuel_loading(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    accesses = {}
+    for service, effective_to in (("electricity", "2026-11-10"), ("gas", None)):
+        extra = {"service": "gas"} if service == "gas" else {}
+        files = {"p/flat/1.json": flat("0.07", effective_to=effective_to, **extra)}
+        folder = _store(tmp_path, service, files)
+        store = AsyncStore(async_reader(folder_reader(folder)), AsyncMemoryCache())
+        accesses[service] = TariffStoreAccess(hass, store)
+    monkeypatch.setattr(coordinator, "store_access", lambda _hass, service="electricity": accesses[service])
+    freezer.move_to(NOON)
+    entry = await _setup(hass, {**DATA, "tariff": "flat", "area": "all", "entity_key": "IE/p/flat/all"})
+    await _setup(hass, {**DATA, "service": "gas", "tariff": "flat", "area": "all",
+                        "entity_key": "gas/IE/p/flat/all"})
+
+    assert entry.state is ConfigEntryState.LOADED
+    assert _issue(hass, "plan_ended", entry) is not None
+    assert [c.service for c in entry.runtime_data.values()] == ["gas"]
+    await hass.config_entries.async_unload(entry.entry_id)

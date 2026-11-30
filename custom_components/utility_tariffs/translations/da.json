@@ -31,6 +31,16 @@
           "tariff": "Din elleverandør og den plan, du er på. Kun planer med priser, der gælder i dag, vises. Vælg din leverandør og din plan, eller vælg Indtast mine egne priser øverst på listen. Skriv for at søge i listen."
         }
       },
+      "region": {
+        "title": "Vælg din region",
+        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der.",
+        "data": {
+          "region": "Region"
+        },
+        "data_description": {
+          "region": "Regionskoden for din forsyning, for eksempel AU-NSW. Den står på din regning eller på leverandørens websted."
+        }
+      },
       "area": {
         "title": "Vælg et område",
         "description": "Trin {step}. {plan} har forskellige priser i forskellige områder.",
@@ -600,6 +610,16 @@
         },
         "data_description": {
           "tariff": "Din elleverandør og den plan, du er på. Kun planer med priser, der gælder i dag, vises. Vælg din leverandør og din plan, eller vælg Indtast mine egne priser øverst på listen. Skriv for at søge i listen."
+        }
+      },
+      "region": {
+        "title": "Vælg din region",
+        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der.",
+        "data": {
+          "region": "Region"
+        },
+        "data_description": {
+          "region": "Regionskoden for din forsyning, for eksempel AU-NSW. Den står på din regning eller på leverandørens websted."
         }
       },
       "area": {
