@@ -5,18 +5,22 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.7.0b3
+
+This is a beta. It fixes three bugs in how plans are listed and ranked, and in what happens when a followed plan ends. Tell us if a plan list, a ranking or a restart looks wrong.
+
 **Added**
 
 - In a country whose plans are sold by region (Australia, Canada, Great Britain, Japan and the United States hold some), setup and Reconfigure ask which region you live in and list only the plans sold there. The area page is skipped when the region names the area. The plan ranking compares only plans sold in your region.
-
-**Upgrading**
-
-- A plan you already follow has no region saved, so its ranking is unchanged. Use Reconfigure and pick your region to limit the ranking to plans sold there.
 
 **Fixes**
 
 - A followed plan that the store has ended or withdrawn no longer stops the whole integration loading after a restart. The other fuel loads as normal, and the fuel with the gone plan shows the repair that tells you to use Reconfigure to follow a plan that is on offer.
 - **Plan rank** and **Cheapest plan saving** no longer compare your plan with a plan that prices only the network or only the supply of a bill, which always looked cheaper. A plan is compared only with plans of its own kind. The sensor attribute `plans_of_another_kind_left_out` counts the ones left out.
+
+**Upgrading**
+
+- A plan you already follow has no region saved, so its ranking is unchanged. Use Reconfigure and pick your region to limit the ranking to plans sold there.
 
 ## 1.7.0b2
 
