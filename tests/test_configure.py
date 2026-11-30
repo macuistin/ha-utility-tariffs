@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 from types import MappingProxyType
@@ -13,7 +15,7 @@ from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.utility_tariffs.const import DOMAIN
-from tests.helpers import without_bands
+from tests.helpers import PKG, without_bands
 from tests.options_support import configure, fill_windows, open_menu
 from tests.test_gas import stores  # noqa: F401  the electricity and gas stores
 from tests.test_sensor import DATA, NOON, _options, _setup, _sub
@@ -268,3 +270,31 @@ async def test_the_window_settings_are_on_the_tariff_page_of_each_fuel(
     assert _options(power, "gas") == {"window_minutes": 60}
     assert _options(power) == {}
     await hass.config_entries.async_unload(power.entry_id)
+
+
+def _placeholders(step: str) -> set[str]:
+    """Every {name} the text of one options step asks Home Assistant to fill in."""
+    node = json.loads((PKG / "strings.json").read_text(encoding="utf-8"))["options"]["step"][step]
+    texts = [node.get("description", ""), *node.get("menu_option_descriptions", {}).values()]
+    return {name for text in texts for name in re.findall(r"\{(\w+)\}", text)}
+
+
+async def test_every_menu_supplies_every_placeholder_its_text_uses(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    """A missing one shows the raw string, with an error, in the Configure dialog."""
+    freezer.move_to(NOON)
+    entry = await _setup(hass, options={"import_energy_entity": "sensor.grid_in"})
+    menu = await open_menu(hass, entry.entry_id)
+    flow = hass.config_entries.options
+
+    tariff = await flow.async_configure(menu["flow_id"], {"next_step_id": "tariff_electricity"})
+
+    for step, result in (("init", menu), ("tariff", tariff)):
+        assert result["step_id"] == step
+        assert _placeholders(step) <= set(result["description_placeholders"]), step
+        labels = json.loads((PKG / "strings.json").read_text(encoding="utf-8"))
+        shown = labels["options"]["step"][step]["menu_options"]
+        assert set(result["menu_options"]) <= set(shown), f"{step} has an option with no label"
+    flow.async_abort(menu["flow_id"])
+    await hass.config_entries.async_unload(entry.entry_id)
