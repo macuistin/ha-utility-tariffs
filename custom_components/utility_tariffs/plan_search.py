@@ -37,8 +37,13 @@ MIN_SAVING_SHARE = 0.05  # a cheaper plan is suggested when it would have saved 
 class StoreReader(Protocol):
     async def async_providers(self, country: str) -> dict[str, str]: ...
 
-    async def async_tariffs(
-        self, country: str, provider: str, on: date, component: str | None = None
+    async def async_tariffs(  # noqa: PLR0913
+        self,
+        country: str,
+        provider: str,
+        on: date,
+        component: str | None = None,
+        region: str | None = None,
     ) -> dict[str, str]: ...
 
     async def async_areas(
@@ -78,6 +83,7 @@ class Where:
     on: date
     area: str | None
     current_key: str | None
+    region: str | None = None  # the household's region, to leave out plans not sold there
 
 
 async def gather(store: StoreReader, where: Where) -> Gathered:
@@ -89,7 +95,9 @@ async def gather(store: StoreReader, where: Where) -> Gathered:
     found = Gathered()
     mine = await _current_kind(store, where)
     for provider in await store.async_providers(where.country):
-        tariffs = await store.async_tariffs(where.country, provider, where.on)
+        tariffs = await store.async_tariffs(
+            where.country, provider, where.on, region=where.region
+        )
         parts = await _parts(store, where, provider)
         for tariff in tariffs:
             if _kind_in(parts, tariff) != mine:

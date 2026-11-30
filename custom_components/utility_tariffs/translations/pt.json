@@ -31,6 +31,16 @@
           "tariff": "O seu fornecedor de eletricidade e o plano que tem. Só são listados os planos com preços em vigor hoje. Escolha o seu fornecedor e o seu plano, ou escolha Introduzir os meus preços no topo da lista. Escreva para pesquisar na lista."
         }
       },
+      "region": {
+        "title": "Escolher a sua região",
+        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí.",
+        "data": {
+          "region": "Região"
+        },
+        "data_description": {
+          "region": "O código da região do seu fornecimento, por exemplo AU-NSW. Consta da sua fatura ou do site do fornecedor."
+        }
+      },
       "area": {
         "title": "Escolher uma zona",
         "description": "Passo {step}. {plan} tem preços diferentes consoante a zona.",
@@ -600,6 +610,16 @@
         },
         "data_description": {
           "tariff": "O seu fornecedor de eletricidade e o plano que tem. Só são listados os planos com preços em vigor hoje. Escolha o seu fornecedor e o seu plano, ou escolha Introduzir os meus preços no topo da lista. Escreva para pesquisar na lista."
+        }
+      },
+      "region": {
+        "title": "Escolher a sua região",
+        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí.",
+        "data": {
+          "region": "Região"
+        },
+        "data_description": {
+          "region": "O código da região do seu fornecimento, por exemplo AU-NSW. Consta da sua fatura ou do site do fornecedor."
         }
       },
       "area": {

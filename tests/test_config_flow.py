@@ -17,7 +17,7 @@ from custom_components.utility_tariffs.const import DOMAIN
 from tests.helpers import without_bands
 from tests.options_support import configure
 from tests.support.building import build_store
-from tests.support.fixtures import flat, tariff, write_store
+from tests.support.fixtures import country, flat, tariff, write_store
 from tests.test_sensor import _options, _sub
 
 
@@ -453,3 +453,40 @@ async def test_the_meters_are_suggested_from_the_energy_dashboard(
     assert suggested["export_energy_entity"] == "sensor.grid_out"
     assert suggested["battery_discharge_energy_entity"] == "sensor.battery_out"
     assert suggested["house_energy_entity"] is None
+
+
+async def test_a_country_with_regions_asks_for_one_and_lists_only_plans_sold_there(
+    hass: HomeAssistant, use_store: Callable[..., Path], tmp_path: Path
+) -> None:
+    files = {
+        "p/plan/1.json": tariff(regions=["IE-D"]),
+        "p/flat/1.json": flat(regions=["IE-L"]),
+    }
+    block = {**country(), "regions": {"IE-D": {"name": "Dublin"}, "IE-L": {"name": "Leinster"}}}
+    folder = write_store(tmp_path / "regional", files, block=block)
+    build_store(folder)
+    use_store(folder_reader(folder))
+
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"country": "IE"})
+    assert result["step_id"] == "region"
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"region": "IE-D"})
+    assert result["step_id"] == "plan"
+    options = result["data_schema"].schema["tariff"].config["options"]
+    assert options[1:] == ["P Energy – Plan"]
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"tariff": "P Energy – Plan"}
+    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"area": "urban"})
+    result = await _skip_options(hass, result)
+
+    assert _sub(result["result"]).data["region"] == "IE-D"
+
+
+async def test_a_country_without_regions_does_not_ask_for_one(
+    hass: HomeAssistant, use_store: Callable[..., Path]
+) -> None:
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"country": "IE"})
+
+    assert result["step_id"] == "plan"
