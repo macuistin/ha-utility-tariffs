@@ -141,7 +141,9 @@ class TariffStoreAccess:
 
         "current" when a revision is in force, "ended" when the store lists it but no revision is
         in force (it was withdrawn or ran out), "withdrawn" when the store no longer lists it.
+        A store that cannot be read raises StoreError, so an unreachable store is not "withdrawn".
         """
+        await self._run(self._store.countries)
         try:
             listed = await self._run(
                 lambda: self._store.tariffs(country, provider, on=None)

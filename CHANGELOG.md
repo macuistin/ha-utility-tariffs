@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- A followed plan that the store has ended or withdrawn no longer stops the whole integration loading after a restart. The other fuel loads as normal, and the fuel with the gone plan shows the repair that tells you to use Reconfigure to follow a plan that is on offer.
+
 ## 1.7.0b2
 
 This is a beta. It moves to version 0.8.0 of the tariff library, with no change to the sensors or options. Tell us if a price or a bill looks different after you update.
