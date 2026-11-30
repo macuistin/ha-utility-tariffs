@@ -5,6 +5,18 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.7.0b2
+
+This is a beta. It moves to version 0.8.0 of the tariff library, with no change to the sensors or options. Tell us if a price or a bill looks different after you update.
+
+**Changed**
+
+- The tariff library is now version 0.8.0. It reads an oil price week again after the source revises it, and it can read the store's new files for a network plan and a supply plan priced as one bill, which this integration does not use yet.
+
+**Upgrading**
+
+- Nothing to do. No entity is added, renamed or removed.
+
 ## 1.7.0b1
 
 This is a beta. It handles a tariff the store has corrected: the saved price history and the bill follow the corrected prices. Tell us if a price or a bill looks wrong after a correction.
