@@ -84,7 +84,17 @@ ISSUE_STORE_UNREACHED = "store_unreached"
 ISSUE_PLAN_ENDED = "plan_ended"
 ISSUE_PLAN_WITHDRAWN = "plan_withdrawn"
 STORE_ERRORS = (StoreError, OSError, ValueError, KeyError, TypeError)
-type TariffConfigEntry = ConfigEntry[dict[str, TariffCoordinator]]
+
+
+class Coordinators(dict[str, "TariffCoordinator"]):
+    """The loaded fuels by subentry id, and the ids of fuels left out because their plan is gone."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.ended: set[str] = set()
+
+
+type TariffConfigEntry = ConfigEntry[Coordinators]
 
 
 @dataclass(frozen=True)
@@ -186,6 +196,11 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
     @property
     def access(self) -> TariffStoreAccess:
         return self._access
+
+    @property
+    def plan_gone(self) -> bool:
+        """Whether the plan is ended or withdrawn and no saved prices are held to use instead."""
+        return self._gone is not None and self.data is None
 
     def plan_status(self, today: date) -> str:
         """The plan's status, from the data held and what the store last said about it."""

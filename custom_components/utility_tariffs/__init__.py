@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.const import Platform
 from homeassistant.core import callback
+from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr
 from homeassistant.util import dt as dt_util
 
@@ -25,7 +26,7 @@ from .const import (
     METER_TARGETS,
     hub_identifier,
 )
-from .coordinator import TariffConfigEntry, TariffCoordinator
+from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
 from .energy_store import EnergyStore
 from .fuel import Fuel
 from .migrate import async_merge_entries
@@ -49,10 +50,20 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: TariffConfigEntry) -> bool:
     _async_tidy(hass, entry)
-    coordinators: dict[str, TariffCoordinator] = {}
+    coordinators = Coordinators()
     for subentry_id in entry.subentries:
         coordinator = TariffCoordinator(hass, entry, subentry_id)
-        await coordinator.async_config_entry_first_refresh()
+        try:
+            await coordinator.async_config_entry_first_refresh()
+        except ConfigEntryNotReady:
+            if not coordinator.plan_gone:
+                raise
+            # The repair says what happened. The other fuel and the entry stay loaded.
+            _LOGGER.warning(
+                "Not loading %s: the store no longer offers its plan", coordinator.fuel.title
+            )
+            coordinators.ended.add(subentry_id)
+            continue
         coordinators[subentry_id] = coordinator
         await _async_start_accounting(hass, entry, coordinator)
     entry.runtime_data = coordinators
@@ -80,7 +91,7 @@ def _async_tidy(hass: HomeAssistant, entry: TariffConfigEntry) -> None:
 
 async def _async_fuels_changed(hass: HomeAssistant, entry: TariffConfigEntry) -> None:
     """Reload when a fuel is added or removed. A change inside a fuel reloads from Configure."""
-    if set(entry.subentries) == set(entry.runtime_data):
+    if set(entry.subentries) == set(entry.runtime_data) | entry.runtime_data.ended:
         return
     gone = [
         coordinator.fuel.store_key
