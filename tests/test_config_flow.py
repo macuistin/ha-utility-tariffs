@@ -210,6 +210,19 @@ async def test_only_countries_the_store_holds_are_offered(
     assert selector.config["countries"] == ["IE"]  # the store also lists one it has no tariffs for
 
 
+async def test_an_unreadable_store_says_why_in_the_log(
+    hass: HomeAssistant, use_store: Callable[..., Path], caplog: pytest.LogCaptureFixture
+) -> None:
+    def unreachable(path: str) -> bytes:
+        raise OSError("no network")
+
+    use_store(unreachable)
+    await _start(hass)
+
+    assert "The tariff store could not be read" in caplog.text
+    assert "no network" in caplog.text
+
+
 async def test_an_unreachable_store_with_nothing_cached_aborts(
     hass: HomeAssistant, use_store: Callable[..., Path]
 ) -> None:
