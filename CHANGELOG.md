@@ -7,11 +7,8 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
-<<<<<<< HEAD
-- **Plan rank** and **Cheapest plan saving** no longer compare your plan with a plan that prices only the network or only the supply of a bill, which always looked cheaper. A plan is compared only with plans of its own kind. The sensor attribute `plans_of_another_kind_left_out` counts the ones left out.
-=======
 - A followed plan that the store has ended or withdrawn no longer stops the whole integration loading after a restart. The other fuel loads as normal, and the fuel with the gone plan shows the repair that tells you to use Reconfigure to follow a plan that is on offer.
->>>>>>> claude/project-thread-hgtxpv
+- **Plan rank** and **Cheapest plan saving** no longer compare your plan with a plan that prices only the network or only the supply of a bill, which always looked cheaper. A plan is compared only with plans of its own kind. The sensor attribute `plans_of_another_kind_left_out` counts the ones left out.
 
 ## 1.7.0b2
 
