@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- **Plan rank** and **Cheapest plan saving** no longer compare your plan with a plan that prices only the network or only the supply of a bill, which always looked cheaper. A plan is compared only with plans of its own kind. The sensor attribute `plans_of_another_kind_left_out` counts the ones left out.
+
 ## 1.7.0b2
 
 This is a beta. It moves to version 0.8.0 of the tariff library, with no change to the sensors or options. Tell us if a price or a bill looks different after you update.

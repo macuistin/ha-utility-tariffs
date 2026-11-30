@@ -79,7 +79,9 @@ class PlanRanker:
         result = await coordinator.hass.async_add_executor_job(search, usage, current, others)
         if result.days_recorded == 0:
             return self.ranking
-        self.ranking = summarise(result, found.other_area + found.unreadable)
+        self.ranking = summarise(
+            result, found.other_area + found.unreadable, found.other_kind
+        )
         self._report(self.ranking)
         return self.ranking
 

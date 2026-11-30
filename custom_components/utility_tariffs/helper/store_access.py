@@ -126,8 +126,13 @@ class TariffStoreAccess:
     async def async_providers(self, country: str) -> dict[str, str]:
         return await self._run(lambda: self._store.providers(country))
 
-    async def async_tariffs(self, country: str, provider: str, on: date) -> dict[str, str]:
-        return await self._run(lambda: self._store.tariffs(country, provider, on=on))
+    async def async_tariffs(
+        self, country: str, provider: str, on: date, component: str | None = None
+    ) -> dict[str, str]:
+        """The tariffs in force on a day. A `component` ("network" or "supply") keeps those only."""
+        return await self._run(
+            lambda: self._store.tariffs(country, provider, on=on, component=component)
+        )
 
     async def async_areas(
         self, country: str, provider: str, tariff: str, on: date

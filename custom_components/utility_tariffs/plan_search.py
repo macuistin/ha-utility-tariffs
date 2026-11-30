@@ -26,6 +26,7 @@ from utility_tariffs_lib.tariffstore import StoreError
 
 _LOG = logging.getLogger(__name__)
 ALL_AREAS = "all"
+COMPONENTS = ("network", "supply")
 READ_ERRORS = (StoreError, DefinitionError, OSError, ValueError, KeyError, TypeError)
 CURRENT = "current"
 LISTED = 5  # plans named in the ranking, as well as the current one
@@ -36,7 +37,9 @@ MIN_SAVING_SHARE = 0.05  # a cheaper plan is suggested when it would have saved 
 class StoreReader(Protocol):
     async def async_providers(self, country: str) -> dict[str, str]: ...
 
-    async def async_tariffs(self, country: str, provider: str, on: date) -> dict[str, str]: ...
+    async def async_tariffs(
+        self, country: str, provider: str, on: date, component: str | None = None
+    ) -> dict[str, str]: ...
 
     async def async_areas(
         self, country: str, provider: str, tariff: str, on: date
@@ -60,6 +63,7 @@ class Gathered:
     candidates: list[Candidate] = field(default_factory=list)
     other_area: int = 0
     unreadable: int = 0
+    other_kind: int = 0  # network-only or supply-only plans, which price part of a bill
 
 
 def plan_key(provider: str, tariff: str, area: str) -> str:
@@ -83,10 +87,37 @@ async def gather(store: StoreReader, where: Where) -> Gathered:
     and left out, never guessed.
     """
     found = Gathered()
+    mine = await _current_kind(store, where)
     for provider in await store.async_providers(where.country):
-        for tariff in await store.async_tariffs(where.country, provider, where.on):
+        tariffs = await store.async_tariffs(where.country, provider, where.on)
+        parts = await _parts(store, where, provider)
+        for tariff in tariffs:
+            if _kind_in(parts, tariff) != mine:
+                found.other_kind += 1
+                continue
             await _add(store, found, (provider, tariff), where)
     return found
+
+
+async def _parts(store: StoreReader, where: Where, provider: str) -> dict[str, dict[str, str]]:
+    """The plans of a provider that price only the network or only the supply of a bill."""
+    return {
+        kind: await store.async_tariffs(where.country, provider, where.on, kind)
+        for kind in COMPONENTS
+    }
+
+
+def _kind_in(parts: dict[str, dict[str, str]], tariff: str) -> str | None:
+    """"network" or "supply" for a plan that prices only that part of a bill, else None."""
+    return next((kind for kind, plans in parts.items() if tariff in plans), None)
+
+
+async def _current_kind(store: StoreReader, where: Where) -> str | None:
+    """The kind of the followed plan: only plans of the same kind are comparable."""
+    if where.current_key is None:
+        return None
+    provider, tariff, *_ = where.current_key.split("/")
+    return _kind_in(await _parts(store, where, provider), tariff)
 
 
 async def _add(store: StoreReader, found: Gathered, plan: tuple[str, str], where: Where) -> None:
@@ -135,6 +166,7 @@ class PlanRanking:
     last_day: date
     days_recorded: int
     left_out: int  # plans that could not be priced
+    other_kind: int = 0  # network-only or supply-only plans left out, as they price part of a bill
 
     @property
     def worth_suggesting(self) -> bool:
@@ -151,7 +183,7 @@ def _sentence(result: SearchResult, cheapest: Ranked, saving: float) -> str:
     )
 
 
-def summarise(result: SearchResult, left_out: int) -> PlanRanking:
+def summarise(result: SearchResult, left_out: int, other_kind: int = 0) -> PlanRanking:
     """The best `LISTED` plans and the current one, with the current plan's standing."""
     chosen = [r for r in result.ranked if r.rank <= LISTED or r.key == CURRENT]
     cheapest = result.ranked[0]
@@ -174,6 +206,7 @@ def summarise(result: SearchResult, left_out: int) -> PlanRanking:
         last_day=result.last_day,
         days_recorded=result.days_recorded,
         left_out=left_out + result.skipped,
+        other_kind=other_kind,
     )
 
 
@@ -186,6 +219,7 @@ def attributes(ranking: PlanRanking) -> dict[str, Any]:
         "period_end": ranking.last_day.isoformat(),
         "days_recorded": ranking.days_recorded,
         "plans_left_out": ranking.left_out,
+        "plans_of_another_kind_left_out": ranking.other_kind,
         "top_plans": [
             {"rank": p.rank, "plan": p.name, "bill": round(p.bill, 2), "yours": p.yours}
             for p in ranking.plans
