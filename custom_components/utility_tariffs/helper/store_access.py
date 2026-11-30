@@ -143,7 +143,7 @@ class TariffStoreAccess:
         )
 
     async def async_regions(self, country: str) -> dict[str, str]:
-        """The regions plans are sold by in a country, as ISO 3166-2 code to name. Empty when none."""
+        """The regions plans are sold by in a country, as code to name. Empty when it has none."""
         block = await self._run(lambda: self._store.country(country))
         return {code: str(row["name"]) for code, row in block.get("regions", {}).items()}
 
