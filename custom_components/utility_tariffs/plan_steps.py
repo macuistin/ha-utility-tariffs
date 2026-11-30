@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from typing import Any
 
@@ -49,6 +50,7 @@ PLAN_KEYS = (
     CONF_COUNTRY, CONF_REGION, CONF_PROVIDER, CONF_TARIFF, CONF_AREA, CONF_MANUAL, CONF_NAME
 )
 OWN_RATES = "own_rates"  # the key of the first choice label in the translations
+_LOGGER = logging.getLogger(__name__)
 STORE_ERRORS = (StoreError, OSError, ValueError, KeyError, TypeError)
 SINGLE_AREA = "all"
 
@@ -134,6 +136,11 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
     async def _plan_ready(self, unique: str, title: str, plan: dict[str, Any]) -> ConfigFlowResult:
         raise NotImplementedError
 
+    def _store_unreadable(self, err: Exception) -> ConfigFlowResult:
+        """Say why in the log, then stop. The screen only says the store could not be read."""
+        _LOGGER.warning("The tariff store could not be read for %s: %r", self._service, err)
+        return self.async_abort(reason="cannot_connect")
+
     async def async_step_country(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -141,8 +148,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         access = store_access(self.hass, self._service)
         try:
             held = [code for code, row in (await access.async_countries()).items() if "path" in row]
-        except STORE_ERRORS:
-            return self.async_abort(reason="cannot_connect")
+        except STORE_ERRORS as err:
+            return self._store_unreadable(err)
         if user_input is not None:
             self._chosen[CONF_COUNTRY] = user_input[CONF_COUNTRY]
             self._chosen.pop(CONF_REGION, None)
@@ -161,8 +168,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         access = store_access(self.hass, self._service)
         try:
             regions = await access.async_regions(self._chosen[CONF_COUNTRY])
-        except STORE_ERRORS:
-            return self.async_abort(reason="cannot_connect")
+        except STORE_ERRORS as err:
+            return self._store_unreadable(err)
         if user_input is not None:
             self._chosen[CONF_REGION] = user_input[CONF_REGION]
         if not regions or CONF_REGION in self._chosen:
@@ -198,8 +205,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         try:
             plans = await self._plans(access)
             note = await self._country_note(access)
-        except STORE_ERRORS:
-            return self.async_abort(reason="cannot_connect")
+        except STORE_ERRORS as err:
+            return self._store_unreadable(err)
         if not plans:
             return self.async_abort(reason="no_tariffs")
         choices = _choices(plans, await self._own_rates_label())
@@ -262,8 +269,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
                 self._chosen[CONF_TARIFF],
                 dt_util.now().date(),
             )
-        except STORE_ERRORS:
-            return self.async_abort(reason="cannot_connect")
+        except STORE_ERRORS as err:
+            return self._store_unreadable(err)
         if user_input is None and len(areas) == 1:
             user_input = {CONF_AREA: next(iter(areas))}
         elif user_input is None:

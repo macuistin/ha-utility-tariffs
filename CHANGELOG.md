@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- When setup or Configure says the tariff store could not be read, the Home Assistant log now says why (the failing file or error), so the cause can be found.
+
 ## 1.7.0b3
 
 This is a beta. It fixes three bugs in how plans are listed and ranked, and in what happens when a followed plan ends. Tell us if a plan list, a ranking or a restart looks wrong.
