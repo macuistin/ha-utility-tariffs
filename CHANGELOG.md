@@ -5,6 +5,32 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.7.0
+
+This release handles a tariff the store has corrected, prices each day of a bill under the plan in force that day, lists and ranks only plans sold in your region, and moves to version 0.8.0 of the tariff library. Tell us if a price, a bill, a plan list or a ranking looks wrong.
+
+**Added**
+
+- When the store corrects a tariff it published wrongly, the saved history of the **Import price** and **Export price** sensors is written again from the first corrected day, so charts and the Energy dashboard show the right prices. Choose what happens under **Tariff store** in the options: rebuild automatically (the default), ask first with a repair, or leave the history alone. The new `utility_tariffs.rebuild_prices` action does it by hand from a day you give. A tariff priced from a half-hourly feed is not rebuilt, and a sensor or helper you built yourself from these prices is not rewritten.
+- **Bill so far**, **Import this bill period** and the bill coverage price each day under the revision of the tariff that was in force on it, so a price change or a correction inside the bill period no longer reprices the days before it. The `lines` attribute adds the lines of every piece, so they still sum to the bill. The savings, cheap-share and bill summary figures still use today's prices for the whole period, so after a mid-period change they are not yet corrected day by day.
+- A timed rate you type in can now apply on chosen days only, such as weekends, and can say how a public holiday is priced: as any other day, as a weekend day or as a Sunday. The holidays come from the store's calendar for your country. If the store has none for the year, the rate is priced on the days alone and the holiday rule is not applied.
+- In a country whose plans are sold by region (Australia, Canada, Great Britain, Japan and the United States hold some), setup and Reconfigure ask which region you live in and list only the plans sold there. The area page is skipped when the region names the area. The plan ranking compares only plans sold in your region.
+
+**Changed**
+
+- The tariff library is now version 0.8.0. It reads an oil price week again after the source revises it, and it can read the store's new files for a network plan and a supply plan priced as one bill, which this integration does not use yet.
+
+**Fixes**
+
+- A followed plan that the store has ended or withdrawn no longer stops the whole integration loading after a restart. The other fuel loads as normal, and the fuel with the gone plan shows the repair that tells you to use Reconfigure to follow a plan that is on offer.
+- **Plan rank** and **Cheapest plan saving** no longer compare your plan with a plan that prices only the network or only the supply of a bill, which always looked cheaper. A plan is compared only with plans of its own kind. The sensor attribute `plans_of_another_kind_left_out` counts the ones left out.
+- When setup or Configure says the tariff store could not be read, the Home Assistant log now says why (the failing file or error), so the cause can be found.
+
+**Upgrading**
+
+- A plan you already follow has no region saved, so its ranking is unchanged. Use Reconfigure and pick your region to limit the ranking to plans sold there.
+- Nothing else to do. No entity is added, renamed or removed.
+
 ## 1.7.0b4
 
 This is a beta. It only adds detail to the log when the tariff store cannot be read.
