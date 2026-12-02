@@ -458,6 +458,9 @@
       },
       "negative_price": {
         "name": "Preço negativo"
+      },
+      "price_spike": {
+        "name": "Pico de preço"
       }
     },
     "number": {

@@ -458,6 +458,9 @@
       },
       "negative_price": {
         "name": "Praghas diúltach"
+      },
+      "price_spike": {
+        "name": "Preab praghais"
       }
     },
     "number": {

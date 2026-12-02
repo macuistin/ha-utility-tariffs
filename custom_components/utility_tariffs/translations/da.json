@@ -458,6 +458,9 @@
       },
       "negative_price": {
         "name": "Negativ pris"
+      },
+      "price_spike": {
+        "name": "Prisspids"
       }
     },
     "number": {

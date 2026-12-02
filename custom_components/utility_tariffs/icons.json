@@ -101,6 +101,12 @@
         "state": {
           "on": "mdi:cash-check"
         }
+      },
+      "price_spike": {
+        "default": "mdi:chart-line-variant",
+        "state": {
+          "on": "mdi:alert-decagram"
+        }
       }
     },
     "number": {

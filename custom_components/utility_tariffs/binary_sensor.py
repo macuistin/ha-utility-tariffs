@@ -11,6 +11,7 @@ from homeassistant.util import dt as dt_util
 from .const import CONF_WINDOW_MINUTES, DEFAULT_WINDOW_MINUTES
 from .coordinator import TariffConfigEntry
 from .entity import TariffEntity, per_fuel
+from .forecast import is_spike, percents_of
 from .info_sensor import info_binary_sensors
 from .off_peak import around, off_peak_stretches
 from .windows import current_window
@@ -37,7 +38,7 @@ async def async_setup_entry(
         )
         add(info_binary_sensors(data))
         if data.data.on_a_feed:  # only a published price can fall below zero
-            add([NegativePrice(data, "negative_price")])
+            add([NegativePrice(data, "negative_price"), PriceSpike(data, "price_spike")])
 
 
 class _WindowActive(TariffEntity, BinarySensorEntity):
@@ -125,3 +126,26 @@ class NegativePrice(TariffEntity, BinarySensorEntity):
     def is_on(self) -> bool | None:
         slot = self.coordinator.data.slot_at(dt_util.now())
         return None if slot is None else slot.import_price < 0
+
+
+class PriceSpike(TariffEntity, BinarySensorEntity):
+    """On while the price is high and at least twice the middle price it is rated against.
+
+    A price level of high is common (one hour in ten by default). A spike is the rare case where
+    the price has run away from its normal level, so a load can be stopped. Unavailable when no
+    price is held for now or too little is known to rate it, never off by guess.
+    """
+
+    _attr_translation_key = "price_spike"
+
+    def _spike(self) -> bool | None:
+        data = self.coordinator.data
+        return is_spike(data, dt_util.now(), percents_of(self.coordinator.fuel.options))
+
+    @property
+    def available(self) -> bool:
+        return super().available and self._spike() is not None
+
+    @property
+    def is_on(self) -> bool | None:
+        return self._spike()

@@ -7,6 +7,7 @@ Assistant, so the entities only format what it returns. All the price maths is i
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
@@ -23,9 +24,16 @@ from utility_tariffs_lib.tariff import (
     price_percentiles,
 )
 
+from .const import (
+    CONF_HIGH_PERCENTILE,
+    CONF_LOW_PERCENTILE,
+    DEFAULT_HIGH_PERCENTILE,
+    DEFAULT_LOW_PERCENTILE,
+)
 from .coordinator import TariffData
 from .windows import end_of_tomorrow
 
+SPIKE_MULTIPLE = 2  # a price this many times the middle price, and high, is a spike
 FORECAST_HOURS = 48  # how much of the forecast is written into the sensor's attributes
 
 
@@ -39,6 +47,14 @@ class Percents:
     @property
     def points(self) -> tuple[int, int, int]:
         return (self.low, 50, self.high)
+
+
+def percents_of(options: Mapping[str, Any]) -> Percents:
+    """The low and high percentiles the user chose, else the defaults."""
+    return Percents(
+        int(options.get(CONF_LOW_PERCENTILE, DEFAULT_LOW_PERCENTILE)),
+        int(options.get(CONF_HIGH_PERCENTILE, DEFAULT_HIGH_PERCENTILE)),
+    )
 
 
 def _price(value: Decimal | None) -> float | None:
@@ -65,17 +81,84 @@ def history_points(
     return history_percentiles(data.slots, now, "import", points=percents.points)
 
 
+def level_points(
+    data: TariffData, now: datetime, percents: Percents
+) -> dict[int, Decimal] | None:
+    """The percentiles a price is rated against: the past days at this time of day, else the
+    prices known ahead when there is not enough history yet."""
+    history = history_points(data, now, percents)
+    return history.points if history else window_points(data, now, percents)
+
+
 def level(data: TariffData, now: datetime, percents: Percents) -> str | None:
     """Low, mid or high for the price now, against the past days' prices at this time of day, or
     against the prices known ahead when there is not enough history yet."""
     slot = data.slot_at(now)
-    if slot is None:
-        return None
-    history = history_points(data, now, percents)
-    points = history.points if history else window_points(data, now, percents)
-    if points is None:
+    points = level_points(data, now, percents)
+    if slot is None or points is None:
         return None
     return price_level(slot.import_price, points, percents.low, percents.high)
+
+
+def level_periods(
+    data: TariffData, now: datetime, percents: Percents
+) -> list[dict[str, Any]]:
+    """Today's and tomorrow's prices cut into runs of low, mid and high, each with its time range
+    and its lowest, highest and time-weighted average price. Empty when nothing can be rated.
+
+    A run is rated against the prices known ahead, the same for every hour, so the runs show where
+    the cheap and dear stretches of those days lie. The level sensor's own state is rated against
+    the same time of day on past days when it has them."""
+    points = window_points(data, now, percents)
+    if points is None:
+        return []
+    midnight = datetime.combine(
+        now.astimezone(data.definition.timezone).date(), datetime.min.time(),
+        data.definition.timezone,
+    )
+    runs: list[list[Any]] = []  # [level, start, end, prices, weighted sum, seconds]
+    for slot in data.slots:
+        if slot.end <= midnight:
+            continue
+        rated = price_level(slot.import_price, points, percents.low, percents.high)
+        seconds = (slot.end - slot.start).total_seconds()
+        if runs and runs[-1][0] == rated and runs[-1][2] == slot.start:
+            runs[-1][2] = slot.end
+            runs[-1][3].append(slot.import_price)
+            runs[-1][4] += slot.import_price * Decimal(str(seconds))
+            runs[-1][5] += seconds
+        else:
+            runs.append(
+                [rated, slot.start, slot.end, [slot.import_price],
+                 slot.import_price * Decimal(str(seconds)), seconds]
+            )
+    return [_period_row(run) for run in runs]
+
+
+def _period_row(run: list[Any]) -> dict[str, Any]:
+    level_name, start, end, prices, weighted, seconds = run
+    return {
+        "level": level_name,
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "lowest": float(min(prices)),
+        "highest": float(max(prices)),
+        "average": float(weighted / Decimal(str(seconds))),
+    }
+
+
+def is_spike(data: TariffData, now: datetime, percents: Percents) -> bool | None:
+    """Whether the price now is high and at least SPIKE_MULTIPLE times the middle price of the
+    prices it is rated against. None when no price is held for now or nothing can be rated."""
+    slot = data.slot_at(now)
+    points = level_points(data, now, percents)
+    if slot is None or points is None:
+        return None
+    middle = points.get(50)
+    if middle is None or middle <= 0:
+        return False
+    high = price_level(slot.import_price, points, percents.low, percents.high) == "high"
+    return high and slot.import_price >= middle * SPIKE_MULTIPLE
 
 
 def _threshold(

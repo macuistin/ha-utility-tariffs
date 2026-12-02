@@ -9,6 +9,8 @@ Each release has a section here. The release workflow publishes the section for 
 
 - With an import meter set, the integration writes the cost of your imported energy and the credit for your exported energy as long-term statistics, `utility_tariffs:<plan>_import_cost` and `utility_tariffs:<plan>_export_compensation`. Choose them in the Energy dashboard under "Use an entity tracking the total costs" and "total compensation", and the dashboard then shows a cost with the standing charge in it. Each hour is written after it ends, and the whole history is written again at every start, after a history fill and when you follow a different plan. A tiered, demand or capacity charge is not in the hourly figure.
 - The **Import price: *band*** and **Export price: *band*** sensors now say whether the band is in force, until when, when it next starts and ends, the rules that put time into the band (clock times, weekdays, months, public holidays) and what makes up its price (energy, levies, discounts and taxes), as attributes.
+- **Price spike**, a new binary sensor for a tariff on a half-hourly price feed. It is on while the price is high and at least twice the middle price for this time of day, so a load can be stopped when the price runs away from its usual level. A regular daily peak does not count.
+- **Price level** gains `low_at_or_below`, `high_at_or_above` and `periods`: the price that counts as low and high among the prices known ahead, and today's and tomorrow's runs of low, mid and high, each with its start, end, lowest, highest and average price.
 
 **Fixes**
 
