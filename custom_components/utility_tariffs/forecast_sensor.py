@@ -10,12 +10,6 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import Revision
 
-from .const import (
-    CONF_HIGH_PERCENTILE,
-    CONF_LOW_PERCENTILE,
-    DEFAULT_HIGH_PERCENTILE,
-    DEFAULT_LOW_PERCENTILE,
-)
 from .coordinator import TariffCoordinator, TariffData
 from .entity import TariffEntity
 from .forecast import (
@@ -23,8 +17,10 @@ from .forecast import (
     band_prices,
     history_points,
     level,
+    level_periods,
     next_cheap,
     next_dear,
+    percents_of,
     points_row,
     rate_rows,
     revision_rows,
@@ -39,11 +35,7 @@ class PercentSensor(TariffEntity, SensorEntity):
     """A sensor that reads the low and high percentiles the user chose, live."""
 
     def percents(self) -> Percents:
-        options = self.coordinator.fuel.options
-        return Percents(
-            int(options.get(CONF_LOW_PERCENTILE, DEFAULT_LOW_PERCENTILE)),
-            int(options.get(CONF_HIGH_PERCENTILE, DEFAULT_HIGH_PERCENTILE)),
-        )
+        return percents_of(self.coordinator.fuel.options)
 
 
 def next_revision(data: TariffData, now: datetime) -> tuple[datetime, Revision] | None:
@@ -138,6 +130,8 @@ class PriceLevelSensor(PercentSensor):
     _attr_translation_key = "price_level"
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = LEVELS
+    # The runs of two days change at every refresh, so only the sensor's own state is recorded.
+    _unrecorded_attributes = frozenset({"periods"})
 
     def __init__(self, coordinator: TariffCoordinator) -> None:
         super().__init__(coordinator, "price_level")
@@ -148,8 +142,15 @@ class PriceLevelSensor(PercentSensor):
 
     @property
     def extra_state_attributes(self) -> Mapping[str, Any]:
-        history = history_points(self.coordinator.data, dt_util.now(), self.percents())
-        return {"basis": "history" if history else "forecast"}
+        data, now, percents = self.coordinator.data, dt_util.now(), self.percents()
+        points = window_points(data, now, percents)
+        return {
+            "basis": "history" if history_points(data, now, percents) else "forecast",
+            # The prices known ahead split into low, mid and high, with where each run lies
+            "low_at_or_below": None if points is None else float(points[percents.low]),
+            "high_at_or_above": None if points is None else float(points[percents.high]),
+            "periods": level_periods(data, now, percents),
+        }
 
 
 class NextPeriodSensor(PercentSensor):

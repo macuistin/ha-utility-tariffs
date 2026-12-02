@@ -119,6 +119,29 @@ a grid connection in the Energy dashboard, and as the entity for export compensa
 - The dashboard lists only price entities in your Home Assistant currency (Settings, System,
   General). A tariff in another currency does not appear in the picker.
 
+### Cost and compensation statistics
+
+With an import meter set, the integration also writes what your energy cost as long-term
+statistics. A price sensor cannot carry a standing charge, so these give the Energy dashboard the
+cost that includes it.
+
+| Statistic | Meaning |
+| --- | --- |
+| `utility_tariffs:<plan>_import_cost` | The running cost of the energy you imported, each half hour at the price then in force, plus the standing charge spread over every recorded day |
+| `utility_tariffs:<plan>_export_compensation` | The running credit for the energy you exported, at the export price in force |
+
+In the Energy dashboard, edit the grid connection and choose these under "Use an entity tracking
+the total costs" and "Use an entity tracking the total compensation". They are named after the
+plan, so look for "import cost" and "export compensation" in the picker.
+
+- Each hour is written a few minutes after it ends. The last two days are written again each hour.
+- The whole history is written again at every start, after a history fill and after the
+  `utility_tariffs.backfill` action. So when you follow a different plan, the history is priced
+  under the new plan.
+- A tiered, demand or capacity charge is not a price per kWh, so it is not in an hour's figure. The
+  **Bill so far** sensor still includes it.
+- An hour with energy but no price held is left out, not counted as free.
+
 ## History from your meters
 
 When a plan starts, and each time Home Assistant starts, the history is filled from your meters'

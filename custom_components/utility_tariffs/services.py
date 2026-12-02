@@ -198,6 +198,8 @@ async def _backfill(call: ServiceCall) -> ServiceResponse:
     result = await accountant.async_backfill(call.data.get("start"))
     if result.slots:
         coordinator.async_update_listeners()
+        if coordinator.cost_stats is not None:
+            await coordinator.cost_stats.async_rebuild()
     return {
         "half_hours_filled": result.slots,
         "first_day": None if result.first is None else result.first.isoformat(),

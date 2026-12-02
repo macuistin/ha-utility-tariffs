@@ -1,0 +1,134 @@
+"""The cost and compensation statistics the Energy dashboard can read."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+from freezegun.api import FrozenDateTimeFactory
+from homeassistant.components.recorder import get_instance
+from homeassistant.components.recorder.statistics import (
+    get_last_statistics,
+    statistics_during_period,
+)
+from homeassistant.core import HomeAssistant
+from pytest_homeassistant_custom_component.components.recorder.common import (
+    async_wait_recording_done,
+)
+from utility_tariffs_lib.tariff import SlotEnergy, standing_charge_per_day
+
+from custom_components.utility_tariffs.cost_statistics import statistic_id
+from tests.test_cheap_share import _at, _book, _coordinator, _meter_setup
+
+
+@pytest.fixture(autouse=True)
+def _enable_custom_integrations(recorder_mock: object, enable_custom_integrations: None) -> None:
+    """Start the recorder before `hass`."""
+
+
+MIDNIGHT = datetime(2026, 11, 13, tzinfo=timezone.utc)  # Dublin is on UTC in November
+
+
+async def _rows(hass: HomeAssistant, entry: object, flow: str) -> dict[int, float]:
+    """The saved total after each hour of 13 November, by hour."""
+    await async_wait_recording_done(hass)
+    key = _coordinator(entry).fuel.store_key
+    wanted = statistic_id(key, flow)  # type: ignore[arg-type]
+    found = await get_instance(hass).async_add_executor_job(
+        statistics_during_period, hass, MIDNIGHT, MIDNIGHT + timedelta(days=1), {wanted}, "hour",
+        None, {"sum"},
+    )
+    return {
+        datetime.fromtimestamp(row["start"], timezone.utc).hour: row["sum"]
+        for row in found.get(wanted, [])
+    }
+
+
+async def test_the_cost_of_a_day_is_priced_under_the_plan_with_the_standing_charge(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    _book(accountant, 1.0, 2, day=13)  # night, 0.15
+    _book(accountant, 3.0, 10, day=13)  # day, 0.30
+    coordinator = _coordinator(entry)
+    standing = float(standing_charge_per_day(coordinator.data.definition))
+
+    written = await coordinator.cost_stats.async_rebuild()
+    totals = await _rows(hass, entry, "import")
+
+    assert written.hours >= 24
+    energy = 0.15 + 0.90
+    assert totals[23] == pytest.approx(energy + standing, abs=0.01)
+    assert totals[2] == pytest.approx(0.15 + standing * 3 / 24, abs=0.01)
+    assert totals[10] > totals[9]  # the running total only grows
+
+
+async def test_export_is_written_as_compensation(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    start = _at(12, 13)
+    accountant.store.record(
+        SlotEnergy(flows={"export": 2.0}), start, start + timedelta(minutes=30)
+    )
+
+    await _coordinator(entry).cost_stats.async_rebuild()
+    totals = await _rows(hass, entry, "export")
+
+    assert totals[23] >= 0
+    assert totals[12] == pytest.approx(totals[23])
+
+
+async def test_a_second_run_does_not_double_the_totals(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    _book(accountant, 3.0, 10, day=13)
+    stats = _coordinator(entry).cost_stats
+    await stats.async_rebuild()
+    first = await _rows(hass, entry, "import")
+
+    await stats.async_refresh()
+    await stats.async_rebuild()
+    second = await _rows(hass, entry, "import")
+
+    assert second == pytest.approx(first)
+
+
+async def test_no_statistics_are_written_without_any_history(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, _accountant = await _meter_setup(hass, freezer)
+
+    written = await _coordinator(entry).cost_stats.async_rebuild()
+
+    assert written.hours == 0
+    last = await get_instance(hass).async_add_executor_job(
+        get_last_statistics, hass, 1,
+        statistic_id(_coordinator(entry).fuel.store_key, "import"), True, {"sum"},
+    )
+    assert last == {}
+
+
+async def test_reloading_the_entry_writes_the_history_again(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    """Following a different plan reloads the entry, and the whole history is priced again."""
+    entry, accountant = await _meter_setup(hass, freezer)
+    _book(accountant, 3.0, 10, day=13)
+    await _coordinator(entry).cost_stats.async_rebuild()
+    before = await _rows(hass, entry, "import")
+    assert before
+    get_instance(hass).async_clear_statistics(
+        [statistic_id(_coordinator(entry).fuel.store_key, "import")]
+    )
+    await async_wait_recording_done(hass)
+    assert not await _rows(hass, entry, "import")
+
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    after = await _rows(hass, entry, "import")
+
+    assert after == pytest.approx(before)

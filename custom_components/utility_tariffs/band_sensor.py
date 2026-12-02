@@ -2,19 +2,23 @@
 any time of day, not only the band in force now.
 
 The price of a band is the engine's all-in price of one more kWh, from `marginal_prices`. It is
-never read from the tariff file. The sensors follow the tariff: when a new revision adds a band
+never read from the tariff file. A tariff on a price feed has no band prices, so it has none of
+these sensors. The sensors follow the tariff: when a new revision adds a band
 its sensor appears, and when a revision drops a band the sensor is removed, with no reload.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.core import callback
 from homeassistant.helpers import entity_registry as er
+from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
+from utility_tariffs_lib.tariff import price_parts
 
+from .band_properties import band_runs, band_windows
 from .const import DOMAIN, SERVICE_GAS
 from .entity import AddEntities, TariffEntity
 from .fuel import Fuel
@@ -70,6 +74,35 @@ class BandPriceSensor(TariffEntity, SensorEntity):
         price = _prices(self.coordinator.data, self._flow).get(self._band)
         return None if price is None else float(price)
 
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """When the band applies, whether it is in force, when next, and what makes its price."""
+        data = self.coordinator.data
+        definition = data.definition
+        prices = definition.import_prices if self._flow == "import" else definition.export_prices
+        runs = band_runs(data.slots, self._band, self._flow, dt_util.utcnow())
+        attributes: dict[str, Any] = {
+            "in_force": runs.active,
+            "windows": band_windows(prices, self._band),
+            "in_force_until": runs.until,
+            "next_start": runs.next_start,
+            "next_end": runs.next_end,
+        }
+        parts = self._parts()
+        if parts is not None:
+            attributes["price_parts"] = parts
+        return attributes
+
+    def _parts(self) -> dict[str, float] | None:
+        """The price split into energy, levies, discounts and taxes, or None when it cannot be."""
+        try:
+            found = price_parts(
+                self.coordinator.data.definition, self._band, export=self._flow == "export"
+            )
+        except (ValueError, KeyError):
+            return None
+        return {name: float(value) for name, value in found.parts.items()}
+
 
 def _unique_prefix(fuel: Fuel, flow: Flow) -> str:
     return f"{fuel.key}_{flow}_band_price_"
@@ -86,6 +119,8 @@ def async_setup_band_sensors(
     def sync() -> None:
         flows = ("import",) if coordinator.service == SERVICE_GAS else FLOWS
         wanted = {(flow, band) for flow in flows for band in band_names(coordinator.data, flow)}
+        if coordinator.data.on_a_feed:
+            wanted = set()  # a feed sets the price, so a band's price would only read zero
         new = sorted(wanted - added)
         if new:
             added.update(new)

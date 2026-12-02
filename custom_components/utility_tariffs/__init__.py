@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import logging
-from datetime import date
+from collections.abc import Callable
+from datetime import date, datetime
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.const import Platform
 from homeassistant.core import callback
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
 from .accountant import EnergyAccountant, MeterSetup
@@ -27,6 +29,7 @@ from .const import (
     hub_identifier,
 )
 from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
+from .cost_statistics import CostStatistics
 from .energy_store import EnergyStore
 from .fuel import Fuel
 from .migrate import async_merge_entries
@@ -132,6 +135,8 @@ async def _async_start_accounting(
     coordinator.accountant = accountant
     coordinator.ranker = PlanRanker(coordinator)
     coordinator.ranker.async_start()
+    coordinator.cost_stats = CostStatistics(hass, coordinator)
+    entry.async_on_unload(_async_keep_cost_statistics(hass, coordinator.cost_stats))
     entry.async_create_background_task(
         hass, _async_backfill(coordinator, accountant), "utility_tariffs backfill"
     )
@@ -152,6 +157,18 @@ async def _async_backfill(coordinator: TariffCoordinator, accountant: EnergyAcco
     except (OSError, ValueError, KeyError, TypeError) as err:
         _LOGGER.warning("The meter history could not be filled: %s", err)
     coordinator.async_update_listeners()
+    if coordinator.cost_stats is not None:
+        await coordinator.cost_stats.async_rebuild()
+
+
+def _async_keep_cost_statistics(hass: HomeAssistant, stats: CostStatistics) -> Callable[[], None]:
+    """Write the hour that just finished a few minutes after it ends."""
+
+    @callback
+    def hourly(_now: datetime) -> None:
+        hass.async_create_background_task(stats.async_refresh(), "utility_tariffs cost statistics")
+
+    return async_track_time_change(hass, hourly, minute=3, second=0)
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry[Any]) -> None:

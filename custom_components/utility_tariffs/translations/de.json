@@ -1,0 +1,1021 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dienst wählen",
+        "description": "Schritt 1. Wähle den ersten Dienst, den du verfolgen willst. Den anderen kannst du danach unter Konfigurieren hinzufügen.",
+        "data": {
+          "service": "Dienst"
+        },
+        "data_description": {
+          "service": "Die Art des Tarifs, der verfolgt werden soll."
+        }
+      },
+      "country": {
+        "title": "Land wählen",
+        "description": "Schritt {step}. Es werden nur Länder aufgeführt, deren Tarife im offenen Tarifspeicher vorhanden sind.",
+        "data": {
+          "country": "Land"
+        },
+        "data_description": {
+          "country": "Das Land, aus dessen Anbietern du wählen willst."
+        }
+      },
+      "plan": {
+        "title": "Anbieter und Tarif wählen",
+        "description": "Schritt {step}. Tarife mit heute gültigen Preisen. Ein dritter Schritt folgt nur, wenn die Preise des Tarifs je nach Gebiet abweichen. {country_note}",
+        "data": {
+          "tariff": "Anbieter und Tarif"
+        },
+        "data_description": {
+          "tariff": "Dein Stromanbieter und dein Tarif. Es werden nur Tarife mit heute gültigen Preisen aufgeführt. Wähle deinen Anbieter und Tarif oder oben in der Liste „Eigene Preise eingeben“. Tippe, um die Liste zu durchsuchen."
+        }
+      },
+      "region": {
+        "title": "Region wählen",
+        "description": "Tarife in {country} werden nach Region verkauft. Wähle deine Region, dann werden nur die dort angebotenen Tarife aufgeführt.",
+        "data": {
+          "region": "Region"
+        },
+        "data_description": {
+          "region": "Der Regionscode deiner Versorgung, zum Beispiel AU-NSW. Du findest ihn auf deiner Rechnung oder auf der Website des Anbieters."
+        }
+      },
+      "area": {
+        "title": "Gebiet wählen",
+        "description": "Schritt {step}. {plan} hat in verschiedenen Gebieten unterschiedliche Preise.",
+        "data": {
+          "area": "Gebiet"
+        },
+        "data_description": {
+          "area": "Wähle das Gebiet deiner Versorgung. Es steht meist im Namen deines Verteilnetzbetreibers oder auf deiner Rechnung."
+        }
+      },
+      "manual_template": {
+        "title": "Eigene Preise: mit einer Vorlage beginnen",
+        "description": "Wähle die Vorlage, die deinem Tarif am nächsten kommt. Sie füllt auf der nächsten Seite die Preisnamen und Zeiten aus, und du gibst die Preise ein. Mit der letzten Option beginnst du bei null.",
+        "data": {
+          "template": "Tarifvorlage"
+        },
+        "data_description": {
+          "template": "Es werden nur Namen und Zeiten ausgefüllt. Weitere zeitabhängige Preise kannst du danach hinzufügen."
+        }
+      },
+      "manual": {
+        "title": "Eigene Preise",
+        "description": "Preise so, wie sie auf deiner Rechnung stehen. Zeitabhängige Preise, etwa ein Nachtpreis, folgen als Nächstes.",
+        "data": {
+          "name": "Name",
+          "country": "Land",
+          "currency": "Währungscode",
+          "base_rate_name": "Name des Haupttarifs",
+          "base_rate": "Arbeitspreis (Haupttarif)",
+          "export_rate": "Einspeisevergütung",
+          "standing_charge": "Grundpreis",
+          "levy": "Monatliche Abgabe",
+          "discount_rate": "Rabatt auf die Energie",
+          "vat_rate": "Mehrwertsteuer",
+          "vat_included": "Preise enthalten bereits die Mehrwertsteuer",
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "timed_rate": "Preis des zeitabhängigen Tarifs"
+        },
+        "data_description": {
+          "name": "Ein Name für den Tarif, der als Titel der Integration angezeigt wird.",
+          "country": "Das Land der Versorgung.",
+          "currency": "Der dreistellige Währungscode, zum Beispiel EUR oder GBP.",
+          "base_rate_name": "Der Name des Preises, der gilt, wenn kein zeitabhängiger Preis greift.",
+          "base_rate": "Der Preis einer kWh im Haupttarif (Arbeitspreis), so wie er auf deiner Rechnung steht. Zum Beispiel 0.30.",
+          "export_rate": "Was du für eine eingespeiste kWh erhältst. Lass 0 stehen, wenn du nichts erhältst.",
+          "standing_charge": "Der feste Betrag pro Tag, ohne Mehrwertsteuer, sofern du nicht angibst, dass die Preise sie enthalten.",
+          "levy": "Ein fester Betrag pro Monat, etwa eine Abgabe für öffentliche Dienste. Lass 0 stehen, wenn es keine gibt.",
+          "discount_rate": "Ein Prozentsatz, der von den Energiekosten abgezogen wird, etwa ein Skonto bei pünktlicher Zahlung.",
+          "vat_rate": "Der Mehrwertsteuersatz in Prozent. Er beginnt mit dem heute im Land geltenden Satz aus dem Tarifspeicher, und du kannst ihn ändern. Aktiviere „Preise enthalten bereits die Mehrwertsteuer“, wenn die Preise oben sie schon enthalten.",
+          "vat_included": "Aktiviere dies, wenn die Preise oben die Preise sind, die du zahlst, inklusive Mehrwertsteuer.",
+          "bill_start_day": "Der Tag des Monats, an dem der Abrechnungszeitraum deines Anbieters beginnt, 1 bis 28.",
+          "timed_rate": "Der Preis einer kWh im zeitabhängigen Tarif der gewählten Vorlage, so wie er auf deiner Rechnung steht. Zum Beispiel 0.15."
+        }
+      },
+      "manual_more": {
+        "title": "Zeitabhängige Preise",
+        "description": "Füge einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachtpreis. Wo sich Preise überschneiden, gilt der günstigste.",
+        "menu_options": {
+          "manual_period": "Zeitabhängigen Preis hinzufügen",
+          "manual_done": "Abschließen"
+        }
+      },
+      "manual_period": {
+        "title": "Zeitabhängigen Preis hinzufügen",
+        "data": {
+          "name": "Name",
+          "rate": "Preis",
+          "start": "Von",
+          "end": "Bis",
+          "days": "Tage",
+          "holidays": "Feiertage"
+        },
+        "data_description": {
+          "name": "Ein Name für diesen zeitabhängigen Preis, zum Beispiel Nacht.",
+          "rate": "Der Preis einer kWh, solange dieser Preis gilt.",
+          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
+          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
+          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
+          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
+        }
+      },
+      "options": {
+        "title": "Deine Zähler und Rechnung",
+        "description": "Beides ist optional und kann später in den Optionen geändert werden. Ein Zähler ist ein Sensor in kWh, der nur steigt, etwa die Gesamtstände deines Smart Meters. Zähler aus deinem Energie-Dashboard werden vorgeschlagen. Ohne Bezugszähler siehst du nur Preise.",
+        "data": {
+          "import_energy_entity": "Aus dem Netz bezogene Energie",
+          "export_energy_entity": "Ins Netz eingespeiste Energie",
+          "house_energy_entity": "Von der ganzen Wohnung verbrauchte Energie",
+          "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
+          "battery_soc_entity": "Batterieladestand (Prozent)",
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "bill_months": "Monate pro Abrechnung",
+          "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
+          "history_start": "Beginn des Verlaufs"
+        },
+        "data_description": {
+          "import_energy_entity": "Für die Rechnung erforderlich. Wird jede Minute gelesen.",
+          "export_energy_entity": "Optional. Schreibt dir gut, was du einspeist.",
+          "house_energy_entity": "Für die Ersparnis erforderlich. Ein Zähler für die gesamte im Haushalt verbrauchte Energie aus Netz, Solaranlage und Batterie.",
+          "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
+          "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
+          "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
+          "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr."
+        }
+      },
+      "options_gas": {
+        "title": "Dein Gaszähler und deine Rechnung",
+        "description": "Beides ist optional und kann später in den Optionen geändert werden. Ein Zähler ist ein Sensor in kWh, der nur steigt, etwa der Gasgesamtstand deines Smart Meters. Ein Gaszähler aus deinem Energie-Dashboard wird vorgeschlagen, wenn er in kWh zählt. Ohne Zähler siehst du nur Preise.",
+        "data": {
+          "import_energy_entity": "Verbrauchtes Gas",
+          "history_start": "Beginn des Verlaufs",
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "bill_months": "Monate pro Abrechnung",
+          "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt"
+        },
+        "data_description": {
+          "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh, der nur steigt. Wird jede Minute gelesen.",
+          "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
+          "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt."
+        }
+      },
+      "reconfigure": {
+        "title": "Tarif wählen",
+        "description": "Welcher Tarif soll einem anderen Tarifangebot folgen?",
+        "data": {
+          "service": "Dienst"
+        },
+        "data_description": {
+          "service": "Der Tarif, der geändert werden soll."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Der Tarifspeicher konnte nicht gelesen werden. Prüfe die Verbindung und versuche es erneut.",
+      "no_tariffs": "Dieser Anbieter hat keinen Tarif mit heute gültigen Preisen.",
+      "single_instance_allowed": "Utility Tariffs ist bereits eingerichtet. Öffne Konfigurieren, um Gas oder Strom hinzuzufügen oder einen Tarif zu ändern.",
+      "already_configured": "Dieser Tarif ist bereits eingerichtet.",
+      "reconfigure_successful": "Der Tarif wurde geändert. Die Sensoren behalten ihre Namen und ihren Verlauf.",
+      "no_tariff": "Es wird noch kein Tarif verfolgt."
+    },
+    "error": {
+      "invalid_tariff": "Diese Preise können nicht verwendet werden. Prüfe den Währungscode und die Werte.",
+      "empty_period": "Der Preis muss zu unterschiedlichen Zeiten beginnen und enden.",
+      "unknown_plan": "Wähle einen Tarif aus der Liste."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "valid_from": {
+        "name": "Preise gültig ab"
+      },
+      "valid_to": {
+        "name": "Preise gültig bis"
+      },
+      "prices_last_read": {
+        "name": "Preise zuletzt gelesen"
+      },
+      "tariff_summary": {
+        "name": "Tarifübersicht"
+      },
+      "import_price": {
+        "name": "Bezugspreis"
+      },
+      "export_price": {
+        "name": "Einspeisepreis"
+      },
+      "import_band": {
+        "name": "Bezugstarifstufe"
+      },
+      "next_import_price": {
+        "name": "Nächster Bezugspreis"
+      },
+      "previous_import_price": {
+        "name": "Vorheriger Bezugspreis"
+      },
+      "import_price_rating": {
+        "name": "Bewertung des Bezugspreises",
+        "state": {
+          "very_low": "Sehr niedrig",
+          "low": "Niedrig",
+          "normal": "Normal",
+          "high": "Hoch",
+          "very_high": "Sehr hoch"
+        }
+      },
+      "lowest_import_price_today": {
+        "name": "Niedrigster Bezugspreis heute"
+      },
+      "highest_import_price_today": {
+        "name": "Höchster Bezugspreis heute"
+      },
+      "average_import_price_today": {
+        "name": "Durchschnittlicher Bezugspreis heute"
+      },
+      "lowest_export_price_today": {
+        "name": "Niedrigster Einspeisepreis heute"
+      },
+      "highest_export_price_today": {
+        "name": "Höchster Einspeisepreis heute"
+      },
+      "average_export_price_today": {
+        "name": "Durchschnittlicher Einspeisepreis heute"
+      },
+      "next_price_change": {
+        "name": "Nächste Preisänderung"
+      },
+      "cheapest_window_start": {
+        "name": "Beginn des günstigsten Zeitfensters"
+      },
+      "cheapest_window_end": {
+        "name": "Ende des günstigsten Zeitfensters"
+      },
+      "dearest_window_start": {
+        "name": "Beginn des teuersten Zeitfensters"
+      },
+      "dearest_window_end": {
+        "name": "Ende des teuersten Zeitfensters"
+      },
+      "bill_so_far": {
+        "name": "Rechnung bisher"
+      },
+      "period_import": {
+        "name": "Bezug in diesem Abrechnungszeitraum"
+      },
+      "bill_coverage": {
+        "name": "Datenabdeckung der Rechnung"
+      },
+      "savings_this_period": {
+        "name": "Ersparnis in diesem Abrechnungszeitraum"
+      },
+      "plan_rank": {
+        "name": "Tarifrang"
+      },
+      "cheapest_plan_saving": {
+        "name": "Ersparnis beim günstigsten Tarif"
+      },
+      "price_forecast": {
+        "name": "Preisprognose"
+      },
+      "next_tariff_change": {
+        "name": "Nächste Tarifänderung"
+      },
+      "next_low_price": {
+        "name": "Nächster niedriger Preis"
+      },
+      "next_high_price": {
+        "name": "Nächster hoher Preis"
+      },
+      "price_level": {
+        "name": "Preisniveau",
+        "state": {
+          "low": "Niedrig",
+          "mid": "Mittel",
+          "high": "Hoch"
+        }
+      },
+      "import_band_price": {
+        "name": "Bezugspreis: {band}"
+      },
+      "export_band_price": {
+        "name": "Einspeisepreis: {band}"
+      },
+      "lowest_import_price_tomorrow": {
+        "name": "Niedrigster Bezugspreis morgen"
+      },
+      "highest_import_price_tomorrow": {
+        "name": "Höchster Bezugspreis morgen"
+      },
+      "average_import_price_tomorrow": {
+        "name": "Durchschnittlicher Bezugspreis morgen"
+      },
+      "lowest_export_price_tomorrow": {
+        "name": "Niedrigster Einspeisepreis morgen"
+      },
+      "highest_export_price_tomorrow": {
+        "name": "Höchster Einspeisepreis morgen"
+      },
+      "average_export_price_tomorrow": {
+        "name": "Durchschnittlicher Einspeisepreis morgen"
+      },
+      "cheap_share_today": {
+        "name": "Heute genutzter günstiger Strom"
+      },
+      "cheap_share_period": {
+        "name": "In diesem Abrechnungszeitraum genutzter günstiger Strom"
+      },
+      "cheap_share_30_days": {
+        "name": "Genutzter günstiger Strom, letzte 30 Tage"
+      },
+      "cheap_use_rating": {
+        "name": "Bewertung der Nutzung günstigen Stroms heute",
+        "state": {
+          "very_good": "Sehr gut",
+          "good": "Gut",
+          "average": "Durchschnittlich",
+          "poor": "Schlecht"
+        }
+      },
+      "savings_share_this_period": {
+        "name": "Ersparnisanteil in diesem Abrechnungszeitraum"
+      },
+      "lowest_price_time_today": {
+        "name": "Zeitpunkt des niedrigsten Bezugspreises heute"
+      },
+      "lowest_price_time_tomorrow": {
+        "name": "Zeitpunkt des niedrigsten Bezugspreises morgen"
+      },
+      "highest_price_time_today": {
+        "name": "Zeitpunkt des höchsten Bezugspreises heute"
+      },
+      "highest_price_time_tomorrow": {
+        "name": "Zeitpunkt des höchsten Bezugspreises morgen"
+      },
+      "import_price_percent_of_highest": {
+        "name": "Bezugspreis als Anteil des heutigen Höchstpreises"
+      },
+      "cheaper_periods_today": {
+        "name": "Günstigere Zeiträume heute"
+      },
+      "tariff_status": {
+        "name": "Tarifstatus",
+        "state": {
+          "current": "Aktuell",
+          "ending": "Läuft bald aus",
+          "ended": "Nicht mehr angeboten",
+          "withdrawn": "Zurückgezogen"
+        }
+      },
+      "gas_import_price": {
+        "name": "Gaspreis"
+      },
+      "gas_import_band": {
+        "name": "Gastarifstufe"
+      },
+      "gas_next_import_price": {
+        "name": "Nächster Gaspreis"
+      },
+      "gas_previous_import_price": {
+        "name": "Vorheriger Gaspreis"
+      },
+      "gas_import_price_rating": {
+        "name": "Bewertung des Gaspreises"
+      },
+      "gas_lowest_import_price_today": {
+        "name": "Niedrigster Gaspreis heute"
+      },
+      "gas_highest_import_price_today": {
+        "name": "Höchster Gaspreis heute"
+      },
+      "gas_average_import_price_today": {
+        "name": "Durchschnittlicher Gaspreis heute"
+      },
+      "gas_period_import": {
+        "name": "Gasverbrauch in diesem Abrechnungszeitraum"
+      },
+      "gas_import_band_price": {
+        "name": "Gaspreis: {band}"
+      },
+      "gas_lowest_import_price_tomorrow": {
+        "name": "Niedrigster Gaspreis morgen"
+      },
+      "gas_highest_import_price_tomorrow": {
+        "name": "Höchster Gaspreis morgen"
+      },
+      "gas_average_import_price_tomorrow": {
+        "name": "Durchschnittlicher Gaspreis morgen"
+      },
+      "gas_cheap_share_today": {
+        "name": "Heute genutztes günstiges Gas"
+      },
+      "gas_cheap_share_period": {
+        "name": "In diesem Abrechnungszeitraum genutztes günstiges Gas"
+      },
+      "gas_cheap_share_30_days": {
+        "name": "Genutztes günstiges Gas, letzte 30 Tage"
+      },
+      "gas_cheap_use_rating": {
+        "name": "Bewertung der Nutzung günstigen Gases heute"
+      },
+      "gas_lowest_price_time_today": {
+        "name": "Zeitpunkt des niedrigsten Gaspreises heute"
+      },
+      "gas_lowest_price_time_tomorrow": {
+        "name": "Zeitpunkt des niedrigsten Gaspreises morgen"
+      },
+      "gas_highest_price_time_today": {
+        "name": "Zeitpunkt des höchsten Gaspreises heute"
+      },
+      "gas_highest_price_time_tomorrow": {
+        "name": "Zeitpunkt des höchsten Gaspreises morgen"
+      },
+      "gas_import_price_percent_of_highest": {
+        "name": "Gaspreis als Anteil des heutigen Höchstpreises"
+      }
+    },
+    "binary_sensor": {
+      "tomorrow_prices_available": {
+        "name": "Preise für morgen verfügbar"
+      },
+      "store_offline": {
+        "name": "Tarifspeicher offline"
+      },
+      "cheapest_window_active": {
+        "name": "Günstigstes Zeitfenster aktiv"
+      },
+      "dearest_window_active": {
+        "name": "Teuerstes Zeitfenster aktiv"
+      },
+      "off_peak": {
+        "name": "Niedertarif"
+      },
+      "negative_price": {
+        "name": "Negativer Preis"
+      },
+      "price_spike": {
+        "name": "Preisspitze"
+      }
+    },
+    "number": {
+      "low_percentile": {
+        "name": "Perzentil für niedrige Preise"
+      },
+      "high_percentile": {
+        "name": "Perzentil für hohe Preise"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurieren",
+        "description": "{saved}Wähle eine Seite zum Ändern. Jede Änderung wird gespeichert, wenn du zu diesem Bildschirm zurückkehrst. Wähle **Fertig**, wenn du fertig bist.",
+        "menu_options": {
+          "tariff_electricity": "Stromtarif",
+          "tariff_gas": "Gastarif",
+          "meters": "Energiezähler",
+          "meters_gas": "Gaszähler",
+          "battery": "Batterie",
+          "store": "Tarifspeicher",
+          "done": "Fertig"
+        },
+        "menu_option_descriptions": {
+          "tariff_electricity": "{electricity_summary}",
+          "tariff_gas": "{gas_summary}",
+          "meters": "{meters_summary}",
+          "meters_gas": "{meters_gas_summary}",
+          "battery": "{battery_summary}",
+          "store": "{store_summary}",
+          "done": "Konfigurieren schließen. Alles, was hier angezeigt wird, ist bereits gespeichert."
+        }
+      },
+      "tariff": {
+        "title": "Tarif",
+        "description": "Aktuell verfolgt: {tariff_summary}. Abrechnungen: {bills_summary}. Zeitfenster: {windows_summary}. Wenn du einen anderen Tarif wählst, bleiben deine Sensoren samt Namen und Verlauf erhalten.",
+        "menu_options": {
+          "country": "Anderen Tarif wählen",
+          "bills": "Abrechnungen",
+          "windows": "Günstige und teure Zeitfenster",
+          "init": "Zurück"
+        }
+      },
+      "meters": {
+        "title": "Energiezähler",
+        "description": "Ein Zähler ist ein Sensor in kWh, der nur steigt, etwa die Gesamtstände deines Smart Meters. Lass sie leer, um nur Preise anzuzeigen. Für die Ersparnis wird der Verbrauch der ganzen Wohnung benötigt.",
+        "data": {
+          "import_energy_entity": "Aus dem Netz bezogene Energie",
+          "export_energy_entity": "Ins Netz eingespeiste Energie",
+          "house_energy_entity": "Von der ganzen Wohnung verbrauchte Energie",
+          "history_start": "Beginn des Verlaufs",
+          "max_meter_kw": "Größter Anstieg, den ein Zähler zeigen kann (kW)",
+          "backfill_now": "Verlauf jetzt auffüllen"
+        },
+        "data_description": {
+          "import_energy_entity": "Für die Rechnung erforderlich. Wird jede Minute gelesen.",
+          "export_energy_entity": "Optional. Schreibt dir gut, was du einspeist.",
+          "house_energy_entity": "Für die Ersparnis erforderlich. Ein Zähler für die gesamte im Haushalt verbrauchte Energie aus Netz, Solaranlage und Batterie.",
+          "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
+          "max_meter_kw": "Optional. Die höchste Leistung, die dein Haushalt beziehen könnte. Ein Zählerstand, der schneller steigt, wird nicht in die Rechnung aufgenommen. Leer lassen für 100 kW.",
+          "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler."
+        }
+      },
+      "meters_gas": {
+        "title": "Gaszähler",
+        "description": "Ein Zähler ist ein Sensor in kWh, der nur steigt, etwa der Gasgesamtstand deines Smart Meters. Lass ihn leer, um nur Preise anzuzeigen.",
+        "data": {
+          "import_energy_entity": "Verbrauchtes Gas",
+          "history_start": "Beginn des Verlaufs",
+          "backfill_now": "Verlauf jetzt auffüllen"
+        },
+        "data_description": {
+          "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh, der nur steigt. Wird jede Minute gelesen.",
+          "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
+          "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler."
+        }
+      },
+      "battery": {
+        "title": "Batterie",
+        "description": "Optional. Mit Ladestand und Größe der Batterie bewertet die Ersparnis die gespeicherte Energie, und der Entladezähler zieht den Verschleiß von der Ersparnis ab.",
+        "data": {
+          "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
+          "battery_soc_entity": "Batterieladestand (Prozent)",
+          "battery_capacity_kwh": "Batteriegröße (kWh)",
+          "battery_wear_per_kwh": "Batterieverschleiß pro kWh"
+        },
+        "data_description": {
+          "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
+          "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
+          "battery_capacity_kwh": "Optional. Nutzbare Größe der Batterie.",
+          "battery_wear_per_kwh": "Optional. Was jede der Batterie entnommene kWh an Verschleiß kostet, in der Währung des Tarifs."
+        }
+      },
+      "bills": {
+        "title": "Abrechnungen",
+        "description": "Wann eine Abrechnung beginnt und wie lange sie dauert. Bleibt das Feld leer, gelten die Angaben des Tarifs.",
+        "data": {
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "bill_months": "Monate pro Abrechnung",
+          "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
+          "connected_load_kw": "Anschlusswert (kW)"
+        },
+        "data_description": {
+          "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
+          "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
+        }
+      },
+      "windows": {
+        "title": "Günstige und teure Zeitfenster",
+        "description": "Wie lang die günstigsten und teuersten Zeitfenster sind und welche halben Stunden als günstig gelten.",
+        "data": {
+          "window_minutes": "Länge des Zeitfensters (Minuten)",
+          "cheap_rule": "Welche halben Stunden als günstig gelten"
+        },
+        "data_description": {}
+      },
+      "store": {
+        "title": "Tarifspeicher",
+        "description": "Erneutes Lesen und Löschen erfolgen, wenn du Änderungen speichern wählst. Die letzte Einstellung gilt für jeden Tarif, den du verfolgst.",
+        "data": {
+          "refresh_now": "Tarifspeicher jetzt erneut lesen",
+          "clear_cache": "Gespeicherte Tarifdateien zuerst löschen",
+          "corrections": "Wenn der Tarifspeicher einen Tarif korrigiert"
+        },
+        "data_description": {
+          "refresh_now": "Liest beim Speichern das Verzeichnis des Tarifspeichers und deinen Tarif erneut, statt bis heute Nacht zu warten. Nutze dies, nachdem der Tarifspeicher eine Änderung veröffentlicht hat.",
+          "clear_cache": "Löscht die gespeicherten Kopien des Tarifs und seiner Preise und liest sie dann erneut aus dem Tarifspeicher. Nutze dies, wenn Preise falsch aussehen. Der Tarifspeicher muss erreichbar sein.",
+          "corrections": "Eine Korrektur ersetzt eine Fassung, die der Tarifspeicher fehlerhaft veröffentlicht hat. „Automatisch“ schreibt die Preise, die deine Preissensoren seither hätten haben müssen, über ihren gespeicherten Verlauf, sodass Diagramme und das Energie-Dashboard folgen. „Nachfragen“ erzeugt eine Reparaturmeldung und wartet, bis du „Preise neu berechnen“ ausführst. „Nie“ lässt den gespeicherten Verlauf unverändert."
+        }
+      },
+      "country": {
+        "title": "Land wählen",
+        "description": "Es werden nur Länder aufgeführt, deren Tarife im offenen Tarifspeicher vorhanden sind.",
+        "data": {
+          "country": "Land"
+        },
+        "data_description": {
+          "country": "Das Land, aus dessen Anbietern du wählen willst."
+        }
+      },
+      "plan": {
+        "title": "Anbieter und Tarif wählen",
+        "description": "Tarife mit heute gültigen Preisen. Eine Seite für das Gebiet folgt nur, wenn die Preise des Tarifs je nach Gebiet abweichen. {country_note}",
+        "data": {
+          "tariff": "Anbieter und Tarif"
+        },
+        "data_description": {
+          "tariff": "Dein Stromanbieter und dein Tarif. Es werden nur Tarife mit heute gültigen Preisen aufgeführt. Wähle deinen Anbieter und Tarif oder oben in der Liste „Eigene Preise eingeben“. Tippe, um die Liste zu durchsuchen."
+        }
+      },
+      "region": {
+        "title": "Region wählen",
+        "description": "Tarife in {country} werden nach Region verkauft. Wähle deine Region, dann werden nur die dort angebotenen Tarife aufgeführt.",
+        "data": {
+          "region": "Region"
+        },
+        "data_description": {
+          "region": "Der Regionscode deiner Versorgung, zum Beispiel AU-NSW. Du findest ihn auf deiner Rechnung oder auf der Website des Anbieters."
+        }
+      },
+      "area": {
+        "title": "Gebiet wählen",
+        "description": "{plan} hat in verschiedenen Gebieten unterschiedliche Preise.",
+        "data": {
+          "area": "Gebiet"
+        },
+        "data_description": {
+          "area": "Wähle das Gebiet deiner Versorgung. Es steht meist im Namen deines Verteilnetzbetreibers oder auf deiner Rechnung."
+        }
+      },
+      "manual_template": {
+        "title": "Eigene Preise: mit einer Vorlage beginnen",
+        "description": "Wähle die Vorlage, die deinem Tarif am nächsten kommt. Sie füllt auf der nächsten Seite die Preisnamen und Zeiten aus, und du gibst die Preise ein. Mit der letzten Option beginnst du bei null.",
+        "data": {
+          "template": "Tarifvorlage"
+        },
+        "data_description": {
+          "template": "Es werden nur Namen und Zeiten ausgefüllt. Weitere zeitabhängige Preise kannst du danach hinzufügen."
+        }
+      },
+      "manual": {
+        "title": "Eigene Preise",
+        "description": "Preise so, wie sie auf deiner Rechnung stehen. Zeitabhängige Preise, etwa ein Nachtpreis, folgen als Nächstes.",
+        "data": {
+          "name": "Name",
+          "country": "Land",
+          "currency": "Währungscode",
+          "base_rate_name": "Name des Haupttarifs",
+          "base_rate": "Arbeitspreis (Haupttarif)",
+          "export_rate": "Einspeisevergütung",
+          "standing_charge": "Grundpreis",
+          "levy": "Monatliche Abgabe",
+          "discount_rate": "Rabatt auf die Energie",
+          "vat_rate": "Mehrwertsteuer",
+          "vat_included": "Preise enthalten bereits die Mehrwertsteuer",
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "timed_rate": "Preis des zeitabhängigen Tarifs"
+        },
+        "data_description": {
+          "name": "Ein Name für den Tarif, der als Titel der Integration angezeigt wird.",
+          "country": "Das Land der Versorgung.",
+          "currency": "Der dreistellige Währungscode, zum Beispiel EUR oder GBP.",
+          "base_rate_name": "Der Name des Preises, der gilt, wenn kein zeitabhängiger Preis greift.",
+          "base_rate": "Der Preis einer kWh im Haupttarif (Arbeitspreis), so wie er auf deiner Rechnung steht. Zum Beispiel 0.30.",
+          "export_rate": "Was du für eine eingespeiste kWh erhältst. Lass 0 stehen, wenn du nichts erhältst.",
+          "standing_charge": "Der feste Betrag pro Tag, ohne Mehrwertsteuer, sofern du nicht angibst, dass die Preise sie enthalten.",
+          "levy": "Ein fester Betrag pro Monat, etwa eine Abgabe für öffentliche Dienste. Lass 0 stehen, wenn es keine gibt.",
+          "discount_rate": "Ein Prozentsatz, der von den Energiekosten abgezogen wird, etwa ein Skonto bei pünktlicher Zahlung.",
+          "vat_rate": "Der Mehrwertsteuersatz in Prozent. Er beginnt mit dem heute im Land geltenden Satz aus dem Tarifspeicher, und du kannst ihn ändern. Aktiviere „Preise enthalten bereits die Mehrwertsteuer“, wenn die Preise oben sie schon enthalten.",
+          "vat_included": "Aktiviere dies, wenn die Preise oben die Preise sind, die du zahlst, inklusive Mehrwertsteuer.",
+          "bill_start_day": "Der Tag des Monats, an dem der Abrechnungszeitraum deines Anbieters beginnt, 1 bis 28.",
+          "timed_rate": "Der Preis einer kWh im zeitabhängigen Tarif der gewählten Vorlage, so wie er auf deiner Rechnung steht. Zum Beispiel 0.15."
+        }
+      },
+      "manual_more": {
+        "title": "Zeitabhängige Preise",
+        "description": "Füge einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachtpreis. Wo sich Preise überschneiden, gilt der günstigste.",
+        "menu_options": {
+          "manual_period": "Zeitabhängigen Preis hinzufügen",
+          "manual_done": "Abschließen"
+        }
+      },
+      "manual_period": {
+        "title": "Zeitabhängigen Preis hinzufügen",
+        "data": {
+          "name": "Name",
+          "rate": "Preis",
+          "start": "Von",
+          "end": "Bis",
+          "days": "Tage",
+          "holidays": "Feiertage"
+        },
+        "data_description": {
+          "name": "Ein Name für diesen zeitabhängigen Preis, zum Beispiel Nacht.",
+          "rate": "Der Preis einer kWh, solange dieser Preis gilt.",
+          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
+          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
+          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
+          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
+        }
+      },
+      "new_options": {
+        "title": "Zähler und Rechnung für den neuen Tarif",
+        "description": "Beides ist optional und kann später geändert werden. Zähler aus deinem Energie-Dashboard werden vorgeschlagen.",
+        "data": {
+          "import_energy_entity": "Aus dem Netz bezogene Energie",
+          "export_energy_entity": "Ins Netz eingespeiste Energie",
+          "house_energy_entity": "Von der ganzen Wohnung verbrauchte Energie",
+          "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
+          "battery_soc_entity": "Batterieladestand (Prozent)",
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "bill_months": "Monate pro Abrechnung",
+          "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
+          "history_start": "Beginn des Verlaufs"
+        },
+        "data_description": {
+          "import_energy_entity": "Für die Rechnung erforderlich. Wird jede Minute gelesen.",
+          "export_energy_entity": "Optional. Schreibt dir gut, was du einspeist.",
+          "house_energy_entity": "Für die Ersparnis erforderlich. Ein Zähler für die gesamte im Haushalt verbrauchte Energie aus Netz, Solaranlage und Batterie.",
+          "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
+          "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
+          "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
+          "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr."
+        }
+      },
+      "new_options_gas": {
+        "title": "Gaszähler und Rechnung für den neuen Tarif",
+        "description": "Beides ist optional und kann später geändert werden. Ein Gaszähler aus deinem Energie-Dashboard wird vorgeschlagen, wenn er in kWh zählt.",
+        "data": {
+          "import_energy_entity": "Verbrauchtes Gas",
+          "history_start": "Beginn des Verlaufs",
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "bill_months": "Monate pro Abrechnung",
+          "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt"
+        },
+        "data_description": {
+          "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh, der nur steigt. Wird jede Minute gelesen.",
+          "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
+          "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt."
+        }
+      },
+      "plan_bills": {
+        "title": "Abrechnungen für diesen Tarif",
+        "description": "Wann eine Abrechnung beginnt und wie lange sie dauert, für den soeben gewählten Tarif. Du findest die Angaben auf der Rechnung deines Anbieters. Bleibt das Feld leer, gelten die Angaben des Tarifs.",
+        "data": {
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "bill_months": "Monate pro Abrechnung",
+          "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
+          "connected_load_kw": "Anschlusswert (kW)"
+        },
+        "data_description": {
+          "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
+          "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
+        }
+      }
+    },
+    "error": {
+      "clear_while_offline": "Der Tarifspeicher ist nicht erreichbar, daher blieben nach dem Löschen der gespeicherten Dateien keine Preise übrig. Versuche es erneut, wenn er erreichbar ist.",
+      "invalid_tariff": "Diese Preise können nicht verwendet werden. Prüfe den Währungscode und die Werte.",
+      "empty_period": "Der Preis muss zu unterschiedlichen Zeiten beginnen und enden.",
+      "unknown_plan": "Wähle einen Tarif aus der Liste.",
+      "backfill_needs_meter": "Wähle zuerst den Bezugszähler. Das Auffüllen liest dessen Statistiken."
+    },
+    "abort": {
+      "cannot_connect": "Der Tarifspeicher konnte nicht gelesen werden. Prüfe die Verbindung und versuche es erneut.",
+      "no_tariffs": "Dieser Anbieter hat keinen Tarif mit heute gültigen Preisen.",
+      "already_configured": "Dieser Tarif ist bereits eingerichtet."
+    }
+  },
+  "services": {
+    "find_window": {
+      "name": "Zeitfenster finden",
+      "description": "Findet in den Preisen der nächsten zwei Tage den günstigsten oder teuersten Zeitraum einer bestimmten Länge und was er für eine Last mit einer bestimmten Leistung kosten würde.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Last läuft."
+        },
+        "flow": {
+          "name": "Richtung",
+          "description": "Bezug nutzt die Preise, die du zahlst, Einspeisung die, die du erhältst."
+        },
+        "highest": {
+          "name": "Teuerstes",
+          "description": "Das teuerste Zeitfenster statt des günstigsten suchen."
+        },
+        "power_kw": {
+          "name": "Leistung",
+          "description": "Die Last in Kilowatt. Die Kosten gelten für eine Last dieser Größe."
+        },
+        "earliest_start": {
+          "name": "Frühester Beginn",
+          "description": "Das Zeitfenster darf nicht vor diesem Zeitpunkt beginnen. Standard ist jetzt."
+        },
+        "latest_end": {
+          "name": "Spätestes Ende",
+          "description": "Das Zeitfenster muss bis zu diesem Zeitpunkt enden."
+        }
+      }
+    },
+    "get_prices": {
+      "name": "Preise abrufen",
+      "description": "Liefert den Bezugs- und Einspeisepreis jedes Zeitabschnitts in einem Bereich, über alle im Tarifspeicher vorhandenen Fassungen. Bei einem Tarif mit Preis-Feed endet die Ausgabe dort, wo die Preise veröffentlicht sind, und weist darauf hin.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, der gelesen werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "start": {
+          "name": "Beginn",
+          "description": "Der erste gewünschte Zeitpunkt. Standard ist jetzt."
+        },
+        "end": {
+          "name": "Ende",
+          "description": "Das Ende des Bereichs. Standard sind 24 Stunden nach dem Beginn."
+        }
+      }
+    },
+    "bill_summary": {
+      "name": "Rechnungsübersicht",
+      "description": "Liefert die bisherige Rechnung als HTML-Seite mit Summe und Zeitraum. Benötigt in den Optionen einen Energiebezugszähler. Verwende sie in einer E-Mail, einer Benachrichtigung oder einer Karte.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, dessen Rechnung angezeigt werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        }
+      }
+    },
+    "backfill": {
+      "name": "Verlauf auffüllen",
+      "description": "Füllt die halben Stunden, für die nichts gebucht wurde, aus den Stundenstatistiken deiner Zähler auf. Live gebuchte halbe Stunden bleiben erhalten. Führe es erneut aus, nachdem du einen Zähler geändert hast.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, dessen Verlauf aufgefüllt werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "start": {
+          "name": "Erster Tag",
+          "description": "Optional. Der erste Tag, ab dem aufgefüllt wird. Leer lassen, um den Beginn des Verlaufs aus den Optionen zu verwenden."
+        }
+      }
+    },
+    "rebuild_prices": {
+      "name": "Preise neu berechnen",
+      "description": "Schreibt ab einem Tag die Preise, die jede Stunde unter der damals gültigen Tariffassung hätte haben müssen, über den gespeicherten Verlauf der Sensoren Bezugspreis und Einspeisepreis. Ein Tarif mit Preis-Feed bleibt unberührt, da seine Preise aus dem Feed stammen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, dessen gespeicherte Preise neu berechnet werden sollen."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "start": {
+          "name": "Erster Tag",
+          "description": "Der erste Tag, ab dem neu berechnet wird."
+        }
+      }
+    }
+  },
+  "selector": {
+    "flow": {
+      "options": {
+        "import": "Bezug",
+        "export": "Einspeisung"
+      }
+    },
+    "plan_choice": {
+      "options": {
+        "own_rates": "Eigene Preise eingeben"
+      }
+    },
+    "manual_template": {
+      "options": {
+        "flat": "Pauschalpreis, ein Preis den ganzen Tag",
+        "day_night": "Tag und Nacht (Nacht 23:00 bis 08:00)",
+        "peak_offpeak": "Hochtarif und Niedertarif (Hochtarif 17:00 bis 19:00)",
+        "cheap_midday": "Günstige Mittagszeit (11:00 bis 15:00)",
+        "cheap_overnight": "Günstig über Nacht (02:00 bis 06:00)",
+        "blank": "Bei null beginnen"
+      }
+    },
+    "cheap_rule": {
+      "options": {
+        "cheapest_band": "Nur die günstigste Tarifstufe",
+        "at_or_below_average": "Jede Tarifstufe auf oder unter dem heutigen Durchschnittspreis"
+      }
+    },
+    "service": {
+      "options": {
+        "electricity": "Strom",
+        "gas": "Gas"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Montag",
+        "tue": "Dienstag",
+        "wed": "Mittwoch",
+        "thu": "Donnerstag",
+        "fri": "Freitag",
+        "sat": "Samstag",
+        "sun": "Sonntag"
+      }
+    },
+    "holiday_rule": {
+      "options": {
+        "normal": "Wie jeder andere Tag",
+        "weekend": "Wie ein Wochenendtag",
+        "sunday": "Wie ein Sonntag"
+      }
+    },
+    "corrections": {
+      "options": {
+        "auto": "Gespeicherte Preise automatisch neu berechnen",
+        "ask": "Zuerst nachfragen",
+        "never": "Gespeicherte Preise unverändert lassen"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_entry": {
+      "message": "Es gibt keinen Utility-Tariffs-Eintrag {entry}."
+    },
+    "not_loaded": {
+      "message": "Dieser Tarif ist nicht geladen."
+    },
+    "end_before_start": {
+      "message": "Das Ende muss nach dem Beginn liegen."
+    },
+    "no_load": {
+      "message": "Dieser Tarif berechnet pro kW Anschlusswert. Lege zuerst deinen Anschlusswert in den Optionen fest."
+    },
+    "no_meter": {
+      "message": "Lege zuerst in den Optionen einen Energiebezugszähler fest. Die Rechnung wird daraus berechnet."
+    },
+    "store_unreadable": {
+      "message": "Der Tarifspeicher konnte nicht gelesen werden: {error}"
+    },
+    "no_meter_history": {
+      "message": "Lege zuerst in den Optionen einen Energiebezugszähler fest. Der Verlauf wird daraus aufgefüllt."
+    },
+    "plan_ended": {
+      "message": "Der Tarifspeicher führt für {tariff} keine Preise mehr. Verwende Neu konfigurieren, um einem angebotenen Tarif zu folgen."
+    },
+    "plan_withdrawn": {
+      "message": "Der Tarifspeicher führt {tariff} nicht mehr auf. Verwende Neu konfigurieren, um einem angebotenen Tarif zu folgen."
+    },
+    "fuel_not_followed": {
+      "message": "Es wird kein {service}-Tarif verfolgt."
+    }
+  },
+  "issues": {
+    "plan_ending": {
+      "title": "Die Preise deines Tarifs laufen aus",
+      "description": "Der Tarifspeicher führt die Preise von {tariff} als am {date} endend auf und hat keine späteren Preise dafür. Prüfe die aktuellen Bedingungen des Tarifs bei deinem Anbieter. Hat sich der Tarif geändert, verwende Neu konfigurieren, um dem neuen zu folgen."
+    },
+    "store_unreached": {
+      "title": "Der Tarifspeicher war seit {days} Tagen nicht erreichbar",
+      "description": "{tariff} läuft mit den auf dieser Installation gespeicherten Preisen. Sie sind möglicherweise veraltet. Prüfe die Verbindung oder lies den Tarifspeicher in den Optionen der Integration erneut."
+    },
+    "cheaper_plan": {
+      "title": "Ein günstigerer Tarif ist verfügbar",
+      "description": "Auf deine letzte vollständige Abrechnung ({first} bis {last}, {days} Tage erfasster Verbrauch) angewendet, hätte {plan} {saving} weniger gekostet als dein Tarif. Das ist ein Vergleich mit dem vergangenen Verbrauch, keine Prognose. Prüfe vor einem Wechsel die aktuellen Bedingungen des Tarifs beim Anbieter und verwende dann Neu konfigurieren, um ihm zu folgen."
+    },
+    "prices_not_published": {
+      "title": "Die Preise für morgen sind noch nicht veröffentlicht",
+      "description": "{tariff} liest Halbstundenpreise, und die für morgen fehlen am späten Abend noch. Die bereits vorhandenen Preise funktionieren weiter. Das nächste Lesen erfolgt heute Nacht jeweils zur halben Stunde oder nach Mitternacht. Wenn das so bleibt, ist der Preis-Feed möglicherweise ausgefallen."
+    },
+    "meter_readings_left_out": {
+      "title": "Zählerstände wurden nicht in die Rechnung aufgenommen",
+      "description": "{meter} lieferte einen Wert, der nicht gezählt werden konnte ({reason}, um {when}). Er wurde nicht in die Rechnung aufgenommen, damit dir kein Verbrauch berechnet wird, den du nicht bezogen hast. Prüfe den Zählersensor. War der Wert echt, erhöhe in den Optionen den größten Anstieg."
+    },
+    "plan_ended": {
+      "title": "Dein Tarif wird nicht mehr angeboten",
+      "description": "Der Tarifspeicher hat heute keine gültigen Preise für {tariff}: Seine letzten Preise sind ausgelaufen. Die bereits auf dieser Installation gespeicherten Preise werden weiter verwendet und sind möglicherweise veraltet. Prüfe den Tarif bei deinem Anbieter und verwende dann Neu konfigurieren, um einem angebotenen Tarif zu folgen."
+    },
+    "plan_withdrawn": {
+      "title": "Dein Tarif wurde zurückgezogen",
+      "description": "Der Tarifspeicher führt {tariff} nicht mehr auf. Die bereits auf dieser Installation gespeicherten Preise werden weiter verwendet und sind möglicherweise veraltet. Prüfe den Tarif bei deinem Anbieter und verwende dann Neu konfigurieren, um einem angebotenen Tarif zu folgen."
+    },
+    "tariff_corrected": {
+      "title": "Der Tarifspeicher hat die Preise von {tariff} korrigiert",
+      "description": "Die gespeicherten Preise von {tariff} ab dem {date} stammen aus einer Fassung, die der Tarifspeicher inzwischen ersetzt hat. Führe die Aktion „Preise neu berechnen“ ab dem {date} aus, um die richtigen Preise über deinen gespeicherten Verlauf zu schreiben, oder ändere in den Optionen unter Tarifspeicher, was geschieht."
+    }
+  }
+}

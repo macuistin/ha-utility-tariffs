@@ -1,0 +1,1021 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kies een dienst",
+        "description": "Stap 1. Kies de eerste dienst om te volgen. De andere kun je daarna toevoegen via Configureren.",
+        "data": {
+          "service": "Dienst"
+        },
+        "data_description": {
+          "service": "Het soort tarief om te volgen."
+        }
+      },
+      "country": {
+        "title": "Kies een land",
+        "description": "Stap {step}. Alleen landen waarvan het open tarievenarchief de tarieven bevat, staan in de lijst.",
+        "data": {
+          "country": "Land"
+        },
+        "data_description": {
+          "country": "Het land waarvan je de leveranciers wilt kiezen."
+        }
+      },
+      "plan": {
+        "title": "Kies een leverancier en contract",
+        "description": "Stap {step}. Contracten met prijzen die vandaag gelden. Een derde stap volgt alleen als de prijzen van het contract per gebied verschillen. {country_note}",
+        "data": {
+          "tariff": "Leverancier en contract"
+        },
+        "data_description": {
+          "tariff": "Je stroomleverancier en het contract dat je hebt. Alleen contracten met prijzen die vandaag gelden, staan in de lijst. Kies je leverancier en contract, of kies bovenaan de lijst Eigen tarieven invoeren. Typ om in de lijst te zoeken."
+        }
+      },
+      "region": {
+        "title": "Kies je regio",
+        "description": "Contracten in {country} worden per regio verkocht. Kies de regio waarin je woont, dan staan alleen de contracten die daar worden verkocht in de lijst.",
+        "data": {
+          "region": "Regio"
+        },
+        "data_description": {
+          "region": "De regiocode van je aansluiting, bijvoorbeeld AU-NSW. Je vindt hem op je rekening of op de site van de leverancier."
+        }
+      },
+      "area": {
+        "title": "Kies een gebied",
+        "description": "Stap {step}. {plan} heeft verschillende prijzen in verschillende gebieden.",
+        "data": {
+          "area": "Gebied"
+        },
+        "data_description": {
+          "area": "Kies het gebied van je aansluiting. Het staat meestal in de naam van je netbeheerder of op je rekening."
+        }
+      },
+      "manual_template": {
+        "title": "Eigen tarieven: begin met een sjabloon",
+        "description": "Kies het sjabloon dat het dichtst bij je tarief ligt. Het vult op de volgende pagina de tariefnamen en uren in, en jij typt de prijzen. Kies de laatste optie om vanaf nul te beginnen.",
+        "data": {
+          "template": "Sjabloon van het tarief"
+        },
+        "data_description": {
+          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen."
+        }
+      },
+      "manual": {
+        "title": "Eigen tarieven",
+        "description": "Prijzen zoals ze op je rekening staan. Tijdgebonden tarieven, zoals een nachttarief, volgen hierna.",
+        "data": {
+          "name": "Naam",
+          "country": "Land",
+          "currency": "Valutacode",
+          "base_rate_name": "Naam van het hoofdtarief",
+          "base_rate": "Hoofdtarief",
+          "export_rate": "Terugleververgoeding",
+          "standing_charge": "Vastrecht",
+          "levy": "Maandelijkse heffing",
+          "discount_rate": "Korting op energie",
+          "vat_rate": "Btw",
+          "vat_included": "Prijzen zijn inclusief btw",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "timed_rate": "Prijs van het tijdgebonden tarief"
+        },
+        "data_description": {
+          "name": "Een naam voor het tarief, getoond als titel van de integratie.",
+          "country": "Het land van de levering.",
+          "currency": "De valutacode van drie letters, bijvoorbeeld EUR of GBP.",
+          "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
+          "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
+          "export_rate": "Wat je krijgt voor elke teruggeleverde kWh. Laat op 0 staan als je niets krijgt.",
+          "standing_charge": "Het vaste bedrag per dag, exclusief btw tenzij je aangeeft dat de prijzen btw bevatten.",
+          "levy": "Een vast bedrag per maand, zoals een heffing voor openbare diensten. Laat op 0 staan als die er niet is.",
+          "discount_rate": "Een percentage dat van de energiekosten wordt afgehaald, zoals een korting voor tijdig betalen.",
+          "vat_rate": "Het btw-percentage. Het begint bij het tarief dat nu in het land geldt, uit het tarievenarchief, en je kunt het wijzigen. Zet «Prijzen zijn inclusief btw» aan als de prijzen hierboven btw al bevatten.",
+          "vat_included": "Zet aan als de tarieven hierboven de prijzen zijn die je betaalt, inclusief btw.",
+          "bill_start_day": "De dag van de maand waarop de factuurperiode van je leverancier begint, van 1 tot 28.",
+          "timed_rate": "De prijs van één kWh in het tijdgebonden tarief van het gekozen sjabloon, zoals die op je rekening staat. Bijvoorbeeld 0.15."
+        }
+      },
+      "manual_more": {
+        "title": "Tijdgebonden tarieven",
+        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Waar tarieven overlappen, geldt het goedkoopste.",
+        "menu_options": {
+          "manual_period": "Tijdgebonden tarief toevoegen",
+          "manual_done": "Voltooien"
+        }
+      },
+      "manual_period": {
+        "title": "Tijdgebonden tarief toevoegen",
+        "data": {
+          "name": "Naam",
+          "rate": "Tarief",
+          "start": "Van",
+          "end": "Tot",
+          "days": "Dagen",
+          "holidays": "Feestdagen"
+        },
+        "data_description": {
+          "name": "Een naam voor dit tijdgebonden tarief, bijvoorbeeld Nacht.",
+          "rate": "De prijs van één kWh zolang dit tarief geldt.",
+          "start": "Het tijdstip waarop dit tarief elke dag begint.",
+          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
+          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
+          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
+        }
+      },
+      "options": {
+        "title": "Je meters en rekening",
+        "description": "Beide zijn optioneel en kunnen later in de opties worden gewijzigd. Een meter is een sensor in kWh die alleen maar oploopt, zoals de totalen van je slimme meter. Meters uit je Energiedashboard worden voorgesteld. Zonder afnamemeter zie je alleen prijzen.",
+        "data": {
+          "import_energy_entity": "Van het net afgenomen energie",
+          "export_energy_entity": "Aan het net teruggeleverde energie",
+          "house_energy_entity": "Door het hele huis verbruikte energie",
+          "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
+          "battery_soc_entity": "Batterijlading (procent)",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "history_start": "Begin van de geschiedenis"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Wordt elke minuut gelezen.",
+          "export_energy_entity": "Optioneel. Schrijft bij wat je teruglevert.",
+          "house_energy_entity": "Nodig voor de besparing. Een meter van alle energie die het huis verbruikte, van net, zon en batterij.",
+          "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
+          "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar."
+        }
+      },
+      "options_gas": {
+        "title": "Je gasmeter en rekening",
+        "description": "Beide zijn optioneel en kunnen later in de opties worden gewijzigd. Een meter is een sensor in kWh die alleen maar oploopt, zoals het gastotaal van je slimme meter. Een gasmeter uit je Energiedashboard wordt voorgesteld als hij in kWh telt. Zonder meter zie je alleen prijzen.",
+        "data": {
+          "import_energy_entity": "Verbruikt gas",
+          "history_start": "Begin van de geschiedenis",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint."
+        }
+      },
+      "reconfigure": {
+        "title": "Kies een tarief",
+        "description": "Welk tarief moet een ander contract volgen?",
+        "data": {
+          "service": "Dienst"
+        },
+        "data_description": {
+          "service": "Het tarief dat moet worden gewijzigd."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",
+      "no_tariffs": "Deze leverancier heeft geen contract met prijzen die vandaag gelden.",
+      "single_instance_allowed": "Utility Tariffs is al ingesteld. Open Configureren om gas of stroom toe te voegen of een contract te wijzigen.",
+      "already_configured": "Dit contract is al ingesteld.",
+      "reconfigure_successful": "Het contract is gewijzigd. De sensoren behouden hun namen en geschiedenis.",
+      "no_tariff": "Er wordt nog geen tarief gevolgd."
+    },
+    "error": {
+      "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de valutacode en de waarden.",
+      "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
+      "unknown_plan": "Kies een contract uit de lijst."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "valid_from": {
+        "name": "Prijzen geldig vanaf"
+      },
+      "valid_to": {
+        "name": "Prijzen geldig tot"
+      },
+      "prices_last_read": {
+        "name": "Prijzen laatst gelezen"
+      },
+      "tariff_summary": {
+        "name": "Tariefoverzicht"
+      },
+      "import_price": {
+        "name": "Afnameprijs"
+      },
+      "export_price": {
+        "name": "Terugleverprijs"
+      },
+      "import_band": {
+        "name": "Afnametariefband"
+      },
+      "next_import_price": {
+        "name": "Volgende afnameprijs"
+      },
+      "previous_import_price": {
+        "name": "Vorige afnameprijs"
+      },
+      "import_price_rating": {
+        "name": "Beoordeling afnameprijs",
+        "state": {
+          "very_low": "Zeer laag",
+          "low": "Laag",
+          "normal": "Normaal",
+          "high": "Hoog",
+          "very_high": "Zeer hoog"
+        }
+      },
+      "lowest_import_price_today": {
+        "name": "Laagste afnameprijs vandaag"
+      },
+      "highest_import_price_today": {
+        "name": "Hoogste afnameprijs vandaag"
+      },
+      "average_import_price_today": {
+        "name": "Gemiddelde afnameprijs vandaag"
+      },
+      "lowest_export_price_today": {
+        "name": "Laagste terugleverprijs vandaag"
+      },
+      "highest_export_price_today": {
+        "name": "Hoogste terugleverprijs vandaag"
+      },
+      "average_export_price_today": {
+        "name": "Gemiddelde terugleverprijs vandaag"
+      },
+      "next_price_change": {
+        "name": "Volgende prijswijziging"
+      },
+      "cheapest_window_start": {
+        "name": "Begin goedkoopste venster"
+      },
+      "cheapest_window_end": {
+        "name": "Einde goedkoopste venster"
+      },
+      "dearest_window_start": {
+        "name": "Begin duurste venster"
+      },
+      "dearest_window_end": {
+        "name": "Einde duurste venster"
+      },
+      "bill_so_far": {
+        "name": "Rekening tot nu toe"
+      },
+      "period_import": {
+        "name": "Afname deze factuurperiode"
+      },
+      "bill_coverage": {
+        "name": "Datadekking van de rekening"
+      },
+      "savings_this_period": {
+        "name": "Besparing deze factuurperiode"
+      },
+      "plan_rank": {
+        "name": "Rang van het contract"
+      },
+      "cheapest_plan_saving": {
+        "name": "Besparing met het goedkoopste contract"
+      },
+      "price_forecast": {
+        "name": "Prijsverwachting"
+      },
+      "next_tariff_change": {
+        "name": "Volgende tariefwijziging"
+      },
+      "next_low_price": {
+        "name": "Volgende lage prijs"
+      },
+      "next_high_price": {
+        "name": "Volgende hoge prijs"
+      },
+      "price_level": {
+        "name": "Prijsniveau",
+        "state": {
+          "low": "Laag",
+          "mid": "Midden",
+          "high": "Hoog"
+        }
+      },
+      "import_band_price": {
+        "name": "Afnameprijs: {band}"
+      },
+      "export_band_price": {
+        "name": "Terugleverprijs: {band}"
+      },
+      "lowest_import_price_tomorrow": {
+        "name": "Laagste afnameprijs morgen"
+      },
+      "highest_import_price_tomorrow": {
+        "name": "Hoogste afnameprijs morgen"
+      },
+      "average_import_price_tomorrow": {
+        "name": "Gemiddelde afnameprijs morgen"
+      },
+      "lowest_export_price_tomorrow": {
+        "name": "Laagste terugleverprijs morgen"
+      },
+      "highest_export_price_tomorrow": {
+        "name": "Hoogste terugleverprijs morgen"
+      },
+      "average_export_price_tomorrow": {
+        "name": "Gemiddelde terugleverprijs morgen"
+      },
+      "cheap_share_today": {
+        "name": "Vandaag gebruikte goedkope stroom"
+      },
+      "cheap_share_period": {
+        "name": "Goedkope stroom gebruikt deze factuurperiode"
+      },
+      "cheap_share_30_days": {
+        "name": "Goedkope stroom gebruikt, afgelopen 30 dagen"
+      },
+      "cheap_use_rating": {
+        "name": "Beoordeling goedkope stroom vandaag",
+        "state": {
+          "very_good": "Zeer goed",
+          "good": "Goed",
+          "average": "Gemiddeld",
+          "poor": "Slecht"
+        }
+      },
+      "savings_share_this_period": {
+        "name": "Aandeel besparing deze factuurperiode"
+      },
+      "lowest_price_time_today": {
+        "name": "Tijdstip laagste afnameprijs vandaag"
+      },
+      "lowest_price_time_tomorrow": {
+        "name": "Tijdstip laagste afnameprijs morgen"
+      },
+      "highest_price_time_today": {
+        "name": "Tijdstip hoogste afnameprijs vandaag"
+      },
+      "highest_price_time_tomorrow": {
+        "name": "Tijdstip hoogste afnameprijs morgen"
+      },
+      "import_price_percent_of_highest": {
+        "name": "Afnameprijs als aandeel van de hoogste van vandaag"
+      },
+      "cheaper_periods_today": {
+        "name": "Goedkopere perioden vandaag"
+      },
+      "tariff_status": {
+        "name": "Tariefstatus",
+        "state": {
+          "current": "Actueel",
+          "ending": "Loopt binnenkort af",
+          "ended": "Niet meer aangeboden",
+          "withdrawn": "Ingetrokken"
+        }
+      },
+      "gas_import_price": {
+        "name": "Gasprijs"
+      },
+      "gas_import_band": {
+        "name": "Gastariefband"
+      },
+      "gas_next_import_price": {
+        "name": "Volgende gasprijs"
+      },
+      "gas_previous_import_price": {
+        "name": "Vorige gasprijs"
+      },
+      "gas_import_price_rating": {
+        "name": "Beoordeling gasprijs"
+      },
+      "gas_lowest_import_price_today": {
+        "name": "Laagste gasprijs vandaag"
+      },
+      "gas_highest_import_price_today": {
+        "name": "Hoogste gasprijs vandaag"
+      },
+      "gas_average_import_price_today": {
+        "name": "Gemiddelde gasprijs vandaag"
+      },
+      "gas_period_import": {
+        "name": "Gas verbruikt deze factuurperiode"
+      },
+      "gas_import_band_price": {
+        "name": "Gasprijs: {band}"
+      },
+      "gas_lowest_import_price_tomorrow": {
+        "name": "Laagste gasprijs morgen"
+      },
+      "gas_highest_import_price_tomorrow": {
+        "name": "Hoogste gasprijs morgen"
+      },
+      "gas_average_import_price_tomorrow": {
+        "name": "Gemiddelde gasprijs morgen"
+      },
+      "gas_cheap_share_today": {
+        "name": "Vandaag gebruikt goedkoop gas"
+      },
+      "gas_cheap_share_period": {
+        "name": "Goedkoop gas gebruikt deze factuurperiode"
+      },
+      "gas_cheap_share_30_days": {
+        "name": "Goedkoop gas gebruikt, afgelopen 30 dagen"
+      },
+      "gas_cheap_use_rating": {
+        "name": "Beoordeling goedkoop gas vandaag"
+      },
+      "gas_lowest_price_time_today": {
+        "name": "Tijdstip laagste gasprijs vandaag"
+      },
+      "gas_lowest_price_time_tomorrow": {
+        "name": "Tijdstip laagste gasprijs morgen"
+      },
+      "gas_highest_price_time_today": {
+        "name": "Tijdstip hoogste gasprijs vandaag"
+      },
+      "gas_highest_price_time_tomorrow": {
+        "name": "Tijdstip hoogste gasprijs morgen"
+      },
+      "gas_import_price_percent_of_highest": {
+        "name": "Gasprijs als aandeel van de hoogste van vandaag"
+      }
+    },
+    "binary_sensor": {
+      "tomorrow_prices_available": {
+        "name": "Prijzen van morgen beschikbaar"
+      },
+      "store_offline": {
+        "name": "Tarievenarchief offline"
+      },
+      "cheapest_window_active": {
+        "name": "Goedkoopste venster actief"
+      },
+      "dearest_window_active": {
+        "name": "Duurste venster actief"
+      },
+      "off_peak": {
+        "name": "Dal"
+      },
+      "negative_price": {
+        "name": "Negatieve prijs"
+      },
+      "price_spike": {
+        "name": "Prijspiek"
+      }
+    },
+    "number": {
+      "low_percentile": {
+        "name": "Percentiel lage prijs"
+      },
+      "high_percentile": {
+        "name": "Percentiel hoge prijs"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configureren",
+        "description": "{saved}Kies een pagina om te wijzigen. Elke wijziging wordt opgeslagen als je terugkeert naar dit scherm. Kies **Klaar** als je klaar bent.",
+        "menu_options": {
+          "tariff_electricity": "Stroomtarief",
+          "tariff_gas": "Gastarief",
+          "meters": "Energiemeters",
+          "meters_gas": "Gasmeter",
+          "battery": "Batterij",
+          "store": "Tarievenarchief",
+          "done": "Klaar"
+        },
+        "menu_option_descriptions": {
+          "tariff_electricity": "{electricity_summary}",
+          "tariff_gas": "{gas_summary}",
+          "meters": "{meters_summary}",
+          "meters_gas": "{meters_gas_summary}",
+          "battery": "{battery_summary}",
+          "store": "{store_summary}",
+          "done": "Sluit Configureren. Alles wat hier staat, is al opgeslagen."
+        }
+      },
+      "tariff": {
+        "title": "Tarief",
+        "description": "Nu gevolgd: {tariff_summary}. Rekeningen: {bills_summary}. Vensters: {windows_summary}. Als je een ander contract kiest, blijven je sensoren, hun namen en hun geschiedenis behouden.",
+        "menu_options": {
+          "country": "Kies een ander contract",
+          "bills": "Rekeningen",
+          "windows": "Goedkope en dure vensters",
+          "init": "Terug"
+        }
+      },
+      "meters": {
+        "title": "Energiemeters",
+        "description": "Een meter is een sensor in kWh die alleen maar oploopt, zoals de totalen van je slimme meter. Laat ze leeg om alleen prijzen te tonen. Voor de besparing is het verbruik van het hele huis nodig.",
+        "data": {
+          "import_energy_entity": "Van het net afgenomen energie",
+          "export_energy_entity": "Aan het net teruggeleverde energie",
+          "house_energy_entity": "Door het hele huis verbruikte energie",
+          "history_start": "Begin van de geschiedenis",
+          "max_meter_kw": "Grootste stijging die een meter kan tonen (kW)",
+          "backfill_now": "Geschiedenis nu vullen"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Wordt elke minuut gelezen.",
+          "export_energy_entity": "Optioneel. Schrijft bij wat je teruglevert.",
+          "house_energy_entity": "Nodig voor de besparing. Een meter van alle energie die het huis verbruikte, van net, zon en batterij.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "max_meter_kw": "Optioneel. Het meeste vermogen dat je huis kan afnemen. Een meterstand die sneller stijgt, wordt buiten de rekening gelaten. Laat leeg voor 100 kW.",
+          "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig."
+        }
+      },
+      "meters_gas": {
+        "title": "Gasmeter",
+        "description": "Een meter is een sensor in kWh die alleen maar oploopt, zoals het gastotaal van je slimme meter. Laat hem leeg om alleen prijzen te tonen.",
+        "data": {
+          "import_energy_entity": "Verbruikt gas",
+          "history_start": "Begin van de geschiedenis",
+          "backfill_now": "Geschiedenis nu vullen"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig."
+        }
+      },
+      "battery": {
+        "title": "Batterij",
+        "description": "Optioneel. Met de lading en grootte van de batterij waardeert de besparing de energie die erin zit, en haalt de ontlaadmeter slijtage van de besparing af.",
+        "data": {
+          "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
+          "battery_soc_entity": "Batterijlading (procent)",
+          "battery_capacity_kwh": "Batterijgrootte (kWh)",
+          "battery_wear_per_kwh": "Batterijslijtage per kWh"
+        },
+        "data_description": {
+          "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
+          "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
+          "battery_capacity_kwh": "Optioneel. Bruikbare grootte van de batterij.",
+          "battery_wear_per_kwh": "Optioneel. Wat elke uit de batterij gehaalde kWh aan slijtage kost, in de valuta van het tarief."
+        }
+      },
+      "bills": {
+        "title": "Rekeningen",
+        "description": "Wanneer een rekening begint en hoe lang hij loopt. Als je dit leeg laat, gelden de eigen data van het tarief.",
+        "data": {
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "connected_load_kw": "Aansluitwaarde (kW)"
+        },
+        "data_description": {
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
+        }
+      },
+      "windows": {
+        "title": "Goedkope en dure vensters",
+        "description": "Hoe lang de goedkoopste en duurste vensters zijn, en welke halve uren als goedkoop tellen.",
+        "data": {
+          "window_minutes": "Lengte van het venster (minuten)",
+          "cheap_rule": "Welke halve uren als goedkoop tellen"
+        },
+        "data_description": {}
+      },
+      "store": {
+        "title": "Tarievenarchief",
+        "description": "Opnieuw lezen en verwijderen gebeurt als je Wijzigingen opslaan kiest. De laatste instelling geldt voor elk tarief dat je volgt.",
+        "data": {
+          "refresh_now": "Tarievenarchief nu opnieuw lezen",
+          "clear_cache": "Eerst de opgeslagen tariefbestanden verwijderen",
+          "corrections": "Als het archief een tarief corrigeert"
+        },
+        "data_description": {
+          "refresh_now": "Leest bij het opslaan de index van het archief en je contract opnieuw, in plaats van tot vanavond te wachten. Gebruik dit nadat het archief een wijziging heeft gepubliceerd.",
+          "clear_cache": "Verwijdert de opgeslagen kopieën van het tarief en zijn prijzen en leest ze daarna opnieuw uit het archief. Gebruik dit als prijzen er verkeerd uitzien. Het archief moet bereikbaar zijn.",
+          "corrections": "Een correctie vervangt een versie die het archief ten onrechte heeft gepubliceerd. «Automatisch» schrijft de prijzen die je prijssensoren sindsdien hadden moeten hebben over hun opgeslagen geschiedenis, zodat grafieken en het Energiedashboard meegaan. «Vragen» maakt een reparatie aan en wacht tot je Prijzen herberekenen uitvoert. «Nooit» laat de opgeslagen geschiedenis zoals ze is."
+        }
+      },
+      "country": {
+        "title": "Kies een land",
+        "description": "Alleen landen waarvan het open tarievenarchief de tarieven bevat, staan in de lijst.",
+        "data": {
+          "country": "Land"
+        },
+        "data_description": {
+          "country": "Het land waarvan je de leveranciers wilt kiezen."
+        }
+      },
+      "plan": {
+        "title": "Kies een leverancier en contract",
+        "description": "Contracten met prijzen die vandaag gelden. Een pagina voor het gebied volgt alleen als de prijzen van het contract per gebied verschillen. {country_note}",
+        "data": {
+          "tariff": "Leverancier en contract"
+        },
+        "data_description": {
+          "tariff": "Je stroomleverancier en het contract dat je hebt. Alleen contracten met prijzen die vandaag gelden, staan in de lijst. Kies je leverancier en contract, of kies bovenaan de lijst Eigen tarieven invoeren. Typ om in de lijst te zoeken."
+        }
+      },
+      "region": {
+        "title": "Kies je regio",
+        "description": "Contracten in {country} worden per regio verkocht. Kies de regio waarin je woont, dan staan alleen de contracten die daar worden verkocht in de lijst.",
+        "data": {
+          "region": "Regio"
+        },
+        "data_description": {
+          "region": "De regiocode van je aansluiting, bijvoorbeeld AU-NSW. Je vindt hem op je rekening of op de site van de leverancier."
+        }
+      },
+      "area": {
+        "title": "Kies een gebied",
+        "description": "{plan} heeft verschillende prijzen in verschillende gebieden.",
+        "data": {
+          "area": "Gebied"
+        },
+        "data_description": {
+          "area": "Kies het gebied van je aansluiting. Het staat meestal in de naam van je netbeheerder of op je rekening."
+        }
+      },
+      "manual_template": {
+        "title": "Eigen tarieven: begin met een sjabloon",
+        "description": "Kies het sjabloon dat het dichtst bij je tarief ligt. Het vult op de volgende pagina de tariefnamen en uren in, en jij typt de prijzen. Kies de laatste optie om vanaf nul te beginnen.",
+        "data": {
+          "template": "Sjabloon van het tarief"
+        },
+        "data_description": {
+          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen."
+        }
+      },
+      "manual": {
+        "title": "Eigen tarieven",
+        "description": "Prijzen zoals ze op je rekening staan. Tijdgebonden tarieven, zoals een nachttarief, volgen hierna.",
+        "data": {
+          "name": "Naam",
+          "country": "Land",
+          "currency": "Valutacode",
+          "base_rate_name": "Naam van het hoofdtarief",
+          "base_rate": "Hoofdtarief",
+          "export_rate": "Terugleververgoeding",
+          "standing_charge": "Vastrecht",
+          "levy": "Maandelijkse heffing",
+          "discount_rate": "Korting op energie",
+          "vat_rate": "Btw",
+          "vat_included": "Prijzen zijn inclusief btw",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "timed_rate": "Prijs van het tijdgebonden tarief"
+        },
+        "data_description": {
+          "name": "Een naam voor het tarief, getoond als titel van de integratie.",
+          "country": "Het land van de levering.",
+          "currency": "De valutacode van drie letters, bijvoorbeeld EUR of GBP.",
+          "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
+          "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
+          "export_rate": "Wat je krijgt voor elke teruggeleverde kWh. Laat op 0 staan als je niets krijgt.",
+          "standing_charge": "Het vaste bedrag per dag, exclusief btw tenzij je aangeeft dat de prijzen btw bevatten.",
+          "levy": "Een vast bedrag per maand, zoals een heffing voor openbare diensten. Laat op 0 staan als die er niet is.",
+          "discount_rate": "Een percentage dat van de energiekosten wordt afgehaald, zoals een korting voor tijdig betalen.",
+          "vat_rate": "Het btw-percentage. Het begint bij het tarief dat nu in het land geldt, uit het tarievenarchief, en je kunt het wijzigen. Zet «Prijzen zijn inclusief btw» aan als de prijzen hierboven btw al bevatten.",
+          "vat_included": "Zet aan als de tarieven hierboven de prijzen zijn die je betaalt, inclusief btw.",
+          "bill_start_day": "De dag van de maand waarop de factuurperiode van je leverancier begint, van 1 tot 28.",
+          "timed_rate": "De prijs van één kWh in het tijdgebonden tarief van het gekozen sjabloon, zoals die op je rekening staat. Bijvoorbeeld 0.15."
+        }
+      },
+      "manual_more": {
+        "title": "Tijdgebonden tarieven",
+        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Waar tarieven overlappen, geldt het goedkoopste.",
+        "menu_options": {
+          "manual_period": "Tijdgebonden tarief toevoegen",
+          "manual_done": "Voltooien"
+        }
+      },
+      "manual_period": {
+        "title": "Tijdgebonden tarief toevoegen",
+        "data": {
+          "name": "Naam",
+          "rate": "Tarief",
+          "start": "Van",
+          "end": "Tot",
+          "days": "Dagen",
+          "holidays": "Feestdagen"
+        },
+        "data_description": {
+          "name": "Een naam voor dit tijdgebonden tarief, bijvoorbeeld Nacht.",
+          "rate": "De prijs van één kWh zolang dit tarief geldt.",
+          "start": "Het tijdstip waarop dit tarief elke dag begint.",
+          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
+          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
+          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
+        }
+      },
+      "new_options": {
+        "title": "Meters en rekening voor het nieuwe tarief",
+        "description": "Beide zijn optioneel en kunnen later worden gewijzigd. Meters uit je Energiedashboard worden voorgesteld.",
+        "data": {
+          "import_energy_entity": "Van het net afgenomen energie",
+          "export_energy_entity": "Aan het net teruggeleverde energie",
+          "house_energy_entity": "Door het hele huis verbruikte energie",
+          "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
+          "battery_soc_entity": "Batterijlading (procent)",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "history_start": "Begin van de geschiedenis"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Wordt elke minuut gelezen.",
+          "export_energy_entity": "Optioneel. Schrijft bij wat je teruglevert.",
+          "house_energy_entity": "Nodig voor de besparing. Een meter van alle energie die het huis verbruikte, van net, zon en batterij.",
+          "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
+          "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar."
+        }
+      },
+      "new_options_gas": {
+        "title": "Gasmeter en rekening voor het nieuwe tarief",
+        "description": "Beide zijn optioneel en kunnen later worden gewijzigd. Een gasmeter uit je Energiedashboard wordt voorgesteld als hij in kWh telt.",
+        "data": {
+          "import_energy_entity": "Verbruikt gas",
+          "history_start": "Begin van de geschiedenis",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint."
+        }
+      },
+      "plan_bills": {
+        "title": "Rekeningen voor dit tarief",
+        "description": "Wanneer een rekening begint en hoe lang hij loopt, voor het contract dat je net hebt gekozen. Ze staan op de rekening van je leverancier. Als je dit leeg laat, gelden de eigen data van het tarief.",
+        "data": {
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "connected_load_kw": "Aansluitwaarde (kW)"
+        },
+        "data_description": {
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
+        }
+      }
+    },
+    "error": {
+      "clear_while_offline": "Het archief is niet bereikbaar, dus het verwijderen van de opgeslagen bestanden zou geen prijzen overlaten. Probeer het opnieuw als het bereikbaar is.",
+      "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de valutacode en de waarden.",
+      "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
+      "unknown_plan": "Kies een contract uit de lijst.",
+      "backfill_needs_meter": "Kies eerst de afnamemeter. Het vullen leest de statistieken ervan."
+    },
+    "abort": {
+      "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",
+      "no_tariffs": "Deze leverancier heeft geen contract met prijzen die vandaag gelden.",
+      "already_configured": "Dit contract is al ingesteld."
+    }
+  },
+  "services": {
+    "find_window": {
+      "name": "Venster zoeken",
+      "description": "Zoekt in de prijzen van de komende twee dagen de goedkoopste of duurste periode van een bepaalde lengte, en wat die zou kosten voor een belasting met een bepaald vermogen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief om in te zoeken."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang de belasting draait."
+        },
+        "flow": {
+          "name": "Richting",
+          "description": "Afname gebruikt wat je betaalt, teruglevering wat je krijgt."
+        },
+        "highest": {
+          "name": "Duurste",
+          "description": "Zoek het duurste venster in plaats van het goedkoopste."
+        },
+        "power_kw": {
+          "name": "Vermogen",
+          "description": "De belasting in kilowatt. De kosten gelden voor een belasting van deze grootte."
+        },
+        "earliest_start": {
+          "name": "Vroegste begin",
+          "description": "Het venster mag niet voor dit tijdstip beginnen. Standaard nu."
+        },
+        "latest_end": {
+          "name": "Uiterste einde",
+          "description": "Het venster moet uiterlijk op dit tijdstip eindigen."
+        }
+      }
+    },
+    "get_prices": {
+      "name": "Prijzen ophalen",
+      "description": "Geeft de afname- en terugleverprijs van elk tijdvak in een bereik, over alle versies die het archief bevat. Bij een tarief op een prijsfeed stopt het waar de prijzen worden gepubliceerd, en dat wordt vermeld.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief om te lezen."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+        },
+        "start": {
+          "name": "Begin",
+          "description": "Het eerste gewenste moment. Standaard nu."
+        },
+        "end": {
+          "name": "Einde",
+          "description": "Het einde van het bereik. Standaard 24 uur na het begin."
+        }
+      }
+    },
+    "bill_summary": {
+      "name": "Rekeningoverzicht",
+      "description": "Geeft de rekening tot nu toe als HTML-pagina, met totaal en periode. Er is een energieafnamemeter in de opties voor nodig. Gebruik het in een e-mail, een melding of een kaart.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief waarvan de rekening wordt getoond."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+        }
+      }
+    },
+    "backfill": {
+      "name": "Geschiedenis vullen",
+      "description": "Vult de halve uren waarvoor niets is geboekt vanuit de uurstatistieken van je meters. Live geboekte halve uren blijven behouden. Voer het opnieuw uit nadat je een meter hebt gewijzigd.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief waarvan de geschiedenis wordt gevuld."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+        },
+        "start": {
+          "name": "Eerste dag",
+          "description": "Optioneel. De eerste dag om vanaf te vullen. Laat leeg om het begin van de geschiedenis uit de opties te gebruiken."
+        }
+      }
+    },
+    "rebuild_prices": {
+      "name": "Prijzen herberekenen",
+      "description": "Schrijft de prijzen die elk uur had moeten hebben, volgens de toen geldende versie van het tarief, over de opgeslagen geschiedenis van de sensoren Afnameprijs en Terugleverprijs vanaf een dag. Een tarief met prijzen uit een feed blijft ongemoeid, omdat de prijzen uit de feed komen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief waarvan de opgeslagen prijzen worden herberekend."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+        },
+        "start": {
+          "name": "Eerste dag",
+          "description": "De eerste dag om vanaf te herberekenen."
+        }
+      }
+    }
+  },
+  "selector": {
+    "flow": {
+      "options": {
+        "import": "Afname",
+        "export": "Teruglevering"
+      }
+    },
+    "plan_choice": {
+      "options": {
+        "own_rates": "Eigen tarieven invoeren"
+      }
+    },
+    "manual_template": {
+      "options": {
+        "flat": "Vast tarief, één prijs de hele dag",
+        "day_night": "Dag en nacht (nacht 23:00 tot 08:00)",
+        "peak_offpeak": "Piek en dal (piek 17:00 tot 19:00)",
+        "cheap_midday": "Goedkope middag (11:00 tot 15:00)",
+        "cheap_overnight": "Goedkope nacht (02:00 tot 06:00)",
+        "blank": "Vanaf nul beginnen"
+      }
+    },
+    "cheap_rule": {
+      "options": {
+        "cheapest_band": "Alleen de goedkoopste band",
+        "at_or_below_average": "Elke band op of onder de gemiddelde prijs van vandaag"
+      }
+    },
+    "service": {
+      "options": {
+        "electricity": "Stroom",
+        "gas": "Gas"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Maandag",
+        "tue": "Dinsdag",
+        "wed": "Woensdag",
+        "thu": "Donderdag",
+        "fri": "Vrijdag",
+        "sat": "Zaterdag",
+        "sun": "Zondag"
+      }
+    },
+    "holiday_rule": {
+      "options": {
+        "normal": "Zoals elke andere dag",
+        "weekend": "Als een weekenddag",
+        "sunday": "Als een zondag"
+      }
+    },
+    "corrections": {
+      "options": {
+        "auto": "Opgeslagen prijzen automatisch herberekenen",
+        "ask": "Eerst vragen",
+        "never": "Opgeslagen prijzen laten zoals ze zijn"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_entry": {
+      "message": "Er is geen Utility Tariffs-item {entry}."
+    },
+    "not_loaded": {
+      "message": "Dat tarief is niet geladen."
+    },
+    "end_before_start": {
+      "message": "Het einde moet na het begin liggen."
+    },
+    "no_load": {
+      "message": "Dit tarief rekent per kW aansluitwaarde. Stel eerst je aansluitwaarde in via de opties."
+    },
+    "no_meter": {
+      "message": "Stel eerst een energieafnamemeter in via de opties. De rekening wordt daaruit berekend."
+    },
+    "store_unreadable": {
+      "message": "Het tarievenarchief kon niet worden gelezen: {error}"
+    },
+    "no_meter_history": {
+      "message": "Stel eerst een energieafnamemeter in via de opties. De geschiedenis wordt daaruit gevuld."
+    },
+    "plan_ended": {
+      "message": "Het archief bepaalt geen prijzen meer voor {tariff}. Gebruik Opnieuw configureren om een aangeboden contract te volgen."
+    },
+    "plan_withdrawn": {
+      "message": "Het archief vermeldt {tariff} niet meer. Gebruik Opnieuw configureren om een aangeboden contract te volgen."
+    },
+    "fuel_not_followed": {
+      "message": "Er wordt geen {service}-tarief gevolgd."
+    }
+  },
+  "issues": {
+    "plan_ending": {
+      "title": "De prijzen van je contract lopen af",
+      "description": "Het archief vermeldt dat de prijzen van {tariff} eindigen op {date} en heeft geen latere prijzen. Controleer de actuele voorwaarden van het contract bij je leverancier. Als het contract is gewijzigd, gebruik dan Opnieuw configureren om het nieuwe te volgen."
+    },
+    "store_unreached": {
+      "title": "Het tarievenarchief is al {days} dagen niet bereikt",
+      "description": "{tariff} draait op de prijzen die op deze installatie zijn opgeslagen. Ze kunnen verouderd zijn. Controleer de verbinding of lees het archief opnieuw via de opties van de integratie."
+    },
+    "cheaper_plan": {
+      "title": "Er is een goedkoper contract beschikbaar",
+      "description": "Berekend over je laatste volledige rekening ({first} tot {last}, {days} dagen geregistreerd verbruik), zou {plan} {saving} minder hebben gekost dan je contract. Dit is een vergelijking met eerder verbruik, geen voorspelling. Controleer de actuele voorwaarden van het contract bij de leverancier voordat je overstapt, en gebruik dan Opnieuw configureren om het te volgen."
+    },
+    "prices_not_published": {
+      "title": "De prijzen van morgen zijn nog niet gepubliceerd",
+      "description": "{tariff} leest prijzen per half uur, en die van morgen ontbreken laat in de avond nog. De prijzen die al zijn opgeslagen blijven werken. De volgende lezing is vannacht, elk half uur, of na middernacht. Als dit aanhoudt, ligt de prijsfeed mogelijk plat."
+    },
+    "meter_readings_left_out": {
+      "title": "Meterstanden zijn buiten de rekening gelaten",
+      "description": "{meter} gaf een stand die niet kon worden meegeteld ({reason}, om {when}). Hij is buiten de rekening gelaten, zodat je niet betaalt voor verbruik dat je niet hebt gehad. Controleer de metersensor. Als de stand echt was, verhoog dan de grootste stijging in de opties."
+    },
+    "plan_ended": {
+      "title": "Je contract wordt niet meer aangeboden",
+      "description": "Het archief heeft vandaag geen geldende prijzen voor {tariff}: de laatste prijzen zijn afgelopen. De prijzen die al op deze installatie zijn opgeslagen worden nog gebruikt en kunnen verouderd zijn. Controleer het contract bij je leverancier en gebruik dan Opnieuw configureren om een aangeboden contract te volgen."
+    },
+    "plan_withdrawn": {
+      "title": "Je contract is ingetrokken",
+      "description": "Het archief vermeldt {tariff} niet meer. De prijzen die al op deze installatie zijn opgeslagen worden nog gebruikt en kunnen verouderd zijn. Controleer het contract bij je leverancier en gebruik dan Opnieuw configureren om een aangeboden contract te volgen."
+    },
+    "tariff_corrected": {
+      "title": "Het archief heeft de prijzen van {tariff} gecorrigeerd",
+      "description": "De opgeslagen prijzen van {tariff} vanaf {date} kwamen uit een versie die het archief sindsdien heeft vervangen. Voer de actie Prijzen herberekenen uit vanaf {date} om de juiste prijzen over je opgeslagen geschiedenis te schrijven, of wijzig in de opties onder Tarievenarchief wat er gebeurt."
+    }
+  }
+}

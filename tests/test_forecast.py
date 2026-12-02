@@ -383,3 +383,75 @@ async def test_a_fixed_tariff_has_no_negative_price_sensor(
     await _setup(hass, FLAT)
 
     assert hass.states.get("binary_sensor.electricity_tariff_negative_price") is None
+
+
+async def test_a_feed_tariff_has_no_band_price_sensor(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
+) -> None:
+    feed.publish(FIRST_DAY, date(2026, 11, 15))
+    freezer.move_to(NOON)
+    await _setup(hass, FEED)
+
+    assert hass.states.get("sensor.electricity_tariff_import_price_all_day") is None
+
+
+async def test_the_price_level_sensor_names_its_thresholds_and_the_runs_of_each_level(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
+) -> None:
+    feed.publish(FIRST_DAY, date(2026, 11, 15))
+    freezer.move_to(NOON)
+    await _setup(hass, FEED)
+
+    level = attributes(hass, "price_level")
+
+    assert level["low_at_or_below"] == pytest.approx(0.10)
+    assert level["high_at_or_above"] == pytest.approx(0.40)  # of the prices known ahead
+    first = level["periods"][0]
+    assert first["level"] == "low"
+    assert first["start"].startswith("2026-11-14T00:00")
+    assert first["end"].startswith("2026-11-14T06:00")
+    assert (first["lowest"], first["highest"], first["average"]) == pytest.approx((0.1, 0.1, 0.1))
+    peak = next(row for row in level["periods"] if row["level"] == "high")
+    assert peak["start"].startswith("2026-11-14T16:00")
+    assert peak["end"].startswith("2026-11-14T19:00")
+    assert [row["level"] for row in level["periods"]][:3] == ["low", "mid", "high"]
+
+
+async def test_a_price_four_times_the_middle_is_a_spike_and_a_normal_peak_is_not(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
+) -> None:
+    feed.publish(FIRST_DAY, date(2026, 11, 15))
+    freezer.move_to(EVENING)  # 17:30: the 0.40 peak, against a middle price of 0.25
+
+    await _setup(hass, FEED)
+
+    assert _state(hass, "import_price") == "0.4"
+    assert hass.states.get("binary_sensor.electricity_tariff_price_spike").state == "off"  # type: ignore[union-attr]
+
+
+async def test_a_price_at_least_twice_the_usual_for_the_hour_is_a_spike(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    usual = day_prices
+
+    def today_runs_away(day: date) -> list[str]:
+        prices = usual(day)
+        return [*prices[:35], "0.90", *prices[36:]] if day == date(2026, 11, 14) else prices
+
+    monkeypatch.setattr("tests.test_forecast.day_prices", today_runs_away)
+    feed.publish(FIRST_DAY, date(2026, 11, 15))
+    freezer.move_to(EVENING)  # 17:30, slot 35: usually 0.40, today 0.90
+
+    await _setup(hass, FEED)
+
+    assert _state(hass, "import_price") == "0.9"
+    assert hass.states.get("binary_sensor.electricity_tariff_price_spike").state == "on"  # type: ignore[union-attr]
+
+
+async def test_a_fixed_tariff_has_no_price_spike_sensor(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
+) -> None:
+    freezer.move_to(NOON)
+    await _setup(hass, FLAT)
+
+    assert hass.states.get("binary_sensor.electricity_tariff_price_spike") is None

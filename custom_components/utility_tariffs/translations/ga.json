@@ -2,13 +2,13 @@
   "config": {
     "step": {
       "user": {
-        "title": "Choose a service",
-        "description": "Step 1. Each service is followed on its own, so you can add the second one afterwards.",
+        "title": "Roghnaigh seirbhís",
+        "description": "Céim 1. Roghnaigh an chéad seirbhís atá le leanúint. Is féidir leat an ceann eile a chur leis ina dhiaidh, ó Cumraigh.",
         "data": {
-          "service": "Service"
+          "service": "Seirbhís"
         },
         "data_description": {
-          "service": "The kind of tariff to follow."
+          "service": "An cineál taraife atá le leanúint."
         }
       },
       "country": {
@@ -134,7 +134,7 @@
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí ina dtosaíonn bille",
-          "history_start": "Start of history"
+          "history_start": "Tús na staire"
         },
         "data_description": {
           "import_energy_entity": "Ag teastáil don bhille. Léitear gach nóiméad é.",
@@ -145,35 +145,35 @@
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ailínithe le billí do sholáthraí. Mar shampla 2 le bille dhá mhí a thosaíonn i bhFeabhra.",
-          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year."
+          "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite."
         }
       },
       "options_gas": {
-        "title": "Your gas meter and bill",
-        "description": "Both are optional and can be changed later in the options. A meter is a sensor in kWh that only ever rises, such as your smart meter's gas total. A gas meter from your Energy dashboard is suggested when it counts in kWh. Without a meter you see prices only.",
+        "title": "Do mhéadar gáis agus do bhille",
+        "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí sna roghanna. Is éard is méadar ann braiteoir i kWh nach dtéann ach i méid, mar shampla iomlán gáis do mhéadair chliste. Moltar méadar gáis ó do dheais Fuinnimh nuair a chomhaireamh sé i kWh. Gan méadar, ní fheiceann tú ach praghsanna.",
         "data": {
-          "import_energy_entity": "Gas used",
-          "history_start": "Start of history",
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in"
+          "import_energy_entity": "Gás a úsáideadh",
+          "history_start": "Tús na staire",
+          "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "bill_months": "Míonna in aon bhille amháin",
+          "bill_start_month": "Mí inar thosaíonn bille"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
-          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February."
+          "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
+          "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
+          "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra."
         }
       },
       "reconfigure": {
-        "title": "Choose a tariff",
-        "description": "Which tariff should follow a different plan?",
+        "title": "Roghnaigh taraif",
+        "description": "Cén taraif ar chóir di plean difriúil a leanúint?",
         "data": {
-          "service": "Service"
+          "service": "Seirbhís"
         },
         "data_description": {
-          "service": "The tariff to change."
+          "service": "An taraif atá le hathrú."
         }
       }
     },
@@ -183,7 +183,7 @@
       "single_instance_allowed": "Ní féidir ach taraif amháin a leanúint. Úsáid Athchumraigh chun plean a athrú.",
       "already_configured": "Tá an plean seo socraithe cheana.",
       "reconfigure_successful": "Athraíodh an plean. Coimeádann na braiteoirí a n-ainmneacha agus a stair.",
-      "no_tariff": "No tariff is followed yet."
+      "no_tariff": "Níl taraif ar bith á leanúint go fóill."
     },
     "error": {
       "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil an cód airgeadra agus na luachanna.",
@@ -374,70 +374,70 @@
         }
       },
       "gas_import_price": {
-        "name": "Gas price"
+        "name": "Praghas gáis"
       },
       "gas_import_band": {
-        "name": "Gas rate band"
+        "name": "Banda ráta gháis"
       },
       "gas_next_import_price": {
-        "name": "Next gas price"
+        "name": "An chéad phraghas gáis eile"
       },
       "gas_previous_import_price": {
-        "name": "Previous gas price"
+        "name": "An praghas gáis roimhe seo"
       },
       "gas_import_price_rating": {
-        "name": "Gas price rating"
+        "name": "Rátáil phraghas gáis"
       },
       "gas_lowest_import_price_today": {
-        "name": "Lowest gas price today"
+        "name": "An praghas gáis is ísle inniu"
       },
       "gas_highest_import_price_today": {
-        "name": "Highest gas price today"
+        "name": "An praghas gáis is airde inniu"
       },
       "gas_average_import_price_today": {
-        "name": "Average gas price today"
+        "name": "Meanphraghas gháis inniu"
       },
       "gas_period_import": {
-        "name": "Gas used this bill period"
+        "name": "Gás a úsáideadh sa tréimhse billeála seo"
       },
       "gas_import_band_price": {
-        "name": "Gas price: {band}"
+        "name": "Praghas gáis: {band}"
       },
       "gas_lowest_import_price_tomorrow": {
-        "name": "Lowest gas price tomorrow"
+        "name": "An praghas gáis is ísle amárach"
       },
       "gas_highest_import_price_tomorrow": {
-        "name": "Highest gas price tomorrow"
+        "name": "An praghas gáis is airde amárach"
       },
       "gas_average_import_price_tomorrow": {
-        "name": "Average gas price tomorrow"
+        "name": "Meanphraghas gháis amárach"
       },
       "gas_cheap_share_today": {
-        "name": "Cheap gas used today"
+        "name": "Gás saor a úsáideadh inniu"
       },
       "gas_cheap_share_period": {
-        "name": "Cheap gas used this bill period"
+        "name": "Gás saor a úsáideadh sa tréimhse billeála seo"
       },
       "gas_cheap_share_30_days": {
-        "name": "Cheap gas used, last 30 days"
+        "name": "Gás saor a úsáideadh, na 30 lá seo caite"
       },
       "gas_cheap_use_rating": {
-        "name": "Cheap gas rating today"
+        "name": "Rátáil gháis shaoir inniu"
       },
       "gas_lowest_price_time_today": {
-        "name": "Lowest gas price time today"
+        "name": "Am an phraghais gháis is ísle inniu"
       },
       "gas_lowest_price_time_tomorrow": {
-        "name": "Lowest gas price time tomorrow"
+        "name": "Am an phraghais gháis is ísle amárach"
       },
       "gas_highest_price_time_today": {
-        "name": "Highest gas price time today"
+        "name": "Am an phraghais gháis is airde inniu"
       },
       "gas_highest_price_time_tomorrow": {
-        "name": "Highest gas price time tomorrow"
+        "name": "Am an phraghais gháis is airde amárach"
       },
       "gas_import_price_percent_of_highest": {
-        "name": "Gas price as a share of today's highest"
+        "name": "Praghas gáis mar sciar den ceann is airde inniu"
       }
     },
     "binary_sensor": {
@@ -458,6 +458,9 @@
       },
       "negative_price": {
         "name": "Praghas diúltach"
+      },
+      "price_spike": {
+        "name": "Preab praghais"
       }
     },
     "number": {
@@ -472,16 +475,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Configure",
-        "description": "{saved}Pick a page to change. Each change is saved when you come back to this screen. Choose **Done** when you have finished.",
+        "title": "Cumraigh",
+        "description": "{saved}Roghnaigh leathanach le hathrú. Sábháiltear gach athrú nuair a fhilleann tú ar an scáileán seo. Roghnaigh **Déanta** nuair a bheidh críoch leat.",
         "menu_options": {
-          "tariff_electricity": "Electricity tariff",
-          "tariff_gas": "Gas tariff",
-          "meters": "Energy meters",
-          "meters_gas": "Gas meter",
-          "battery": "Battery",
-          "store": "Tariff store",
-          "done": "Done"
+          "tariff_electricity": "Taraif leictreachais",
+          "tariff_gas": "Taraif gháis",
+          "meters": "Méadair fuinnimh",
+          "meters_gas": "Méadar gáis",
+          "battery": "Baitéar",
+          "store": "Stór taraifí",
+          "done": "Déanta"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
@@ -490,106 +493,106 @@
           "meters_gas": "{meters_gas_summary}",
           "battery": "{battery_summary}",
           "store": "{store_summary}",
-          "done": "Close Configure. Everything shown here is already saved."
+          "done": "Dún Cumraigh. Tá gach rud a thaispeántar anseo sábháilte cheana."
         }
       },
       "tariff": {
-        "title": "Tariff",
-        "description": "Followed now: {tariff_summary}. Bills: {bills_summary}. Windows: {windows_summary}. Choosing a different plan keeps your sensors, their names and their history.",
+        "title": "Taraif",
+        "description": "Á leanúint anois: {tariff_summary}. Billí: {bills_summary}. Fuinneoga: {windows_summary}. Má roghnaíonn tú plean difriúil, coimeádtar do bhraiteoirí, a n-ainmneacha agus a stair.",
         "menu_options": {
-          "country": "Choose a different plan",
-          "bills": "Bills",
-          "windows": "Cheap and dear windows",
-          "init": "Back"
+          "country": "Roghnaigh plean difriúil",
+          "bills": "Billí",
+          "windows": "Fuinneoga saora agus daora",
+          "init": "Ar ais"
         }
       },
       "meters": {
-        "title": "Energy meters",
-        "description": "A meter is a sensor in kWh that only ever rises, such as your smart meter's totals. Leave them empty to show prices only. The savings need the whole home's use.",
+        "title": "Méadair fuinnimh",
+        "description": "Is éard is méadar ann braiteoir i kWh nach dtéann ach i méid, mar shampla iomláin do mhéadair chliste. Fág folamh iad chun praghsanna amháin a thaispeáint. Teastaíonn úsáid an tí ar fad do na sábháilteachtaí.",
         "data": {
-          "import_energy_entity": "Energy imported from the grid",
-          "export_energy_entity": "Energy exported to the grid",
-          "house_energy_entity": "Energy used by the whole home",
-          "history_start": "Start of history",
-          "max_meter_kw": "Largest rise a meter can show (kW)",
-          "backfill_now": "Fill history now"
+          "import_energy_entity": "Fuinneamh allmhairithe ón eangach",
+          "export_energy_entity": "Fuinneamh a easpórtáladh chuig an eangach",
+          "house_energy_entity": "Fuinneamh a úsáid an teach ar fad",
+          "history_start": "Tús na staire",
+          "max_meter_kw": "An t-ardú is mó a fhéadann méadar a thaispeáint (kW)",
+          "backfill_now": "Líon an stair anois"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. Read every minute.",
-          "export_energy_entity": "Optional. Credits what you export.",
-          "house_energy_entity": "Needed for the savings. A meter of all the energy the home used, from the grid, solar and battery.",
-          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
-          "max_meter_kw": "Optional. The most power your home could draw. A meter reading that rises faster than this is left out of the bill. Leave empty for 100 kW.",
-          "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter."
+          "import_energy_entity": "Riachtanach don bhille. Léitear gach nóiméad é.",
+          "export_energy_entity": "Roghnach. Creidiúnaíonn sé an méid a easpórtálann tú.",
+          "house_energy_entity": "Riachtanach do na sábháilteachtaí. Méadar de gach fuinneamh a úsáid an teach, ón eangach, ón ngrian agus ón mbaitéar.",
+          "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
+          "max_meter_kw": "Roghnach. An chumhacht is mó a d'fhéadfadh do theach a tharraingt. Fágtar léamh méadair a ardaíonn níos tapúla ná seo ar lár den bhille. Fág folamh le haghaidh 100 kW.",
+          "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin."
         }
       },
       "meters_gas": {
-        "title": "Gas meter",
-        "description": "A meter is a sensor in kWh that only ever rises, such as your smart meter's gas total. Leave it empty to show prices only.",
+        "title": "Méadar gáis",
+        "description": "Is éard is méadar ann braiteoir i kWh nach dtéann ach i méid, mar shampla iomlán gáis do mhéadair chliste. Fág folamh é chun praghsanna amháin a thaispeáint.",
         "data": {
-          "import_energy_entity": "Gas used",
-          "history_start": "Start of history",
-          "backfill_now": "Fill history now"
+          "import_energy_entity": "Gás a úsáideadh",
+          "history_start": "Tús na staire",
+          "backfill_now": "Líon an stair anois"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
-          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
-          "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter."
+          "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
+          "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin."
         }
       },
       "battery": {
-        "title": "Battery",
-        "description": "Optional. With the battery's charge and size the savings value the energy it holds, and its discharge meter takes wear off the savings.",
+        "title": "Baitéar",
+        "description": "Roghnach. Le muirear agus méid an bhaitéir, luacháiltear an fuinneamh atá ann sna sábháilteachtaí, agus baineann a mhéadar sceite caitheamh de na sábháilteachtaí.",
         "data": {
-          "battery_discharge_energy_entity": "Energy taken out of the battery",
-          "battery_soc_entity": "Battery charge (percent)",
-          "battery_capacity_kwh": "Battery size (kWh)",
-          "battery_wear_per_kwh": "Battery wear per kWh"
+          "battery_discharge_energy_entity": "Fuinneamh a baineadh den bhaitéir",
+          "battery_soc_entity": "Muirear an bhaitéir (céatadán)",
+          "battery_capacity_kwh": "Méid an bhaitéir (kWh)",
+          "battery_wear_per_kwh": "Caitheamh an bhaitéir in aghaidh an kWh"
         },
         "data_description": {
-          "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
-          "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
-          "battery_capacity_kwh": "Optional. Usable size of the battery.",
-          "battery_wear_per_kwh": "Optional. What each kWh taken out of the battery costs in wear, in the tariff's currency."
+          "battery_discharge_energy_entity": "Roghnach. Baineann caitheamh an bhaitéir de na sábháilteachtaí.",
+          "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luacháiltear an fuinneamh atá sa bhaitéir.",
+          "battery_capacity_kwh": "Roghnach. Méid inúsáidte an bhaitéir.",
+          "battery_wear_per_kwh": "Roghnach. An costas caithimh ar gach kWh a bhaintear den bhaitéir, in airgeadra na taraife."
         }
       },
       "bills": {
-        "title": "Bills",
-        "description": "Where a bill starts and how long it runs. Left empty, the tariff's own dates apply.",
+        "title": "Billí",
+        "description": "Cathain a thosaíonn bille agus cé chomh fada a mhaireann sé. Má fhágtar folamh é, baineann dátaí na taraife féin.",
         "data": {
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in",
-          "connected_load_kw": "Connected load (kW)"
+          "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "bill_months": "Míonna in aon bhille amháin",
+          "bill_start_month": "Mí inar thosaíonn bille",
+          "connected_load_kw": "Ualach nasctha (kW)"
         },
         "data_description": {
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
+          "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
+          "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
+          "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
         }
       },
       "windows": {
-        "title": "Cheap and dear windows",
-        "description": "How long the cheapest and dearest windows are, and which half hours count as cheap.",
+        "title": "Fuinneoga saora agus daora",
+        "description": "Fad na bhfuinneog is saoire agus is daoire, agus cé na leathuaireanta a chomhaireamh mar shaor.",
         "data": {
-          "window_minutes": "Window length (minutes)",
-          "cheap_rule": "Which half hours count as cheap"
+          "window_minutes": "Fad na fuinneoige (nóiméad)",
+          "cheap_rule": "Cé na leathuaireanta a chomhaireamh mar shaor"
         },
         "data_description": {}
       },
       "store": {
-        "title": "Tariff store",
-        "description": "Both happen when you choose Save changes.",
+        "title": "Stór taraifí",
+        "description": "Tarlaíonn athléamh agus scriosadh nuair a roghnaíonn tú Sábháil athruithe. Baineann an socrú deireanach le gach taraif a leanann tú.",
         "data": {
-          "refresh_now": "Read the tariff store again now",
-          "clear_cache": "Delete the saved tariff files first",
-          "corrections": "When the store corrects a tariff"
+          "refresh_now": "Léigh an stór taraifí arís anois",
+          "clear_cache": "Scrios na comhaid taraife shábháilte ar dtús",
+          "corrections": "Nuair a cheartaíonn an stór taraifí taraif"
         },
         "data_description": {
-          "refresh_now": "Reads the store's index and your plan again when you save, instead of waiting for tonight. Use it after the store has published a change.",
-          "clear_cache": "Deletes the saved copies of the tariff and its prices, then reads them again from the store. Use it if prices look wrong. It needs the store to be reachable.",
-          "corrections": "A correction replaces a revision the store published wrongly. Automatic writes the prices your price sensors should have had since then over their saved history, so charts and the Energy dashboard follow. Ask raises a repair and waits for you to run Rebuild prices. Never leaves the saved history as it is."
+          "refresh_now": "Léann sé innéacs an stóir agus do phlean arís nuair a shábhálann tú, in ionad fanacht go dtí anocht. Úsáid é tar éis don stór athrú a fhoilsiú.",
+          "clear_cache": "Scriosann sé na cóipeanna sábháilte den taraif agus dá praghsanna, agus ansin léann sé arís iad ón stór taraifí. Úsáid é má tá cuma mhícheart ar phraghsanna. Caithfidh an stór taraifí a bheith inrochtana.",
+          "corrections": "Cuireann ceartú athbhreithniú a d'fhoilsigh an stór taraifí go mícheart ina áit. Scríobhann Uathoibríoch na praghsanna ba chóir a bheith ag do bhraiteoirí praghais ó shin thar a stair shábháilte, ionas go leanfaidh cairteacha agus an deais Fuinnimh. Ardaíonn Fiafraigh deisiú agus fanann sé go rithfidh tú Atógáil praghsanna. Fágann Choíche an stair shábháilte mar atá sí."
         }
       },
       "country": {
@@ -704,77 +707,77 @@
         }
       },
       "new_options": {
-        "title": "Meters and bill for the new tariff",
-        "description": "Both are optional and can be changed later. Meters from your Energy dashboard are suggested.",
+        "title": "Méadair agus bille don taraif nua",
+        "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí. Moltar méadair ó do dheais Fuinnimh.",
         "data": {
-          "import_energy_entity": "Energy imported from the grid",
-          "export_energy_entity": "Energy exported to the grid",
-          "house_energy_entity": "Energy used by the whole home",
-          "battery_discharge_energy_entity": "Energy taken out of the battery",
-          "battery_soc_entity": "Battery charge (percent)",
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in",
-          "history_start": "Start of history"
+          "import_energy_entity": "Fuinneamh allmhairithe ón eangach",
+          "export_energy_entity": "Fuinneamh a easpórtáladh chuig an eangach",
+          "house_energy_entity": "Fuinneamh a úsáid an teach ar fad",
+          "battery_discharge_energy_entity": "Fuinneamh a baineadh den bhaitéir",
+          "battery_soc_entity": "Muirear an bhaitéir (céatadán)",
+          "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "bill_months": "Míonna in aon bhille amháin",
+          "bill_start_month": "Mí inar thosaíonn bille",
+          "history_start": "Tús na staire"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. Read every minute.",
-          "export_energy_entity": "Optional. Credits what you export.",
-          "house_energy_entity": "Needed for the savings. A meter of all the energy the home used, from the grid, solar and battery.",
-          "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
-          "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year."
+          "import_energy_entity": "Riachtanach don bhille. Léitear gach nóiméad é.",
+          "export_energy_entity": "Roghnach. Creidiúnaíonn sé an méid a easpórtálann tú.",
+          "house_energy_entity": "Riachtanach do na sábháilteachtaí. Méadar de gach fuinneamh a úsáid an teach, ón eangach, ón ngrian agus ón mbaitéar.",
+          "battery_discharge_energy_entity": "Roghnach. Baineann caitheamh an bhaitéir de na sábháilteachtaí.",
+          "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luacháiltear an fuinneamh atá sa bhaitéir.",
+          "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
+          "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
+          "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite."
         }
       },
       "new_options_gas": {
-        "title": "Gas meter and bill for the new tariff",
-        "description": "Both are optional and can be changed later. A gas meter from your Energy dashboard is suggested when it counts in kWh.",
+        "title": "Méadar gáis agus bille don taraif nua",
+        "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí. Moltar méadar gáis ó do dheais Fuinnimh nuair a chomhaireamh sé i kWh.",
         "data": {
-          "import_energy_entity": "Gas used",
-          "history_start": "Start of history",
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in"
+          "import_energy_entity": "Gás a úsáideadh",
+          "history_start": "Tús na staire",
+          "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "bill_months": "Míonna in aon bhille amháin",
+          "bill_start_month": "Mí inar thosaíonn bille"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
-          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February."
+          "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
+          "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
+          "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra."
         }
       },
       "plan_bills": {
-        "title": "Bills for this tariff",
-        "description": "Where a bill starts and how long it runs, for the plan you just chose. They are on your supplier's bill. Left empty, the tariff's own dates apply.",
+        "title": "Billí don taraif seo",
+        "description": "Cathain a thosaíonn bille agus cé chomh fada a mhaireann sé, don phlean a roghnaigh tú díreach. Tá siad ar bhille do sholáthraí. Má fhágtar folamh é, baineann dátaí na taraife féin.",
         "data": {
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in",
-          "connected_load_kw": "Connected load (kW)"
+          "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "bill_months": "Míonna in aon bhille amháin",
+          "bill_start_month": "Mí inar thosaíonn bille",
+          "connected_load_kw": "Ualach nasctha (kW)"
         },
         "data_description": {
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
+          "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
+          "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
+          "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
         }
       }
     },
     "error": {
-      "clear_while_offline": "The store cannot be reached, so deleting the saved files would leave no prices. Try again when it is reachable.",
-      "invalid_tariff": "These rates cannot be used. Check the currency code and the values.",
-      "empty_period": "The rate must start and end at different times.",
-      "unknown_plan": "Choose a plan from the list.",
-      "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics."
+      "clear_while_offline": "Ní féidir teacht ar an stór taraifí, mar sin ní bheadh aon phraghsanna fágtha dá scriosfaí na comhaid shábháilte. Bain triail eile as nuair a bheidh sé inrochtana.",
+      "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil cód an airgeadra agus na luachanna.",
+      "empty_period": "Caithfidh an ráta tosú agus críochnú ag amanna difriúla.",
+      "unknown_plan": "Roghnaigh plean ón liosta.",
+      "backfill_needs_meter": "Roghnaigh an méadar allmhairiúcháin ar dtús. Léann an líonadh a staitisticí."
     },
     "abort": {
-      "cannot_connect": "The tariff store could not be read. Check the connection and try again.",
-      "no_tariffs": "This supplier has no plan with prices in force today.",
-      "already_configured": "This plan is already set up."
+      "cannot_connect": "Níorbh fhéidir an stór taraifí a léamh. Seiceáil an nasc agus bain triail eile as.",
+      "no_tariffs": "Níl aon phlean ag an soláthraí seo le praghsanna i bhfeidhm inniu.",
+      "already_configured": "Tá an plean seo socraithe cheana."
     }
   },
   "services": {
@@ -787,8 +790,8 @@
           "description": "An taraif le cuardach."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas nó gás. Leictreachas mura sonraítear."
         },
         "duration": {
           "name": "Fad",
@@ -825,8 +828,8 @@
           "description": "An taraif le léamh."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas nó gás. Leictreachas mura sonraítear."
         },
         "start": {
           "name": "Tús",
@@ -847,8 +850,8 @@
           "description": "An taraif a dtaispeánfar a bille."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas nó gás. Leictreachas mura sonraítear."
         }
       }
     },
@@ -861,8 +864,8 @@
           "description": "An taraif a bhfuil a stair le líonadh."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas nó gás. Leictreachas mura sonraítear."
         },
         "start": {
           "name": "An chéad lá",
@@ -871,20 +874,20 @@
       }
     },
     "rebuild_prices": {
-      "name": "Rebuild prices",
-      "description": "Writes the prices each hour should have had, under the revision of the tariff in force then, over the saved history of the Import price and Export price sensors from a day. A tariff priced from a feed is left alone, because its prices come from the feed.",
+      "name": "Atógáil praghsanna",
+      "description": "Scríobhann sé na praghsanna ba chóir a bheith ag gach uair, faoin athbhreithniú ar an taraif a bhí i bhfeidhm ansin, thar stair shábháilte na mbraiteoirí Praghas allmhairithe agus Praghas easpórtála ó lá. Fágtar taraif a bhfuil praghsanna uirthi ó fhotha gan athrú, mar tagann a praghsanna ón bhfotha.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The tariff whose saved prices to rebuild."
+          "name": "Taraif",
+          "description": "An taraif a bhfuil a praghsanna sábháilte le hatógáil."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas nó gás. Leictreachas mura sonraítear."
         },
         "start": {
-          "name": "First day",
-          "description": "The first day to rebuild from."
+          "name": "An chéad lá",
+          "description": "An chéad lá ónar chóir atógáil."
         }
       }
     }
@@ -919,8 +922,8 @@
     },
     "service": {
       "options": {
-        "electricity": "Electricity",
-        "gas": "Gas"
+        "electricity": "Leictreachas",
+        "gas": "Gás"
       }
     },
     "weekday": {
@@ -943,9 +946,9 @@
     },
     "corrections": {
       "options": {
-        "auto": "Rebuild the saved prices automatically",
-        "ask": "Ask me first",
-        "never": "Leave the saved prices as they are"
+        "auto": "Atógáil na praghsanna sábháilte go huathoibríoch",
+        "ask": "Fiafraigh díom ar dtús",
+        "never": "Fág na praghsanna sábháilte mar atá siad"
       }
     }
   },
@@ -978,7 +981,7 @@
       "message": "Ní liostálann an stór taraifí {tariff} a thuilleadh. Úsáid Athchumraigh chun plean atá ar fáil a leanúint."
     },
     "fuel_not_followed": {
-      "message": "No {service} tariff is followed."
+      "message": "Níl aon taraif {service} á leanúint."
     }
   },
   "issues": {
@@ -1011,8 +1014,8 @@
       "description": "Ní liostálann an stór taraifí {tariff} a thuilleadh. Úsáidtear na praghsanna atá stóráilte cheana ar an suiteáil seo i gcónaí agus d'fhéadfadh siad a bheith as dáta. Seiceáil an plean le do sholáthraí, ansin úsáid Athchumraigh chun plean atá ar fáil a leanúint."
     },
     "tariff_corrected": {
-      "title": "The store corrected the prices of {tariff}",
-      "description": "The saved prices of {tariff} from {date} came from a revision the store has since replaced. Run the Rebuild prices action from {date} to write the right prices over your saved history, or change what happens in the options under Tariff store."
+      "title": "Cheartaigh an stór taraifí praghsanna {tariff}",
+      "description": "Tháinig praghsanna sábháilte {tariff} ó {date} ó athbhreithniú a bhfuil an stór taraifí tar éis é a chur ina áit. Rith an gníomh Atógáil praghsanna ó {date} chun na praghsanna ceart a scríobh thar do stair shábháilte, nó athraigh cad a tharlaíonn sna roghanna faoi Stór taraifí."
     }
   }
 }

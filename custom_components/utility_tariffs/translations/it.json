@@ -1,0 +1,1021 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scegli un servizio",
+        "description": "Passo 1. Scegli il primo servizio da seguire. Puoi aggiungere l'altro in seguito, da Configura.",
+        "data": {
+          "service": "Servizio"
+        },
+        "data_description": {
+          "service": "Il tipo di tariffa da seguire."
+        }
+      },
+      "country": {
+        "title": "Scegli un paese",
+        "description": "Passo {step}. Sono elencati solo i paesi le cui tariffe sono nell'archivio aperto.",
+        "data": {
+          "country": "Paese"
+        },
+        "data_description": {
+          "country": "Il paese di cui vuoi scegliere i fornitori."
+        }
+      },
+      "plan": {
+        "title": "Scegli fornitore e offerta",
+        "description": "Passo {step}. Offerte con prezzi in vigore oggi. Un terzo passo segue solo se i prezzi dell'offerta cambiano in base alla zona. {country_note}",
+        "data": {
+          "tariff": "Fornitore e offerta"
+        },
+        "data_description": {
+          "tariff": "Il tuo fornitore di energia elettrica e l'offerta che hai. Sono elencate solo le offerte con prezzi in vigore oggi. Scegli fornitore e offerta, oppure scegli Inserisci i miei prezzi in cima all'elenco. Digita per cercare nell'elenco."
+        }
+      },
+      "region": {
+        "title": "Scegli la tua regione",
+        "description": "Le offerte in {country} sono vendute per regione. Scegli la regione in cui vivi e saranno elencate solo le offerte vendute lì.",
+        "data": {
+          "region": "Regione"
+        },
+        "data_description": {
+          "region": "Il codice della regione della tua fornitura, ad esempio AU-NSW. Lo trovi in bolletta o sul sito del fornitore."
+        }
+      },
+      "area": {
+        "title": "Scegli una zona",
+        "description": "Passo {step}. {plan} ha prezzi diversi in zone diverse.",
+        "data": {
+          "area": "Zona"
+        },
+        "data_description": {
+          "area": "Scegli la zona della tua fornitura. Di solito è nel nome del tuo distributore o in bolletta."
+        }
+      },
+      "manual_template": {
+        "title": "I tuoi prezzi: parti da un modello",
+        "description": "Scegli il modello più vicino alla tua tariffa. Compila i nomi dei prezzi e gli orari nella pagina successiva, e tu inserisci i prezzi. Scegli l'ultima opzione per partire da zero.",
+        "data": {
+          "template": "Modello della tariffa"
+        },
+        "data_description": {
+          "template": "Vengono compilati solo i nomi e gli orari. Puoi aggiungere altri prezzi a fasce orarie in seguito."
+        }
+      },
+      "manual": {
+        "title": "I tuoi prezzi",
+        "description": "Prezzi come appaiono in bolletta. I prezzi a fasce orarie, come un prezzo notturno, si aggiungono dopo.",
+        "data": {
+          "name": "Nome",
+          "country": "Paese",
+          "currency": "Codice valuta",
+          "base_rate_name": "Nome del prezzo principale",
+          "base_rate": "Prezzo principale",
+          "export_rate": "Prezzo di immissione",
+          "standing_charge": "Quota fissa",
+          "levy": "Onere mensile",
+          "discount_rate": "Sconto sull'energia",
+          "vat_rate": "IVA",
+          "vat_included": "I prezzi includono già l'IVA",
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "timed_rate": "Prezzo della fascia oraria"
+        },
+        "data_description": {
+          "name": "Un nome per la tariffa, mostrato come titolo dell'integrazione.",
+          "country": "Il paese della fornitura.",
+          "currency": "Il codice valuta di tre lettere, ad esempio EUR o GBP.",
+          "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
+          "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
+          "export_rate": "Quanto ti viene pagato per ogni kWh immesso. Lascia 0 se non ricevi nulla.",
+          "standing_charge": "L'importo fisso giornaliero, IVA esclusa a meno che tu non indichi che i prezzi la includono.",
+          "levy": "Un importo fisso mensile, come un onere di servizio pubblico. Lascia 0 se non ce n'è.",
+          "discount_rate": "Una percentuale sottratta al costo dell'energia, come uno sconto per pagamento puntuale.",
+          "vat_rate": "L'aliquota IVA in percentuale. Parte dall'aliquota oggi in vigore nel paese, presa dall'archivio delle tariffe, e puoi modificarla. Attiva «I prezzi includono già l'IVA» quando i prezzi qui sopra la contengono già.",
+          "vat_included": "Attivalo quando i prezzi qui sopra sono quelli che paghi, IVA inclusa.",
+          "bill_start_day": "Il giorno del mese in cui inizia il periodo di fatturazione del tuo fornitore, da 1 a 28.",
+          "timed_rate": "Il prezzo di un kWh nella fascia oraria del modello scelto, come appare in bolletta. Ad esempio 0.15."
+        }
+      },
+      "manual_more": {
+        "title": "Prezzi a fasce orarie",
+        "description": "Aggiungi un prezzo che si applica in certe ore, come un prezzo notturno. Dove i prezzi si sovrappongono, vale il più basso.",
+        "menu_options": {
+          "manual_period": "Aggiungi un prezzo a fascia oraria",
+          "manual_done": "Fine"
+        }
+      },
+      "manual_period": {
+        "title": "Aggiungi un prezzo a fascia oraria",
+        "data": {
+          "name": "Nome",
+          "rate": "Prezzo",
+          "start": "Dalle",
+          "end": "Alle",
+          "days": "Giorni",
+          "holidays": "Festivi"
+        },
+        "data_description": {
+          "name": "Un nome per questo prezzo a fascia oraria, ad esempio Notte.",
+          "rate": "Il prezzo di un kWh finché vale questo prezzo.",
+          "start": "L'ora in cui inizia questo prezzo ogni giorno.",
+          "end": "L'ora in cui finisce questo prezzo. Può essere precedente all'inizio, per un prezzo che vale durante la notte.",
+          "days": "I giorni in cui vale questo prezzo. Lascia vuoto per tutti i giorni.",
+          "holidays": "Come viene tariffato un giorno festivo. Può contare come un giorno del fine settimana o come una domenica. I festivi provengono dal calendario dell'archivio per il tuo paese."
+        }
+      },
+      "options": {
+        "title": "I tuoi contatori e la bolletta",
+        "description": "Entrambi sono facoltativi e si possono modificare in seguito nelle opzioni. Un contatore è un sensore in kWh che può solo aumentare, come i totali del tuo contatore intelligente. Vengono suggeriti i contatori della tua dashboard Energia. Senza un contatore di prelievo vedi solo i prezzi.",
+        "data": {
+          "import_energy_entity": "Energia prelevata dalla rete",
+          "export_energy_entity": "Energia immessa in rete",
+          "house_energy_entity": "Energia usata dall'intera casa",
+          "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
+          "battery_soc_entity": "Carica della batteria (percentuale)",
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "bill_months": "Mesi in una bolletta",
+          "bill_start_month": "Un mese in cui inizia una bolletta",
+          "history_start": "Inizio dello storico"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessario per la bolletta. Letto ogni minuto.",
+          "export_energy_entity": "Facoltativo. Accredita ciò che immetti.",
+          "house_energy_entity": "Necessario per i risparmi. Un contatore di tutta l'energia usata dalla casa, da rete, fotovoltaico e batteria.",
+          "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
+          "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
+          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
+          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
+          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno."
+        }
+      },
+      "options_gas": {
+        "title": "Il tuo contatore del gas e la bolletta",
+        "description": "Entrambi sono facoltativi e si possono modificare in seguito nelle opzioni. Un contatore è un sensore in kWh che può solo aumentare, come il totale del gas del tuo contatore intelligente. Viene suggerito un contatore del gas della tua dashboard Energia quando conta in kWh. Senza contatore vedi solo i prezzi.",
+        "data": {
+          "import_energy_entity": "Gas consumato",
+          "history_start": "Inizio dello storico",
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "bill_months": "Mesi in una bolletta",
+          "bill_start_month": "Un mese in cui inizia una bolletta"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh che può solo aumentare. Letto ogni minuto.",
+          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
+          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
+          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio."
+        }
+      },
+      "reconfigure": {
+        "title": "Scegli una tariffa",
+        "description": "Quale tariffa deve seguire un'altra offerta?",
+        "data": {
+          "service": "Servizio"
+        },
+        "data_description": {
+          "service": "La tariffa da cambiare."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Impossibile leggere l'archivio delle tariffe. Controlla la connessione e riprova.",
+      "no_tariffs": "Questo fornitore non ha offerte con prezzi in vigore oggi.",
+      "single_instance_allowed": "Utility Tariffs è già configurato. Apri Configura per aggiungere gas o elettricità, o per cambiare un'offerta.",
+      "already_configured": "Questa offerta è già configurata.",
+      "reconfigure_successful": "L'offerta è stata cambiata. I sensori mantengono nomi e storico.",
+      "no_tariff": "Non si segue ancora nessuna tariffa."
+    },
+    "error": {
+      "invalid_tariff": "Questi prezzi non possono essere usati. Controlla il codice valuta e i valori.",
+      "empty_period": "Il prezzo deve iniziare e finire in orari diversi.",
+      "unknown_plan": "Scegli un'offerta dall'elenco."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "valid_from": {
+        "name": "Prezzi validi dal"
+      },
+      "valid_to": {
+        "name": "Prezzi validi fino al"
+      },
+      "prices_last_read": {
+        "name": "Ultima lettura dei prezzi"
+      },
+      "tariff_summary": {
+        "name": "Riepilogo della tariffa"
+      },
+      "import_price": {
+        "name": "Prezzo di prelievo"
+      },
+      "export_price": {
+        "name": "Prezzo di immissione"
+      },
+      "import_band": {
+        "name": "Fascia di prelievo"
+      },
+      "next_import_price": {
+        "name": "Prossimo prezzo di prelievo"
+      },
+      "previous_import_price": {
+        "name": "Prezzo di prelievo precedente"
+      },
+      "import_price_rating": {
+        "name": "Valutazione del prezzo di prelievo",
+        "state": {
+          "very_low": "Molto basso",
+          "low": "Basso",
+          "normal": "Normale",
+          "high": "Alto",
+          "very_high": "Molto alto"
+        }
+      },
+      "lowest_import_price_today": {
+        "name": "Prezzo di prelievo più basso oggi"
+      },
+      "highest_import_price_today": {
+        "name": "Prezzo di prelievo più alto oggi"
+      },
+      "average_import_price_today": {
+        "name": "Prezzo di prelievo medio oggi"
+      },
+      "lowest_export_price_today": {
+        "name": "Prezzo di immissione più basso oggi"
+      },
+      "highest_export_price_today": {
+        "name": "Prezzo di immissione più alto oggi"
+      },
+      "average_export_price_today": {
+        "name": "Prezzo di immissione medio oggi"
+      },
+      "next_price_change": {
+        "name": "Prossima variazione di prezzo"
+      },
+      "cheapest_window_start": {
+        "name": "Inizio della finestra più economica"
+      },
+      "cheapest_window_end": {
+        "name": "Fine della finestra più economica"
+      },
+      "dearest_window_start": {
+        "name": "Inizio della finestra più cara"
+      },
+      "dearest_window_end": {
+        "name": "Fine della finestra più cara"
+      },
+      "bill_so_far": {
+        "name": "Bolletta finora"
+      },
+      "period_import": {
+        "name": "Prelievo in questo periodo di fatturazione"
+      },
+      "bill_coverage": {
+        "name": "Copertura dei dati della bolletta"
+      },
+      "savings_this_period": {
+        "name": "Risparmio in questo periodo di fatturazione"
+      },
+      "plan_rank": {
+        "name": "Posizione dell'offerta"
+      },
+      "cheapest_plan_saving": {
+        "name": "Risparmio con l'offerta più economica"
+      },
+      "price_forecast": {
+        "name": "Previsione dei prezzi"
+      },
+      "next_tariff_change": {
+        "name": "Prossimo cambio di tariffa"
+      },
+      "next_low_price": {
+        "name": "Prossimo prezzo basso"
+      },
+      "next_high_price": {
+        "name": "Prossimo prezzo alto"
+      },
+      "price_level": {
+        "name": "Livello di prezzo",
+        "state": {
+          "low": "Basso",
+          "mid": "Medio",
+          "high": "Alto"
+        }
+      },
+      "import_band_price": {
+        "name": "Prezzo di prelievo: {band}"
+      },
+      "export_band_price": {
+        "name": "Prezzo di immissione: {band}"
+      },
+      "lowest_import_price_tomorrow": {
+        "name": "Prezzo di prelievo più basso domani"
+      },
+      "highest_import_price_tomorrow": {
+        "name": "Prezzo di prelievo più alto domani"
+      },
+      "average_import_price_tomorrow": {
+        "name": "Prezzo di prelievo medio domani"
+      },
+      "lowest_export_price_tomorrow": {
+        "name": "Prezzo di immissione più basso domani"
+      },
+      "highest_export_price_tomorrow": {
+        "name": "Prezzo di immissione più alto domani"
+      },
+      "average_export_price_tomorrow": {
+        "name": "Prezzo di immissione medio domani"
+      },
+      "cheap_share_today": {
+        "name": "Elettricità economica usata oggi"
+      },
+      "cheap_share_period": {
+        "name": "Elettricità economica usata in questo periodo di fatturazione"
+      },
+      "cheap_share_30_days": {
+        "name": "Elettricità economica usata, ultimi 30 giorni"
+      },
+      "cheap_use_rating": {
+        "name": "Valutazione dell'elettricità economica oggi",
+        "state": {
+          "very_good": "Ottima",
+          "good": "Buona",
+          "average": "Media",
+          "poor": "Scarsa"
+        }
+      },
+      "savings_share_this_period": {
+        "name": "Quota di risparmio in questo periodo di fatturazione"
+      },
+      "lowest_price_time_today": {
+        "name": "Ora del prezzo di prelievo più basso oggi"
+      },
+      "lowest_price_time_tomorrow": {
+        "name": "Ora del prezzo di prelievo più basso domani"
+      },
+      "highest_price_time_today": {
+        "name": "Ora del prezzo di prelievo più alto oggi"
+      },
+      "highest_price_time_tomorrow": {
+        "name": "Ora del prezzo di prelievo più alto domani"
+      },
+      "import_price_percent_of_highest": {
+        "name": "Prezzo di prelievo come quota del più alto di oggi"
+      },
+      "cheaper_periods_today": {
+        "name": "Periodi più economici oggi"
+      },
+      "tariff_status": {
+        "name": "Stato della tariffa",
+        "state": {
+          "current": "In vigore",
+          "ending": "In scadenza",
+          "ended": "Non più offerta",
+          "withdrawn": "Ritirata"
+        }
+      },
+      "gas_import_price": {
+        "name": "Prezzo del gas"
+      },
+      "gas_import_band": {
+        "name": "Fascia del gas"
+      },
+      "gas_next_import_price": {
+        "name": "Prossimo prezzo del gas"
+      },
+      "gas_previous_import_price": {
+        "name": "Prezzo del gas precedente"
+      },
+      "gas_import_price_rating": {
+        "name": "Valutazione del prezzo del gas"
+      },
+      "gas_lowest_import_price_today": {
+        "name": "Prezzo del gas più basso oggi"
+      },
+      "gas_highest_import_price_today": {
+        "name": "Prezzo del gas più alto oggi"
+      },
+      "gas_average_import_price_today": {
+        "name": "Prezzo del gas medio oggi"
+      },
+      "gas_period_import": {
+        "name": "Gas consumato in questo periodo di fatturazione"
+      },
+      "gas_import_band_price": {
+        "name": "Prezzo del gas: {band}"
+      },
+      "gas_lowest_import_price_tomorrow": {
+        "name": "Prezzo del gas più basso domani"
+      },
+      "gas_highest_import_price_tomorrow": {
+        "name": "Prezzo del gas più alto domani"
+      },
+      "gas_average_import_price_tomorrow": {
+        "name": "Prezzo del gas medio domani"
+      },
+      "gas_cheap_share_today": {
+        "name": "Gas economico usato oggi"
+      },
+      "gas_cheap_share_period": {
+        "name": "Gas economico usato in questo periodo di fatturazione"
+      },
+      "gas_cheap_share_30_days": {
+        "name": "Gas economico usato, ultimi 30 giorni"
+      },
+      "gas_cheap_use_rating": {
+        "name": "Valutazione del gas economico oggi"
+      },
+      "gas_lowest_price_time_today": {
+        "name": "Ora del prezzo del gas più basso oggi"
+      },
+      "gas_lowest_price_time_tomorrow": {
+        "name": "Ora del prezzo del gas più basso domani"
+      },
+      "gas_highest_price_time_today": {
+        "name": "Ora del prezzo del gas più alto oggi"
+      },
+      "gas_highest_price_time_tomorrow": {
+        "name": "Ora del prezzo del gas più alto domani"
+      },
+      "gas_import_price_percent_of_highest": {
+        "name": "Prezzo del gas come quota del più alto di oggi"
+      }
+    },
+    "binary_sensor": {
+      "tomorrow_prices_available": {
+        "name": "Prezzi di domani disponibili"
+      },
+      "store_offline": {
+        "name": "Archivio delle tariffe offline"
+      },
+      "cheapest_window_active": {
+        "name": "Finestra più economica attiva"
+      },
+      "dearest_window_active": {
+        "name": "Finestra più cara attiva"
+      },
+      "off_peak": {
+        "name": "Fuori punta"
+      },
+      "negative_price": {
+        "name": "Prezzo negativo"
+      },
+      "price_spike": {
+        "name": "Picco di prezzo"
+      }
+    },
+    "number": {
+      "low_percentile": {
+        "name": "Percentile di prezzo basso"
+      },
+      "high_percentile": {
+        "name": "Percentile di prezzo alto"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configura",
+        "description": "{saved}Scegli una pagina da modificare. Ogni modifica viene salvata quando torni a questa schermata. Scegli **Fatto** quando hai finito.",
+        "menu_options": {
+          "tariff_electricity": "Tariffa elettrica",
+          "tariff_gas": "Tariffa del gas",
+          "meters": "Contatori di energia",
+          "meters_gas": "Contatore del gas",
+          "battery": "Batteria",
+          "store": "Archivio delle tariffe",
+          "done": "Fatto"
+        },
+        "menu_option_descriptions": {
+          "tariff_electricity": "{electricity_summary}",
+          "tariff_gas": "{gas_summary}",
+          "meters": "{meters_summary}",
+          "meters_gas": "{meters_gas_summary}",
+          "battery": "{battery_summary}",
+          "store": "{store_summary}",
+          "done": "Chiudi Configura. Tutto ciò che è mostrato qui è già salvato."
+        }
+      },
+      "tariff": {
+        "title": "Tariffa",
+        "description": "Seguita ora: {tariff_summary}. Bollette: {bills_summary}. Finestre: {windows_summary}. Scegliendo un'altra offerta mantieni i tuoi sensori, i loro nomi e il loro storico.",
+        "menu_options": {
+          "country": "Scegli un'altra offerta",
+          "bills": "Bollette",
+          "windows": "Finestre economiche e care",
+          "init": "Indietro"
+        }
+      },
+      "meters": {
+        "title": "Contatori di energia",
+        "description": "Un contatore è un sensore in kWh che può solo aumentare, come i totali del tuo contatore intelligente. Lasciali vuoti per mostrare solo i prezzi. I risparmi richiedono il consumo dell'intera casa.",
+        "data": {
+          "import_energy_entity": "Energia prelevata dalla rete",
+          "export_energy_entity": "Energia immessa in rete",
+          "house_energy_entity": "Energia usata dall'intera casa",
+          "history_start": "Inizio dello storico",
+          "max_meter_kw": "Massimo aumento che un contatore può mostrare (kW)",
+          "backfill_now": "Riempi lo storico ora"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessario per la bolletta. Letto ogni minuto.",
+          "export_energy_entity": "Facoltativo. Accredita ciò che immetti.",
+          "house_energy_entity": "Necessario per i risparmi. Un contatore di tutta l'energia usata dalla casa, da rete, fotovoltaico e batteria.",
+          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
+          "max_meter_kw": "Facoltativo. La massima potenza che la tua casa potrebbe assorbire. Una lettura del contatore che sale più in fretta di così viene esclusa dalla bolletta. Lascia vuoto per 100 kW.",
+          "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo."
+        }
+      },
+      "meters_gas": {
+        "title": "Contatore del gas",
+        "description": "Un contatore è un sensore in kWh che può solo aumentare, come il totale del gas del tuo contatore intelligente. Lascialo vuoto per mostrare solo i prezzi.",
+        "data": {
+          "import_energy_entity": "Gas consumato",
+          "history_start": "Inizio dello storico",
+          "backfill_now": "Riempi lo storico ora"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh che può solo aumentare. Letto ogni minuto.",
+          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
+          "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo."
+        }
+      },
+      "battery": {
+        "title": "Batteria",
+        "description": "Facoltativo. Con la carica e la capacità della batteria, i risparmi valorizzano l'energia che contiene, e il suo contatore di scarica toglie l'usura dai risparmi.",
+        "data": {
+          "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
+          "battery_soc_entity": "Carica della batteria (percentuale)",
+          "battery_capacity_kwh": "Capacità della batteria (kWh)",
+          "battery_wear_per_kwh": "Usura della batteria per kWh"
+        },
+        "data_description": {
+          "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
+          "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
+          "battery_capacity_kwh": "Facoltativo. Capacità utilizzabile della batteria.",
+          "battery_wear_per_kwh": "Facoltativo. Quanto costa in usura ogni kWh prelevato dalla batteria, nella valuta della tariffa."
+        }
+      },
+      "bills": {
+        "title": "Bollette",
+        "description": "Quando inizia una bolletta e quanto dura. Se vuoto, valgono le date della tariffa stessa.",
+        "data": {
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "bill_months": "Mesi in una bolletta",
+          "bill_start_month": "Un mese in cui inizia una bolletta",
+          "connected_load_kw": "Potenza impegnata (kW)"
+        },
+        "data_description": {
+          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
+          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
+          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
+        }
+      },
+      "windows": {
+        "title": "Finestre economiche e care",
+        "description": "Quanto durano le finestre più economiche e più care, e quali mezz'ore contano come economiche.",
+        "data": {
+          "window_minutes": "Durata della finestra (minuti)",
+          "cheap_rule": "Quali mezz'ore contano come economiche"
+        },
+        "data_description": {}
+      },
+      "store": {
+        "title": "Archivio delle tariffe",
+        "description": "La nuova lettura e l'eliminazione avvengono quando scegli Salva modifiche. L'ultima impostazione si applica a ogni tariffa che segui.",
+        "data": {
+          "refresh_now": "Rileggi ora l'archivio delle tariffe",
+          "clear_cache": "Elimina prima i file di tariffa salvati",
+          "corrections": "Quando l'archivio corregge una tariffa"
+        },
+        "data_description": {
+          "refresh_now": "Rilegge l'indice dell'archivio e la tua offerta al salvataggio, invece di aspettare stanotte. Usalo dopo che l'archivio ha pubblicato una modifica.",
+          "clear_cache": "Elimina le copie salvate della tariffa e dei suoi prezzi, poi le rilegge dall'archivio. Usalo se i prezzi sembrano sbagliati. L'archivio deve essere raggiungibile.",
+          "corrections": "Una correzione sostituisce una revisione che l'archivio ha pubblicato per errore. «Automatico» scrive i prezzi che i tuoi sensori di prezzo avrebbero dovuto avere da allora sul loro storico salvato, così i grafici e la dashboard Energia si aggiornano. «Chiedi» crea una riparazione e attende che tu esegua Ricalcola prezzi. «Mai» lascia lo storico salvato com'è."
+        }
+      },
+      "country": {
+        "title": "Scegli un paese",
+        "description": "Sono elencati solo i paesi le cui tariffe sono nell'archivio aperto.",
+        "data": {
+          "country": "Paese"
+        },
+        "data_description": {
+          "country": "Il paese di cui vuoi scegliere i fornitori."
+        }
+      },
+      "plan": {
+        "title": "Scegli fornitore e offerta",
+        "description": "Offerte con prezzi in vigore oggi. Una pagina per la zona segue solo se i prezzi dell'offerta cambiano in base alla zona. {country_note}",
+        "data": {
+          "tariff": "Fornitore e offerta"
+        },
+        "data_description": {
+          "tariff": "Il tuo fornitore di energia elettrica e l'offerta che hai. Sono elencate solo le offerte con prezzi in vigore oggi. Scegli fornitore e offerta, oppure scegli Inserisci i miei prezzi in cima all'elenco. Digita per cercare nell'elenco."
+        }
+      },
+      "region": {
+        "title": "Scegli la tua regione",
+        "description": "Le offerte in {country} sono vendute per regione. Scegli la regione in cui vivi e saranno elencate solo le offerte vendute lì.",
+        "data": {
+          "region": "Regione"
+        },
+        "data_description": {
+          "region": "Il codice della regione della tua fornitura, ad esempio AU-NSW. Lo trovi in bolletta o sul sito del fornitore."
+        }
+      },
+      "area": {
+        "title": "Scegli una zona",
+        "description": "{plan} ha prezzi diversi in zone diverse.",
+        "data": {
+          "area": "Zona"
+        },
+        "data_description": {
+          "area": "Scegli la zona della tua fornitura. Di solito è nel nome del tuo distributore o in bolletta."
+        }
+      },
+      "manual_template": {
+        "title": "I tuoi prezzi: parti da un modello",
+        "description": "Scegli il modello più vicino alla tua tariffa. Compila i nomi dei prezzi e gli orari nella pagina successiva, e tu inserisci i prezzi. Scegli l'ultima opzione per partire da zero.",
+        "data": {
+          "template": "Modello della tariffa"
+        },
+        "data_description": {
+          "template": "Vengono compilati solo i nomi e gli orari. Puoi aggiungere altri prezzi a fasce orarie in seguito."
+        }
+      },
+      "manual": {
+        "title": "I tuoi prezzi",
+        "description": "Prezzi come appaiono in bolletta. I prezzi a fasce orarie, come un prezzo notturno, si aggiungono dopo.",
+        "data": {
+          "name": "Nome",
+          "country": "Paese",
+          "currency": "Codice valuta",
+          "base_rate_name": "Nome del prezzo principale",
+          "base_rate": "Prezzo principale",
+          "export_rate": "Prezzo di immissione",
+          "standing_charge": "Quota fissa",
+          "levy": "Onere mensile",
+          "discount_rate": "Sconto sull'energia",
+          "vat_rate": "IVA",
+          "vat_included": "I prezzi includono già l'IVA",
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "timed_rate": "Prezzo della fascia oraria"
+        },
+        "data_description": {
+          "name": "Un nome per la tariffa, mostrato come titolo dell'integrazione.",
+          "country": "Il paese della fornitura.",
+          "currency": "Il codice valuta di tre lettere, ad esempio EUR o GBP.",
+          "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
+          "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
+          "export_rate": "Quanto ti viene pagato per ogni kWh immesso. Lascia 0 se non ricevi nulla.",
+          "standing_charge": "L'importo fisso giornaliero, IVA esclusa a meno che tu non indichi che i prezzi la includono.",
+          "levy": "Un importo fisso mensile, come un onere di servizio pubblico. Lascia 0 se non ce n'è.",
+          "discount_rate": "Una percentuale sottratta al costo dell'energia, come uno sconto per pagamento puntuale.",
+          "vat_rate": "L'aliquota IVA in percentuale. Parte dall'aliquota oggi in vigore nel paese, presa dall'archivio delle tariffe, e puoi modificarla. Attiva «I prezzi includono già l'IVA» quando i prezzi qui sopra la contengono già.",
+          "vat_included": "Attivalo quando i prezzi qui sopra sono quelli che paghi, IVA inclusa.",
+          "bill_start_day": "Il giorno del mese in cui inizia il periodo di fatturazione del tuo fornitore, da 1 a 28.",
+          "timed_rate": "Il prezzo di un kWh nella fascia oraria del modello scelto, come appare in bolletta. Ad esempio 0.15."
+        }
+      },
+      "manual_more": {
+        "title": "Prezzi a fasce orarie",
+        "description": "Aggiungi un prezzo che si applica in certe ore, come un prezzo notturno. Dove i prezzi si sovrappongono, vale il più basso.",
+        "menu_options": {
+          "manual_period": "Aggiungi un prezzo a fascia oraria",
+          "manual_done": "Fine"
+        }
+      },
+      "manual_period": {
+        "title": "Aggiungi un prezzo a fascia oraria",
+        "data": {
+          "name": "Nome",
+          "rate": "Prezzo",
+          "start": "Dalle",
+          "end": "Alle",
+          "days": "Giorni",
+          "holidays": "Festivi"
+        },
+        "data_description": {
+          "name": "Un nome per questo prezzo a fascia oraria, ad esempio Notte.",
+          "rate": "Il prezzo di un kWh finché vale questo prezzo.",
+          "start": "L'ora in cui inizia questo prezzo ogni giorno.",
+          "end": "L'ora in cui finisce questo prezzo. Può essere precedente all'inizio, per un prezzo che vale durante la notte.",
+          "days": "I giorni in cui vale questo prezzo. Lascia vuoto per tutti i giorni.",
+          "holidays": "Come viene tariffato un giorno festivo. Può contare come un giorno del fine settimana o come una domenica. I festivi provengono dal calendario dell'archivio per il tuo paese."
+        }
+      },
+      "new_options": {
+        "title": "Contatori e bolletta per la nuova tariffa",
+        "description": "Entrambi sono facoltativi e si possono modificare in seguito. Vengono suggeriti i contatori della tua dashboard Energia.",
+        "data": {
+          "import_energy_entity": "Energia prelevata dalla rete",
+          "export_energy_entity": "Energia immessa in rete",
+          "house_energy_entity": "Energia usata dall'intera casa",
+          "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
+          "battery_soc_entity": "Carica della batteria (percentuale)",
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "bill_months": "Mesi in una bolletta",
+          "bill_start_month": "Un mese in cui inizia una bolletta",
+          "history_start": "Inizio dello storico"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessario per la bolletta. Letto ogni minuto.",
+          "export_energy_entity": "Facoltativo. Accredita ciò che immetti.",
+          "house_energy_entity": "Necessario per i risparmi. Un contatore di tutta l'energia usata dalla casa, da rete, fotovoltaico e batteria.",
+          "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
+          "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
+          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
+          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
+          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno."
+        }
+      },
+      "new_options_gas": {
+        "title": "Contatore del gas e bolletta per la nuova tariffa",
+        "description": "Entrambi sono facoltativi e si possono modificare in seguito. Viene suggerito un contatore del gas della tua dashboard Energia quando conta in kWh.",
+        "data": {
+          "import_energy_entity": "Gas consumato",
+          "history_start": "Inizio dello storico",
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "bill_months": "Mesi in una bolletta",
+          "bill_start_month": "Un mese in cui inizia una bolletta"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh che può solo aumentare. Letto ogni minuto.",
+          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
+          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
+          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio."
+        }
+      },
+      "plan_bills": {
+        "title": "Bollette per questa tariffa",
+        "description": "Quando inizia una bolletta e quanto dura, per l'offerta che hai appena scelto. Sono indicati sulla bolletta del tuo fornitore. Se vuoti, valgono le date della tariffa stessa.",
+        "data": {
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "bill_months": "Mesi in una bolletta",
+          "bill_start_month": "Un mese in cui inizia una bolletta",
+          "connected_load_kw": "Potenza impegnata (kW)"
+        },
+        "data_description": {
+          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
+          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
+          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
+        }
+      }
+    },
+    "error": {
+      "clear_while_offline": "L'archivio non è raggiungibile, quindi eliminare i file salvati non lascerebbe alcun prezzo. Riprova quando sarà raggiungibile.",
+      "invalid_tariff": "Questi prezzi non possono essere usati. Controlla il codice valuta e i valori.",
+      "empty_period": "Il prezzo deve iniziare e finire in orari diversi.",
+      "unknown_plan": "Scegli un'offerta dall'elenco.",
+      "backfill_needs_meter": "Scegli prima il contatore di prelievo. Il riempimento ne legge le statistiche."
+    },
+    "abort": {
+      "cannot_connect": "Impossibile leggere l'archivio delle tariffe. Controlla la connessione e riprova.",
+      "no_tariffs": "Questo fornitore non ha offerte con prezzi in vigore oggi.",
+      "already_configured": "Questa offerta è già configurata."
+    }
+  },
+  "services": {
+    "find_window": {
+      "name": "Trova finestra",
+      "description": "Trova il periodo più economico o più caro di una durata data nei prezzi dei prossimi due giorni, e quanto costerebbe per un carico di una data potenza.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa in cui cercare."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità o gas. Elettricità se omesso."
+        },
+        "duration": {
+          "name": "Durata",
+          "description": "Per quanto tempo funziona il carico."
+        },
+        "flow": {
+          "name": "Direzione",
+          "description": "Il prelievo usa quanto paghi, l'immissione quanto ti viene pagato."
+        },
+        "highest": {
+          "name": "Più cara",
+          "description": "Trova la finestra più cara invece di quella più economica."
+        },
+        "power_kw": {
+          "name": "Potenza",
+          "description": "Il carico in kilowatt. Il costo è quello di un carico di questa potenza."
+        },
+        "earliest_start": {
+          "name": "Inizio più anticipato",
+          "description": "La finestra non può iniziare prima di questo momento. Predefinito: adesso."
+        },
+        "latest_end": {
+          "name": "Fine più tardiva",
+          "description": "La finestra deve terminare entro quest'ora."
+        }
+      }
+    },
+    "get_prices": {
+      "name": "Ottieni prezzi",
+      "description": "Restituisce il prezzo di prelievo e di immissione di ogni intervallo di tempo in un periodo, su tutte le revisioni presenti nell'archivio. Per una tariffa con feed di prezzi si ferma dove i prezzi sono pubblicati, e lo segnala.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa da leggere."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità o gas. Elettricità se omesso."
+        },
+        "start": {
+          "name": "Inizio",
+          "description": "Il primo momento desiderato. Predefinito: adesso."
+        },
+        "end": {
+          "name": "Fine",
+          "description": "La fine del periodo. Predefinito: 24 ore dopo l'inizio."
+        }
+      }
+    },
+    "bill_summary": {
+      "name": "Riepilogo della bolletta",
+      "description": "Restituisce la bolletta finora come pagina HTML, con totale e periodo. Richiede un contatore di prelievo di energia nelle opzioni. Usala in un'e-mail, una notifica o una scheda.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa di cui mostrare la bolletta."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità o gas. Elettricità se omesso."
+        }
+      }
+    },
+    "backfill": {
+      "name": "Riempi storico",
+      "description": "Riempie le mezz'ore per cui non è stato registrato nulla dalle statistiche orarie dei tuoi contatori. Le mezz'ore registrate in tempo reale restano. Eseguilo di nuovo dopo aver cambiato un contatore.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa di cui riempire lo storico."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità o gas. Elettricità se omesso."
+        },
+        "start": {
+          "name": "Primo giorno",
+          "description": "Facoltativo. Il primo giorno da cui riempire. Lascia vuoto per usare l'inizio dello storico delle opzioni."
+        }
+      }
+    },
+    "rebuild_prices": {
+      "name": "Ricalcola prezzi",
+      "description": "Scrive i prezzi che ogni ora avrebbe dovuto avere, secondo la revisione della tariffa allora in vigore, sullo storico salvato dei sensori Prezzo di prelievo e Prezzo di immissione a partire da un giorno. Una tariffa con prezzi da un feed non viene toccata, perché i suoi prezzi vengono dal feed.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa di cui ricalcolare i prezzi salvati."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità o gas. Elettricità se omesso."
+        },
+        "start": {
+          "name": "Primo giorno",
+          "description": "Il primo giorno da cui ricalcolare."
+        }
+      }
+    }
+  },
+  "selector": {
+    "flow": {
+      "options": {
+        "import": "Prelievo",
+        "export": "Immissione"
+      }
+    },
+    "plan_choice": {
+      "options": {
+        "own_rates": "Inserisci i miei prezzi"
+      }
+    },
+    "manual_template": {
+      "options": {
+        "flat": "Prezzo fisso, un solo prezzo tutto il giorno",
+        "day_night": "Giorno e notte (notte dalle 23:00 alle 08:00)",
+        "peak_offpeak": "Punta e fuori punta (punta dalle 17:00 alle 19:00)",
+        "cheap_midday": "Mezzogiorno economico (dalle 11:00 alle 15:00)",
+        "cheap_overnight": "Notte economica (dalle 02:00 alle 06:00)",
+        "blank": "Parti da zero"
+      }
+    },
+    "cheap_rule": {
+      "options": {
+        "cheapest_band": "Solo la fascia più economica",
+        "at_or_below_average": "Qualsiasi fascia pari o inferiore al prezzo medio di oggi"
+      }
+    },
+    "service": {
+      "options": {
+        "electricity": "Elettricità",
+        "gas": "Gas"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Lunedì",
+        "tue": "Martedì",
+        "wed": "Mercoledì",
+        "thu": "Giovedì",
+        "fri": "Venerdì",
+        "sat": "Sabato",
+        "sun": "Domenica"
+      }
+    },
+    "holiday_rule": {
+      "options": {
+        "normal": "Come qualsiasi altro giorno",
+        "weekend": "Come un giorno del fine settimana",
+        "sunday": "Come una domenica"
+      }
+    },
+    "corrections": {
+      "options": {
+        "auto": "Ricalcola automaticamente i prezzi salvati",
+        "ask": "Chiedimi prima",
+        "never": "Lascia i prezzi salvati come sono"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_entry": {
+      "message": "Nessuna voce di Utility Tariffs {entry}."
+    },
+    "not_loaded": {
+      "message": "Quella tariffa non è caricata."
+    },
+    "end_before_start": {
+      "message": "La fine deve essere successiva all'inizio."
+    },
+    "no_load": {
+      "message": "Questa tariffa si paga per kW di potenza impegnata. Imposta prima la tua potenza impegnata nelle opzioni."
+    },
+    "no_meter": {
+      "message": "Imposta prima un contatore di prelievo di energia nelle opzioni. La bolletta viene calcolata da esso."
+    },
+    "store_unreadable": {
+      "message": "Impossibile leggere l'archivio delle tariffe: {error}"
+    },
+    "no_meter_history": {
+      "message": "Imposta prima un contatore di prelievo di energia nelle opzioni. Lo storico viene riempito da esso."
+    },
+    "plan_ended": {
+      "message": "L'archivio non fissa più prezzi per {tariff}. Usa Riconfigura per seguire un'offerta disponibile."
+    },
+    "plan_withdrawn": {
+      "message": "L'archivio non elenca più {tariff}. Usa Riconfigura per seguire un'offerta disponibile."
+    },
+    "fuel_not_followed": {
+      "message": "Non si segue alcuna tariffa {service}."
+    }
+  },
+  "issues": {
+    "plan_ending": {
+      "title": "I prezzi della tua offerta stanno per scadere",
+      "description": "L'archivio indica che i prezzi di {tariff} terminano il {date} e non ha prezzi successivi. Verifica le condizioni attuali dell'offerta con il tuo fornitore. Se l'offerta è cambiata, usa Riconfigura per seguire quella nuova."
+    },
+    "store_unreached": {
+      "title": "L'archivio delle tariffe non è raggiungibile da {days} giorni",
+      "description": "{tariff} funziona con i prezzi salvati su questa installazione. Potrebbero essere superati. Controlla la connessione, oppure rileggi l'archivio dalle opzioni dell'integrazione."
+    },
+    "cheaper_plan": {
+      "title": "È disponibile un'offerta più economica",
+      "description": "Calcolata sulla tua ultima bolletta completa (dal {first} al {last}, {days} giorni di consumo registrato), {plan} sarebbe costata {saving} in meno della tua offerta. È un confronto con il consumo passato, non una previsione. Verifica le condizioni attuali dell'offerta con il fornitore prima di cambiare, poi usa Riconfigura per seguirla."
+    },
+    "prices_not_published": {
+      "title": "I prezzi di domani non sono ancora pubblicati",
+      "description": "{tariff} legge prezzi per mezz'ora, e quelli di domani mancano ancora a sera inoltrata. I prezzi già disponibili continuano a funzionare. La prossima lettura è stanotte, a ogni ora e mezza, o dopo mezzanotte. Se continua così, il feed dei prezzi potrebbe essere fermo."
+    },
+    "meter_readings_left_out": {
+      "title": "Alcune letture del contatore sono state escluse dalla bolletta",
+      "description": "{meter} ha fornito una lettura che non è stato possibile contare ({reason}, alle {when}). È stata esclusa dalla bolletta perché non ti venga addebitato un consumo che non hai fatto. Controlla il sensore del contatore. Se la lettura era reale, aumenta il massimo aumento nelle opzioni."
+    },
+    "plan_ended": {
+      "title": "La tua offerta non è più disponibile",
+      "description": "L'archivio non ha prezzi in vigore oggi per {tariff}: gli ultimi prezzi sono terminati. I prezzi già salvati su questa installazione continuano a essere usati e potrebbero essere superati. Verifica l'offerta con il tuo fornitore, poi usa Riconfigura per seguire un'offerta disponibile."
+    },
+    "plan_withdrawn": {
+      "title": "La tua offerta è stata ritirata",
+      "description": "L'archivio non elenca più {tariff}. I prezzi già salvati su questa installazione continuano a essere usati e potrebbero essere superati. Verifica l'offerta con il tuo fornitore, poi usa Riconfigura per seguire un'offerta disponibile."
+    },
+    "tariff_corrected": {
+      "title": "L'archivio ha corretto i prezzi di {tariff}",
+      "description": "I prezzi salvati di {tariff} dal {date} provenivano da una revisione che l'archivio ha poi sostituito. Esegui l'azione Ricalcola prezzi dal {date} per scrivere i prezzi corretti sul tuo storico salvato, oppure cambia cosa succede nelle opzioni, in Archivio delle tariffe."
+    }
+  }
+}

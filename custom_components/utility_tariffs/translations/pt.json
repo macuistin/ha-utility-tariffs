@@ -2,13 +2,13 @@
   "config": {
     "step": {
       "user": {
-        "title": "Choose a service",
-        "description": "Step 1. Each service is followed on its own, so you can add the second one afterwards.",
+        "title": "Escolher um serviço",
+        "description": "Passo 1. Escolha o primeiro serviço a seguir. Pode adicionar o outro depois, em Configurar.",
         "data": {
-          "service": "Service"
+          "service": "Serviço"
         },
         "data_description": {
-          "service": "The kind of tariff to follow."
+          "service": "O tipo de tarifário a seguir."
         }
       },
       "country": {
@@ -134,7 +134,7 @@
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "bill_months": "Meses numa fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
-          "history_start": "Start of history"
+          "history_start": "Início do histórico"
         },
         "data_description": {
           "import_energy_entity": "Necessário para a fatura. Lido todos os minutos.",
@@ -145,35 +145,35 @@
           "bill_start_day": "De 1 a 28. Deixe vazio para seguir o tarifário.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
-          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year."
+          "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano."
         }
       },
       "options_gas": {
-        "title": "Your gas meter and bill",
-        "description": "Both are optional and can be changed later in the options. A meter is a sensor in kWh that only ever rises, such as your smart meter's gas total. A gas meter from your Energy dashboard is suggested when it counts in kWh. Without a meter you see prices only.",
+        "title": "O seu contador de gás e a fatura",
+        "description": "Ambos são opcionais e podem ser alterados mais tarde nas opções. Um contador é um sensor em kWh que só aumenta, como o total de gás do seu contador inteligente. É sugerido um contador de gás do seu painel Energia quando conta em kWh. Sem contador, vê apenas os preços.",
         "data": {
-          "import_energy_entity": "Gas used",
-          "history_start": "Start of history",
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in"
+          "import_energy_entity": "Gás consumido",
+          "history_start": "Início do histórico",
+          "bill_start_day": "Dia do mês em que começa uma fatura",
+          "bill_months": "Meses por fatura",
+          "bill_start_month": "Um mês em que começa uma fatura"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
-          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February."
+          "import_energy_entity": "Necessário para a fatura. Um sensor em kWh que só aumenta. Lido a cada minuto.",
+          "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
+          "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
+          "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro."
         }
       },
       "reconfigure": {
-        "title": "Choose a tariff",
-        "description": "Which tariff should follow a different plan?",
+        "title": "Escolher um tarifário",
+        "description": "Qual tarifário deve seguir um plano diferente?",
         "data": {
-          "service": "Service"
+          "service": "Serviço"
         },
         "data_description": {
-          "service": "The tariff to change."
+          "service": "O tarifário a alterar."
         }
       }
     },
@@ -183,7 +183,7 @@
       "single_instance_allowed": "Só se pode seguir um tarifário. Use Reconfigurar para mudar de plano.",
       "already_configured": "Este plano já está configurado.",
       "reconfigure_successful": "O plano foi alterado. Os sensores mantêm os nomes e o histórico.",
-      "no_tariff": "No tariff is followed yet."
+      "no_tariff": "Ainda não é seguido nenhum tarifário."
     },
     "error": {
       "invalid_tariff": "Estes preços não podem ser usados. Verifique o código da moeda e os valores.",
@@ -374,70 +374,70 @@
         }
       },
       "gas_import_price": {
-        "name": "Gas price"
+        "name": "Preço do gás"
       },
       "gas_import_band": {
-        "name": "Gas rate band"
+        "name": "Escalão tarifário do gás"
       },
       "gas_next_import_price": {
-        "name": "Next gas price"
+        "name": "Próximo preço do gás"
       },
       "gas_previous_import_price": {
-        "name": "Previous gas price"
+        "name": "Preço do gás anterior"
       },
       "gas_import_price_rating": {
-        "name": "Gas price rating"
+        "name": "Avaliação do preço do gás"
       },
       "gas_lowest_import_price_today": {
-        "name": "Lowest gas price today"
+        "name": "Preço do gás mais baixo hoje"
       },
       "gas_highest_import_price_today": {
-        "name": "Highest gas price today"
+        "name": "Preço do gás mais alto hoje"
       },
       "gas_average_import_price_today": {
-        "name": "Average gas price today"
+        "name": "Preço médio do gás hoje"
       },
       "gas_period_import": {
-        "name": "Gas used this bill period"
+        "name": "Gás consumido neste período de faturação"
       },
       "gas_import_band_price": {
-        "name": "Gas price: {band}"
+        "name": "Preço do gás: {band}"
       },
       "gas_lowest_import_price_tomorrow": {
-        "name": "Lowest gas price tomorrow"
+        "name": "Preço do gás mais baixo amanhã"
       },
       "gas_highest_import_price_tomorrow": {
-        "name": "Highest gas price tomorrow"
+        "name": "Preço do gás mais alto amanhã"
       },
       "gas_average_import_price_tomorrow": {
-        "name": "Average gas price tomorrow"
+        "name": "Preço médio do gás amanhã"
       },
       "gas_cheap_share_today": {
-        "name": "Cheap gas used today"
+        "name": "Gás barato usado hoje"
       },
       "gas_cheap_share_period": {
-        "name": "Cheap gas used this bill period"
+        "name": "Gás barato usado neste período de faturação"
       },
       "gas_cheap_share_30_days": {
-        "name": "Cheap gas used, last 30 days"
+        "name": "Gás barato usado, últimos 30 dias"
       },
       "gas_cheap_use_rating": {
-        "name": "Cheap gas rating today"
+        "name": "Avaliação do gás barato hoje"
       },
       "gas_lowest_price_time_today": {
-        "name": "Lowest gas price time today"
+        "name": "Hora do preço do gás mais baixo hoje"
       },
       "gas_lowest_price_time_tomorrow": {
-        "name": "Lowest gas price time tomorrow"
+        "name": "Hora do preço do gás mais baixo amanhã"
       },
       "gas_highest_price_time_today": {
-        "name": "Highest gas price time today"
+        "name": "Hora do preço do gás mais alto hoje"
       },
       "gas_highest_price_time_tomorrow": {
-        "name": "Highest gas price time tomorrow"
+        "name": "Hora do preço do gás mais alto amanhã"
       },
       "gas_import_price_percent_of_highest": {
-        "name": "Gas price as a share of today's highest"
+        "name": "Preço do gás como parte do mais alto de hoje"
       }
     },
     "binary_sensor": {
@@ -458,6 +458,9 @@
       },
       "negative_price": {
         "name": "Preço negativo"
+      },
+      "price_spike": {
+        "name": "Pico de preço"
       }
     },
     "number": {
@@ -472,16 +475,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Configure",
-        "description": "{saved}Pick a page to change. Each change is saved when you come back to this screen. Choose **Done** when you have finished.",
+        "title": "Configurar",
+        "description": "{saved}Escolha uma página para alterar. Cada alteração é guardada quando volta a este ecrã. Escolha **Concluído** quando terminar.",
         "menu_options": {
-          "tariff_electricity": "Electricity tariff",
-          "tariff_gas": "Gas tariff",
-          "meters": "Energy meters",
-          "meters_gas": "Gas meter",
-          "battery": "Battery",
-          "store": "Tariff store",
-          "done": "Done"
+          "tariff_electricity": "Tarifário de eletricidade",
+          "tariff_gas": "Tarifário de gás",
+          "meters": "Contadores de energia",
+          "meters_gas": "Contador de gás",
+          "battery": "Bateria",
+          "store": "Repositório de tarifários",
+          "done": "Concluído"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
@@ -490,106 +493,106 @@
           "meters_gas": "{meters_gas_summary}",
           "battery": "{battery_summary}",
           "store": "{store_summary}",
-          "done": "Close Configure. Everything shown here is already saved."
+          "done": "Fechar Configurar. Tudo o que é mostrado aqui já está guardado."
         }
       },
       "tariff": {
-        "title": "Tariff",
-        "description": "Followed now: {tariff_summary}. Bills: {bills_summary}. Windows: {windows_summary}. Choosing a different plan keeps your sensors, their names and their history.",
+        "title": "Tarifário",
+        "description": "Seguido agora: {tariff_summary}. Faturas: {bills_summary}. Janelas: {windows_summary}. Escolher outro plano mantém os seus sensores, os seus nomes e o seu histórico.",
         "menu_options": {
-          "country": "Choose a different plan",
-          "bills": "Bills",
-          "windows": "Cheap and dear windows",
-          "init": "Back"
+          "country": "Escolher outro plano",
+          "bills": "Faturas",
+          "windows": "Janelas baratas e caras",
+          "init": "Voltar"
         }
       },
       "meters": {
-        "title": "Energy meters",
-        "description": "A meter is a sensor in kWh that only ever rises, such as your smart meter's totals. Leave them empty to show prices only. The savings need the whole home's use.",
+        "title": "Contadores de energia",
+        "description": "Um contador é um sensor em kWh que só aumenta, como os totais do seu contador inteligente. Deixe-os vazios para mostrar apenas os preços. As poupanças precisam do consumo de toda a casa.",
         "data": {
-          "import_energy_entity": "Energy imported from the grid",
-          "export_energy_entity": "Energy exported to the grid",
-          "house_energy_entity": "Energy used by the whole home",
-          "history_start": "Start of history",
-          "max_meter_kw": "Largest rise a meter can show (kW)",
-          "backfill_now": "Fill history now"
+          "import_energy_entity": "Energia importada da rede",
+          "export_energy_entity": "Energia exportada para a rede",
+          "house_energy_entity": "Energia usada por toda a casa",
+          "history_start": "Início do histórico",
+          "max_meter_kw": "Maior subida que um contador pode mostrar (kW)",
+          "backfill_now": "Preencher o histórico agora"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. Read every minute.",
-          "export_energy_entity": "Optional. Credits what you export.",
-          "house_energy_entity": "Needed for the savings. A meter of all the energy the home used, from the grid, solar and battery.",
-          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
-          "max_meter_kw": "Optional. The most power your home could draw. A meter reading that rises faster than this is left out of the bill. Leave empty for 100 kW.",
-          "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter."
+          "import_energy_entity": "Necessário para a fatura. Lido a cada minuto.",
+          "export_energy_entity": "Opcional. Credita o que exporta.",
+          "house_energy_entity": "Necessário para as poupanças. Um contador de toda a energia usada pela casa, vinda da rede, do solar e da bateria.",
+          "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano.",
+          "max_meter_kw": "Opcional. A potência máxima que a sua casa poderia consumir. Uma leitura que suba mais depressa do que isto fica fora da fatura. Deixe vazio para 100 kW.",
+          "backfill_now": "Lê as estatísticas dos seus contadores e preenche as meias horas sem registo, desde o início do histórico ou, se não, o último ano. Acontece ao guardar. Requer o contador de importação."
         }
       },
       "meters_gas": {
-        "title": "Gas meter",
-        "description": "A meter is a sensor in kWh that only ever rises, such as your smart meter's gas total. Leave it empty to show prices only.",
+        "title": "Contador de gás",
+        "description": "Um contador é um sensor em kWh que só aumenta, como o total de gás do seu contador inteligente. Deixe-o vazio para mostrar apenas os preços.",
         "data": {
-          "import_energy_entity": "Gas used",
-          "history_start": "Start of history",
-          "backfill_now": "Fill history now"
+          "import_energy_entity": "Gás consumido",
+          "history_start": "Início do histórico",
+          "backfill_now": "Preencher o histórico agora"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
-          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
-          "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter."
+          "import_energy_entity": "Necessário para a fatura. Um sensor em kWh que só aumenta. Lido a cada minuto.",
+          "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano.",
+          "backfill_now": "Lê as estatísticas dos seus contadores e preenche as meias horas sem registo, desde o início do histórico ou, se não, o último ano. Acontece ao guardar. Requer o contador de importação."
         }
       },
       "battery": {
-        "title": "Battery",
-        "description": "Optional. With the battery's charge and size the savings value the energy it holds, and its discharge meter takes wear off the savings.",
+        "title": "Bateria",
+        "description": "Opcional. Com a carga e o tamanho da bateria, as poupanças avaliam a energia que ela contém, e o contador de descarga desconta o desgaste das poupanças.",
         "data": {
-          "battery_discharge_energy_entity": "Energy taken out of the battery",
-          "battery_soc_entity": "Battery charge (percent)",
-          "battery_capacity_kwh": "Battery size (kWh)",
-          "battery_wear_per_kwh": "Battery wear per kWh"
+          "battery_discharge_energy_entity": "Energia retirada da bateria",
+          "battery_soc_entity": "Carga da bateria (percentagem)",
+          "battery_capacity_kwh": "Tamanho da bateria (kWh)",
+          "battery_wear_per_kwh": "Desgaste da bateria por kWh"
         },
         "data_description": {
-          "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
-          "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
-          "battery_capacity_kwh": "Optional. Usable size of the battery.",
-          "battery_wear_per_kwh": "Optional. What each kWh taken out of the battery costs in wear, in the tariff's currency."
+          "battery_discharge_energy_entity": "Opcional. Desconta o desgaste da bateria das poupanças.",
+          "battery_soc_entity": "Opcional. Com o tamanho da bateria, avalia a energia que a bateria contém.",
+          "battery_capacity_kwh": "Opcional. Tamanho útil da bateria.",
+          "battery_wear_per_kwh": "Opcional. O que cada kWh retirado da bateria custa em desgaste, na moeda do tarifário."
         }
       },
       "bills": {
-        "title": "Bills",
-        "description": "Where a bill starts and how long it runs. Left empty, the tariff's own dates apply.",
+        "title": "Faturas",
+        "description": "Quando uma fatura começa e quanto tempo dura. Se ficar vazio, aplicam-se as datas do próprio tarifário.",
         "data": {
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in",
-          "connected_load_kw": "Connected load (kW)"
+          "bill_start_day": "Dia do mês em que começa uma fatura",
+          "bill_months": "Meses por fatura",
+          "bill_start_month": "Um mês em que começa uma fatura",
+          "connected_load_kw": "Potência contratada (kW)"
         },
         "data_description": {
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
+          "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
+          "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
+          "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada). Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
         }
       },
       "windows": {
-        "title": "Cheap and dear windows",
-        "description": "How long the cheapest and dearest windows are, and which half hours count as cheap.",
+        "title": "Janelas baratas e caras",
+        "description": "A duração das janelas mais baratas e mais caras, e que meias horas contam como baratas.",
         "data": {
-          "window_minutes": "Window length (minutes)",
-          "cheap_rule": "Which half hours count as cheap"
+          "window_minutes": "Duração da janela (minutos)",
+          "cheap_rule": "Que meias horas contam como baratas"
         },
         "data_description": {}
       },
       "store": {
-        "title": "Tariff store",
-        "description": "Both happen when you choose Save changes.",
+        "title": "Repositório de tarifários",
+        "description": "A nova leitura e a eliminação acontecem quando escolhe Guardar alterações. A última definição aplica-se a todos os tarifários que segue.",
         "data": {
-          "refresh_now": "Read the tariff store again now",
-          "clear_cache": "Delete the saved tariff files first",
-          "corrections": "When the store corrects a tariff"
+          "refresh_now": "Ler novamente o repositório de tarifários agora",
+          "clear_cache": "Apagar primeiro os ficheiros de tarifário guardados",
+          "corrections": "Quando o repositório de tarifários corrige um tarifário"
         },
         "data_description": {
-          "refresh_now": "Reads the store's index and your plan again when you save, instead of waiting for tonight. Use it after the store has published a change.",
-          "clear_cache": "Deletes the saved copies of the tariff and its prices, then reads them again from the store. Use it if prices look wrong. It needs the store to be reachable.",
-          "corrections": "A correction replaces a revision the store published wrongly. Automatic writes the prices your price sensors should have had since then over their saved history, so charts and the Energy dashboard follow. Ask raises a repair and waits for you to run Rebuild prices. Never leaves the saved history as it is."
+          "refresh_now": "Lê novamente o índice do repositório e o seu plano ao guardar, em vez de esperar por esta noite. Use depois de o repositório publicar uma alteração.",
+          "clear_cache": "Apaga as cópias guardadas do tarifário e dos seus preços e depois lê-os de novo do repositório. Use se os preços parecerem errados. É preciso que o repositório esteja acessível.",
+          "corrections": "Uma correção substitui uma revisão que o repositório de tarifários publicou por engano. Automático escreve os preços que os seus sensores de preço deveriam ter tido desde então sobre o histórico guardado, para que os gráficos e o painel Energia acompanhem. Perguntar cria uma reparação e espera que execute Reconstruir preços. Nunca deixa o histórico guardado como está."
         }
       },
       "country": {
@@ -704,77 +707,77 @@
         }
       },
       "new_options": {
-        "title": "Meters and bill for the new tariff",
-        "description": "Both are optional and can be changed later. Meters from your Energy dashboard are suggested.",
+        "title": "Contadores e fatura para o novo tarifário",
+        "description": "Ambos são opcionais e podem ser alterados mais tarde. São sugeridos contadores do seu painel Energia.",
         "data": {
-          "import_energy_entity": "Energy imported from the grid",
-          "export_energy_entity": "Energy exported to the grid",
-          "house_energy_entity": "Energy used by the whole home",
-          "battery_discharge_energy_entity": "Energy taken out of the battery",
-          "battery_soc_entity": "Battery charge (percent)",
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in",
-          "history_start": "Start of history"
+          "import_energy_entity": "Energia importada da rede",
+          "export_energy_entity": "Energia exportada para a rede",
+          "house_energy_entity": "Energia usada por toda a casa",
+          "battery_discharge_energy_entity": "Energia retirada da bateria",
+          "battery_soc_entity": "Carga da bateria (percentagem)",
+          "bill_start_day": "Dia do mês em que começa uma fatura",
+          "bill_months": "Meses por fatura",
+          "bill_start_month": "Um mês em que começa uma fatura",
+          "history_start": "Início do histórico"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. Read every minute.",
-          "export_energy_entity": "Optional. Credits what you export.",
-          "house_energy_entity": "Needed for the savings. A meter of all the energy the home used, from the grid, solar and battery.",
-          "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
-          "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year."
+          "import_energy_entity": "Necessário para a fatura. Lido a cada minuto.",
+          "export_energy_entity": "Opcional. Credita o que exporta.",
+          "house_energy_entity": "Necessário para as poupanças. Um contador de toda a energia usada pela casa, vinda da rede, do solar e da bateria.",
+          "battery_discharge_energy_entity": "Opcional. Desconta o desgaste da bateria das poupanças.",
+          "battery_soc_entity": "Opcional. Com o tamanho da bateria, avalia a energia que a bateria contém.",
+          "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
+          "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
+          "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano."
         }
       },
       "new_options_gas": {
-        "title": "Gas meter and bill for the new tariff",
-        "description": "Both are optional and can be changed later. A gas meter from your Energy dashboard is suggested when it counts in kWh.",
+        "title": "Contador de gás e fatura para o novo tarifário",
+        "description": "Ambos são opcionais e podem ser alterados mais tarde. É sugerido um contador de gás do seu painel Energia quando conta em kWh.",
         "data": {
-          "import_energy_entity": "Gas used",
-          "history_start": "Start of history",
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in"
+          "import_energy_entity": "Gás consumido",
+          "history_start": "Início do histórico",
+          "bill_start_day": "Dia do mês em que começa uma fatura",
+          "bill_months": "Meses por fatura",
+          "bill_start_month": "Um mês em que começa uma fatura"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
-          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February."
+          "import_energy_entity": "Necessário para a fatura. Um sensor em kWh que só aumenta. Lido a cada minuto.",
+          "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
+          "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
+          "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro."
         }
       },
       "plan_bills": {
-        "title": "Bills for this tariff",
-        "description": "Where a bill starts and how long it runs, for the plan you just chose. They are on your supplier's bill. Left empty, the tariff's own dates apply.",
+        "title": "Faturas deste tarifário",
+        "description": "Quando uma fatura começa e quanto tempo dura, para o plano que acabou de escolher. Constam da fatura do seu fornecedor. Se ficar vazio, aplicam-se as datas do próprio tarifário.",
         "data": {
-          "bill_start_day": "Day of the month a bill starts",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in",
-          "connected_load_kw": "Connected load (kW)"
+          "bill_start_day": "Dia do mês em que começa uma fatura",
+          "bill_months": "Meses por fatura",
+          "bill_start_month": "Um mês em que começa uma fatura",
+          "connected_load_kw": "Potência contratada (kW)"
         },
         "data_description": {
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
+          "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
+          "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
+          "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada). Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
         }
       }
     },
     "error": {
-      "clear_while_offline": "The store cannot be reached, so deleting the saved files would leave no prices. Try again when it is reachable.",
-      "invalid_tariff": "These rates cannot be used. Check the currency code and the values.",
-      "empty_period": "The rate must start and end at different times.",
-      "unknown_plan": "Choose a plan from the list.",
-      "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics."
+      "clear_while_offline": "Não é possível aceder ao repositório de tarifários, pelo que apagar os ficheiros guardados não deixaria preços. Tente novamente quando estiver acessível.",
+      "invalid_tariff": "Estas tarifas não podem ser usadas. Verifique o código da moeda e os valores.",
+      "empty_period": "A tarifa deve começar e terminar a horas diferentes.",
+      "unknown_plan": "Escolha um plano da lista.",
+      "backfill_needs_meter": "Escolha primeiro o contador de importação. O preenchimento lê as suas estatísticas."
     },
     "abort": {
-      "cannot_connect": "The tariff store could not be read. Check the connection and try again.",
-      "no_tariffs": "This supplier has no plan with prices in force today.",
-      "already_configured": "This plan is already set up."
+      "cannot_connect": "Não foi possível ler o repositório de tarifários. Verifique a ligação e tente novamente.",
+      "no_tariffs": "Este fornecedor não tem nenhum plano com preços em vigor hoje.",
+      "already_configured": "Este plano já está configurado."
     }
   },
   "services": {
@@ -787,8 +790,8 @@
           "description": "O tarifário a pesquisar."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
         },
         "duration": {
           "name": "Duração",
@@ -825,8 +828,8 @@
           "description": "O tarifário a ler."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
         },
         "start": {
           "name": "Início",
@@ -847,8 +850,8 @@
           "description": "O tarifário cuja fatura mostrar."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
         }
       }
     },
@@ -861,8 +864,8 @@
           "description": "A tarifa cujo histórico deve ser preenchido."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
         },
         "start": {
           "name": "Primeiro dia",
@@ -871,20 +874,20 @@
       }
     },
     "rebuild_prices": {
-      "name": "Rebuild prices",
-      "description": "Writes the prices each hour should have had, under the revision of the tariff in force then, over the saved history of the Import price and Export price sensors from a day. A tariff priced from a feed is left alone, because its prices come from the feed.",
+      "name": "Reconstruir preços",
+      "description": "Escreve os preços que cada hora deveria ter tido, segundo a revisão do tarifário então em vigor, sobre o histórico guardado dos sensores Preço de importação e Preço de exportação a partir de um dia. Um tarifário com preços de um feed não é alterado, porque os seus preços vêm do feed.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The tariff whose saved prices to rebuild."
+          "name": "Tarifário",
+          "description": "O tarifário cujos preços guardados reconstruir."
         },
         "service": {
-          "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
         },
         "start": {
-          "name": "First day",
-          "description": "The first day to rebuild from."
+          "name": "Primeiro dia",
+          "description": "O primeiro dia a partir do qual reconstruir."
         }
       }
     }
@@ -919,8 +922,8 @@
     },
     "service": {
       "options": {
-        "electricity": "Electricity",
-        "gas": "Gas"
+        "electricity": "Eletricidade",
+        "gas": "Gás"
       }
     },
     "weekday": {
@@ -943,9 +946,9 @@
     },
     "corrections": {
       "options": {
-        "auto": "Rebuild the saved prices automatically",
-        "ask": "Ask me first",
-        "never": "Leave the saved prices as they are"
+        "auto": "Reconstruir automaticamente os preços guardados",
+        "ask": "Perguntar primeiro",
+        "never": "Deixar os preços guardados como estão"
       }
     }
   },
@@ -978,7 +981,7 @@
       "message": "O repositório de tarifários já não lista {tariff}. Use Reconfigurar para seguir um plano disponível."
     },
     "fuel_not_followed": {
-      "message": "No {service} tariff is followed."
+      "message": "Não é seguido nenhum tarifário de {service}."
     }
   },
   "issues": {
@@ -1011,8 +1014,8 @@
       "description": "O repositório de tarifários já não lista {tariff}. Os preços já guardados nesta instalação continuam a ser usados e podem estar desatualizados. Confirme o plano com o seu fornecedor e use Reconfigurar para seguir um plano disponível."
     },
     "tariff_corrected": {
-      "title": "The store corrected the prices of {tariff}",
-      "description": "The saved prices of {tariff} from {date} came from a revision the store has since replaced. Run the Rebuild prices action from {date} to write the right prices over your saved history, or change what happens in the options under Tariff store."
+      "title": "O repositório de tarifários corrigiu os preços de {tariff}",
+      "description": "Os preços guardados de {tariff} desde {date} vieram de uma revisão que o repositório de tarifários entretanto substituiu. Execute a ação Reconstruir preços a partir de {date} para escrever os preços certos sobre o seu histórico guardado, ou altere o que acontece nas opções, em Repositório de tarifários."
     }
   }
 }
