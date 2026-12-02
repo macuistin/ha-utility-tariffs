@@ -67,6 +67,7 @@ if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
     from .accountant import EnergyAccountant
+    from .cost_statistics import CostStatistics
     from .helper.store_access import PriceStoreAccess, TariffStoreAccess
     from .plan_ranker import PlanRanker
 
@@ -185,6 +186,8 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self.accountant: EnergyAccountant | None = None
         # Set with the accountant: the ranking of every store plan over the last whole bill.
         self.ranker: PlanRanker | None = None
+        # Set with the accountant: the cost the Energy dashboard reads, written as statistics.
+        self.cost_stats: CostStatistics | None = None
         # "ended" or "withdrawn" while the store can no longer give this plan's prices.
         self._gone: str | None = None
         self.rebuilder = PriceRebuilder(hass, self)
@@ -196,6 +199,10 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
     @property
     def access(self) -> TariffStoreAccess:
         return self._access
+
+    @property
+    def prices(self) -> PriceStoreAccess:
+        return self._prices
 
     @property
     def plan_gone(self) -> bool:
