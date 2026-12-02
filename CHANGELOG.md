@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- The French, Danish, Portuguese and Irish translations now cover the gas pages, the battery, bills, Tariff store and Configure pages, the Rebuild prices action and the store correction repair, which were still in English.
 - German translation of the setup, options, entity names, service actions and repairs. It has not had a native speaker's review yet.
 - With an import meter set, the integration writes the cost of your imported energy and the credit for your exported energy as long-term statistics, `utility_tariffs:<plan>_import_cost` and `utility_tariffs:<plan>_export_compensation`. Choose them in the Energy dashboard under "Use an entity tracking the total costs" and "total compensation", and the dashboard then shows a cost with the standing charge in it. Each hour is written after it ends, and the whole history is written again at every start, after a history fill and when you follow a different plan. A tiered, demand or capacity charge is not in the hourly figure.
 - The **Import price: *band*** and **Export price: *band*** sensors now say whether the band is in force, until when, when it next starts and ends, the rules that put time into the band (clock times, weekdays, months, public holidays) and what makes up its price (energy, levies, discounts and taxes), as attributes.
