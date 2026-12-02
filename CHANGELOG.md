@@ -8,6 +8,7 @@ Each release has a section here. The release workflow publishes the section for 
 **Added**
 
 - The French, Danish, Portuguese and Irish translations now cover the gas pages, the battery, bills, Tariff store and Configure pages, the Rebuild prices action and the store correction repair, which were still in English.
+- Dutch translation of the setup, options, entity names, service actions and repairs. It has not had a native speaker's review yet.
 - Italian translation of the setup, options, entity names, service actions and repairs. It has not had a native speaker's review yet.
 - Spanish translation of the setup, options, entity names, service actions and repairs. It has not had a native speaker's review yet.
 - German translation of the setup, options, entity names, service actions and repairs. It has not had a native speaker's review yet.
