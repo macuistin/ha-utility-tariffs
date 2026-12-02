@@ -383,3 +383,13 @@ async def test_a_fixed_tariff_has_no_negative_price_sensor(
     await _setup(hass, FLAT)
 
     assert hass.states.get("binary_sensor.electricity_tariff_negative_price") is None
+
+
+async def test_a_feed_tariff_has_no_band_price_sensor(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
+) -> None:
+    feed.publish(FIRST_DAY, date(2026, 11, 15))
+    freezer.move_to(NOON)
+    await _setup(hass, FEED)
+
+    assert hass.states.get("sensor.electricity_tariff_import_price_all_day") is None

@@ -140,3 +140,39 @@ async def test_a_revision_that_drops_a_band_removes_its_sensor(
         if (e.unique_id or "").endswith("_import_band_price_peak")
     ]
     assert hass.states.get("sensor.electricity_tariff_import_price_night") is not None
+
+
+async def test_a_band_sensor_says_when_the_band_applies_and_when_it_next_starts(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
+) -> None:
+    freezer.move_to(NOON)  # the day band is in force
+    await _setup(hass, _data("three"))
+
+    night = hass.states.get("sensor.electricity_tariff_import_price_night")
+    day = hass.states.get("sensor.electricity_tariff_import_price_day")
+
+    assert night is not None
+    assert day is not None
+    assert night.attributes["in_force"] is False
+    assert night.attributes["windows"] == [
+        {"from": "23:00", "to": "08:00", "days": [], "months": [], "holidays": None,
+         "priority": night.attributes["windows"][0]["priority"]}
+    ]
+    assert night.attributes["next_start"].isoformat().startswith("2026-11-14T23:00")
+    assert night.attributes["next_end"].isoformat().startswith("2026-11-15T08:00")
+    assert day.attributes["in_force"] is True
+    assert day.attributes["windows"] == [{"otherwise": True}]
+    assert day.attributes["in_force_until"].isoformat().startswith("2026-11-14T17:00")
+
+
+async def test_a_band_sensor_splits_its_price_into_parts(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
+) -> None:
+    freezer.move_to(NOON)
+    await _setup(hass, _data("three"))
+
+    state = hass.states.get("sensor.electricity_tariff_import_price_peak")
+
+    assert state is not None
+    parts = state.attributes["price_parts"]
+    assert sum(parts.values()) == pytest.approx(float(state.state))
