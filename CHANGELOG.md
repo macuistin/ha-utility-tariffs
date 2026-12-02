@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.8.0b1
+
+This is a beta. It adds cost statistics for the Energy dashboard, more detail on the band and price level sensors, a price spike sensor, and German, Spanish, Italian and Dutch translations. Tell us if a statistic, a sensor or a translation looks wrong.
+
 **Added**
 
 - The French, Danish, Portuguese and Irish translations now cover the gas pages, the battery, bills, Tariff store and Configure pages, the Rebuild prices action and the store correction repair, which were still in English.
