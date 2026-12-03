@@ -56,6 +56,7 @@ def config_from(rates: dict[str, Any]) -> TariffConfig:
         pso_levy=float(rates.get("levy", 0)),
         vat_rate=float(rates.get("vat_rate", 0)),
         discount_rate=float(rates.get("discount_rate", 0)),
+        discount_months=int(rates.get("discount_months", 0)),
         bill_start_day=int(rates.get("bill_start_day", 1)),
         vat_included=bool(rates.get("vat_included", False)),
     )

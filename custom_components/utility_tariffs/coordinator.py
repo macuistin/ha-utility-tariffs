@@ -56,6 +56,7 @@ from .const import (
     DOMAIN,
 )
 from .country_reason import reason_for
+from .discounts import DiscountEnd, discount_end, ends_soon, price_text, with_discounts
 from .freshness import STATUS_CURRENT, days_unreached, plan_ending, plan_status
 from .fuel import Fuel
 from .manual import definition_from, uses_holidays
@@ -81,6 +82,7 @@ PRICES_DUE_HOUR = 16  # tomorrow's Agile prices appear in the afternoon
 PRICES_LATE_HOUR = 22  # and a repair is raised when they are still missing at night
 ISSUE_PRICES_LATE = "prices_not_published"
 ISSUE_PLAN_ENDING = "plan_ending"
+ISSUE_DISCOUNT_ENDING = "discount_ending"
 ISSUE_STORE_UNREACHED = "store_unreached"
 ISSUE_PLAN_ENDED = "plan_ended"
 ISSUE_PLAN_WITHDRAWN = "plan_withdrawn"
@@ -209,6 +211,12 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         """Whether the plan is ended or withdrawn and no saved prices are held to use instead."""
         return self._gone is not None and self.data is None
 
+    def discount_end(self, today: date) -> DiscountEnd | None:
+        """The next day a discount ends, with the revision at the standard rate that follows."""
+        if self.data is None:
+            return None
+        return discount_end(self.data.revisions, self.fuel.options, today)
+
     def plan_status(self, today: date) -> str:
         """The plan's status, from the data held and what the store last said about it."""
         if self.data is None:
@@ -335,10 +343,19 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
     def _check_freshness(self, data: TariffData) -> None:
         """Raise a repair when the plan is about to end or the store has not been reached for days.
         Each clears itself once the cause has gone."""
-        if CONF_MANUAL in self.fuel.data:
-            return
         now = dt_util.now()
         title = self.fuel.title
+        discount = discount_end(data.revisions, self.fuel.options, now.date())
+        self._set_issue(
+            ISSUE_DISCOUNT_ENDING,
+            {
+                "tariff": title,
+                "date": discount.day.isoformat(),
+                "price": price_text(discount.standard.definition),
+            } if discount is not None and ends_soon(discount, now.date()) else None,
+        )
+        if CONF_MANUAL in self.fuel.data:
+            return
         ending = plan_ending(data, now.date())
         self._set_issue(
             ISSUE_PLAN_ENDING,
@@ -374,7 +391,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                     is_holiday = await self._access.async_is_holiday(rates["country"], None)
                 except STORE_ERRORS:
                     holidays_known = False
-            revisions = [Revision(today, definition)]
+            revisions = with_discounts([Revision(today, definition)], self.fuel.options)
         else:
             definition = await self._access.async_definition(
                 entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], today,
@@ -386,7 +403,11 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                 )
             except StoreError:
                 is_holiday, holidays_known = no_holidays, False
-            revisions = [Revision(today, definition), *await self._later_revisions(today)]
+            revisions = with_discounts(
+                [Revision(today, definition), *await self._later_revisions(today)],
+                self.fuel.options,
+            )
+        definition = revisions[0].definition  # today's, with any discount that ended already gone
         availability, reason = await self._country_status()
         names = tuple(dict.fromkeys(n for r in revisions for n in series_names(r.definition)))
         runs = await self._read_feeds(names, today)
@@ -411,20 +432,30 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         feeds: tuple[str, ...],
     ) -> tuple[Revision, ...]:
         """The definitions in force in this bill period, or none when it had only one."""
-        if CONF_MANUAL in self.fuel.data or feeds:
+        if feeds:
             return ()
         rules = period_rules(self.fuel.options, is_holiday)
         start_day, months, start_month = period_dates(definition, rules)
         first, _ = bill_period_bounds(start_day, today, months, start_month)
-        entry = self.fuel.data
-        where = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF])
-        try:
-            starts = await self._access.async_revision_starts(*where, first, today)
-            if not starts:  # one revision all period: it is the one in force now
+        if CONF_MANUAL in self.fuel.data:
+            found = [Revision(first, definition)]
+        else:
+            try:
+                starts = await self._access.async_revision_starts(
+                    *self._where(), first, today
+                )
+                found = await revisions_since(self, first, today) if starts else [
+                    Revision(first, definition)
+                ]
+            except StoreError:
                 return ()
-            return tuple(await revisions_since(self, first, today))
-        except StoreError:
-            return ()
+        # More than one means a price or a discount changed inside this bill period.
+        period = with_discounts(found, self.fuel.options)
+        return tuple(period) if len(period) > 1 else ()
+
+    def _where(self) -> tuple[str, str, str]:
+        entry = self.fuel.data
+        return entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF]
 
     async def _country_status(self) -> tuple[str | None, str | None]:
         """How complete the store says this country is, and why. Nothing for own rates."""

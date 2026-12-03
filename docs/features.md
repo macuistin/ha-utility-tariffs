@@ -115,6 +115,13 @@ Both sensors and the notice say how much history the comparison rests on: the bi
 last day (`period_start`, `period_end`) and how many of its days have recorded use
 (`days_recorded`). A bill with few recorded days is a weak basis for switching.
 
+When a discount ends inside the next twelve months, on your plan or on another, the plans are
+ranked over those twelve months instead. Each plan is priced with its discount while it lasts and
+at the standard rate after it, and the two bills are weighted by the days each lasts. A plan you
+would sign up for starts its discount today. Yours keeps the **Signed up on** day. The summary then
+also says which plan is cheapest once the discounts end, and the attribute `priced_over` appears.
+With no discount that ends, nothing changes.
+
 This re-prices what you used. It is not a forecast, it never switches your plan, and it does not
 know exit fees, contract terms or whether a plan is open to you. A plan that lists no export price
 is priced with your plan's export rate. Plans that hold only other areas, or cannot be read, are

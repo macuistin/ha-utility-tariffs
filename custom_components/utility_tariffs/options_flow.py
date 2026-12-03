@@ -44,6 +44,7 @@ from .const import (
     CONF_BILL_START_MONTH,
     CONF_CHEAP_RULE,
     CONF_CLEAR_CACHE,
+    CONF_CONDITIONS,
     CONF_CONNECTED_LOAD,
     CONF_CORRECTIONS,
     CONF_EXPORT_ENERGY,
@@ -53,6 +54,7 @@ from .const import (
     CONF_MANUAL,
     CONF_MAX_METER_KW,
     CONF_REFRESH_NOW,
+    CONF_SIGNED_UP_ON,
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
     FUEL_TITLES,
@@ -92,7 +94,10 @@ _BATTERY_KEYS = (
     CONF_BATTERY_CAPACITY,
     CONF_BATTERY_WEAR,
 )
-_BILL_KEYS = (CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH, CONF_CONNECTED_LOAD)
+_BILL_KEYS = (
+    CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH, CONF_SIGNED_UP_ON,
+    CONF_CONDITIONS, CONF_CONNECTED_LOAD,
+)
 _WINDOW_KEYS = (CONF_WINDOW_MINUTES, CONF_CHEAP_RULE)
 
 
@@ -321,7 +326,7 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
     async def _bills_page(
         self, step_id: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
-        keys = _BILL_KEYS[:3] if self._service == SERVICE_GAS else _BILL_KEYS
+        keys = _BILL_KEYS[:5] if self._service == SERVICE_GAS else _BILL_KEYS
         fields = self._bill_fields_for(self._service)
         return await self._page(step_id, fields, keys, user_input)
 

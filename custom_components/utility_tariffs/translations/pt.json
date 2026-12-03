@@ -74,6 +74,7 @@
           "standing_charge": "Termo fixo",
           "levy": "Taxa mensal",
           "discount_rate": "Desconto na energia",
+          "discount_months": "Meses de duração do desconto",
           "vat_rate": "IVA",
           "vat_included": "Preços com IVA incluído",
           "bill_start_day": "Dia do mês em que começa uma fatura",
@@ -89,6 +90,7 @@
           "standing_charge": "O encargo fixo por dia, sem IVA, a menos que indique que os preços o incluem.",
           "levy": "Um encargo fixo por mês, como uma taxa de serviço público. Deixe 0 se não houver.",
           "discount_rate": "Uma percentagem deduzida ao custo da energia, como um desconto por pagamento pontual.",
+          "discount_months": "Quantos meses o desconto dura a partir do dia em que aderiu, que indica na página das datas da fatura. 0 significa que nunca termina.",
           "vat_rate": "A taxa de IVA em percentagem. Começa na taxa em vigor hoje no país, a partir do repositório de tarifas, e pode alterá-la. Ative \"Preços com IVA incluído\" se os preços acima já o contiverem.",
           "vat_included": "Ative quando os preços acima são os que paga, com IVA incluído.",
           "bill_start_day": "O dia do mês em que começa o período de faturação do seu fornecedor, de 1 a 28.",
@@ -132,6 +134,8 @@
           "battery_discharge_energy_entity": "Energia retirada da bateria",
           "battery_soc_entity": "Carga da bateria (percentagem)",
           "bill_start_day": "Dia do mês em que começa uma fatura",
+          "signed_up_on": "Aderiu em",
+          "conditions": "O que tem ou faz",
           "bill_months": "Meses numa fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "history_start": "Início do histórico"
@@ -143,6 +147,8 @@
           "battery_discharge_energy_entity": "Opcional. Deduz o desgaste da bateria às poupanças.",
           "battery_soc_entity": "Opcional. Com a capacidade da bateria, valoriza a energia que a bateria contém.",
           "bill_start_day": "De 1 a 28. Deixe vazio para seguir o tarifário.",
+          "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
+          "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano."
@@ -155,6 +161,8 @@
           "import_energy_entity": "Gás consumido",
           "history_start": "Início do histórico",
           "bill_start_day": "Dia do mês em que começa uma fatura",
+          "signed_up_on": "Aderiu em",
+          "conditions": "O que tem ou faz",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura"
         },
@@ -162,6 +170,8 @@
           "import_energy_entity": "Necessário para a fatura. Um sensor em kWh que só aumenta. Lido a cada minuto.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
+          "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro."
         }
@@ -564,12 +574,16 @@
         "description": "Quando uma fatura começa e quanto tempo dura. Se ficar vazio, aplicam-se as datas do próprio tarifário.",
         "data": {
           "bill_start_day": "Dia do mês em que começa uma fatura",
+          "signed_up_on": "Aderiu em",
+          "conditions": "O que tem ou faz",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "connected_load_kw": "Potência contratada (kW)"
         },
         "data_description": {
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
+          "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada). Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
@@ -661,6 +675,7 @@
           "standing_charge": "Termo fixo",
           "levy": "Taxa mensal",
           "discount_rate": "Desconto na energia",
+          "discount_months": "Meses de duração do desconto",
           "vat_rate": "IVA",
           "vat_included": "Preços com IVA incluído",
           "bill_start_day": "Dia do mês em que começa uma fatura",
@@ -676,6 +691,7 @@
           "standing_charge": "O encargo fixo por dia, sem IVA, a menos que indique que os preços o incluem.",
           "levy": "Um encargo fixo por mês, como uma taxa de serviço público. Deixe 0 se não houver.",
           "discount_rate": "Uma percentagem deduzida ao custo da energia, como um desconto por pagamento pontual.",
+          "discount_months": "Quantos meses o desconto dura a partir do dia em que aderiu, que indica na página das datas da fatura. 0 significa que nunca termina.",
           "vat_rate": "A taxa de IVA em percentagem. Começa na taxa em vigor hoje no país, a partir do repositório de tarifas, e pode alterá-la. Ative \"Preços com IVA incluído\" se os preços acima já o contiverem.",
           "vat_included": "Ative quando os preços acima são os que paga, com IVA incluído.",
           "bill_start_day": "O dia do mês em que começa o período de faturação do seu fornecedor, de 1 a 28.",
@@ -719,6 +735,8 @@
           "battery_discharge_energy_entity": "Energia retirada da bateria",
           "battery_soc_entity": "Carga da bateria (percentagem)",
           "bill_start_day": "Dia do mês em que começa uma fatura",
+          "signed_up_on": "Aderiu em",
+          "conditions": "O que tem ou faz",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "history_start": "Início do histórico"
@@ -730,6 +748,8 @@
           "battery_discharge_energy_entity": "Opcional. Desconta o desgaste da bateria das poupanças.",
           "battery_soc_entity": "Opcional. Com o tamanho da bateria, avalia a energia que a bateria contém.",
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
+          "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano."
@@ -742,6 +762,8 @@
           "import_energy_entity": "Gás consumido",
           "history_start": "Início do histórico",
           "bill_start_day": "Dia do mês em que começa uma fatura",
+          "signed_up_on": "Aderiu em",
+          "conditions": "O que tem ou faz",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura"
         },
@@ -749,6 +771,8 @@
           "import_energy_entity": "Necessário para a fatura. Um sensor em kWh que só aumenta. Lido a cada minuto.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
+          "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro."
         }
@@ -758,12 +782,16 @@
         "description": "Quando uma fatura começa e quanto tempo dura, para o plano que acabou de escolher. Constam da fatura do seu fornecedor. Se ficar vazio, aplicam-se as datas do próprio tarifário.",
         "data": {
           "bill_start_day": "Dia do mês em que começa uma fatura",
+          "signed_up_on": "Aderiu em",
+          "conditions": "O que tem ou faz",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "connected_load_kw": "Potência contratada (kW)"
         },
         "data_description": {
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
+          "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada). Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
@@ -953,6 +981,22 @@
         "ask": "Perguntar primeiro",
         "never": "Deixar os preços guardados como estão"
       }
+    },
+    "condition": {
+      "options": {
+        "battery": "Tenho uma bateria doméstica",
+        "day_night_meter": "Tenho um contador bi-horário",
+        "direct_debit": "Pago por débito direto",
+        "e_billing": "Recebo a fatura por e-mail",
+        "electric_vehicle": "Tenho um carro elétrico",
+        "heat_pump": "Tenho uma bomba de calor",
+        "non_smart_meter": "Não tenho um contador inteligente",
+        "online_account": "Uso uma conta online",
+        "prepayment_meter": "Pago com um contador pré-pago",
+        "second_meter": "Tenho um segundo contador",
+        "smart_meter": "Tenho um contador inteligente",
+        "solar": "Tenho painéis solares"
+      }
     }
   },
   "exceptions": {
@@ -991,6 +1035,10 @@
     "plan_ending": {
       "title": "Os preços do seu plano vão terminar",
       "description": "O repositório indica que os preços de {tariff} terminam em {date} e não tem preços posteriores. Verifique as condições atuais do plano junto do seu fornecedor. Se o plano mudou, use Reconfigurar para seguir o novo."
+    },
+    "discount_ending": {
+      "title": "Um desconto está prestes a terminar",
+      "description": "O desconto em {tariff} termina em {date}. O preço passa então a {price}. Veja se outra tarifa custaria menos."
     },
     "store_unreached": {
       "title": "O repositório de tarifários não é contactado há {days} dias",

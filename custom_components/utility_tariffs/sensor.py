@@ -25,6 +25,7 @@ from .cheap_sensor import CHEAP_SHARE_SENSORS, CheapRatingSensor, CheapShareSens
 from .const import CONF_HOUSE_ENERGY, CONF_WINDOW_MINUTES, DEFAULT_WINDOW_MINUTES, SERVICE_GAS
 from .coordinator import TariffConfigEntry, TariffCoordinator, TariffData
 from .entity import AddEntities, TariffEntity, per_fuel
+from .forecast import band_prices
 from .forecast_sensor import (
     NextPeriodSensor,
     NextTariffChangeSensor,
@@ -349,4 +350,10 @@ class TariffSensor(TariffEntity, SensorEntity):
         if key not in ("import_price", "export_price"):
             return None
         flow: Literal["import", "export"] = "import" if key == "import_price" else "export"
-        return price_attributes(self.coordinator.data, dt_util.now(), flow)
+        now = dt_util.now()
+        attributes = price_attributes(self.coordinator.data, now, flow)
+        discount = self.coordinator.discount_end(now.date()) if flow == "import" else None
+        if discount is not None:  # nothing extra for a tariff with no discount running
+            attributes["discount_ends"] = discount.day.isoformat()
+            attributes["standard_price"] = band_prices(discount.standard.definition)
+        return attributes

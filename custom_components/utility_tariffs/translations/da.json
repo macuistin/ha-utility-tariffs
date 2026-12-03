@@ -74,6 +74,7 @@
           "standing_charge": "Abonnement",
           "levy": "Månedligt gebyr",
           "discount_rate": "Rabat på energi",
+          "discount_months": "Måneder rabatten varer",
           "vat_rate": "Moms",
           "vat_included": "Priserne er inkl. moms",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
@@ -89,6 +90,7 @@
           "standing_charge": "Det faste gebyr pr. dag, før moms, medmindre du angiver, at priserne er inkl. moms.",
           "levy": "Et fast gebyr pr. måned, fx en afgift til offentlig service. Lad den stå på 0, hvis der ikke er nogen.",
           "discount_rate": "En procentdel, der trækkes fra energiomkostningen, fx en rabat for hurtig betaling.",
+          "discount_months": "Hvor mange måneder rabatten varer fra din tilmeldingsdag, som du angiver på siden med regningsdatoer. 0 betyder, at den aldrig slutter.",
           "vat_rate": "Momssatsen i procent. Den starter ved den sats, der gælder i landet i dag, fra tarifdepotet, og du kan ændre den. Slå \"Priserne er inkl. moms\" til, hvis priserne ovenfor allerede indeholder den.",
           "vat_included": "Slå til, når priserne ovenfor er dem, du betaler, inklusive moms.",
           "bill_start_day": "Den dag i måneden, hvor din leverandørs regningsperiode starter, 1 til 28.",
@@ -132,6 +134,8 @@
           "battery_discharge_energy_entity": "Energi taget ud af batteriet",
           "battery_soc_entity": "Batteriets opladning (procent)",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder på én regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "history_start": "Start på historikken"
@@ -143,6 +147,8 @@
           "battery_discharge_energy_entity": "Valgfri. Trækker batterislid fra besparelserne.",
           "battery_soc_entity": "Valgfri. Sammen med batteriets størrelse værdisætter den energien i batteriet.",
           "bill_start_day": "1 til 28. Lad den stå tom for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad den stå tom for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. Fx 2 for en regning på to måneder, der starter i februar.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år."
@@ -155,6 +161,8 @@
           "import_energy_entity": "Brugt gas",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter"
         },
@@ -162,6 +170,8 @@
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar."
         }
@@ -564,12 +574,16 @@
         "description": "Hvornår en regning starter, og hvor længe den løber. Er feltet tomt, gælder tarifens egne datoer.",
         "data": {
           "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "connected_load_kw": "Tilsluttet effekt (kW)"
         },
         "data_description": {
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
@@ -661,6 +675,7 @@
           "standing_charge": "Abonnement",
           "levy": "Månedligt gebyr",
           "discount_rate": "Rabat på energi",
+          "discount_months": "Måneder rabatten varer",
           "vat_rate": "Moms",
           "vat_included": "Priserne er inkl. moms",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
@@ -676,6 +691,7 @@
           "standing_charge": "Det faste gebyr pr. dag, før moms, medmindre du angiver, at priserne er inkl. moms.",
           "levy": "Et fast gebyr pr. måned, fx en afgift til offentlig service. Lad den stå på 0, hvis der ikke er nogen.",
           "discount_rate": "En procentdel, der trækkes fra energiomkostningen, fx en rabat for hurtig betaling.",
+          "discount_months": "Hvor mange måneder rabatten varer fra din tilmeldingsdag, som du angiver på siden med regningsdatoer. 0 betyder, at den aldrig slutter.",
           "vat_rate": "Momssatsen i procent. Den starter ved den sats, der gælder i landet i dag, fra tarifdepotet, og du kan ændre den. Slå \"Priserne er inkl. moms\" til, hvis priserne ovenfor allerede indeholder den.",
           "vat_included": "Slå til, når priserne ovenfor er dem, du betaler, inklusive moms.",
           "bill_start_day": "Den dag i måneden, hvor din leverandørs regningsperiode starter, 1 til 28.",
@@ -719,6 +735,8 @@
           "battery_discharge_energy_entity": "Energi taget ud af batteriet",
           "battery_soc_entity": "Batteriets opladning (procent)",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "history_start": "Start på historikken"
@@ -730,6 +748,8 @@
           "battery_discharge_energy_entity": "Valgfrit. Trækker batterislid fra besparelserne.",
           "battery_soc_entity": "Valgfrit. Sammen med batteriets størrelse værdisættes den energi, batteriet indeholder.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år."
@@ -742,6 +762,8 @@
           "import_energy_entity": "Brugt gas",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter"
         },
@@ -749,6 +771,8 @@
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar."
         }
@@ -758,12 +782,16 @@
         "description": "Hvornår en regning starter, og hvor længe den løber, for den plan, du lige har valgt. Det står på din leverandørs regning. Er feltet tomt, gælder tarifens egne datoer.",
         "data": {
           "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "connected_load_kw": "Tilsluttet effekt (kW)"
         },
         "data_description": {
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
@@ -953,6 +981,22 @@
         "ask": "Spørg mig først",
         "never": "Lad de gemte priser være, som de er"
       }
+    },
+    "condition": {
+      "options": {
+        "battery": "Jeg har et hjemmebatteri",
+        "day_night_meter": "Jeg har en dag- og natmåler",
+        "direct_debit": "Jeg betaler med betalingsservice",
+        "e_billing": "Jeg får regningen på mail",
+        "electric_vehicle": "Jeg har en elbil",
+        "heat_pump": "Jeg har en varmepumpe",
+        "non_smart_meter": "Jeg har ikke en smart måler",
+        "online_account": "Jeg bruger en onlinekonto",
+        "prepayment_meter": "Jeg betaler med forudbetalt måler",
+        "second_meter": "Jeg har en ekstra måler",
+        "smart_meter": "Jeg har en smart måler",
+        "solar": "Jeg har solceller"
+      }
     }
   },
   "exceptions": {
@@ -991,6 +1035,10 @@
     "plan_ending": {
       "title": "Din plans priser udløber",
       "description": "Lageret angiver, at priserne for {tariff} udløber den {date}, og har ingen senere priser. Tjek planens aktuelle vilkår hos din leverandør. Hvis planen er ændret, så brug Omkonfigurer til at følge den nye."
+    },
+    "discount_ending": {
+      "title": "En rabat er ved at slutte",
+      "description": "Rabatten på {tariff} slutter den {date}. Prisen er derefter {price}. Tjek, om en anden tarif vil koste mindre."
     },
     "store_unreached": {
       "title": "Tarifdatabasen er ikke blevet nået i {days} dage",

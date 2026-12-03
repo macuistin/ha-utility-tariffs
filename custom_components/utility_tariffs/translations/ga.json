@@ -74,6 +74,7 @@
           "standing_charge": "Muirear seasta",
           "levy": "Ioncam míosúil",
           "discount_rate": "Lascaine ar fhuinneamh",
+          "discount_months": "Míonna a mhaireann an lascaine",
           "vat_rate": "CBL",
           "vat_included": "Tá CBL san áireamh sna praghsanna cheana",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
@@ -89,6 +90,7 @@
           "standing_charge": "An muirear seasta in aghaidh an lae, roimh CBL mura sonraíonn tú go bhfuil sé sna praghsanna.",
           "levy": "Muirear seasta in aghaidh na míosa, mar ioncam seirbhíse poiblí. Fág ag 0 mura bhfuil ceann ann.",
           "discount_rate": "Céatadán a bhaintear den mhuirear fuinnimh, mar lascaine as íoc go pras.",
+          "discount_months": "An líon míonna a mhaireann an lascaine ó do lá clárúcháin, a shocraíonn tú ar leathanach dhátaí an bhille. Ciallaíonn 0 nach gcríochnaíonn sé choíche.",
           "vat_rate": "Ráta CBL i bpéresentóirí. Tosaíonn sé ag an ráta atá i bhfeidhm sa tír inniu, ón stór taraifí, agus is féidir leat é a athrú. Cas air \"Tá CBL san áireamh sna praghsanna cheana\" má tá sé sna praghsanna thuas cheana.",
           "vat_included": "Cuir air nuair is iad na rátaí thuas na praghsanna a íocann tú, CBL san áireamh.",
           "bill_start_day": "Lá den mhí a thosaíonn tréimhse billeála do sholáthraí, 1 go 28.",
@@ -132,6 +134,8 @@
           "battery_discharge_energy_entity": "Fuinneamh a baineadh den bhaitéir",
           "battery_soc_entity": "Muirear an bhaitéir (céatadán)",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "signed_up_on": "Chláraigh mé ar",
+          "conditions": "An rud atá agat nó a dhéanann tú",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí ina dtosaíonn bille",
           "history_start": "Tús na staire"
@@ -143,6 +147,8 @@
           "battery_discharge_energy_entity": "Roghnach. Baineann sé caitheamh an bhaitéir de na sábháilníochtaí.",
           "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luachálann sé an fuinneamh atá sa bhaitéir.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
+          "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ailínithe le billí do sholáthraí. Mar shampla 2 le bille dhá mhí a thosaíonn i bhFeabhra.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite."
@@ -155,6 +161,8 @@
           "import_energy_entity": "Gás a úsáideadh",
           "history_start": "Tús na staire",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "signed_up_on": "Chláraigh mé ar",
+          "conditions": "An rud atá agat nó a dhéanann tú",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille"
         },
@@ -162,6 +170,8 @@
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh nach dtéann ach i méid. Léitear gach nóiméad é.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
+          "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra."
         }
@@ -564,12 +574,16 @@
         "description": "Cathain a thosaíonn bille agus cé chomh fada a mhaireann sé. Má fhágtar folamh é, baineann dátaí na taraife féin.",
         "data": {
           "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "signed_up_on": "Chláraigh mé ar",
+          "conditions": "An rud atá agat nó a dhéanann tú",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "connected_load_kw": "Ualach nasctha (kW)"
         },
         "data_description": {
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
+          "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
@@ -661,6 +675,7 @@
           "standing_charge": "Muirear seasta",
           "levy": "Ioncam míosúil",
           "discount_rate": "Lascaine ar fhuinneamh",
+          "discount_months": "Míonna a mhaireann an lascaine",
           "vat_rate": "CBL",
           "vat_included": "Tá CBL san áireamh sna praghsanna cheana",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
@@ -676,6 +691,7 @@
           "standing_charge": "An muirear seasta in aghaidh an lae, roimh CBL mura sonraíonn tú go bhfuil sé sna praghsanna.",
           "levy": "Muirear seasta in aghaidh na míosa, mar ioncam seirbhíse poiblí. Fág ag 0 mura bhfuil ceann ann.",
           "discount_rate": "Céatadán a bhaintear den mhuirear fuinnimh, mar lascaine as íoc go pras.",
+          "discount_months": "An líon míonna a mhaireann an lascaine ó do lá clárúcháin, a shocraíonn tú ar leathanach dhátaí an bhille. Ciallaíonn 0 nach gcríochnaíonn sé choíche.",
           "vat_rate": "Ráta CBL i bpéresentóirí. Tosaíonn sé ag an ráta atá i bhfeidhm sa tír inniu, ón stór taraifí, agus is féidir leat é a athrú. Cas air \"Tá CBL san áireamh sna praghsanna cheana\" má tá sé sna praghsanna thuas cheana.",
           "vat_included": "Cuir air nuair is iad na rátaí thuas na praghsanna a íocann tú, CBL san áireamh.",
           "bill_start_day": "Lá den mhí a thosaíonn tréimhse billeála do sholáthraí, 1 go 28.",
@@ -719,6 +735,8 @@
           "battery_discharge_energy_entity": "Fuinneamh a baineadh den bhaitéir",
           "battery_soc_entity": "Muirear an bhaitéir (céatadán)",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "signed_up_on": "Chláraigh mé ar",
+          "conditions": "An rud atá agat nó a dhéanann tú",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "history_start": "Tús na staire"
@@ -730,6 +748,8 @@
           "battery_discharge_energy_entity": "Roghnach. Baineann caitheamh an bhaitéir de na sábháilteachtaí.",
           "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luacháiltear an fuinneamh atá sa bhaitéir.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
+          "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite."
@@ -742,6 +762,8 @@
           "import_energy_entity": "Gás a úsáideadh",
           "history_start": "Tús na staire",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "signed_up_on": "Chláraigh mé ar",
+          "conditions": "An rud atá agat nó a dhéanann tú",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille"
         },
@@ -749,6 +771,8 @@
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh nach dtéann ach i méid. Léitear gach nóiméad é.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
+          "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra."
         }
@@ -758,12 +782,16 @@
         "description": "Cathain a thosaíonn bille agus cé chomh fada a mhaireann sé, don phlean a roghnaigh tú díreach. Tá siad ar bhille do sholáthraí. Má fhágtar folamh é, baineann dátaí na taraife féin.",
         "data": {
           "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "signed_up_on": "Chláraigh mé ar",
+          "conditions": "An rud atá agat nó a dhéanann tú",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "connected_load_kw": "Ualach nasctha (kW)"
         },
         "data_description": {
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
+          "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
@@ -953,6 +981,22 @@
         "ask": "Fiafraigh díom ar dtús",
         "never": "Fág na praghsanna sábháilte mar atá siad"
       }
+    },
+    "condition": {
+      "options": {
+        "battery": "Tá ceallra baile agam",
+        "day_night_meter": "Tá méadar lae agus oíche agam",
+        "direct_debit": "Íocaim trí dhochar díreach",
+        "e_billing": "Faighim mo bhille ar r-phost",
+        "electric_vehicle": "Tá carr leictreach agam",
+        "heat_pump": "Tá teaschaidéal agam",
+        "non_smart_meter": "Níl méadar cliste agam",
+        "online_account": "Úsáidim cuntas ar líne",
+        "prepayment_meter": "Íocaim le méadar réamhíoca",
+        "second_meter": "Tá dara méadar agam",
+        "smart_meter": "Tá méadar cliste agam",
+        "solar": "Tá painéil ghréine agam"
+      }
     }
   },
   "exceptions": {
@@ -991,6 +1035,10 @@
     "plan_ending": {
       "title": "Tá praghsanna do phlean ag teacht chun deiridh",
       "description": "Liostaíonn an stór praghsanna {tariff} mar ag teacht chun deiridh ar {date}, agus níl aon phraghsanna níos déanaí aige dó. Seiceáil téarmaí reatha an phlean le do sholáthraí. Má tá an plean athraithe, úsáid Athchumraigh chun an ceann nua a leanúint."
+    },
+    "discount_ending": {
+      "title": "Tá lascaine ag teacht chun deiridh",
+      "description": "Críochnaíonn an lascaine ar {tariff} ar {date}. Is é {price} an praghas ansin. Seiceáil an gcosnódh plean eile níos lú."
     },
     "store_unreached": {
       "title": "Níor baineadh an stór taraifí amach le {days} lá",

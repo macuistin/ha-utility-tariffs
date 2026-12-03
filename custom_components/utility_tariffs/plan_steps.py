@@ -435,6 +435,9 @@ def _manual_schema(
             field("standing_charge", 0.0): amount("per day"),
             field("levy", 0.0): amount("per month"),
             field("discount_rate", 0.0): amount("%", 100),
+            field("discount_months", 0): NumberSelector(
+                NumberSelectorConfig(min=0, max=120, step=1, mode=NumberSelectorMode.BOX)
+            ),
             field("vat_rate", defaults.vat_percent): amount("%", 100),
             field("vat_included", False): bool,
             field("bill_start_day", 1): NumberSelector(

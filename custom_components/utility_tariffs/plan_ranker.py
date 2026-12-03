@@ -18,10 +18,12 @@ from homeassistant.core import callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariffranking import Candidate, Usage, ranges, search
+from utility_tariffs_lib.tariff import Revision
+from utility_tariffs_lib.tariffranking import Candidate, SearchResult, Usage, ranges, search
 
 from .bill_period import period_dates, period_rules
 from .const import CONF_AREA, CONF_MANUAL, CONF_PROVIDER, CONF_REGION, CONF_TARIFF, DOMAIN
+from .discounts import conditions_of
 from .plan_search import (
     CURRENT,
     READ_ERRORS,
@@ -32,6 +34,7 @@ from .plan_search import (
     plan_key,
     summarise,
 )
+from .plan_terms import Stage, blend, new_plan_stages, stage_candidates, stages
 
 if TYPE_CHECKING:
     from .coordinator import TariffCoordinator
@@ -79,11 +82,19 @@ class PlanRanker:
             Candidate(c.key, c.label, c.definition, Decimal(export)) for c in found.candidates
         ]
         usage = Usage(accountant.store.history, spans, data.is_holiday, rules.load_kw)
-        result = await coordinator.hass.async_add_executor_job(search, usage, current, others)
+        held = conditions_of(entry.options)
+        plans = {CURRENT: stages(data.revisions or (Revision(today, definition),), today)}
+        for c in others:
+            plans[c.key] = new_plan_stages(c.definition, today, held)
+        results = await coordinator.hass.async_add_executor_job(
+            _search, usage, [current, *others], plans
+        )
+        result = results[0] if len(results) == 1 else blend(results, plans, CURRENT)
         if result.days_recorded == 0:
             return self.ranking
         self.ranking = summarise(
-            result, found.other_area + found.unreadable, found.other_kind
+            result, found.other_area + found.unreadable, found.other_kind,
+            after=_after_label(results),
         )
         self._report(self.ranking)
         return self.ranking
@@ -132,6 +143,22 @@ class PlanRanker:
             async_track_time_change(hass, daily, hour=RANK_HOUR, minute=RANK_MINUTE, second=0)
         )
         entry.async_on_unload(lambda: ir.async_delete_issue(hass, DOMAIN, ISSUE_ID))
+
+
+def _search(
+    usage: Usage, candidates: list[Candidate], plans: dict[str, list[Stage]]
+) -> list[SearchResult]:
+    """One search per stage of the year ahead: more than one only when a discount ends in it."""
+    count = max(len(stage_list) for stage_list in plans.values())
+    return [
+        search(usage, staged[0], staged[1:])
+        for staged in (stage_candidates(candidates, plans, i) for i in range(count))
+    ]
+
+
+def _after_label(results: list[SearchResult]) -> str | None:
+    """The cheapest plan once every discount has ended, or None when no discount is in play."""
+    return results[-1].ranked[0].label if len(results) > 1 else None
 
 
 def _current_key(data: Mapping[str, Any]) -> str | None:
