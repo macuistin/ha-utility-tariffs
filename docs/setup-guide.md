@@ -1,45 +1,58 @@
 # Setup and reconfigure guide
 
 Step by step, with a diagram for each path. The pictures are screenshots of Home Assistant's dark
-theme. The integration follows one tariff only, so the country, supplier and plan pictures come from
-the Reconfigure flow, which asks the same questions as first setup.
+theme, with a published plan as the example.
 
 ## First setup
 
 ```mermaid
 flowchart TD
     A[Settings, Devices & services,<br/>Add integration] --> B[Choose Utility Tariffs]
-    B --> D[Country]
+    B --> C[Electricity or gas]
+    C --> D[Country]
     D --> F[Supplier and plan,<br/>or Type in my own rates]
     F -->|A plan| G{Prices differ<br/>by area?}
     G -->|yes| H[Area]
-    G -->|no| I[Done]
+    G -->|no| I[Meters and bill,<br/>optional]
     H --> I
     F -->|Own rates| J[Rates, standing charge,<br/>VAT, timed rates]
     J --> I
-    I --> K[Optional: Configure<br/>to add meters]
+    I --> K[Sensors appear]
 ```
 
 1. Open Settings, Devices & services, then Add integration, and choose **Utility Tariffs**.
 
    ![Add integration](images/setup-1-add-integration.png)
 
-2. On the first page, pick your country. It starts at your Home Assistant country when the store
-   holds it.
+2. Choose the first service to follow, electricity or gas. The other one can be added afterwards
+   from Configure.
+
+   ![Choose a service](images/setup-2-service.png)
+
+3. Pick your country. It starts at your Home Assistant country when the store holds it. In a
+   country whose plans are sold by region, the next page asks for your region.
 
    ![Choose a country](images/setup-3-country.png)
 
-3. The second page is one list. **Type in my own rates** is at the top, for a plan that is not in
-   the store. Below it is every supplier and plan for the country. Where the store holds only part
-   of a country's prices, the page says what is missing. A third page names the plan and asks for
-   your area, only where its prices differ by area. Each page shows which step it is. For your own
-   rates, a shape page comes first, with flat, day and night, peak and off-peak, cheap midday and
-   cheap overnight, so the form starts with the rate names and hours filled in.
+4. The supplier and plan page is one list, and you can type to search it. **Type in my own rates**
+   is at the top, for a plan that is not in the store. Below it is every supplier and plan for the
+   country. Where the store holds only part of a country's prices, the page says what is missing.
+   For your own rates, a shape page comes first, with flat, day and night, peak and off-peak, cheap
+   midday and cheap overnight, so the form starts with the rate names and hours filled in.
 
-4. Open the integration, choose the three dots, then **Configure**, to set the meters, window
-   length and bill dates. Each is explained in [Configuration](configuration.md).
+   ![Choose a supplier and plan](images/setup-4-plan.png)
 
-   ![Options form](images/setup-4-options.png)
+5. Where the plan's prices differ by area, pick your area. It is usually in the name of your
+   distribution network or on your bill.
+
+   ![Choose an area](images/setup-5-area.png)
+
+6. On the last page, choose the sensors that count your energy. All of them are optional. Without
+   an import meter you see prices only. Each field is explained in
+   [Configuration](configuration.md), and all of them can be changed later: open the integration,
+   choose the three dots, then **Configure**.
+
+   ![Your meters and bill](images/setup-6-meters.png)
 
 ## Reconfigure
 

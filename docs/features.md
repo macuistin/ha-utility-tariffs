@@ -25,6 +25,10 @@ Every feature below that uses energy needs an import meter set in the
 
 ## Bill so far
 
+![The example dashboard: the bill so far, the saving, the bill line by line and the cheapest plans](images/bill-dashboard.png)
+
+The picture is the [example dashboard](examples/README.md), with sample meter readings.
+
 In the integration's options, choose the sensors that count the energy you import and export, such
 as your smart meter's totals (kWh, Wh or MWh, only ever rising). Every minute the rise since the
 last reading is booked into a half-hourly history, which is saved and priced under the tariff for
@@ -93,6 +97,10 @@ unknown until one whole day before today is recorded, and it equals the bill onc
 
 ## Cheaper plans
 
+<p align="center">
+  <img src="images/cheapest-plans.png" alt="The cheapest plans card: your plan ranked against the others" width="420">
+</p>
+
 When an import meter is set, the integration prices your last whole bill under every other plan of
 your country and area in the store, every night shortly after midnight, and ranks them. **Plan
 rank** is where your plan stands (1 is the cheapest), with the cheapest few plans and their bills
@@ -129,6 +137,8 @@ cost that includes it.
 | --- | --- |
 | `utility_tariffs:<plan>_import_cost` | The running cost of the energy you imported, each half hour at the price then in force, plus the standing charge spread over every recorded day |
 | `utility_tariffs:<plan>_export_compensation` | The running credit for the energy you exported, at the export price in force |
+
+![The Energy dashboard with the import cost and export credit statistics](images/energy-dashboard-costs.png)
 
 In the Energy dashboard, edit the grid connection and choose these under "Use an entity tracking
 the total costs" and "Use an entity tracking the total compensation". They are named after the

@@ -4,7 +4,17 @@
 with a large figure for the bill so far, with and without bars, a bar chart of each day, the
 bill line by line, and your plan ranked against the others.
 
-It needs one HACS card, [`apexcharts-card`](https://github.com/RomRider/apexcharts-card), for the
+![The example dashboard on a wide screen](../images/bill-dashboard.png)
+
+On a phone the same view stacks into one column:
+
+<p align="center">
+  <img src="../images/bill-dashboard-phone.png" alt="The example dashboard on a phone" width="300">
+</p>
+
+The pictures use sample meter readings priced on a published plan.
+
+It needs one Marketplace card, [`apexcharts-card`](https://github.com/RomRider/apexcharts-card), for the
 daily chart. Every other card is a standard one. The bars are small pictures inside the markdown
 card and the tables are HTML tables that fill the card, so nothing else needs installing. Without
 `apexcharts-card` that one card shows an error and the rest still works.

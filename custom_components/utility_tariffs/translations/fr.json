@@ -13,7 +13,7 @@
       },
       "country": {
         "title": "Choisir un pays",
-        "description": "Étape {step}. Seuls les pays dont la base ouverte contient les tarifs sont listés.",
+        "description": "Étape {step}. Seuls les pays présents dans la base de tarifs sont listés.",
         "data": {
           "country": "Pays"
         },
@@ -597,7 +597,7 @@
       },
       "country": {
         "title": "Choisir un pays",
-        "description": "Seuls les pays dont la base ouverte contient les tarifs sont listés.",
+        "description": "Seuls les pays présents dans la base de tarifs sont listés.",
         "data": {
           "country": "Pays"
         },

@@ -4,7 +4,7 @@ The [project README](../README.md) is the short version. These pages hold the de
 
 | Page | Read it to |
 | --- | --- |
-| [Installation](installation.md) | Install through HACS, set up a plan, remove the integration |
+| [Installation](installation.md) | Install through the Marketplace (HACS), set up a plan, remove the integration |
 | [Setup guide](setup-guide.md) | Step by step setup and reconfigure, with pictures |
 | [Configuration](configuration.md) | Every option, bill dates, your own rates, changing plan |
 | [Features](features.md) | Bill so far, savings, cheaper plans, Energy dashboard, bill summary, use cases |

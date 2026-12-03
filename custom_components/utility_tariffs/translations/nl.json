@@ -13,7 +13,7 @@
       },
       "country": {
         "title": "Kies een land",
-        "description": "Stap {step}. Alleen landen waarvan het open tarievenarchief de tarieven bevat, staan in de lijst.",
+        "description": "Stap {step}. Alleen landen waarvan het tarievenarchief de tarieven bevat, staan in de lijst.",
         "data": {
           "country": "Land"
         },
@@ -597,7 +597,7 @@
       },
       "country": {
         "title": "Kies een land",
-        "description": "Alleen landen waarvan het open tarievenarchief de tarieven bevat, staan in de lijst.",
+        "description": "Alleen landen waarvan het tarievenarchief de tarieven bevat, staan in de lijst.",
         "data": {
           "country": "Land"
         },

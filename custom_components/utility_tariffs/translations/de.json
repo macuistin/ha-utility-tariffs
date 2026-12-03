@@ -13,7 +13,7 @@
       },
       "country": {
         "title": "Land wählen",
-        "description": "Schritt {step}. Es werden nur Länder aufgeführt, deren Tarife im offenen Tarifspeicher vorhanden sind.",
+        "description": "Schritt {step}. Es werden nur Länder aufgeführt, deren Tarife im Tarifspeicher vorhanden sind.",
         "data": {
           "country": "Land"
         },
@@ -597,7 +597,7 @@
       },
       "country": {
         "title": "Land wählen",
-        "description": "Es werden nur Länder aufgeführt, deren Tarife im offenen Tarifspeicher vorhanden sind.",
+        "description": "Es werden nur Länder aufgeführt, deren Tarife im Tarifspeicher vorhanden sind.",
         "data": {
           "country": "Land"
         },

@@ -26,7 +26,7 @@ def hub_identifier(entry_id: str) -> str:
     return f"hub_{entry_id}"
 
 
-# Where the open tariff store is read from: the raw files of its main branch, over https.
+# Where the maintained tariff store is read from: the raw files of its main branch, over https.
 STORE_ROOT_URL = "https://raw.githubusercontent.com/macuistin/utility-tariff-data/main/tariffs"
 DEFAULT_STORE_URL = f"{STORE_ROOT_URL}/{SERVICE_ELECTRICITY}"
 CACHE_FOLDER = f"{DOMAIN}_store"

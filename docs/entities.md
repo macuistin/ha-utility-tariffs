@@ -67,6 +67,8 @@ series:
       ]);
 ```
 
+![Today's import price on a half-hourly tariff, drawn as steps](images/dynamic-prices.png)
+
 Use `export_rates` for the export price. The rows are not checked against a live evcc or Predbat
 install: the shape is the one evcc's custom tariff reads, so verify it there before relying on it.
 
