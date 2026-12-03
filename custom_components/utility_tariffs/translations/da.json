@@ -266,6 +266,9 @@
       "bill_so_far": {
         "name": "Regning indtil nu"
       },
+      "last_bill": {
+        "name": "Sidste regning"
+      },
       "period_import": {
         "name": "Import i denne regningsperiode"
       },

@@ -36,6 +36,7 @@ Set an import meter in the options first. The saving needs a house consumption m
 | Four tiles | **Savings share this bill period**, **Import this bill period**, **Plan rank**, **Cheapest plan saving** |
 | Cheapest plans, each a bar on the scale of the dearest | **Plan rank** and its `summary`, `top_plans`, `plans_compared`, `period_start`, `period_end` and `days_recorded` attributes, plus **Cheapest plan saving** |
 | Line by line: paid, would have paid, saved | The `lines` attribute of **Savings this bill period**, and its `bill_so_far`, `bill_without_system` and `bill_difference` attributes |
+| This bill and the last: a table of the lines so far and in the last bill, and a note on the last bill and the pace | **Bill so far** (`lines`, `projected_bill`, `next_period_start`, `days_left`) and **Last bill** (`lines`, `period_start`, `period_end`) |
 | Each day chart and folded table | The `daily` attribute of **Savings this bill period** |
 
 Gas has its own bill and plan sensors under the gas subentry. Copy the view and use those entity ids.

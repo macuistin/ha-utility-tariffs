@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from datetime import datetime
+from datetime import datetime, time, timedelta
 from typing import Any
 
 from utility_tariffs_lib.tariff import (
@@ -55,3 +55,20 @@ def revised_bill_so_far(
         return price_period_revised(history, data.period_revisions, today, rules)
     except MissingLoad:
         return None
+
+
+def last_bill(
+    history: SlotHistory, data: TariffData, options: Mapping[str, Any], now: datetime
+) -> PeriodBill | None:
+    """The whole bill period before the current one, priced under the tariff in force now.
+
+    None until the history holds a day of it. A period that began before the history did is
+    priced from the days held, so its `coverage` says how much of it the figure rests on.
+    """
+    current = bill_so_far(history, data, options, now)
+    if current is None:
+        return None
+    zone = data.definition.timezone
+    last_day = datetime.combine(current.first_day - timedelta(days=1), time(12), tzinfo=zone)
+    previous = bill_so_far(history, data, options, last_day)
+    return previous if previous is not None and previous.coverage > 0 else None

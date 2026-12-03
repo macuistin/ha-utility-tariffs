@@ -266,6 +266,9 @@
       "bill_so_far": {
         "name": "Bille go dtí seo"
       },
+      "last_bill": {
+        "name": "An bille deireanach"
+      },
       "period_import": {
         "name": "Allmhairiú sa tréimhse billeála seo"
       },

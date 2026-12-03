@@ -32,6 +32,7 @@ from .forecast_sensor import (
     PriceLevelSensor,
 )
 from .info_sensor import info_sensors
+from .last_bill_sensor import LastBillSensor
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
@@ -310,6 +311,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     if coordinator.accountant is not None:
         add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
         add(BillSensor(coordinator, description) for description in BILL_SENSORS)
+        add([LastBillSensor(coordinator)])
         add(CheapShareSensor(coordinator, description) for description in CHEAP_SHARE_SENSORS)
         add([CheapRatingSensor(coordinator)])
         if coordinator.fuel.options.get(CONF_HOUSE_ENERGY):
