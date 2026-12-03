@@ -14,6 +14,147 @@
 [commits-badge]: https://img.shields.io/github/commit-activity/y/macuistin/ha-utility-tariffs
 [licence-badge]: https://img.shields.io/github/license/macuistin/ha-utility-tariffs
 
+**What is your electricity really costing you?** Utility Tariffs follows your actual plan, from your
+actual supplier, and prices every half hour the way your bill does: standing charge, levies, taxes,
+day and night rates and export. It shows the bill so far, what solar and a battery saved, and
+whether another plan would have been cheaper for the energy you used.
+
+[![Open the repository in HACS][hacs-button]][hacs-link]
+[![Add the integration][add-button]][add-link]
+
+[hacs-button]: https://my.home-assistant.io/badges/hacs_repository.svg
+[hacs-link]: https://my.home-assistant.io/redirect/hacs_repository/?owner=macuistin&repository=ha-utility-tariffs&category=integration
+[add-button]: https://my.home-assistant.io/badges/config_flow_start.svg
+[add-link]: https://my.home-assistant.io/redirect/config_flow_start/?domain=utility_tariffs
+
+![The example bill dashboard: the bill so far, the saving, the bill line by line and the cheapest plans](docs/images/bill-dashboard.png)
+
+The dashboard above is the [example dashboard](docs/examples/README.md), which you can paste in.
+The pictures on this page show sample meter readings priced on published tariffs.
+
+## Why use it
+
+- **It knows your plan.** Pick your country, supplier and plan from an open tariff store with
+  plans in more than 70 countries, or type in your own rates.
+- **It prices the whole bill.** Not a wholesale price: the price you pay, with the standing
+  charge, levies and taxes the plan has.
+- **It keeps itself current.** Price changes are read from the store each night, so a new rate or
+  tax does not wait for you to edit a number.
+- **It needs no particular hardware.** Prices work on their own. For the bill, give it any energy
+  sensor in kWh that only ever rises.
+- **Electricity and gas**, one plan of each, side by side.
+
+## Are you on the right plan?
+
+Each night your last whole bill is priced again under every other plan in your country and area,
+from the energy your own meters recorded. **Plan rank** says where your plan stands and
+**Cheapest plan saving** says what the cheapest would have saved.
+
+<p align="center">
+  <img src="docs/images/cheapest-plans.png" alt="The cheapest plans card: your plan ranked against the others, with the bill each would have given" width="420">
+</p>
+
+## Half-hourly prices
+
+A plan on a half-hourly price feed, such as Agile Octopus, is priced from the published prices.
+Tomorrow's prices appear when they are published, and nothing is guessed before that. The cheapest
+and dearest windows, the price rating and the low and high price alerts work on any tariff.
+
+![Today's half-hourly import price on a dynamic tariff, with the price now, its rating and the cheapest window](docs/images/dynamic-prices.png)
+
+## Real costs in the Energy dashboard
+
+The import and export price sensors work as the price entities of the Energy dashboard. With an
+import meter set, the integration also writes cost and export credit statistics that include the
+standing charge.
+
+![The Energy dashboard with the import cost and the export credit from the tariff](docs/images/energy-dashboard-costs.png)
+
+## What you get
+
+| | |
+| --- | --- |
+| **Prices** | Import and export price now, rate band, next change, rating from very low to very high |
+| **Dynamic tariffs** | Plans on a half-hourly price feed are priced from the published prices, with a price spike sensor |
+| **Windows** | Cheapest and dearest stretch of a length you choose, and a `find_window` action for a load of a given power |
+| **Forecast** | Prices known for the next 48 hours, upcoming revisions, low and high price alerts |
+| **Bill** | The bill so far from your own meters, lined up with your supplier's bill dates, line by line, and an HTML bill summary |
+| **Savings** | What solar and a battery saved this bill period |
+| **Cheaper plans** | Your last bill re-priced under every other plan in your country and area |
+| **Gas** | One gas plan beside your electricity plan, with its own price, bill and device |
+| **Energy dashboard** | Price entities, and cost and compensation statistics with the standing charge in them |
+| **Your own rates** | Flat, day and night, peak and timed rates typed in, for a plan the store does not hold |
+| **Works offline** | Tariffs and prices are held on disk, so sensors keep moving when the store cannot be reached |
+
+<p align="center">
+  <img src="docs/images/entities.png" alt="Some of the price, rate band and window sensors on the device page" width="360">
+</p>
+
+## Things you can do with it
+
+Run a load in the cheapest window:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.electricity_tariff_cheapest_window_active
+    to: "on"
+actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.dishwasher
+```
+
+Warn when the price is high:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: sensor.electricity_tariff_import_price_rating
+    to:
+      - high
+      - very_high
+actions:
+  - action: notify.notify
+    data:
+      message: Electricity is dear right now.
+```
+
+More ideas:
+
+- Charge a battery or a car on the cheap rate and hold it for the dear one.
+- Send the bill summary at the end of each bill period with the `utility_tariffs.bill_summary` action.
+- Check each month whether another plan would have cost less.
+
+Your entity ids start with the name of your tariff's device. The [features page](docs/features.md)
+has more.
+
+## Quick install
+
+1. Use the two buttons at the top of this page. Or, in HACS, search for **Utility Tariffs**,
+   download it and restart Home Assistant.
+2. Open Settings, Devices & services, Add integration, and choose **Utility Tariffs**.
+3. Pick electricity or gas, then your country, supplier and plan, or type in your own rates.
+4. Optional: choose your energy meters, for the bill, the savings and the plan ranking.
+
+<p align="center">
+  <img src="docs/images/setup-4-plan.png" alt="The supplier and plan list during setup, with a search box" width="420">
+</p>
+
+Home Assistant needs internet access to read the tariff store. The [setup guide](docs/setup-guide.md)
+shows every step.
+
+## Coverage, and how to help
+
+The store holds plans in more than 70 countries for electricity and about a dozen for gas, and it
+is still growing. Coverage is uneven: some countries have every supplier, others one regulated
+tariff. Sync jobs keep the rates current, but suppliers change their pages and a source can break.
+
+**Is your supplier missing, or does a rate look wrong?** Please
+[tell us](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
+That report is the most useful help the project can get. Until your plan is there, type in your
+own rates.
+
 > **Note on the data.** The tariff data comes from an open tariff store. It is gathered by the methods
 > that store uses, and each source has its own way of being read. Some sources will need updating over
 > time and may change significantly. We will try to keep on top of as many as we can. The list is
@@ -24,15 +165,6 @@
 > That is why this integration lets you type in your own rates for your own use. To ask for a
 > supplier or to give feedback, [suggest a source](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
 
-A Home Assistant integration that knows your tariff, for electricity and gas. It prices every half
-hour from the open tariff store, and works out the cheapest and dearest windows, the bill so far and,
-with your own energy sensors, what solar and a battery save and which plan would have cost least.
-
-It handles the tariff types people actually have: a flat rate, time-of-use bands (day and night,
-peak and off-peak, weekday and weekend), and dynamic tariffs priced every half hour from a published
-price feed, such as Agile Octopus. It adds standing charges, taxes and export prices where the plan
-has them. You pick a published plan, or type in your own rates.
-
 ```mermaid
 flowchart LR
     S[(Open tariff store)] -->|read nightly,<br/>kept on disk| I[Utility Tariffs]
@@ -41,41 +173,6 @@ flowchart LR
     I --> B[Bill so far and savings]
     I --> R[Cheaper plans]
 ```
-
-## What you get
-
-| | |
-| --- | --- |
-| **Prices** | Import and export price now, rate band, next change, rating from very low to very high |
-| **Dynamic tariffs** | Plans on a half-hourly price feed, such as Agile Octopus, are priced from the published prices. Tomorrow's prices appear when they are published, and nothing is guessed for the part not yet published |
-| **Gas** | Follow one gas plan beside your electricity plan, with its own price, bill and device |
-| **Windows** | Cheapest and dearest stretch of a length you choose, and a `find_window` action for a load of a given power |
-| **Forecast** | Prices known for the next 48 hours, upcoming revisions, low and high price alerts |
-| **Bill** | The bill so far from your own meters, lined up with your supplier's bill dates, and an HTML bill summary |
-| **Savings** | What solar and a battery saved this bill period |
-| **Cheaper plans** | Your last bill re-priced under every other plan in your country and area |
-| **Works offline** | Tariffs and prices are held on disk, so sensors keep moving when the store cannot be reached |
-
-<p align="center">
-  <img src="docs/images/entities.png" alt="The price, rate band and window sensors on the device page" width="360">
-</p>
-
-## Quick install
-
-1. In HACS, search for **Utility Tariffs** and download it. Restart Home Assistant.
-   If it is not in the search yet, add `macuistin/ha-utility-tariffs` as a custom repository of
-   type Integration, then download it.
-2. Open Settings, Devices & services, Add integration, and choose **Utility Tariffs**.
-3. Pick your country, supplier, plan and area, or type in your own rates.
-
-Home Assistant needs internet access to read the tariff store. One electricity plan and one gas plan can be followed at the same time.
-
-## Examples
-
-- Start a load in the cheapest window: trigger on **Cheapest window active**.
-- Warn when the price is high: trigger on **Import price rating** becoming `high` or `very_high`.
-- Send the bill by email or notification with the `utility_tariffs.bill_summary` action.
-- Use the import and export price sensors in the Energy dashboard.
 
 ## Documentation
 
