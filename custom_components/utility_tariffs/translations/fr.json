@@ -266,6 +266,9 @@
       "bill_so_far": {
         "name": "Facture à ce jour"
       },
+      "last_bill": {
+        "name": "Dernière facture"
+      },
       "period_import": {
         "name": "Achat sur cette période de facturation"
       },

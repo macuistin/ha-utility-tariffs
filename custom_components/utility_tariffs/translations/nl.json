@@ -266,6 +266,9 @@
       "bill_so_far": {
         "name": "Rekening tot nu toe"
       },
+      "last_bill": {
+        "name": "Laatste rekening"
+      },
       "period_import": {
         "name": "Afname deze factuurperiode"
       },

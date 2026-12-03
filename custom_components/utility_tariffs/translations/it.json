@@ -266,6 +266,9 @@
       "bill_so_far": {
         "name": "Bolletta finora"
       },
+      "last_bill": {
+        "name": "Ultima bolletta"
+      },
       "period_import": {
         "name": "Prelievo in questo periodo di fatturazione"
       },

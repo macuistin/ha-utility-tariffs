@@ -266,6 +266,9 @@
       "bill_so_far": {
         "name": "Rechnung bisher"
       },
+      "last_bill": {
+        "name": "Letzte Rechnung"
+      },
       "period_import": {
         "name": "Bezug in diesem Abrechnungszeitraum"
       },

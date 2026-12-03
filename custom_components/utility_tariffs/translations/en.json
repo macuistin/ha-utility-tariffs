@@ -266,6 +266,9 @@
       "bill_so_far": {
         "name": "Bill so far"
       },
+      "last_bill": {
+        "name": "Last bill"
+      },
       "period_import": {
         "name": "Import this bill period"
       },
