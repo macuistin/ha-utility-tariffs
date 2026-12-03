@@ -1036,6 +1036,10 @@
       "title": "Tá praghsanna do phlean ag teacht chun deiridh",
       "description": "Liostaíonn an stór praghsanna {tariff} mar ag teacht chun deiridh ar {date}, agus níl aon phraghsanna níos déanaí aige dó. Seiceáil téarmaí reatha an phlean le do sholáthraí. Má tá an plean athraithe, úsáid Athchumraigh chun an ceann nua a leanúint."
     },
+    "discount_ending": {
+      "title": "Tá lascaine ag teacht chun deiridh",
+      "description": "Críochnaíonn an lascaine ar {tariff} ar {date}. Is é {price} an praghas ansin. Seiceáil an gcosnódh plean eile níos lú."
+    },
     "store_unreached": {
       "title": "Níor baineadh an stór taraifí amach le {days} lá",
       "description": "Tá {tariff} ag rith ar na praghsanna atá sábháilte ar an suiteáil seo. B'fhéidir go bhfuil siad as dáta. Seiceáil an nasc, nó léigh an stór arís ó roghanna an lánpháirtithe."

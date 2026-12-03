@@ -8,9 +8,11 @@ from pathlib import Path
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import issue_registry as ir
 from utility_tariffs_lib.tariffstore import AsyncMemoryCache, AsyncStore, folder_reader
 
 from custom_components.utility_tariffs import coordinator, plan_steps
+from custom_components.utility_tariffs.const import DOMAIN
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
 from tests.helpers import async_reader
 from tests.support.building import build_store
@@ -147,3 +149,48 @@ async def test_without_a_sign_up_day_only_the_conditions_apply(
 
 def _price(hass: HomeAssistant) -> str:
     return _state(hass, "import_price")
+
+
+async def test_the_end_of_a_discount_is_an_attribute_and_a_repair_two_weeks_before(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to("2027-02-10 12:00:00+00:00")  # 19 days before the discount ends
+    await _make(hass, months=6, signed_up="2026-09-01")
+
+    price = hass.states.get("sensor.electricity_tariff_import_price")
+    assert price is not None
+    assert price.attributes["discount_ends"] == "2027-03-01"
+    assert price.attributes["standard_price"] == {"Day": 0.327}
+    assert _issue(hass) is None
+
+    freezer.move_to("2027-02-20 12:00:00+00:00")  # 9 days before
+    await hass.config_entries.async_reload(_entry(hass).entry_id)
+    await hass.async_block_till_done()
+
+    issue = _issue(hass)
+    assert issue is not None
+    assert issue.translation_placeholders == {
+        "tariff": "My plan", "date": "2027-03-01", "price": "0.327 EUR/kWh",
+    }
+
+
+async def test_nothing_is_added_and_no_repair_is_raised_without_a_discount_end(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to("2026-11-14 12:00:00+00:00")
+    await _make(hass, months=0, signed_up="2026-09-01")
+
+    price = hass.states.get("sensor.electricity_tariff_import_price")
+    assert price is not None
+    assert "discount_ends" not in price.attributes
+    assert "standard_price" not in price.attributes
+    assert _issue(hass) is None
+
+
+def _entry(hass: HomeAssistant):
+    return hass.config_entries.async_entries(DOMAIN)[0]
+
+
+def _issue(hass: HomeAssistant):
+    sub = next(iter(_entry(hass).subentries.values()))
+    return ir.async_get(hass).async_get_issue(DOMAIN, f"discount_ending_{sub.subentry_id}")

@@ -1036,6 +1036,10 @@
       "title": "De prijzen van je contract lopen af",
       "description": "Het archief vermeldt dat de prijzen van {tariff} eindigen op {date} en heeft geen latere prijzen. Controleer de actuele voorwaarden van het contract bij je leverancier. Als het contract is gewijzigd, gebruik dan Opnieuw configureren om het nieuwe te volgen."
     },
+    "discount_ending": {
+      "title": "Een korting loopt bijna af",
+      "description": "De korting op {tariff} eindigt op {date}. De prijs wordt dan {price}. Kijk of een ander tarief goedkoper zou zijn."
+    },
     "store_unreached": {
       "title": "Het tarievenarchief is al {days} dagen niet bereikt",
       "description": "{tariff} draait op de prijzen die op deze installatie zijn opgeslagen. Ze kunnen verouderd zijn. Controleer de verbinding of lees het archief opnieuw via de opties van de integratie."

@@ -1036,6 +1036,10 @@
       "title": "I prezzi della tua offerta stanno per scadere",
       "description": "L'archivio indica che i prezzi di {tariff} terminano il {date} e non ha prezzi successivi. Verifica le condizioni attuali dell'offerta con il tuo fornitore. Se l'offerta è cambiata, usa Riconfigura per seguire quella nuova."
     },
+    "discount_ending": {
+      "title": "Uno sconto sta per terminare",
+      "description": "Lo sconto su {tariff} termina il {date}. Il prezzo sarà poi {price}. Verifichi se un'altra tariffa costerebbe meno."
+    },
     "store_unreached": {
       "title": "L'archivio delle tariffe non è raggiungibile da {days} giorni",
       "description": "{tariff} funziona con i prezzi salvati su questa installazione. Potrebbero essere superati. Controlla la connessione, oppure rileggi l'archivio dalle opzioni dell'integrazione."

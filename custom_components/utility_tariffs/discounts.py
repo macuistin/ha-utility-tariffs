@@ -9,10 +9,19 @@ Without a sign-up day no term ends, as before.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from datetime import date
+from dataclasses import dataclass
+from datetime import date, timedelta
 from typing import Any
 
-from utility_tariffs_lib.tariff import Revision, apply_discounts, discount_revisions
+from utility_tariffs_lib.tariff import (
+    Revision,
+    TariffDefinition,
+    add_months,
+    apply_discounts,
+    discount_revisions,
+    marginal_prices,
+    terms_of,
+)
 
 from .const import CONF_CONDITIONS, CONF_SIGNED_UP_ON
 
@@ -42,3 +51,48 @@ def with_discounts(revisions: Sequence[Revision], options: Mapping[str, Any]) ->
             for r in revisions
         ]
     return list(apply_discounts(revisions, start, held))
+
+
+ENDING_DAYS = 14  # a discount ending this soon is raised, as a plan that is about to end is
+
+
+@dataclass(frozen=True)
+class DiscountEnd:
+    """The day a discount ends and the revision, at the standard rate, that starts on it."""
+
+    day: date
+    standard: Revision
+
+
+def discount_end(
+    revisions: Sequence[Revision], options: Mapping[str, Any], today: date
+) -> DiscountEnd | None:
+    """The next day a discount ends, or None when none is running or no sign-up day is set.
+
+    A term only counts when the revisions really change on its day, so a discount left out for a
+    condition you do not meet never shows an end."""
+    start = signed_up_on(options)
+    if start is None:
+        return None
+    months = {m for revision in revisions for m in terms_of(revision.definition)}
+    for day in sorted(add_months(start, m) for m in months):
+        standard = next((r for r in revisions if r.first_day == day), None)
+        if day > today and standard is not None:
+            return DiscountEnd(day, standard)
+    return None
+
+
+def ends_soon(end: DiscountEnd | None, today: date) -> bool:
+    return end is not None and end.day <= today + timedelta(days=ENDING_DAYS)
+
+
+def price_text(definition: TariffDefinition) -> str:
+    """The import price of each band with its unit, such as `0.327 EUR/kWh` or `Day 0.30, Night
+    0.12 EUR/kWh`, for a repair or an attribute."""
+    prices = {
+        band: float(price) for band, price in marginal_prices(definition).import_prices.items()
+    }
+    unit = f"{definition.currency}/kWh"
+    if len(prices) == 1:
+        return f"{next(iter(prices.values()))} {unit}"
+    return ", ".join(f"{band} {price}" for band, price in prices.items()) + f" {unit}"

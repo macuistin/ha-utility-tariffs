@@ -1036,6 +1036,10 @@
       "title": "Din plans priser udløber",
       "description": "Lageret angiver, at priserne for {tariff} udløber den {date}, og har ingen senere priser. Tjek planens aktuelle vilkår hos din leverandør. Hvis planen er ændret, så brug Omkonfigurer til at følge den nye."
     },
+    "discount_ending": {
+      "title": "En rabat er ved at slutte",
+      "description": "Rabatten på {tariff} slutter den {date}. Prisen er derefter {price}. Tjek, om en anden tarif vil koste mindre."
+    },
     "store_unreached": {
       "title": "Tarifdatabasen er ikke blevet nået i {days} dage",
       "description": "{tariff} kører på de priser, der er gemt på denne installation. De kan være forældede. Tjek forbindelsen, eller læs lageret igen fra integrationens indstillinger."

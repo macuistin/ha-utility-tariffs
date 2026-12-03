@@ -1036,6 +1036,10 @@
       "title": "Os preços do seu plano vão terminar",
       "description": "O repositório indica que os preços de {tariff} terminam em {date} e não tem preços posteriores. Verifique as condições atuais do plano junto do seu fornecedor. Se o plano mudou, use Reconfigurar para seguir o novo."
     },
+    "discount_ending": {
+      "title": "Um desconto está prestes a terminar",
+      "description": "O desconto em {tariff} termina em {date}. O preço passa então a {price}. Veja se outra tarifa custaria menos."
+    },
     "store_unreached": {
       "title": "O repositório de tarifários não é contactado há {days} dias",
       "description": "{tariff} está a usar os preços guardados nesta instalação. Podem estar desatualizados. Verifique a ligação ou volte a ler o repositório a partir das opções da integração."

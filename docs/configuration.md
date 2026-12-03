@@ -46,7 +46,7 @@ months then ends that long after your sign-up day, and the price sensors change 
 on that day. A discount that needs something you did not pick is priced as if you had no discount, so
 the price is never lower than you can get. With no sign-up day, no discount ends. For your own rates,
 **Months the discount lasts** sets how long the discount you typed lasts, and 0 means it never ends.
-The **Next tariff change** sensor shows the day the discount ends and the prices before and after it.
+The **Next tariff change** sensor shows the day the discount ends and the prices before and after it, and the **Import price** sensor gains `discount_ends` and `standard_price` while the discount runs. Fourteen days before the end, a repair says when it ends and what the price will be, so you can look for a cheaper plan. It clears on its own after the day.
 
 ## Your own rates
 

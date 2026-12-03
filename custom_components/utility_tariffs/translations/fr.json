@@ -1036,6 +1036,10 @@
       "title": "Les prix de votre offre prennent fin",
       "description": "La base indique que les prix de {tariff} prennent fin le {date} et ne contient aucun prix ultérieur. Vérifiez les conditions actuelles de l'offre auprès de votre fournisseur. Si l'offre a changé, utilisez Reconfigurer pour suivre la nouvelle."
     },
+    "discount_ending": {
+      "title": "Une remise va se terminer",
+      "description": "La remise sur {tariff} se termine le {date}. Le prix sera alors de {price}. Vérifiez si un autre tarif coûterait moins cher."
+    },
     "store_unreached": {
       "title": "La base de tarifs n'a pas été jointe depuis {days} jours",
       "description": "{tariff} fonctionne avec les prix enregistrés sur cette installation. Ils peuvent être périmés. Vérifiez la connexion ou relisez la base depuis les options de l'intégration."

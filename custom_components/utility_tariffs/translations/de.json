@@ -1036,6 +1036,10 @@
       "title": "Die Preise deines Tarifs laufen aus",
       "description": "Der Tarifspeicher führt die Preise von {tariff} als am {date} endend auf und hat keine späteren Preise dafür. Prüfe die aktuellen Bedingungen des Tarifs bei deinem Anbieter. Hat sich der Tarif geändert, verwende Neu konfigurieren, um dem neuen zu folgen."
     },
+    "discount_ending": {
+      "title": "Ein Rabatt läuft bald aus",
+      "description": "Der Rabatt auf {tariff} endet am {date}. Danach gilt der Preis {price}. Prüfen Sie, ob ein anderer Tarif günstiger wäre."
+    },
     "store_unreached": {
       "title": "Der Tarifspeicher war seit {days} Tagen nicht erreichbar",
       "description": "{tariff} läuft mit den auf dieser Installation gespeicherten Preisen. Sie sind möglicherweise veraltet. Prüfe die Verbindung oder lies den Tarifspeicher in den Optionen der Integration erneut."
