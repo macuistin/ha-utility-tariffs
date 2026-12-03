@@ -214,3 +214,66 @@ async def test_the_price_figures_report_the_day_from_the_held_slots(
     assert _state(hass, "lowest_import_price_time_tomorrow") == "2026-11-15T00:00:00+00:00"
     assert _state(hass, "import_price_as_a_share_of_today_s_highest") == "100.0"
     assert _state(hass, "cheaper_periods_today") == "18"
+
+
+def _attributes(hass: HomeAssistant, key: str) -> dict:
+    entity_id = next(
+        entity.entity_id
+        for entity in er.async_get(hass).entities.values()
+        if entity.unique_id.endswith(f"_{key}")
+    )
+    state = hass.states.get(entity_id)
+    assert state is not None
+    return dict(state.attributes)
+
+
+async def test_the_price_sensor_lists_today_in_the_nordpool_shape(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    await _setup(hass)
+
+    attributes = _attributes(hass, "import_price")
+
+    today = attributes["raw_today"]
+    assert [set(row) for row in today] == [{"start", "end", "value"}] * len(today)
+    assert today[0]["start"].isoformat() == "2026-11-14T00:00:00+00:00"
+    assert today[-1]["end"].isoformat() == "2026-11-15T00:00:00+00:00"
+    assert {row["value"] for row in today} == {0.15, 0.3}
+    assert attributes["unit"] == "EUR/kWh"
+
+
+async def test_tomorrow_is_listed_once_its_whole_day_is_priced(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    await _setup(hass)
+
+    attributes = _attributes(hass, "import_price")
+
+    assert attributes["tomorrow_valid"] is True
+    assert attributes["raw_tomorrow"][0]["start"].isoformat() == "2026-11-15T00:00:00+00:00"
+    assert attributes["raw_tomorrow"][-1]["end"].isoformat() == "2026-11-16T00:00:00+00:00"
+
+
+async def test_the_forecast_runs_from_now_in_the_evcc_shape(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    await _setup(hass)
+
+    forecast = _attributes(hass, "import_price")["forecast"]
+
+    assert forecast[0] == {
+        "start": "2026-11-14T12:00:00+00:00", "end": "2026-11-14T23:00:00+00:00", "value": 0.3,
+    }
+    assert forecast[-1]["end"] == "2026-11-16T12:00:00+00:00"
+
+
+async def test_other_sensors_carry_no_day_lists(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    await _setup(hass)
+
+    assert "raw_today" not in _attributes(hass, "previous_import_price")
