@@ -128,7 +128,7 @@ async def test_reloading_the_entry_writes_the_history_again(
     assert not await _rows(hass, entry, "import")
 
     await hass.config_entries.async_reload(entry.entry_id)
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
     after = await _rows(hass, entry, "import")
 
     assert after == pytest.approx(before)
