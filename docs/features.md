@@ -38,6 +38,10 @@ the minute it appears, so the bill by rate band can differ slightly from your su
 tariff's prices change or are corrected inside the bill period, each day is priced under the
 prices in force on it.
 
+### The last bill
+
+**Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you follow now. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh` and `lines` (each with `line`, `paid` and `included`) as attributes. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
+
 ## Cheap electricity used
 
 With an import meter set, three sensors give the share of the electricity you imported that was

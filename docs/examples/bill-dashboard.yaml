@@ -40,11 +40,18 @@ views:
               {% else %}
               <font size='6'><b>{{ '%.2f' | format(paid) }} {{ unit }}</b></font> &nbsp;<font color='grey'>so far</font>
 
-              <font color='grey'>Day {{ state_attr(bill_id, 'days_priced') }} of {{ state_attr(bill_id, 'days_in_period') }}, from {{ state_attr(bill_id, 'period_start') }}.</font>
+              <font color='grey'>Day {{ state_attr(bill_id, 'days_priced') }} of {{ state_attr(bill_id, 'days_in_period') }}, from {{ state_attr(bill_id, 'period_start') }}. The next bill period starts {{ state_attr(bill_id, 'next_period_start') }}, in {{ state_attr(bill_id, 'days_left') }} days.</font>
               {% set projected = state_attr(bill_id, 'projected_bill') %}
               {% if projected is not none %}
 
-              <font color='grey'>Heading for {{ '%.2f' | format(projected) }} {{ unit }} at the recent pace, {{ state_attr(bill_id, 'days_left') }} days left in this bill period.</font>
+              <font color='grey'>Heading for {{ '%.2f' | format(projected) }} {{ unit }} at the recent pace.</font>
+              {% endif %}
+              {% set last_id = 'sensor.service_electricity_tariff_last_bill' %}
+              {% if has_value(last_id) %}
+              {% set last = states(last_id) | float(0) %}
+              {% set pace = state_attr(bill_id, 'projected_bill') %}
+
+              <font color='grey'>The last bill was {{ '%.2f' | format(last) }} {{ unit }} ({{ state_attr(last_id, 'period_start') }} to {{ state_attr(last_id, 'period_end') }}).{% if pace is not none and last > 0 %} At the recent pace this one is {{ '%+.0f' | format(100 * (pace - last) / last) }}% against it.{% endif %}</font>
               {% endif %}
               {% if has_value(save_id) %}
 
@@ -149,6 +156,30 @@ views:
               {% endfor %}
 
               <font color='grey'>Would have paid is the same energy priced as if solar and the battery were not there.</font>
+              {% endif %}
+          - type: heading
+            heading: This bill and the last
+            icon: mdi:compare-horizontal
+          - type: markdown
+            grid_options:
+              columns: 12
+            content: |-
+              {% set now_id = 'sensor.service_electricity_tariff_bill_so_far' %}
+              {% set last_id = 'sensor.service_electricity_tariff_last_bill' %}
+              {% set unit = state_attr(now_id, 'unit_of_measurement') %}
+              {% if not has_value(last_id) %}
+              The last bill is not available yet. It needs a day of the last bill period in the history.
+              {% else %}
+              {% set mine = {} %}
+              {% for l in state_attr(now_id, 'lines') or [] %}{% set _ = mine.update({l.line: l.paid}) %}{% endfor %}
+              <table width="100%"><thead><tr><td><b>{{ unit }}</b></td><td align="right"><b>So far</b></td><td align="right"><b>Last bill</b></td></tr></thead><tbody>
+              {%- for l in state_attr(last_id, 'lines') if not l.included %}
+              <tr><td>{{ l.line }}</td><td align="right">{{ '%.2f' | format(mine.get(l.line, 0)) }}</td><td align="right">{{ '%.2f' | format(l.paid) }}</td></tr>
+              {%- endfor %}
+              <tr><td><b>Total</b></td><td align="right"><b>{{ '%.2f' | format(states(now_id) | float(0)) }}</b></td><td align="right"><b>{{ '%.2f' | format(states(last_id) | float(0)) }}</b></td></tr>
+              </tbody></table>
+
+              <font color='grey'>The last bill is priced under the plan you follow now. It does not need a house consumption meter.</font>
               {% endif %}
       - type: grid
         cards:
