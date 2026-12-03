@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- The **Import price** and **Export price** sensors gain the attributes `raw_today`, `raw_tomorrow`, `tomorrow_valid` and `forecast`. The first two list the day's prices as `start`, `end` and `value`, as the Nordpool integration does, so a cheapest-hours blueprint or chart written for it can read these sensors. `forecast` lists the next 48 hours in the shape evcc takes from a custom tariff. The lists are not kept in the history. To use them, point the blueprint or chart at the price sensor.
+
 ## 1.8.0b1
 
 This is a beta. It adds cost statistics for the Energy dashboard, more detail on the band and price level sensors, a price spike sensor, and German, Spanish, Italian and Dutch translations. Tell us if a statistic, a sensor or a translation looks wrong.

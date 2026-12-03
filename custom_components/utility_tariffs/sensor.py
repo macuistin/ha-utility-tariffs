@@ -6,7 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -33,6 +33,7 @@ from .forecast_sensor import (
 )
 from .info_sensor import info_sensors
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
+from .price_attributes import price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
 from .savings_sensor import SavingsSensor, SavingsShareSensor
 from .windows import current_window
@@ -319,6 +320,8 @@ class TariffSensor(TariffEntity, SensorEntity):
     """One value of the tariff in force now."""
 
     entity_description: TariffSensorDescription
+    # The day lists are long and change with each refresh, so the history keeps only the state.
+    _unrecorded_attributes = frozenset({"raw_today", "raw_tomorrow", "forecast"})
 
     def __init__(
         self, coordinator: TariffCoordinator, description: TariffSensorDescription
@@ -336,3 +339,12 @@ class TariffSensor(TariffEntity, SensorEntity):
             CONF_WINDOW_MINUTES, DEFAULT_WINDOW_MINUTES
         )
         return self.entity_description.value(self.coordinator.data, dt_util.now(), minutes)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """The day lists for other tools, on the two sensors that hold the price now."""
+        key = self.entity_description.key
+        if key not in ("import_price", "export_price"):
+            return None
+        flow: Literal["import", "export"] = "import" if key == "import_price" else "export"
+        return price_attributes(self.coordinator.data, dt_util.now(), flow)

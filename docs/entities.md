@@ -4,7 +4,7 @@ Each followed tariff is one device. Prices are in the tariff's currency per kWh.
 
 | Entity | Meaning |
 | --- | --- |
-| Import price, Export price | The price in force now, all taxes and discounts in |
+| Import price, Export price | The price in force now, all taxes and discounts in. Attributes `raw_today` and `raw_tomorrow` list the day's prices as `start`, `end` and `value`, the shape the Nordpool integration publishes, so a cheapest-hours blueprint or chart written for it reads this sensor too. `tomorrow_valid` says whether tomorrow is fully priced, and `raw_tomorrow` is empty until it is. `forecast` lists the next 48 hours in the shape evcc takes from a custom tariff (ISO times and `value`), and the same list suits EMHASS |
 | Import rate band | The name of the band in force now |
 | Previous import price, Next import price, Next price change | The price before the current one, the one after it, and when it starts |
 | Import price rating | Where the current price sits in today's range: very low, low, normal, high or very high. A flat tariff is always normal |
