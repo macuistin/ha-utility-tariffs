@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.8.0b3
+
+This is a beta. It adds discounts that end: the price after the discount, a repair before it ends, and a plan ranking over the year ahead. It moves to version 0.9.0 of the tariff library. Tell us if a discount end date, a price after it or a ranking looks wrong.
+
 **Added**
 
 - **Discounts that end.** Set **Signed up on** and **What you have or do** in the bill dates options, and a store plan whose discount lasts a set number of months moves to the standard rate on the day the discount ends. A discount that needs something you did not pick, such as a direct debit, is priced without it. For your own rates, the new **Months the discount lasts** field does the same for the discount you typed, and 0 keeps it for ever. The price sensors, the bill so far and the **Next tariff change** sensor all follow the end day. A plan with no such discount, or with no sign-up day, behaves as before.
