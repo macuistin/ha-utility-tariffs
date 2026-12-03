@@ -74,6 +74,7 @@
           "standing_charge": "Grundpreis",
           "levy": "Monatliche Abgabe",
           "discount_rate": "Rabatt auf die Energie",
+          "discount_months": "Monate, die der Rabatt gilt",
           "vat_rate": "Mehrwertsteuer",
           "vat_included": "Preise enthalten bereits die Mehrwertsteuer",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
@@ -89,6 +90,7 @@
           "standing_charge": "Der feste Betrag pro Tag, ohne Mehrwertsteuer, sofern du nicht angibst, dass die Preise sie enthalten.",
           "levy": "Ein fester Betrag pro Monat, etwa eine Abgabe für öffentliche Dienste. Lass 0 stehen, wenn es keine gibt.",
           "discount_rate": "Ein Prozentsatz, der von den Energiekosten abgezogen wird, etwa ein Skonto bei pünktlicher Zahlung.",
+          "discount_months": "Wie viele Monate der Rabatt ab Ihrem Anmeldetag gilt, den Sie auf der Seite mit den Abrechnungsdaten angeben. 0 bedeutet, dass er nie endet.",
           "vat_rate": "Der Mehrwertsteuersatz in Prozent. Er beginnt mit dem heute im Land geltenden Satz aus dem Tarifspeicher, und du kannst ihn ändern. Aktiviere „Preise enthalten bereits die Mehrwertsteuer“, wenn die Preise oben sie schon enthalten.",
           "vat_included": "Aktiviere dies, wenn die Preise oben die Preise sind, die du zahlst, inklusive Mehrwertsteuer.",
           "bill_start_day": "Der Tag des Monats, an dem der Abrechnungszeitraum deines Anbieters beginnt, 1 bis 28.",
@@ -132,6 +134,8 @@
           "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
           "battery_soc_entity": "Batterieladestand (Prozent)",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "signed_up_on": "Angemeldet am",
+          "conditions": "Was Sie haben oder tun",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "history_start": "Beginn des Verlaufs"
@@ -143,6 +147,8 @@
           "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
           "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
+          "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr."
@@ -155,6 +161,8 @@
           "import_energy_entity": "Verbrauchtes Gas",
           "history_start": "Beginn des Verlaufs",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "signed_up_on": "Angemeldet am",
+          "conditions": "Was Sie haben oder tun",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt"
         },
@@ -162,6 +170,8 @@
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh, der nur steigt. Wird jede Minute gelesen.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
+          "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt."
         }
@@ -564,12 +574,16 @@
         "description": "Wann eine Abrechnung beginnt und wie lange sie dauert. Bleibt das Feld leer, gelten die Angaben des Tarifs.",
         "data": {
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "signed_up_on": "Angemeldet am",
+          "conditions": "Was Sie haben oder tun",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "connected_load_kw": "Anschlusswert (kW)"
         },
         "data_description": {
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
+          "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
@@ -661,6 +675,7 @@
           "standing_charge": "Grundpreis",
           "levy": "Monatliche Abgabe",
           "discount_rate": "Rabatt auf die Energie",
+          "discount_months": "Monate, die der Rabatt gilt",
           "vat_rate": "Mehrwertsteuer",
           "vat_included": "Preise enthalten bereits die Mehrwertsteuer",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
@@ -676,6 +691,7 @@
           "standing_charge": "Der feste Betrag pro Tag, ohne Mehrwertsteuer, sofern du nicht angibst, dass die Preise sie enthalten.",
           "levy": "Ein fester Betrag pro Monat, etwa eine Abgabe für öffentliche Dienste. Lass 0 stehen, wenn es keine gibt.",
           "discount_rate": "Ein Prozentsatz, der von den Energiekosten abgezogen wird, etwa ein Skonto bei pünktlicher Zahlung.",
+          "discount_months": "Wie viele Monate der Rabatt ab Ihrem Anmeldetag gilt, den Sie auf der Seite mit den Abrechnungsdaten angeben. 0 bedeutet, dass er nie endet.",
           "vat_rate": "Der Mehrwertsteuersatz in Prozent. Er beginnt mit dem heute im Land geltenden Satz aus dem Tarifspeicher, und du kannst ihn ändern. Aktiviere „Preise enthalten bereits die Mehrwertsteuer“, wenn die Preise oben sie schon enthalten.",
           "vat_included": "Aktiviere dies, wenn die Preise oben die Preise sind, die du zahlst, inklusive Mehrwertsteuer.",
           "bill_start_day": "Der Tag des Monats, an dem der Abrechnungszeitraum deines Anbieters beginnt, 1 bis 28.",
@@ -719,6 +735,8 @@
           "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
           "battery_soc_entity": "Batterieladestand (Prozent)",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "signed_up_on": "Angemeldet am",
+          "conditions": "Was Sie haben oder tun",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "history_start": "Beginn des Verlaufs"
@@ -730,6 +748,8 @@
           "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
           "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
+          "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr."
@@ -742,6 +762,8 @@
           "import_energy_entity": "Verbrauchtes Gas",
           "history_start": "Beginn des Verlaufs",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "signed_up_on": "Angemeldet am",
+          "conditions": "Was Sie haben oder tun",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt"
         },
@@ -749,6 +771,8 @@
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh, der nur steigt. Wird jede Minute gelesen.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
+          "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt."
         }
@@ -758,12 +782,16 @@
         "description": "Wann eine Abrechnung beginnt und wie lange sie dauert, für den soeben gewählten Tarif. Du findest die Angaben auf der Rechnung deines Anbieters. Bleibt das Feld leer, gelten die Angaben des Tarifs.",
         "data": {
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "signed_up_on": "Angemeldet am",
+          "conditions": "Was Sie haben oder tun",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "connected_load_kw": "Anschlusswert (kW)"
         },
         "data_description": {
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
+          "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
@@ -952,6 +980,22 @@
         "auto": "Gespeicherte Preise automatisch neu berechnen",
         "ask": "Zuerst nachfragen",
         "never": "Gespeicherte Preise unverändert lassen"
+      }
+    },
+    "condition": {
+      "options": {
+        "battery": "Ich habe einen Heimspeicher",
+        "day_night_meter": "Ich habe einen Tag-und-Nacht-Zähler",
+        "direct_debit": "Ich zahle per Lastschrift",
+        "e_billing": "Ich erhalte die Rechnung per E-Mail",
+        "electric_vehicle": "Ich habe ein Elektroauto",
+        "heat_pump": "Ich habe eine Wärmepumpe",
+        "non_smart_meter": "Ich habe keinen Smart Meter",
+        "online_account": "Ich nutze ein Online-Konto",
+        "prepayment_meter": "Ich zahle mit einem Prepaid-Zähler",
+        "second_meter": "Ich habe einen zweiten Zähler",
+        "smart_meter": "Ich habe einen Smart Meter",
+        "solar": "Ich habe eine Solaranlage"
       }
     }
   },

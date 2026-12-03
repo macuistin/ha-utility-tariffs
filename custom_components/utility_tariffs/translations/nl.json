@@ -74,6 +74,7 @@
           "standing_charge": "Vastrecht",
           "levy": "Maandelijkse heffing",
           "discount_rate": "Korting op energie",
+          "discount_months": "Maanden dat de korting duurt",
           "vat_rate": "Btw",
           "vat_included": "Prijzen zijn inclusief btw",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
@@ -89,6 +90,7 @@
           "standing_charge": "Het vaste bedrag per dag, exclusief btw tenzij je aangeeft dat de prijzen btw bevatten.",
           "levy": "Een vast bedrag per maand, zoals een heffing voor openbare diensten. Laat op 0 staan als die er niet is.",
           "discount_rate": "Een percentage dat van de energiekosten wordt afgehaald, zoals een korting voor tijdig betalen.",
+          "discount_months": "Hoeveel maanden de korting duurt vanaf uw aanmelddag, die u op de pagina met de factuurdata invult. 0 betekent dat de korting nooit eindigt.",
           "vat_rate": "Het btw-percentage. Het begint bij het tarief dat nu in het land geldt, uit het tarievenarchief, en je kunt het wijzigen. Zet «Prijzen zijn inclusief btw» aan als de prijzen hierboven btw al bevatten.",
           "vat_included": "Zet aan als de tarieven hierboven de prijzen zijn die je betaalt, inclusief btw.",
           "bill_start_day": "De dag van de maand waarop de factuurperiode van je leverancier begint, van 1 tot 28.",
@@ -132,6 +134,8 @@
           "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
           "battery_soc_entity": "Batterijlading (procent)",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "history_start": "Begin van de geschiedenis"
@@ -143,6 +147,8 @@
           "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
           "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar."
@@ -155,6 +161,8 @@
           "import_energy_entity": "Verbruikt gas",
           "history_start": "Begin van de geschiedenis",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint"
         },
@@ -162,6 +170,8 @@
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint."
         }
@@ -564,12 +574,16 @@
         "description": "Wanneer een rekening begint en hoe lang hij loopt. Als je dit leeg laat, gelden de eigen data van het tarief.",
         "data": {
           "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "connected_load_kw": "Aansluitwaarde (kW)"
         },
         "data_description": {
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
@@ -661,6 +675,7 @@
           "standing_charge": "Vastrecht",
           "levy": "Maandelijkse heffing",
           "discount_rate": "Korting op energie",
+          "discount_months": "Maanden dat de korting duurt",
           "vat_rate": "Btw",
           "vat_included": "Prijzen zijn inclusief btw",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
@@ -676,6 +691,7 @@
           "standing_charge": "Het vaste bedrag per dag, exclusief btw tenzij je aangeeft dat de prijzen btw bevatten.",
           "levy": "Een vast bedrag per maand, zoals een heffing voor openbare diensten. Laat op 0 staan als die er niet is.",
           "discount_rate": "Een percentage dat van de energiekosten wordt afgehaald, zoals een korting voor tijdig betalen.",
+          "discount_months": "Hoeveel maanden de korting duurt vanaf uw aanmelddag, die u op de pagina met de factuurdata invult. 0 betekent dat de korting nooit eindigt.",
           "vat_rate": "Het btw-percentage. Het begint bij het tarief dat nu in het land geldt, uit het tarievenarchief, en je kunt het wijzigen. Zet «Prijzen zijn inclusief btw» aan als de prijzen hierboven btw al bevatten.",
           "vat_included": "Zet aan als de tarieven hierboven de prijzen zijn die je betaalt, inclusief btw.",
           "bill_start_day": "De dag van de maand waarop de factuurperiode van je leverancier begint, van 1 tot 28.",
@@ -719,6 +735,8 @@
           "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
           "battery_soc_entity": "Batterijlading (procent)",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "history_start": "Begin van de geschiedenis"
@@ -730,6 +748,8 @@
           "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
           "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar."
@@ -742,6 +762,8 @@
           "import_energy_entity": "Verbruikt gas",
           "history_start": "Begin van de geschiedenis",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint"
         },
@@ -749,6 +771,8 @@
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint."
         }
@@ -758,12 +782,16 @@
         "description": "Wanneer een rekening begint en hoe lang hij loopt, voor het contract dat je net hebt gekozen. Ze staan op de rekening van je leverancier. Als je dit leeg laat, gelden de eigen data van het tarief.",
         "data": {
           "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "connected_load_kw": "Aansluitwaarde (kW)"
         },
         "data_description": {
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
@@ -952,6 +980,22 @@
         "auto": "Opgeslagen prijzen automatisch herberekenen",
         "ask": "Eerst vragen",
         "never": "Opgeslagen prijzen laten zoals ze zijn"
+      }
+    },
+    "condition": {
+      "options": {
+        "battery": "Ik heb een thuisbatterij",
+        "day_night_meter": "Ik heb een dag-en-nachtmeter",
+        "direct_debit": "Ik betaal via automatische incasso",
+        "e_billing": "Ik ontvang mijn factuur per e-mail",
+        "electric_vehicle": "Ik heb een elektrische auto",
+        "heat_pump": "Ik heb een warmtepomp",
+        "non_smart_meter": "Ik heb geen slimme meter",
+        "online_account": "Ik gebruik een online account",
+        "prepayment_meter": "Ik betaal met een prepaidmeter",
+        "second_meter": "Ik heb een tweede meter",
+        "smart_meter": "Ik heb een slimme meter",
+        "solar": "Ik heb zonnepanelen"
       }
     }
   },

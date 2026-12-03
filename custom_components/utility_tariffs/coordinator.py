@@ -56,6 +56,7 @@ from .const import (
     DOMAIN,
 )
 from .country_reason import reason_for
+from .discounts import with_discounts
 from .freshness import STATUS_CURRENT, days_unreached, plan_ending, plan_status
 from .fuel import Fuel
 from .manual import definition_from, uses_holidays
@@ -374,7 +375,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                     is_holiday = await self._access.async_is_holiday(rates["country"], None)
                 except STORE_ERRORS:
                     holidays_known = False
-            revisions = [Revision(today, definition)]
+            revisions = with_discounts([Revision(today, definition)], self.fuel.options)
         else:
             definition = await self._access.async_definition(
                 entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], today,
@@ -386,7 +387,11 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                 )
             except StoreError:
                 is_holiday, holidays_known = no_holidays, False
-            revisions = [Revision(today, definition), *await self._later_revisions(today)]
+            revisions = with_discounts(
+                [Revision(today, definition), *await self._later_revisions(today)],
+                self.fuel.options,
+            )
+        definition = revisions[0].definition  # today's, with any discount that ended already gone
         availability, reason = await self._country_status()
         names = tuple(dict.fromkeys(n for r in revisions for n in series_names(r.definition)))
         runs = await self._read_feeds(names, today)
@@ -411,20 +416,30 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         feeds: tuple[str, ...],
     ) -> tuple[Revision, ...]:
         """The definitions in force in this bill period, or none when it had only one."""
-        if CONF_MANUAL in self.fuel.data or feeds:
+        if feeds:
             return ()
         rules = period_rules(self.fuel.options, is_holiday)
         start_day, months, start_month = period_dates(definition, rules)
         first, _ = bill_period_bounds(start_day, today, months, start_month)
-        entry = self.fuel.data
-        where = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF])
-        try:
-            starts = await self._access.async_revision_starts(*where, first, today)
-            if not starts:  # one revision all period: it is the one in force now
+        if CONF_MANUAL in self.fuel.data:
+            found = [Revision(first, definition)]
+        else:
+            try:
+                starts = await self._access.async_revision_starts(
+                    *self._where(), first, today
+                )
+                found = await revisions_since(self, first, today) if starts else [
+                    Revision(first, definition)
+                ]
+            except StoreError:
                 return ()
-            return tuple(await revisions_since(self, first, today))
-        except StoreError:
-            return ()
+        # More than one means a price or a discount changed inside this bill period.
+        period = with_discounts(found, self.fuel.options)
+        return tuple(period) if len(period) > 1 else ()
+
+    def _where(self) -> tuple[str, str, str]:
+        entry = self.fuel.data
+        return entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF]
 
     async def _country_status(self) -> tuple[str | None, str | None]:
         """How complete the store says this country is, and why. Nothing for own rates."""

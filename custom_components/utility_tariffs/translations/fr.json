@@ -74,6 +74,7 @@
           "standing_charge": "Abonnement",
           "levy": "Taxe mensuelle",
           "discount_rate": "Remise sur l'énergie",
+          "discount_months": "Mois de durée de la remise",
           "vat_rate": "TVA",
           "vat_included": "Prix TTC",
           "bill_start_day": "Jour du mois où commence une facture",
@@ -89,6 +90,7 @@
           "standing_charge": "Le montant fixe par jour, hors TVA sauf si vous indiquez que les prix la comprennent.",
           "levy": "Un montant fixe par mois, comme une taxe de service public. Laissez 0 s'il n'y en a pas.",
           "discount_rate": "Un pourcentage retiré du coût de l'énergie, comme une remise pour paiement rapide.",
+          "discount_months": "Nombre de mois pendant lesquels la remise dure à partir de votre jour d'inscription, que vous indiquez sur la page des dates de facture. 0 signifie qu'elle ne se termine jamais.",
           "vat_rate": "Le taux de TVA en pourcentage. Il part du taux en vigueur aujourd'hui dans le pays, d'après le dépôt de tarifs, et vous pouvez le changer. Activez « Prix TTC » si les prix ci-dessus la contiennent déjà.",
           "vat_included": "Activez-le quand les tarifs ci-dessus sont les prix que vous payez, TVA comprise.",
           "bill_start_day": "Le jour du mois où commence la période de facturation de votre fournisseur, de 1 à 28.",
@@ -132,6 +134,8 @@
           "battery_discharge_energy_entity": "Énergie sortie de la batterie",
           "battery_soc_entity": "Charge de la batterie (pourcentage)",
           "bill_start_day": "Jour du mois où commence une facture",
+          "signed_up_on": "Inscrit le",
+          "conditions": "Ce que vous avez ou faites",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "history_start": "Début de l'historique"
@@ -143,6 +147,8 @@
           "battery_discharge_energy_entity": "Facultatif. Déduit l'usure de la batterie des économies.",
           "battery_soc_entity": "Facultatif. Avec la capacité de la batterie, valorise l'énergie qu'elle contient.",
           "bill_start_day": "De 1 à 28. Laissez vide pour suivre le tarif.",
+          "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
+          "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles coïncident avec celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année."
@@ -155,6 +161,8 @@
           "import_energy_entity": "Gaz consommé",
           "history_start": "Début de l'historique",
           "bill_start_day": "Jour du mois où commence une facture",
+          "signed_up_on": "Inscrit le",
+          "conditions": "Ce que vous avez ou faites",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture"
         },
@@ -162,6 +170,8 @@
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh qui ne fait qu'augmenter. Lu chaque minute.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
+          "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
+          "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février."
         }
@@ -564,12 +574,16 @@
         "description": "Quand commence une facture et combien de temps elle dure. Si le champ est vide, les dates du tarif s'appliquent.",
         "data": {
           "bill_start_day": "Jour du mois où commence une facture",
+          "signed_up_on": "Inscrit le",
+          "conditions": "Ce que vous avez ou faites",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "connected_load_kw": "Puissance raccordée (kW)"
         },
         "data_description": {
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
+          "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
+          "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite). Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
@@ -661,6 +675,7 @@
           "standing_charge": "Abonnement",
           "levy": "Taxe mensuelle",
           "discount_rate": "Remise sur l'énergie",
+          "discount_months": "Mois de durée de la remise",
           "vat_rate": "TVA",
           "vat_included": "Prix TTC",
           "bill_start_day": "Jour du mois où commence une facture",
@@ -676,6 +691,7 @@
           "standing_charge": "Le montant fixe par jour, hors TVA sauf si vous indiquez que les prix la comprennent.",
           "levy": "Un montant fixe par mois, comme une taxe de service public. Laissez 0 s'il n'y en a pas.",
           "discount_rate": "Un pourcentage retiré du coût de l'énergie, comme une remise pour paiement rapide.",
+          "discount_months": "Nombre de mois pendant lesquels la remise dure à partir de votre jour d'inscription, que vous indiquez sur la page des dates de facture. 0 signifie qu'elle ne se termine jamais.",
           "vat_rate": "Le taux de TVA en pourcentage. Il part du taux en vigueur aujourd'hui dans le pays, d'après le dépôt de tarifs, et vous pouvez le changer. Activez « Prix TTC » si les prix ci-dessus la contiennent déjà.",
           "vat_included": "Activez-le quand les tarifs ci-dessus sont les prix que vous payez, TVA comprise.",
           "bill_start_day": "Le jour du mois où commence la période de facturation de votre fournisseur, de 1 à 28.",
@@ -719,6 +735,8 @@
           "battery_discharge_energy_entity": "Énergie sortie de la batterie",
           "battery_soc_entity": "Charge de la batterie (pourcentage)",
           "bill_start_day": "Jour du mois où commence une facture",
+          "signed_up_on": "Inscrit le",
+          "conditions": "Ce que vous avez ou faites",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "history_start": "Début de l'historique"
@@ -730,6 +748,8 @@
           "battery_discharge_energy_entity": "Facultatif. Déduit l'usure de la batterie des économies.",
           "battery_soc_entity": "Facultatif. Avec la capacité de la batterie, valorise l'énergie qu'elle contient.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
+          "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
+          "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année."
@@ -742,6 +762,8 @@
           "import_energy_entity": "Gaz consommé",
           "history_start": "Début de l'historique",
           "bill_start_day": "Jour du mois où commence une facture",
+          "signed_up_on": "Inscrit le",
+          "conditions": "Ce que vous avez ou faites",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture"
         },
@@ -749,6 +771,8 @@
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh qui ne fait qu'augmenter. Lu chaque minute.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
+          "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
+          "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février."
         }
@@ -758,12 +782,16 @@
         "description": "Quand commence une facture et combien de temps elle dure, pour l'offre que vous venez de choisir. Ces informations figurent sur la facture de votre fournisseur. Si le champ est vide, les dates du tarif s'appliquent.",
         "data": {
           "bill_start_day": "Jour du mois où commence une facture",
+          "signed_up_on": "Inscrit le",
+          "conditions": "Ce que vous avez ou faites",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "connected_load_kw": "Puissance raccordée (kW)"
         },
         "data_description": {
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
+          "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
+          "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite). Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
@@ -952,6 +980,22 @@
         "auto": "Recalculer automatiquement les prix enregistrés",
         "ask": "Me demander d'abord",
         "never": "Laisser les prix enregistrés tels quels"
+      }
+    },
+    "condition": {
+      "options": {
+        "battery": "J'ai une batterie domestique",
+        "day_night_meter": "J'ai un compteur jour et nuit",
+        "direct_debit": "Je paie par prélèvement",
+        "e_billing": "Je reçois ma facture par e-mail",
+        "electric_vehicle": "J'ai une voiture électrique",
+        "heat_pump": "J'ai une pompe à chaleur",
+        "non_smart_meter": "Je n'ai pas de compteur intelligent",
+        "online_account": "J'utilise un compte en ligne",
+        "prepayment_meter": "Je paie avec un compteur à prépaiement",
+        "second_meter": "J'ai un deuxième compteur",
+        "smart_meter": "J'ai un compteur intelligent",
+        "solar": "J'ai des panneaux solaires"
       }
     }
   },

@@ -15,7 +15,9 @@ from homeassistant.helpers.selector import (
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
+    SelectSelectorMode,
 )
+from utility_tariffs_lib.tariffstore.schema import CONDITIONS
 
 from .const import (
     BILL_MONTHS,
@@ -26,12 +28,14 @@ from .const import (
     CONF_BILL_MONTHS,
     CONF_BILL_START_DAY,
     CONF_BILL_START_MONTH,
+    CONF_CONDITIONS,
     CONF_CONNECTED_LOAD,
     CONF_EXPORT_ENERGY,
     CONF_HISTORY_START,
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
     CONF_MAX_METER_KW,
+    CONF_SIGNED_UP_ON,
     MAX_BILL_START_DAY,
 )
 
@@ -98,14 +102,27 @@ def _bill_fields(options: Any) -> dict[Any, Any]:
             CONF_BILL_START_MONTH,
             description={"suggested_value": options.get(CONF_BILL_START_MONTH)},
         ): NumberSelector(month),
+        vol.Optional(
+            CONF_SIGNED_UP_ON, description={"suggested_value": options.get(CONF_SIGNED_UP_ON)}
+        ): DateSelector(),
+        vol.Optional(
+            CONF_CONDITIONS, description={"suggested_value": options.get(CONF_CONDITIONS)}
+        ): SelectSelector(
+            SelectSelectorConfig(
+                options=list(CONDITIONS), multiple=True, translation_key="condition",
+                mode=SelectSelectorMode.DROPDOWN,
+            )
+        ),
     }
 
 
 def _saved_setup(user_input: dict[str, Any]) -> dict[str, Any]:
     """The meters, battery charge and bill dates that were filled in."""
     data: dict[str, Any] = {}
-    meters = (*_METERS, CONF_BATTERY_SOC, CONF_HISTORY_START)
+    meters = (*_METERS, CONF_BATTERY_SOC, CONF_HISTORY_START, CONF_SIGNED_UP_ON)
     data.update({k: user_input[k] for k in meters if user_input.get(k)})
     bills = (CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH)
     data.update({k: int(user_input[k]) for k in bills if user_input.get(k)})
+    if user_input.get(CONF_CONDITIONS):
+        data[CONF_CONDITIONS] = list(user_input[CONF_CONDITIONS])
     return data

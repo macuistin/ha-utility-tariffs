@@ -5,6 +5,14 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Discounts that end.** Set **Signed up on** and **What you have or do** in the bill dates options, and a store plan whose discount lasts a set number of months moves to the standard rate on the day the discount ends. A discount that needs something you did not pick, such as a direct debit, is priced without it. For your own rates, the new **Months the discount lasts** field does the same for the discount you typed, and 0 keeps it for ever. The price sensors, the bill so far and the **Next tariff change** sensor all follow the end day. A plan with no such discount, or with no sign-up day, behaves as before.
+
+**Upgrading**
+
+- This needs the tariff library with discount terms (`utility-tariffs-lib` 0.9.0).
+
 ## 1.8.0b2
 
 This is a beta. It adds the Last bill sensor and a day's prices on the price sensors for other tools. Tell us if a bill or a price list looks wrong.

@@ -74,6 +74,7 @@
           "standing_charge": "Standing charge",
           "levy": "Monthly levy",
           "discount_rate": "Discount on energy",
+          "discount_months": "Months the discount lasts",
           "vat_rate": "VAT",
           "vat_included": "Prices already include VAT",
           "bill_start_day": "Day of the month a bill starts",
@@ -89,6 +90,7 @@
           "standing_charge": "The fixed charge for each day, before VAT unless you say prices include it.",
           "levy": "A fixed charge for each month, such as a public service levy. Leave at 0 if there is none.",
           "discount_rate": "A percentage taken off the energy charge, such as a prompt payment discount.",
+          "discount_months": "How many months the discount lasts from your sign-up day, which you set on the bill dates page. 0 means it never ends.",
           "vat_rate": "The VAT rate in percent. It starts at the rate in force in the country today, from the tariff store, and you can change it. Turn on \"Prices already include VAT\" when the prices above already contain it.",
           "vat_included": "Turn on when the rates above are the prices you pay, with VAT in them.",
           "bill_start_day": "The day of the month your supplier's bill period starts, 1 to 28.",
@@ -132,6 +134,8 @@
           "battery_discharge_energy_entity": "Energy taken out of the battery",
           "battery_soc_entity": "Battery charge (percent)",
           "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "history_start": "Start of history"
@@ -143,6 +147,8 @@
           "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
           "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year."
@@ -155,6 +161,8 @@
           "import_energy_entity": "Gas used",
           "history_start": "Start of history",
           "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in"
         },
@@ -162,6 +170,8 @@
           "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February."
         }
@@ -564,12 +574,16 @@
         "description": "Where a bill starts and how long it runs. Left empty, the tariff's own dates apply.",
         "data": {
           "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "connected_load_kw": "Connected load (kW)"
         },
         "data_description": {
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
@@ -661,6 +675,7 @@
           "standing_charge": "Standing charge",
           "levy": "Monthly levy",
           "discount_rate": "Discount on energy",
+          "discount_months": "Months the discount lasts",
           "vat_rate": "VAT",
           "vat_included": "Prices already include VAT",
           "bill_start_day": "Day of the month a bill starts",
@@ -676,6 +691,7 @@
           "standing_charge": "The fixed charge for each day, before VAT unless you say prices include it.",
           "levy": "A fixed charge for each month, such as a public service levy. Leave at 0 if there is none.",
           "discount_rate": "A percentage taken off the energy charge, such as a prompt payment discount.",
+          "discount_months": "How many months the discount lasts from your sign-up day, which you set on the bill dates page. 0 means it never ends.",
           "vat_rate": "The VAT rate in percent. It starts at the rate in force in the country today, from the tariff store, and you can change it. Turn on \"Prices already include VAT\" when the prices above already contain it.",
           "vat_included": "Turn on when the rates above are the prices you pay, with VAT in them.",
           "bill_start_day": "The day of the month your supplier's bill period starts, 1 to 28.",
@@ -719,6 +735,8 @@
           "battery_discharge_energy_entity": "Energy taken out of the battery",
           "battery_soc_entity": "Battery charge (percent)",
           "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "history_start": "Start of history"
@@ -730,6 +748,8 @@
           "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
           "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year."
@@ -742,6 +762,8 @@
           "import_energy_entity": "Gas used",
           "history_start": "Start of history",
           "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in"
         },
@@ -749,6 +771,8 @@
           "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February."
         }
@@ -758,12 +782,16 @@
         "description": "Where a bill starts and how long it runs, for the plan you just chose. They are on your supplier's bill. Left empty, the tariff's own dates apply.",
         "data": {
           "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "connected_load_kw": "Connected load (kW)"
         },
         "data_description": {
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
@@ -952,6 +980,22 @@
         "auto": "Rebuild the saved prices automatically",
         "ask": "Ask me first",
         "never": "Leave the saved prices as they are"
+      }
+    },
+    "condition": {
+      "options": {
+        "smart_meter": "I have a smart meter",
+        "non_smart_meter": "I do not have a smart meter",
+        "day_night_meter": "I have a day and night meter",
+        "prepayment_meter": "I pay by prepayment meter",
+        "second_meter": "I have a second meter",
+        "electric_vehicle": "I have an electric car",
+        "heat_pump": "I have a heat pump",
+        "solar": "I have solar panels",
+        "battery": "I have a home battery",
+        "direct_debit": "I pay by direct debit",
+        "e_billing": "I take my bill by email",
+        "online_account": "I use an online account"
       }
     }
   },

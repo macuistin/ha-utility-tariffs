@@ -37,6 +37,17 @@ bill starts in, so the periods line up with your supplier's: a two-month bill th
 count is not offered because suppliers bill by calendar month. The bill so far and the saving this
 bill period both use these dates.
 
+## Discounts that end
+
+Some plans give a discount for a set time, such as 10% off the energy for 12 months. On the same page
+as the bill dates, give **Signed up on**, the day you signed up, and pick **What you have or do**
+(paying by direct debit, taking the bill by email and so on). A discount that lasts a set number of
+months then ends that long after your sign-up day, and the price sensors change to the standard rate
+on that day. A discount that needs something you did not pick is priced as if you had no discount, so
+the price is never lower than you can get. With no sign-up day, no discount ends. For your own rates,
+**Months the discount lasts** sets how long the discount you typed lasts, and 0 means it never ends.
+The **Next tariff change** sensor shows the day the discount ends and the prices before and after it.
+
 ## Your own rates
 
 When your plan is not in the store, choose **Type in my own rates** at setup, or in Reconfigure.

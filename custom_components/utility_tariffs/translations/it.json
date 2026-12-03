@@ -74,6 +74,7 @@
           "standing_charge": "Quota fissa",
           "levy": "Onere mensile",
           "discount_rate": "Sconto sull'energia",
+          "discount_months": "Mesi di durata dello sconto",
           "vat_rate": "IVA",
           "vat_included": "I prezzi includono già l'IVA",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
@@ -89,6 +90,7 @@
           "standing_charge": "L'importo fisso giornaliero, IVA esclusa a meno che tu non indichi che i prezzi la includono.",
           "levy": "Un importo fisso mensile, come un onere di servizio pubblico. Lascia 0 se non ce n'è.",
           "discount_rate": "Una percentuale sottratta al costo dell'energia, come uno sconto per pagamento puntuale.",
+          "discount_months": "Per quanti mesi dura lo sconto dal giorno di attivazione, che indica nella pagina delle date della bolletta. 0 significa che non termina mai.",
           "vat_rate": "L'aliquota IVA in percentuale. Parte dall'aliquota oggi in vigore nel paese, presa dall'archivio delle tariffe, e puoi modificarla. Attiva «I prezzi includono già l'IVA» quando i prezzi qui sopra la contengono già.",
           "vat_included": "Attivalo quando i prezzi qui sopra sono quelli che paghi, IVA inclusa.",
           "bill_start_day": "Il giorno del mese in cui inizia il periodo di fatturazione del tuo fornitore, da 1 a 28.",
@@ -132,6 +134,8 @@
           "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
           "battery_soc_entity": "Carica della batteria (percentuale)",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "signed_up_on": "Attivato il",
+          "conditions": "Cosa ha o fa",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "history_start": "Inizio dello storico"
@@ -143,6 +147,8 @@
           "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
+          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno."
@@ -155,6 +161,8 @@
           "import_energy_entity": "Gas consumato",
           "history_start": "Inizio dello storico",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "signed_up_on": "Attivato il",
+          "conditions": "Cosa ha o fa",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta"
         },
@@ -162,6 +170,8 @@
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh che può solo aumentare. Letto ogni minuto.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
+          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio."
         }
@@ -564,12 +574,16 @@
         "description": "Quando inizia una bolletta e quanto dura. Se vuoto, valgono le date della tariffa stessa.",
         "data": {
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "signed_up_on": "Attivato il",
+          "conditions": "Cosa ha o fa",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "connected_load_kw": "Potenza impegnata (kW)"
         },
         "data_description": {
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
+          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
@@ -661,6 +675,7 @@
           "standing_charge": "Quota fissa",
           "levy": "Onere mensile",
           "discount_rate": "Sconto sull'energia",
+          "discount_months": "Mesi di durata dello sconto",
           "vat_rate": "IVA",
           "vat_included": "I prezzi includono già l'IVA",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
@@ -676,6 +691,7 @@
           "standing_charge": "L'importo fisso giornaliero, IVA esclusa a meno che tu non indichi che i prezzi la includono.",
           "levy": "Un importo fisso mensile, come un onere di servizio pubblico. Lascia 0 se non ce n'è.",
           "discount_rate": "Una percentuale sottratta al costo dell'energia, come uno sconto per pagamento puntuale.",
+          "discount_months": "Per quanti mesi dura lo sconto dal giorno di attivazione, che indica nella pagina delle date della bolletta. 0 significa che non termina mai.",
           "vat_rate": "L'aliquota IVA in percentuale. Parte dall'aliquota oggi in vigore nel paese, presa dall'archivio delle tariffe, e puoi modificarla. Attiva «I prezzi includono già l'IVA» quando i prezzi qui sopra la contengono già.",
           "vat_included": "Attivalo quando i prezzi qui sopra sono quelli che paghi, IVA inclusa.",
           "bill_start_day": "Il giorno del mese in cui inizia il periodo di fatturazione del tuo fornitore, da 1 a 28.",
@@ -719,6 +735,8 @@
           "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
           "battery_soc_entity": "Carica della batteria (percentuale)",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "signed_up_on": "Attivato il",
+          "conditions": "Cosa ha o fa",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "history_start": "Inizio dello storico"
@@ -730,6 +748,8 @@
           "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
+          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno."
@@ -742,6 +762,8 @@
           "import_energy_entity": "Gas consumato",
           "history_start": "Inizio dello storico",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "signed_up_on": "Attivato il",
+          "conditions": "Cosa ha o fa",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta"
         },
@@ -749,6 +771,8 @@
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh che può solo aumentare. Letto ogni minuto.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
+          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio."
         }
@@ -758,12 +782,16 @@
         "description": "Quando inizia una bolletta e quanto dura, per l'offerta che hai appena scelto. Sono indicati sulla bolletta del tuo fornitore. Se vuoti, valgono le date della tariffa stessa.",
         "data": {
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "signed_up_on": "Attivato il",
+          "conditions": "Cosa ha o fa",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "connected_load_kw": "Potenza impegnata (kW)"
         },
         "data_description": {
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
+          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
@@ -952,6 +980,22 @@
         "auto": "Ricalcola automaticamente i prezzi salvati",
         "ask": "Chiedimi prima",
         "never": "Lascia i prezzi salvati come sono"
+      }
+    },
+    "condition": {
+      "options": {
+        "battery": "Ho una batteria domestica",
+        "day_night_meter": "Ho un contatore giorno e notte",
+        "direct_debit": "Pago con addebito diretto",
+        "e_billing": "Ricevo la bolletta via e-mail",
+        "electric_vehicle": "Ho un'auto elettrica",
+        "heat_pump": "Ho una pompa di calore",
+        "non_smart_meter": "Non ho un contatore intelligente",
+        "online_account": "Uso un account online",
+        "prepayment_meter": "Pago con un contatore prepagato",
+        "second_meter": "Ho un secondo contatore",
+        "smart_meter": "Ho un contatore intelligente",
+        "solar": "Ho pannelli solari"
       }
     }
   },
