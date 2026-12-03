@@ -15,9 +15,13 @@ This is a beta. It adds discounts that end: the price after the discount, a repa
 - **Discount ending**: while a discount that ends is running, the Import price sensor has the attributes `discount_ends` and `standard_price`, and a repair appears 14 days before the end with the date and the price after it. Nothing is added for a tariff without such a discount.
 - **Plan ranking over the year ahead.** When a discount ends inside the next twelve months, on your plan or on another, the ranking prices each plan with its discount while it lasts and at the standard rate after it. The summary says which plan is cheapest once the discounts end, and the rank sensor gains the attribute `priced_over`. With no discount that ends, the ranking is the same as before.
 
+**Fixes**
+
+- A rare failure to set up after a reload, when the saved copy of the tariff store was being written twice at the same time, no longer happens. The tariff library is now version 0.9.1.
+
 **Upgrading**
 
-- This needs the tariff library with discount terms (`utility-tariffs-lib` 0.9.0).
+- This needs the tariff library with discount terms (`utility-tariffs-lib` 0.9.1).
 
 ## 1.8.0b2
 
