@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.8.0b2
+
+This is a beta. It adds the Last bill sensor and a day's prices on the price sensors for other tools. Tell us if a bill or a price list looks wrong.
+
 **Added**
 
 - **Last bill**, a new sensor with an import meter set: what the bill period before this one cost, priced from the history under the plan you follow now, with its dates, days priced, energy and bill lines as attributes. Use it to compare the bill so far or the projection with the last bill. It is unknown until the history holds a day of that period. The example dashboard gains a line for the last bill and the pace against it, the date of the next bill period, and a table of this bill and the last.
