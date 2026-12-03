@@ -8,7 +8,6 @@ Each release has a section here. The release workflow publishes the section for 
 **Added**
 
 - **Last bill**, a new sensor with an import meter set: what the bill period before this one cost, priced from the history under the plan you follow now, with its dates, days priced, energy and bill lines as attributes. Use it to compare the bill so far or the projection with the last bill. It is unknown until the history holds a day of that period. The example dashboard gains a line for the last bill and the pace against it, the date of the next bill period, and a table of this bill and the last.
-
 - The **Import price** and **Export price** sensors gain the attributes `raw_today`, `raw_tomorrow`, `tomorrow_valid` and `forecast`. The first two list the day's prices as `start`, `end` and `value`, as the Nordpool integration does, so a cheapest-hours blueprint or chart written for it can read these sensors. `forecast` lists the next 48 hours in the shape evcc takes from a custom tariff. The lists are not kept in the history. To use them, point the blueprint or chart at the price sensor.
 
 ## 1.8.0b1
