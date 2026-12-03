@@ -1,6 +1,6 @@
 # The tariff store
 
-The integration reads its prices from an open tariff store. All tariff, price,
+The integration reads its prices from a maintained tariff store. All tariff, price,
 window, ranking, savings and billing code is written and tested in the `utility-tariffs-lib`
 package on [PyPI](https://pypi.org/project/utility-tariffs-lib/), listed in `manifest.json` and
 installed as one pinned release. This integration is the Home Assistant
@@ -8,7 +8,7 @@ glue around it: the cache, timers, repairs, storage and entities.
 
 ```mermaid
 flowchart LR
-    S[Supplier and regulator<br/>sources] -->|weekly sync, reviewed<br/>pull request| ST[(Open tariff store)]
+    S[Supplier and regulator<br/>sources] -->|weekly sync, reviewed<br/>pull request| ST[(Maintained tariff store)]
     P[Half-hourly price feeds] -->|three times a day| ST
     ST -->|nightly read, and half-hourly<br/>from 16:00 for price feeds| C[(Saved copy<br/>in Home Assistant)]
     C --> E[Prices, bands, windows,<br/>bill and savings]
@@ -46,7 +46,7 @@ each time, so they follow a corrected tariff without a rebuild.
 
 ## How the tariffs are kept current
 
-The integration never contacts a supplier. It reads only the open tariff store, which is
+The integration never contacts a supplier. It reads only the maintained tariff store, which is
 updated from the published sources on a schedule:
 
 - **Plans and rates:** a weekly run reads every supplier or regulator source. The US sources run

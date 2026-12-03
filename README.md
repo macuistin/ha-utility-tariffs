@@ -34,7 +34,7 @@ The pictures on this page show sample meter readings priced on published tariffs
 
 ## Why use it
 
-- **It knows your plan.** Pick your country, supplier and plan from an open tariff store with
+- **It knows your plan.** Pick your country, supplier and plan from a maintained tariff store with
   plans in more than 70 countries, or type in your own rates.
 - **It prices the whole bill.** Not a wholesale price: the price you pay, with the standing
   charge, levies and taxes the plan has.
@@ -155,7 +155,7 @@ tariff. Sync jobs keep the rates current, but suppliers change their pages and a
 That report is the most useful help the project can get. Until your plan is there, type in your
 own rates.
 
-> **Note on the data.** The tariff data comes from an open tariff store. It is gathered by the methods
+> **Note on the data.** The tariff data comes from a maintained tariff store. It is gathered by the methods
 > that store uses, and each source has its own way of being read. Some sources will need updating over
 > time and may change significantly. We will try to keep on top of as many as we can. The list is
 > not exhaustive, because not every tariff is easy to gather. We will try to add more over time.
@@ -165,14 +165,7 @@ own rates.
 > That is why this integration lets you type in your own rates for your own use. To ask for a
 > supplier or to give feedback, [suggest a source](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
 
-```mermaid
-flowchart LR
-    S[(Open tariff store)] -->|read nightly,<br/>kept on disk| I[Utility Tariffs]
-    M[Your energy meters<br/>optional] --> I
-    I --> P[Prices, bands and<br/>cheapest windows]
-    I --> B[Bill so far and savings]
-    I --> R[Cheaper plans]
-```
+![How it works: the maintained tariff store and your optional energy meters feed Utility Tariffs, which gives prices, the bill and cheaper plans](docs/images/how-it-works.png)
 
 ## Documentation
 
