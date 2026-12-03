@@ -13,7 +13,7 @@
       },
       "country": {
         "title": "Vælg et land",
-        "description": "Trin {step}. Kun lande, hvis tariffer det åbne lager rummer, vises.",
+        "description": "Trin {step}. Kun lande, hvis tariffer tariflageret rummer, vises.",
         "data": {
           "country": "Land"
         },
@@ -597,7 +597,7 @@
       },
       "country": {
         "title": "Vælg et land",
-        "description": "Kun lande, hvis tariffer det åbne lager rummer, vises.",
+        "description": "Kun lande, hvis tariffer tariflageret rummer, vises.",
         "data": {
           "country": "Land"
         },

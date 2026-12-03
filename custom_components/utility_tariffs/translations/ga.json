@@ -13,7 +13,7 @@
       },
       "country": {
         "title": "Roghnaigh tír",
-        "description": "Céim {step}. Ní liostaítear ach tíortha a bhfuil a dtaraifí san stór oscailte.",
+        "description": "Céim {step}. Ní liostaítear ach tíortha a bhfuil a dtaraifí sa stór taraifí.",
         "data": {
           "country": "Tír"
         },
@@ -597,7 +597,7 @@
       },
       "country": {
         "title": "Roghnaigh tír",
-        "description": "Ní liostaítear ach tíortha a bhfuil a dtaraifí san stór oscailte.",
+        "description": "Ní liostaítear ach tíortha a bhfuil a dtaraifí sa stór taraifí.",
         "data": {
           "country": "Tír"
         },

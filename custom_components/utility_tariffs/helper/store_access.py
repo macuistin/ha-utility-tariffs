@@ -1,5 +1,5 @@
 """
-store_access.py - reads the open tariff store for the screens and the update timer.
+store_access.py - reads the maintained tariff store for the screens and the update timer.
 
 The store client (`utility_tariffs_lib.tariffstore.AsyncStore`) is async and takes the web session
 it reads through, so nothing here blocks the event loop and no thread is involved:

@@ -13,7 +13,7 @@
       },
       "country": {
         "title": "Scegli un paese",
-        "description": "Passo {step}. Sono elencati solo i paesi le cui tariffe sono nell'archivio aperto.",
+        "description": "Passo {step}. Sono elencati solo i paesi le cui tariffe sono nell'archivio delle tariffe.",
         "data": {
           "country": "Paese"
         },
@@ -597,7 +597,7 @@
       },
       "country": {
         "title": "Scegli un paese",
-        "description": "Sono elencati solo i paesi le cui tariffe sono nell'archivio aperto.",
+        "description": "Sono elencati solo i paesi le cui tariffe sono nell'archivio delle tariffe.",
         "data": {
           "country": "Paese"
         },

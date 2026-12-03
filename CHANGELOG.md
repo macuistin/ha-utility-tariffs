@@ -483,7 +483,7 @@ First release.
 
 **Added**
 
-- The current tariff of any supplier from the open tariff store, as price and rate band entities,
+- The current tariff of any supplier from the maintained tariff store, as price and rate band entities,
   with the cheapest and dearest windows.
 - The bill so far, from the import and export meters you choose.
 - Savings for the bill period, with a home meter and an optional battery.

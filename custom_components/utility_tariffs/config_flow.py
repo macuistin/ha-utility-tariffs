@@ -1,4 +1,4 @@
-"""Set up a tariff from the open store: service, country, provider, plan and, where there is one, area.
+"""Set up a tariff from the tariff store: service, country, provider, plan and, where there is one, area.
 
 The plan pages are in `plan_steps.py` and the Configure pages in `options_flow.py`.
 """

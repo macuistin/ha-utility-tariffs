@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 
 def store_access(hass: HomeAssistant, service: str = SERVICE_ELECTRICITY) -> TariffStoreAccess:
-    """A reader of the open store with its cache under `.storage`. Tests replace this."""
+    """A reader of the tariff store with its cache under `.storage`. Tests replace this."""
     return TariffStoreAccess.for_home_assistant(
         hass, STORE_URLS[service], CACHE_FOLDERS[service]
     )
