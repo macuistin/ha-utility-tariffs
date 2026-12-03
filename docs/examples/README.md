@@ -14,7 +14,7 @@ On a phone the same view stacks into one column:
 
 The pictures use sample meter readings priced on a published plan.
 
-It needs one HACS card, [`apexcharts-card`](https://github.com/RomRider/apexcharts-card), for the
+It needs one Marketplace card, [`apexcharts-card`](https://github.com/RomRider/apexcharts-card), for the
 daily chart. Every other card is a standard one. The bars are small pictures inside the markdown
 card and the tables are HTML tables that fill the card, so nothing else needs installing. Without
 `apexcharts-card` that one card shows an error and the rest still works.
