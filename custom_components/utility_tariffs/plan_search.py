@@ -175,6 +175,7 @@ class PlanRanking:
     days_recorded: int
     left_out: int  # plans that could not be priced
     other_kind: int = 0  # network-only or supply-only plans left out, as they price part of a bill
+    twelve_months: bool = False  # priced over the year ahead, as a discount ends inside it
 
     @property
     def worth_suggesting(self) -> bool:
@@ -182,8 +183,12 @@ class PlanRanking:
         return self.saving > 0 and self.saving >= self.current_bill * MIN_SAVING_SHARE
 
 
-def _sentence(result: SearchResult, cheapest: Ranked, saving: float) -> str:
+def _sentence(
+    result: SearchResult, cheapest: Ranked, saving: float, after: str | None
+) -> str:
     standing = rank_sentence(result)
+    if after is not None:
+        return _year_sentence(standing, cheapest, saving, after)
     if cheapest.key == CURRENT:
         return standing
     return (
@@ -191,7 +196,25 @@ def _sentence(result: SearchResult, cheapest: Ranked, saving: float) -> str:
     )
 
 
-def summarise(result: SearchResult, left_out: int, other_kind: int = 0) -> PlanRanking:
+def _year_sentence(standing: str, cheapest: Ranked, saving: float, after: str) -> str:
+    """The sentence for a ranking over the next twelve months, and what changes after discounts."""
+    text = f"{standing} Over the next twelve months, discounts included,"
+    if cheapest.key == CURRENT:
+        text += " your plan is the cheapest."
+    else:
+        text += f" a typical bill would be cheapest on {cheapest.label}, {saving:.2f} less."
+    if after and after != cheapest.label:
+        text += (
+            " Once the discounts end, your plan is the cheapest."
+            if after == "Your plan"
+            else f" Once the discounts end, {after} is the cheapest."
+        )
+    return text
+
+
+def summarise(
+    result: SearchResult, left_out: int, other_kind: int = 0, *, after: str | None = None
+) -> PlanRanking:
     """The best `LISTED` plans and the current one, with the current plan's standing."""
     chosen = [r for r in result.ranked if r.rank <= LISTED or r.key == CURRENT]
     cheapest = result.ranked[0]
@@ -209,18 +232,21 @@ def summarise(result: SearchResult, left_out: int, other_kind: int = 0) -> PlanR
         cheapest="" if cheapest.key == CURRENT else cheapest.label,
         saving=saving,
         current_bill=yours.total,
-        sentence=_sentence(result, cheapest, saving),
+        sentence=_sentence(result, cheapest, saving, after),
         first_day=result.first_day,
         last_day=result.last_day,
         days_recorded=result.days_recorded,
         left_out=left_out + result.skipped,
         other_kind=other_kind,
+        twelve_months=after is not None,
     )
 
 
 def attributes(ranking: PlanRanking) -> dict[str, Any]:
     """The state attributes of the rank sensor."""
+    year = {"priced_over": "the next twelve months"} if ranking.twelve_months else {}
     return {
+        **year,
         "summary": ranking.sentence,
         "plans_compared": ranking.compared,
         "period_start": ranking.first_day.isoformat(),

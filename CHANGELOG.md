@@ -9,6 +9,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 - **Discounts that end.** Set **Signed up on** and **What you have or do** in the bill dates options, and a store plan whose discount lasts a set number of months moves to the standard rate on the day the discount ends. A discount that needs something you did not pick, such as a direct debit, is priced without it. For your own rates, the new **Months the discount lasts** field does the same for the discount you typed, and 0 keeps it for ever. The price sensors, the bill so far and the **Next tariff change** sensor all follow the end day. A plan with no such discount, or with no sign-up day, behaves as before.
 - **Discount ending**: while a discount that ends is running, the Import price sensor has the attributes `discount_ends` and `standard_price`, and a repair appears 14 days before the end with the date and the price after it. Nothing is added for a tariff without such a discount.
+- **Plan ranking over the year ahead.** When a discount ends inside the next twelve months, on your plan or on another, the ranking prices each plan with its discount while it lasts and at the standard rate after it. The summary says which plan is cheapest once the discounts end, and the rank sensor gains the attribute `priced_over`. With no discount that ends, the ranking is the same as before.
 
 **Upgrading**
 
