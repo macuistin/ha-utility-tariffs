@@ -2,18 +2,19 @@
 
 ## Install
 
-[![Open the repository in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=macuistin&repository=ha-utility-tariffs&category=integration)
-[![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=utility_tariffs)
-
-1. In the Marketplace (HACS), search for **Utility Tariffs** and download it, or use the first button above. Restart
+1. In the Marketplace (HACS), search for **Utility Tariffs** and download it. Restart
    Home Assistant. If it is not in the search yet, add `macuistin/ha-utility-tariffs` as a custom
    repository of type Integration, then download it.
-2. Open Settings, Devices & services, Add integration, and choose **Utility Tariffs**, or use the
-   second button.
+2. Open Settings, Devices & services, Add integration, and choose **Utility Tariffs**.
 3. Choose electricity or gas, then your country, supplier and plan and, where the plan has
    different prices by area, your area. Or choose **Type in my own rates** at the top of the plan
    list.
 4. Optional: choose your energy meters on the last page.
+
+Shortcuts: the first button opens the repository in the Marketplace, the second starts setup.
+
+[![Open the repository in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=macuistin&repository=ha-utility-tariffs&category=integration)
+[![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=utility_tariffs)
 
 Home Assistant needs internet access to read the tariff store. One electricity tariff and one gas tariff can be followed.
 

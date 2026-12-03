@@ -19,8 +19,7 @@ actual supplier, and prices every half hour the way your bill does: standing cha
 day and night rates and export. It shows the bill so far, what solar and a battery saved, and
 whether another plan would have been cheaper for the energy you used.
 
-[![Open the repository in the Marketplace][hacs-button]][hacs-link]
-[![Add the integration][add-button]][add-link]
+**Install:** search for **Utility Tariffs** in the Marketplace (HACS). [Quick install](#quick-install) has the steps.
 
 [hacs-button]: https://my.home-assistant.io/badges/hacs_repository.svg
 [hacs-link]: https://my.home-assistant.io/redirect/hacs_repository/?owner=macuistin&repository=ha-utility-tariffs&category=integration
@@ -131,11 +130,16 @@ has more.
 
 ## Quick install
 
-1. Use the two buttons at the top of this page. Or, in the Marketplace (HACS), search for **Utility Tariffs**,
-   download it and restart Home Assistant.
+1. In the Marketplace (HACS), search for **Utility Tariffs**, download it and restart Home
+   Assistant.
 2. Open Settings, Devices & services, Add integration, and choose **Utility Tariffs**.
 3. Pick electricity or gas, then your country, supplier and plan, or type in your own rates.
 4. Optional: choose your energy meters, for the bill, the savings and the plan ranking.
+
+Shortcuts, if you prefer a button:
+
+[![Open the repository in the Marketplace][hacs-button]][hacs-link]
+[![Add the integration][add-button]][add-link]
 
 <p align="center">
   <img src="docs/images/setup-4-plan.png" alt="The supplier and plan list during setup, with a search box" width="420">
