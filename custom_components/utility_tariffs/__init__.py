@@ -35,6 +35,7 @@ from .fuel import Fuel
 from .migrate import async_merge_entries
 from .plan_ranker import PlanRanker
 from .services import async_register_services
+from .strategy import async_register_strategy
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -48,6 +49,7 @@ PLATFORMS = [Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SENSOR]
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_services(hass)
     await async_merge_entries(hass)
+    await async_register_strategy(hass)
     return True
 
 

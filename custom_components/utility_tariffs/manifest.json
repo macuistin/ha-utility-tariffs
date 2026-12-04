@@ -3,7 +3,11 @@
   "name": "Utility Tariffs",
   "after_dependencies": [
     "energy",
-    "recorder"
+    "frontend",
+    "http",
+    "lovelace",
+    "recorder",
+    "websocket_api"
   ],
   "codeowners": [
     "@macuistin"

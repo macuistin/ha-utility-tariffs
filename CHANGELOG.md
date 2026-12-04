@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **Bill dashboard with no setup.** Add a dashboard and choose **Utility Tariffs** under Community dashboards, or use `strategy: type: custom:utility-tariffs`. It builds the bill, savings and plan ranking view from the entities your install has, so a renamed device or entity needs no editing. The pasteable example is still there. The integration now also serves a small script for this and adds it as a dashboard resource.
 - **Solar savings this bill period** and **Battery savings this bill period** sensors split the saving by source. They appear when a battery discharge meter is set and add up to the savings sensor.
 - **Cost rate** sensor: what the home costs right now, in the plan's currency per hour. It is the import meter's power over the last five minutes at the price in force, less the export power at the export price, so a negative figure means you are earning. It needs no new option.
 - **Export credit this bill period** sensor: what the energy you exported has earned so far this bill period, in the plan's currency. It needs an export meter in the options and updates a few minutes after each hour.

@@ -19,7 +19,23 @@ daily chart. Every other card is a standard one. The bars are small pictures ins
 card and the tables are HTML tables that fill the card, so nothing else needs installing. Without
 `apexcharts-card` that one card shows an error and the rest still works.
 
-## Use it
+## Add it with no setup
+
+Make a new dashboard (Settings, Dashboards, Add dashboard) and choose **Utility Tariffs** under
+Community dashboards. Or make a blank dashboard, open its raw configuration editor and use this:
+
+```yaml
+strategy:
+  type: custom:utility-tariffs
+```
+
+The integration builds the dashboard each time it opens, with the entity ids your install really
+has, so a renamed device or entity still works and nothing is pasted. It shows the first
+electricity tariff. If the page says the strategy timed out, reload it once. To change the cards,
+paste the YAML below instead.
+
+## Paste it instead
+
 
 1. Open your dashboard, choose **Edit**, then the three dots, then **Raw configuration editor**.
 2. Replace the whole contents with this file. To keep your other views, paste the part from `- title: Bill` down as one more item under your own `views:`.
