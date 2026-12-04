@@ -13,7 +13,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
-- **More you can turn on.** When the bundled dashboard leaves out a card because its meter is not set, a folded note at the bottom lists each missing part with where to set it: the export credit needs an export meter, and the solar and battery saved tiles need the whole-home, battery discharge and battery charge meters. Nothing shows when no part is left out.
+- **More you can turn on.** When the bundled dashboard leaves out a card because its meter is not set, a folded note at the bottom lists each missing part with an example of what it would show, and which meters to set. For each meter it suggests the energy sensors on your install whose names fit, such as an export or battery charge sensor. The export credit needs an export meter, and the solar and battery saved tiles need the whole-home, battery discharge and battery charge meters. Nothing shows when no part is left out.
 
 ## 1.8.0b6
 
