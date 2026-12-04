@@ -5,6 +5,19 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.8.0b5
+
+This is a beta. It fixes a clash with another integration that uses the same tariff library, which could leave Utility Tariffs showing **Not loaded** after an update.
+
+**Fixes**
+
+- **The tariff library is now required as a range** (`>=0.9.1,<1.0`) instead of one exact version. Home Assistant keeps one copy of a package for every integration, so two integrations asking for different exact versions each put their own back, and one of them failed to load. Integrations that ask for the same range now agree on one copy.
+- The troubleshooting page now explains **Not loaded** after an update and how to fix it.
+
+**Upgrading**
+
+- If the integration shows **Not loaded**, update every integration that uses the tariff library to its latest version, then restart Home Assistant.
+
 ## 1.8.0b4
 
 This is a beta. It adds a bill dashboard that needs no setup, a live cost rate, the export credit and the saving split by solar and battery. Tell us if the dashboard does not load, or if a figure looks wrong.
