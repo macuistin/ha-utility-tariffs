@@ -14,7 +14,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from statistics import fmean
+from statistics import fmean, median
 
 from utility_tariffs_lib.tariff import SlotDay
 from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
@@ -27,6 +27,7 @@ MIN_ALWAYS_ON_KW = 0.1  # below this there is little left to trim
 MOVED_SHARE = 0.1  # the share of dear-rate use the load-shifting saving moves
 EMPTY_KWH = 0.5  # a battery that left less than this to buy dear did not run out
 ACTIVE_KWH = 0.02  # a half hour with less discharge than this is the battery at rest
+FULL_PCT = 95.0  # a battery that reached this charge was filled
 _SLOT = timedelta(seconds=SLOT_SECONDS)
 _PER_HOUR = 3600 / SLOT_SECONDS
 
@@ -58,6 +59,7 @@ class Slot:
     imported: float  # kWh
     house: float  # kWh, 0 when no house meter is set
     discharged: float  # kWh, 0 when no battery meter is set
+    charge: float | None = None  # the battery's charge at the end, in percent, None unseen
 
 
 def recorded_days(days: Iterable[SlotDay]) -> list[SlotDay]:
@@ -82,7 +84,7 @@ def slots_of(day: SlotDay, rates: Rates) -> list[Slot]:
         price = rates.prices.get(rates.band_of(moment), 0.0)
         found.append(Slot(
             moment.astimezone(day.tz), price, price > limit,
-            day.flows["import"][index], house[index], out[index],
+            day.flows["import"][index], house[index], out[index], day.soc_pct[index],
         ))
     return found
 
@@ -93,6 +95,20 @@ def always_on_kw(slots: Sequence[Slot]) -> float | None:
     if not used:
         return None
     return used[int(len(used) * LOW_SHARE)] * _PER_HOUR
+
+
+def always_on_by_hour(slots: Sequence[Slot]) -> list[int] | None:
+    """The power the home stays above nine tenths of the time in each hour of the day, in watts.
+
+    None without a house meter. An hour with no reading is 0.
+    """
+    if always_on_kw(slots) is None:
+        return None
+    found = []
+    for hour in range(24):
+        base = always_on_kw([slot for slot in slots if slot.start.hour == hour])
+        found.append(round((base or 0.0) * 1000))
+    return found
 
 
 def average_price(slots: Sequence[Slot]) -> float:
@@ -139,10 +155,17 @@ def sources_of(slots: Iterable[Slot]) -> Sources:
     return Sources(cheap, dear, battery, solar)
 
 
-def week_costs(days: Sequence[Sequence[Slot]]) -> list[list[float]]:
+def is_dear(slot: Slot) -> bool:
+    return slot.dear
+
+
+def week_costs(
+    days: Sequence[Sequence[Slot]], counted: Callable[[Slot], bool] | None = None
+) -> list[list[float]]:
     """What the imported energy cost in each hour of each weekday, averaged over the days given.
 
-    Seven rows, Monday first, of 24 hours each.
+    Seven rows, Monday first, of 24 hours each. With *counted*, only the half hours it accepts
+    are added: `is_dear` gives what was spent at dear rates, which is the spend worth moving.
     """
     sums = [[0.0] * 24 for _ in range(7)]
     seen = [0] * 7
@@ -152,7 +175,8 @@ def week_costs(days: Sequence[Sequence[Slot]]) -> list[list[float]]:
         weekday = day[0].start.weekday()
         seen[weekday] += 1
         for slot in day:
-            sums[weekday][slot.start.hour] += slot.imported * slot.price
+            if counted is None or counted(slot):
+                sums[weekday][slot.start.hour] += slot.imported * slot.price
     return [
         [round(value / seen[row], 4) if seen[row] else 0.0 for value in sums[row]]
         for row in range(7)
@@ -184,24 +208,51 @@ class Saving:
     detail: Mapping[str, float]
 
 
-def _battery_empty(days: Sequence[Sequence[Slot]], lowest: float) -> Saving | None:
-    """What was bought at dear rates after the battery ran out, against buying it at the lowest."""
-    used = [day for day in days if any(slot.discharged >= ACTIVE_KWH for slot in day)]
-    short = 0
-    kwh = extra = 0.0
-    for day in used:
+def _stop_minute(day: Sequence[Slot]) -> int:
+    """The minute of the day the battery last gave energy."""
+    last = max(i for i, slot in enumerate(day) if slot.discharged >= ACTIVE_KWH)
+    end = day[last].start + _SLOT
+    return (end.hour * 60 + end.minute) or 24 * 60
+
+
+def _filled(day: Sequence[Slot]) -> bool | None:
+    """Whether the battery was full at some point in the day, None when its charge is unseen."""
+    seen = [slot.charge for slot in day if slot.charge is not None]
+    return max(seen) >= FULL_PCT if seen else None
+
+
+def _short_days(days: Sequence[Sequence[Slot]]) -> list[tuple[Sequence[Slot], list[Slot]]]:
+    """Each day the battery ran out, with the dear half hours bought after it did."""
+    found = []
+    for day in days:
         bought = list(_after_battery_stopped(day))
-        if sum(slot.imported for slot in bought) < EMPTY_KWH:
-            continue
-        short += 1
-        kwh += sum(slot.imported for slot in bought)
-        extra += sum(slot.imported * (slot.price - lowest) for slot in bought)
+        if sum(slot.imported for slot in bought) >= EMPTY_KWH:
+            found.append((day, bought))
+    return found
+
+
+def _battery_empty(days: Sequence[Sequence[Slot]], lowest: float) -> Saving | None:
+    """What was bought at dear rates after the battery ran out, against buying it at the lowest.
+
+    The detail says when it usually stops, how much a day that leaves to buy, and on how many of
+    those days it had been full, which tells a battery not filled from one too small.
+    """
+    used = [day for day in days if any(slot.discharged >= ACTIVE_KWH for slot in day)]
+    short = _short_days(used)
     if not short:
         return None
-    scale = MONTH_DAYS / len(days)
-    return Saving("battery_empty", extra * scale, {
-        "days": short, "of_days": len(used), "kwh": round(kwh, 1),
-    })
+    bought = [slot for _day, slots in short for slot in slots]
+    kwh = sum(slot.imported for slot in bought)
+    extra = sum(slot.imported * (slot.price - lowest) for slot in bought)
+    stop = round(median(_stop_minute(day) for day, _slots in short))
+    detail: dict[str, float] = {
+        "days": len(short), "of_days": len(used), "kwh": round(kwh, 1),
+        "stops_at": stop, "short_kwh": round(kwh / len(short), 1),
+    }
+    filled = [_filled(day) for day, _slots in short]
+    if None not in filled:
+        detail["filled_days"] = sum(1 for full in filled if full)
+    return Saving("battery_empty", extra * MONTH_DAYS / len(days), detail)
 
 
 def _always_on(slots: Sequence[Slot]) -> Saving | None:
@@ -215,8 +266,17 @@ def _always_on(slots: Sequence[Slot]) -> Saving | None:
 
 
 def _move_load(days: Sequence[Sequence[Slot]], lowest: float) -> Saving | None:
-    """What a tenth of the energy bought at dear rates would save at the lowest rate."""
-    dear = [slot for day in days for slot in day if slot.dear and slot.imported > 0]
+    """What a tenth of the energy bought at dear rates would save at the lowest rate.
+
+    The half hours bought after the battery ran out are left out: keeping the battery for them is
+    its own way to pay less, and one kWh is not saved twice.
+    """
+    used = [day for day in days if any(slot.discharged >= ACTIVE_KWH for slot in day)]
+    counted = {slot.start for _day, slots in _short_days(used) for slot in slots}
+    dear = [
+        slot for day in days for slot in day
+        if slot.dear and slot.imported > 0 and slot.start not in counted
+    ]
     kwh = sum(slot.imported for slot in dear)
     extra = sum(slot.imported * (slot.price - lowest) for slot in dear)
     if extra <= 0:

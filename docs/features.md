@@ -164,9 +164,9 @@ first, with its `kind`, its `amount` and the figures behind it:
 
 | Kind | What it found | Figures |
 | --- | --- | --- |
-| `battery_empty` | Energy bought at a dear rate after the battery last gave any that day. The amount is that energy priced at the dear rate less the lowest rate. Needs the battery discharge meter | `days`, `of_days`, `kwh` |
+| `battery_empty` | Energy bought at a dear rate after the battery last gave any that day. The amount is that energy priced at the dear rate less the lowest rate. Needs the battery discharge meter | `days`, `of_days`, `kwh`, `stops_at` (when it usually last gave energy, in minutes after midnight), `short_kwh` (bought after that on such a day) and, when the battery's charge is recorded, `filled_days` (the days among them it had been full) |
 | `always_on` | What 50 W less of the load that never stops is worth, at the average price over the day. Needs the house meter | `watts`, `per_watts` |
-| `move_load` | What a tenth of the energy bought at dear rates would save at the lowest rate | `dear_kwh`, `moved_kwh` |
+| `move_load` | What a tenth of the energy bought at dear rates would save at the lowest rate. Energy counted under `battery_empty` is left out | `dear_kwh`, `moved_kwh` |
 
 A rate is dear when it costs more than the middle of the tariff's rates. Every half hour is priced
 at today's rates. These are sums over what the meters recorded, not a forecast, and a tariff with

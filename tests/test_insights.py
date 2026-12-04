@@ -15,8 +15,10 @@ from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPO
 from custom_components.utility_tariffs.insights import (
     Rates,
     Slot,
+    always_on_by_hour,
     always_on_kw,
     dearest_hour,
+    is_dear,
     recorded_days,
     savings_of,
     slots_of,
@@ -137,9 +139,51 @@ def test_a_battery_that_stops_before_the_dear_rate_ends_is_counted() -> None:
 
     assert ways is not None
     battery = next(way for way in ways if way.kind == "battery_empty")
-    assert battery.detail == {"days": 4, "of_days": 10, "kwh": 8.0}
+    # It last gave energy in the half hour to 18:30, and left 2 kWh a day to buy.
+    assert battery.detail == {
+        "days": 4, "of_days": 10, "kwh": 8.0, "stops_at": 18 * 60 + 30, "short_kwh": 2.0,
+    }
     # 8 kWh at 0.20 over the night rate in ten days, for a month of thirty.
     assert battery.amount == pytest.approx(4.8)
+    # Those kWh are the battery's to save, so moving load does not count them again.
+    assert "move_load" not in [way.kind for way in ways]
+
+
+def test_a_battery_that_ran_out_says_on_how_many_days_it_had_been_full() -> None:
+    days = [
+        _day(n, battery_discharge={17: 1.0, 18: 1.0}, **{"import": {20: 2.0}})
+        for n in range(2, 10)
+    ]
+    for index, day in enumerate(days):
+        day.soc_pct[12] = 100.0 if index < 3 else 60.0  # full by 06:00 on three days only
+
+    ways = savings_of(_slots(days), RATES)
+
+    assert ways is not None
+    battery = next(way for way in ways if way.kind == "battery_empty")
+    assert battery.detail["filled_days"] == 3  # noqa: PLR2004
+
+
+def test_the_dear_week_counts_only_what_was_bought_at_dear_rates() -> None:
+    monday = _day(2, **{"import": {3: 9.0, 19: 2.0}})  # a big night charge and a dear evening
+
+    slots = _slots([monday])
+    week, dear = week_costs(slots), week_costs(slots, is_dear)
+
+    assert dearest_hour(week) == 3  # the night charge is the biggest spend  # noqa: PLR2004
+    assert dear[0][3] == 0.0
+    assert dearest_hour(dear) == 19  # the spend worth moving  # noqa: PLR2004
+
+
+def test_the_always_on_load_is_given_for_each_hour_of_the_day() -> None:
+    days = [_day(n, house={3: 0.1, 19: 0.4}) for n in range(2, 12)]
+    every = [slot for day in _slots(days) for slot in day]
+
+    hours = always_on_by_hour(every)
+
+    assert hours is not None
+    assert (hours[3], hours[19], hours[12]) == (200, 800, 0)
+    assert always_on_by_hour([slot for day in _slots([_day(2)]) for slot in day]) is None
 
 
 def test_trimming_the_always_on_load_is_priced_at_the_average_price() -> None:

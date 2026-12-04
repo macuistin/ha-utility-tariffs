@@ -232,7 +232,7 @@ views:
               {% if way.kind == 'battery_empty' %}
               <font color="#ef5350"><ha-icon icon="mdi:battery-alert-variant-outline"></ha-icon></font> **Keep the battery for the dear hours** &nbsp; <font color="#4caf50">**{{ sym }}{{ '%.2f' | format(way.amount) }}{{ tail }}** a month</font>
 
-              <font color="grey">It stopped before the dear rate ended on {{ way.days | int }} of {{ way.of_days | int }} days, so {{ way.kwh }} kWh was bought at the dear rate.</font>
+              {% set at = way.stops_at | default(0) | int(0) %}<font color="grey">It ran out around {{ '%02d:%02d' | format((at // 60) % 24, at % 60) }} on {{ way.days | int }} of {{ way.of_days | int }} days, about {{ way.short_kwh | default(0) }} kWh short each time.{% if way.filled_days is defined %} It had been full on {{ way.filled_days | int }} of those days.{% endif %}</font>
 
               {% elif way.kind == 'always_on' %}
               <font color="#ffb300"><ha-icon icon="mdi:power-plug-outline"></ha-icon></font> **Trim what is always on** &nbsp; <font color="#4caf50">**{{ sym }}{{ '%.2f' | format(way.amount) }}{{ tail }}** a month</font>
@@ -713,6 +713,33 @@ views:
               <ha-alert alert-type="info" title="Not enough data yet">This shows once a week of energy is recorded.</ha-alert>
               {% endif %}
           - type: heading
+            heading: Always on, hour by hour
+            icon: mdi:power-plug-outline
+          - type: markdown
+            grid_options:
+              columns: 12
+            content: |-
+              {% set e = 'sensor.electricity_tariff_cost_per_unit_used_this_bill_period' %}
+              {% set hours = state_attr(e, 'always_on_hours') %}
+              {% if hours %}
+              {% set top = [hours | max, 1] | max %}
+              {% set low = hours | select('gt', 0) | min | default(0) %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 118' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              {% for w in hours %}
+              {% set full = 78 * w / top %}
+              <rect x='{{ (4 + 16.33 * loop.index0 + 1.5) | round(1) }}' y='{{ (96 - full) | round(1) }}' width='13.3' height='{{ full | round(1) }}' rx='2' fill='{{ '#ef5350' if w == top else '#4caf50' if w == low else '#ffb300' }}'/>
+              {% if w == top or w == low %}<text x='{{ (4 + 16.33 * loop.index0 + 8.2) | round(1) }}' y='{{ (96 - full - 4) | round(1) }}' font-size='8' text-anchor='middle' fill='#8b8f98'>{{ w }}</text>{% endif %}
+              {% endfor %}
+              {% for hour in [0, 6, 12, 18] %}
+              <text x='{{ (4 + 16.33 * hour + 8.2) | round(1) }}' y='110' font-size='9' text-anchor='middle' fill='#8b8f98' fill-opacity='0.7'>{{ '%02d' | format(hour) }}</text>
+              {% endfor %}
+              </svg>{% endset %}
+              <img width="100%" alt="The power the home stays above in each hour of the day" src="data:image/svg+xml,{{ svg | urlencode }}">
+              <font color="grey" size="2">The watts the home stays above nine tenths of the time, in each hour. Highest {{ top }} W, lowest {{ low }} W.</font>
+              {% else %}
+              <font color="grey">Not enough data yet.</font>
+              {% endif %}
+          - type: heading
             heading: When the grid costs it most
             icon: mdi:calendar-clock
           - type: markdown
@@ -720,7 +747,11 @@ views:
               columns: 12
             content: |-
               {% set e = 'sensor.electricity_tariff_cost_per_unit_used_this_bill_period' %}
-              {% set week = state_attr(e, 'week') %}
+              {% set dear = state_attr(e, 'dear_week') or [] %}
+              {% set spent = namespace(dear=0) %}
+              {% for row in dear %}{% set spent.dear = spent.dear + (row | sum) %}{% endfor %}
+              {% set by_rate = spent.dear > 0 %}
+              {% set week = dear if by_rate else state_attr(e, 'week') %}
               {% if week %}
               {% set ns = namespace(top=0.0001) %}
               {% for row in week %}{% set ns.top = [ns.top, row | max] | max %}{% endfor %}
@@ -739,8 +770,9 @@ views:
               {% endfor %}
               </svg>{% endset %}
               <img width="100%" alt="What the grid cost in each hour of each weekday" src="data:image/svg+xml,{{ svg | urlencode }}">
-              {% if state_attr(e, 'dearest_hour') is not none %}
-              <font color="grey" size="2">Dearest hour: {{ '%02d' | format(state_attr(e, 'dearest_hour')) }}:00. From the last {{ state_attr(e, 'days') }} days.</font>
+              {% set peak = state_attr(e, 'dear_hour') if by_rate else state_attr(e, 'dearest_hour') %}
+              {% if peak is not none %}
+              <font color="grey" size="2">{{ 'Bought at the dear rates. Most in the hour from' if by_rate else 'Dearest hour:' }} {{ '%02d' | format(peak) }}:00. From the last {{ state_attr(e, 'days') }} days.</font>
               {% endif %}
               {% endif %}
   - title: This bill
