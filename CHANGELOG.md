@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.8.0b8
+
+This is a beta. The bill dashboard is rebuilt as a front page with a page behind each figure, and three sensors feed it: ways to pay less, what a kWh used really costs, and the plan's price changes. Tell us if a figure looks wrong.
+
 **Changed**
 
 - **The bill dashboard is new.** The front page shows the bill so far with where it is heading, what the home costs at this moment with today's prices as a strip, and a tile for each page behind it. Tap a heading or a tile to open **This bill**, **Save money**, **Savings**, **Best time**, **Tariff history**, **Efficiency** or **Plan**. The rings, bars and charts are drawn by standard cards and follow a light or a dark theme. If you use the bundled dashboard it changes on its own. If you pasted the example, paste the new one from `docs/examples/bill-dashboard.yaml`. After you change theme, reload the page once so the pictures take the new colours.
