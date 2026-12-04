@@ -42,6 +42,12 @@ prices in force on it.
 
 **Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you follow now. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh` and `lines` (each with `line`, `paid` and `included`) as attributes. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
 
+**Cost rate** is what the home is costing right now, in the plan's currency per hour: the power your import meter shows, averaged over the last five minutes, at the import price in force, less the export power at the export price. A negative figure means you are earning. It needs no power sensor, because the power comes from the energy meters you already chose. The standing charge is not in it. Attributes: `import_power_kw`, `export_power_kw` and `import_price`. A meter that updates only every few minutes shows a steadier figure than a fast one, and the sensor is unknown until two readings are held.
+
+**Solar savings this bill period** and **Battery savings this bill period** split the saving by source. They appear when a battery discharge meter is set, and they add up to **Savings this bill period**. The battery's part is the energy it gave back in each half hour at the price then in force, less its wear and the change in the energy it holds. Solar is the rest. The battery figure does not take off the export that charging it from solar gave up, because no battery charge is recorded, so it can be a little high and solar a little low.
+
+**Export credit this bill period** is what the energy you exported earned, in the plan's currency, each half hour priced at the export price in force. It is the same figure as the export compensation statistic, summed over the bill period, and it updates a few minutes after each hour. It needs an export meter in the options. A plan that pays nothing for export shows 0.
+
 ## Cheap electricity used
 
 With an import meter set, three sensors give the share of the electricity you imported that was

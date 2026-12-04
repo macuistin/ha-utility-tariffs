@@ -279,11 +279,23 @@
       "last_bill": {
         "name": "Ultima bolletta"
       },
+      "cost_rate": {
+        "name": "Costo orario"
+      },
+      "export_credit": {
+        "name": "Credito per l'energia immessa in questo periodo di fatturazione"
+      },
       "period_import": {
         "name": "Prelievo in questo periodo di fatturazione"
       },
       "bill_coverage": {
         "name": "Copertura dei dati della bolletta"
+      },
+      "solar_savings_this_period": {
+        "name": "Risparmio solare in questo periodo di fatturazione"
+      },
+      "battery_savings_this_period": {
+        "name": "Risparmio della batteria in questo periodo di fatturazione"
       },
       "savings_this_period": {
         "name": "Risparmio in questo periodo di fatturazione"

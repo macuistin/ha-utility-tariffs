@@ -22,10 +22,8 @@ HOUSE = "sensor.house_energy"
 
 
 def _text() -> str:
-    """The file with the device name the test setup gives (the example uses a service prefix)."""
-    return EXAMPLE.read_text(encoding="utf-8").replace(
-        "service_electricity_tariff", "electricity_tariff"
-    )
+    """The file as it is: its entity ids use the device name a new tariff gets."""
+    return EXAMPLE.read_text(encoding="utf-8")
 
 
 def _cards() -> list[dict[str, Any]]:

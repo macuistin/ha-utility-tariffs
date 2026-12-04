@@ -45,8 +45,9 @@ their answer, so use them with `response_variable`.
 
 ### Charting the prices
 
-The price forecast sensor holds the prices as attributes, so a chart card needs no template. This
-apexcharts-card example draws today's and tomorrow's import price as steps:
+The price forecast sensor holds the prices as attributes, so a chart card needs no template. The
+entity id below uses `electricity_tariff`, the name a new tariff's device gets. If you renamed the
+device, use its name. This apexcharts-card example draws today's and tomorrow's import price as steps:
 
 ```yaml
 type: custom:apexcharts-card

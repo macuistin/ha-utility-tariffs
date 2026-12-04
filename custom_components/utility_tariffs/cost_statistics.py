@@ -14,6 +14,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
+from decimal import Decimal
 from typing import TYPE_CHECKING, Any, Literal
 
 from homeassistant.components.recorder.models import (
@@ -27,6 +28,7 @@ from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
 from utility_tariffs_lib.tariff import (
     Revision,
+    bill_period_bounds,
     feed_of,
     price_timeline,
     series_names,
@@ -34,8 +36,9 @@ from utility_tariffs_lib.tariff import (
     standing_charge_per_day,
 )
 
+from .bill_period import period_dates, period_rules
 from .const import CONF_AREA, CONF_COUNTRY, CONF_MANUAL, DOMAIN
-from .cost_hours import CostBasis, HourCost, hourly_costs, running_sum
+from .cost_hours import CostBasis, HourCost, export_credit, hourly_costs, running_sum
 from .price_rebuild import revisions_since
 
 if TYPE_CHECKING:
@@ -72,6 +75,7 @@ class CostStatistics:
         self._coordinator = coordinator
         key = coordinator.fuel.store_key
         self._store: Store[dict[str, Any]] = Store(hass, _VERSION, f"{DOMAIN}.cost_stats_{key}")
+        self.export_credit: float | None = None  # earned this bill period, set by each write
 
     async def async_refresh(self) -> Written:
         """Write the hours since the saved checkpoint, or everything when there is none."""
@@ -122,7 +126,28 @@ class CostStatistics:
             {"day": (today - timedelta(days=1)).isoformat(), **sums}
         )
         _LOGGER.info("Wrote %d hours of cost statistics for %s", written, coordinator.fuel.title)
+        await self._refresh_export_credit()
         return Written(written, first)
+
+    async def _refresh_export_credit(self) -> None:
+        """Price the export recorded since the bill period began, for the Export credit sensor."""
+        coordinator = self._coordinator
+        accountant, data = coordinator.accountant, coordinator.data
+        if accountant is None or data is None:
+            return
+        definition = data.definition
+        today = dt_util.now().astimezone(definition.timezone).date()
+        rules = period_rules(coordinator.fuel.options, data.is_holiday)
+        day, months, month = period_dates(definition, rules)
+        first, _next = bill_period_bounds(day, today, months, month)
+        days = accountant.store.history.between(first, today)
+        prices = await self._price_slots(first, today) if days else None
+        if prices is None:
+            return
+        now = dt_util.utcnow()
+        until = now.replace(minute=now.minute // 30 * 30, second=0, microsecond=0)
+        self.export_credit = export_credit(days, CostBasis(prices, Decimal(0), until))
+        coordinator.async_update_listeners()
 
     def _publish(
         self, flow: Literal["import", "export"], rows: list[tuple[HourCost, float]], currency: str

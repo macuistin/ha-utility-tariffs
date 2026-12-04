@@ -279,11 +279,23 @@
       "last_bill": {
         "name": "Letzte Rechnung"
       },
+      "cost_rate": {
+        "name": "Kostenrate"
+      },
+      "export_credit": {
+        "name": "Einspeisevergütung in diesem Abrechnungszeitraum"
+      },
       "period_import": {
         "name": "Bezug in diesem Abrechnungszeitraum"
       },
       "bill_coverage": {
         "name": "Datenabdeckung der Rechnung"
+      },
+      "solar_savings_this_period": {
+        "name": "Ersparnis durch Solar in diesem Abrechnungszeitraum"
+      },
+      "battery_savings_this_period": {
+        "name": "Ersparnis durch Batterie in diesem Abrechnungszeitraum"
       },
       "savings_this_period": {
         "name": "Ersparnis in diesem Abrechnungszeitraum"

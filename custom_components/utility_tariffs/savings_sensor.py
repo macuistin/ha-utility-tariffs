@@ -12,7 +12,7 @@ from utility_tariffs_lib.tariff import DefinitionSavings
 from .bill_lines import compared_lines, daily_series
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
-from .savings import saving_so_far
+from .savings import battery_saving, saving_so_far
 
 
 class _SavingsEntity(TariffEntity, SensorEntity):
@@ -102,3 +102,46 @@ class SavingsShareSensor(_SavingsEntity):
             "days_in_period": saving.actual.period_days,
             "coverage": round(saving.coverage, 3),
         }
+
+
+class _SavingsPartSensor(_SavingsEntity):
+    """One source's part of the saving, in the tariff's currency."""
+
+    _attr_device_class = SensorDeviceClass.MONETARY
+    _attr_suggested_display_precision = 2
+
+    def __init__(self, coordinator: TariffCoordinator, key: str) -> None:
+        super().__init__(coordinator, key)
+        self._attr_translation_key = key
+        self._attr_native_unit_of_measurement = coordinator.data.definition.currency
+
+    def _battery(self, saving: DefinitionSavings) -> float:
+        accountant = self.coordinator.accountant
+        if accountant is None:
+            return 0.0
+        history, data = accountant.store.history, self.coordinator.data
+        return round(float(battery_saving(history, data, self.coordinator.fuel.options, saving)), 2)
+
+
+class BatterySavingsSensor(_SavingsPartSensor):
+    """What the battery saved this bill period: what it gave back, less wear and stored energy."""
+
+    def __init__(self, coordinator: TariffCoordinator) -> None:
+        super().__init__(coordinator, "battery_savings_this_period")
+
+    @property
+    def native_value(self) -> float | None:
+        saving = self._saving()
+        return None if saving is None else self._battery(saving)
+
+
+class SolarSavingsSensor(_SavingsPartSensor):
+    """What solar saved this bill period: the whole saving less the battery's part."""
+
+    def __init__(self, coordinator: TariffCoordinator) -> None:
+        super().__init__(coordinator, "solar_savings_this_period")
+
+    @property
+    def native_value(self) -> float | None:
+        saving = self._saving()
+        return None if saving is None else round(float(saving.total) - self._battery(saving), 2)

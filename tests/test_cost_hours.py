@@ -9,7 +9,12 @@ from zoneinfo import ZoneInfo
 import pytest
 from utility_tariffs_lib.tariff import PriceSlot, SlotDay
 
-from custom_components.utility_tariffs.cost_hours import CostBasis, hourly_costs, running_sum
+from custom_components.utility_tariffs.cost_hours import (
+    CostBasis,
+    export_credit,
+    hourly_costs,
+    running_sum,
+)
 
 UTC = timezone.utc
 DAY = date(2026, 11, 13)
@@ -66,6 +71,19 @@ def test_export_is_paid_at_the_export_price_and_carries_no_standing_charge() -> 
 
     assert [row.start.hour for row in rows if row.amount] == [12]
     assert sum(row.amount for row in rows) == pytest.approx(0.10)
+
+
+def test_export_credit_adds_the_finished_half_hours_across_days() -> None:
+    prices = _prices((0, 48, "0.30", "0.05"))
+    first = _day({}, {24: 2.0})  # 12:00 on the 13th
+    second = SlotDay(date(2026, 11, 14), UTC)
+    second.flows["export"][2] = 4.0  # 01:00 on the 14th
+    second.flows["export"][40] = 9.0  # 20:00, not yet finished
+
+    until = datetime(2026, 11, 14, 12, 0, tzinfo=UTC)
+    credit = export_credit([first, second], CostBasis(prices, Decimal(0), until))
+
+    assert credit == pytest.approx(2.0 * 0.05 + 4.0 * 0.05)
 
 
 def test_energy_with_no_price_held_is_left_out_not_priced_as_zero_cost() -> None:

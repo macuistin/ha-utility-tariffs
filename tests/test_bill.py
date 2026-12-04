@@ -97,6 +97,24 @@ async def test_export_is_credited(
     assert float(_state(hass, "bill_so_far")) <= before
 
 
+async def test_the_cost_rate_is_the_power_at_the_price_in_force(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    await _setup_with_meters(hass, freezer)
+    assert _state(hass, "cost_rate") == "unknown"  # one reading is not a power
+
+    for step in range(1, 5):
+        _set(hass, METER, 100.0 + 0.05 * step)  # 3 kW
+        await _minute(hass, freezer)
+
+    state = hass.states.get("sensor.electricity_tariff_cost_rate")
+    assert state is not None
+    assert state.attributes["import_power_kw"] == pytest.approx(3.0, abs=0.01)
+    price = state.attributes["import_price"]
+    assert float(state.state) == pytest.approx(3.0 * price, abs=0.01)
+    assert state.attributes["unit_of_measurement"] == "EUR/h"
+
+
 async def test_the_unit_and_period_are_on_the_bill(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:

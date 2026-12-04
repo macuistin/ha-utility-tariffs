@@ -279,11 +279,23 @@
       "last_bill": {
         "name": "Sidste regning"
       },
+      "cost_rate": {
+        "name": "Omkostningsrate"
+      },
+      "export_credit": {
+        "name": "Eksportkredit i denne regningsperiode"
+      },
       "period_import": {
         "name": "Import i denne regningsperiode"
       },
       "bill_coverage": {
         "name": "Datadækning for regningen"
+      },
+      "solar_savings_this_period": {
+        "name": "Solbesparelse i denne regningsperiode"
+      },
+      "battery_savings_this_period": {
+        "name": "Batteribesparelse i denne regningsperiode"
       },
       "savings_this_period": {
         "name": "Besparelse i denne regningsperiode"

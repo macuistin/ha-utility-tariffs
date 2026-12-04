@@ -127,6 +127,11 @@ class EnergyAccountant:
         if booked:
             self._on_booked()
 
+    def power_kw(self, meter: str) -> float | None:
+        """The power a meter showed over the last few minutes, by its option key, or None."""
+        tracker = self._trackers.get(meter)
+        return None if tracker is None else tracker.power_kw()
+
     def _note_charge(self, now: datetime) -> None:
         """Keep the battery's charge beside the slots, for the value of the energy it holds."""
         if self._soc_entity is None:

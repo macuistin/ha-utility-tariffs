@@ -279,11 +279,23 @@
       "last_bill": {
         "name": "Laatste rekening"
       },
+      "cost_rate": {
+        "name": "Kostenpercentage per uur"
+      },
+      "export_credit": {
+        "name": "Terugleververgoeding deze factuurperiode"
+      },
       "period_import": {
         "name": "Afname deze factuurperiode"
       },
       "bill_coverage": {
         "name": "Datadekking van de rekening"
+      },
+      "solar_savings_this_period": {
+        "name": "Besparing door zon deze factuurperiode"
+      },
+      "battery_savings_this_period": {
+        "name": "Besparing door batterij deze factuurperiode"
       },
       "savings_this_period": {
         "name": "Besparing deze factuurperiode"
