@@ -9,13 +9,22 @@ entity still works.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import yaml
 from homeassistant.helpers import entity_registry as er
 
-from .const import DOMAIN, SERVICE_GAS
+from .const import (
+    CONF_BATTERY_CHARGE_ENERGY,
+    CONF_BATTERY_DISCHARGE_ENERGY,
+    CONF_EXPORT_ENERGY,
+    CONF_HOUSE_ENERGY,
+    DOMAIN,
+    SERVICE_GAS,
+)
+from .meter_candidates import candidates
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -36,6 +45,8 @@ EXAMPLE_ENTITIES = {
     "solar_savings_this_bill_period": "solar_savings_this_period",
 }
 # Sensors that exist only when an option is set. A card for one the install lacks is left out.
+EXPORT_SUFFIX = "export_credit_this_bill_period"
+SPLIT_SUFFIXES = ("solar_savings_this_bill_period", "battery_savings_this_bill_period")
 OPTIONAL_ENTITIES = frozenset(
     {
         "export_credit_this_bill_period",
@@ -81,33 +92,60 @@ def _without_missing(views: list[dict[str, Any]], missing: set[str]) -> None:
 
 
 # What to tell a user whose dashboard leaves a card out, by the sensors that are missing.
-_HINTS = (
-    (
-        {"export_credit_this_bill_period"},
-        "**Export credit this bill period.** Set an export meter in the options, "
-        "under Energy meters.",
-    ),
-    (
-        {"solar_savings_this_bill_period", "battery_savings_this_bill_period"},
-        "**Solar and battery saved.** Set the whole-home, battery discharge and battery charge "
-        "meters in the options, under Energy meters and Battery.",
-    ),
-)
+_EXPORT = "**Export credit this bill period** (for example 4.20 {currency}). "
+_SPLIT = "**Solar and battery saved** (for example 12.50 {currency} each). "
+_METER_NAMES = {
+    CONF_EXPORT_ENERGY: "Energy exported to the grid",
+    CONF_HOUSE_ENERGY: "Energy used by the whole home",
+    CONF_BATTERY_DISCHARGE_ENERGY: "Energy taken out of the battery",
+    CONF_BATTERY_CHARGE_ENERGY: "Energy put into the battery",
+}
+_EXPORT_OPTIONS = (CONF_EXPORT_ENERGY,)
+_SPLIT_OPTIONS = (CONF_HOUSE_ENERGY, CONF_BATTERY_DISCHARGE_ENERGY, CONF_BATTERY_CHARGE_ENERGY)
 
 
-def _hint_section(missing: set[str]) -> dict[str, Any] | None:
+@dataclass(frozen=True)
+class HintDetails:
+    """What the note shows beyond the plain advice: the currency and the meters to choose."""
+
+    currency: str
+    unset: dict[str, list[str]]  # each meter option not set, with the sensors that may fit it
+
+
+def _meter_lines(options: tuple[str, ...], details: HintDetails) -> list[str]:
+    lines = []
+    for option in options:
+        if option not in details.unset:
+            continue
+        found = ", ".join(f"`{entity}`" for entity in details.unset[option])
+        lines.append(f"  - {_METER_NAMES[option]}: {found if found else 'no likely sensor found'}")
+    return lines
+
+
+def _hint_lines(missing: set[str], details: HintDetails | None) -> list[str]:
+    shown = details or HintDetails("EUR", {})
+    lines = []
+    if f"sensor.electricity_tariff_{EXPORT_SUFFIX}" in missing:
+        intro = _EXPORT.format(currency=shown.currency)
+        lines.append(f"- {intro}Set an export meter in the options.")
+        lines.extend(_meter_lines(_EXPORT_OPTIONS, shown))
+    if any(f"sensor.electricity_tariff_{suffix}" in missing for suffix in SPLIT_SUFFIXES):
+        intro = _SPLIT.format(currency=shown.currency)
+        lines.append(f"- {intro}Set these meters in the options:")
+        lines.extend(_meter_lines(_SPLIT_OPTIONS, shown))
+    return lines
+
+
+def _hint_section(missing: set[str], details: HintDetails | None = None) -> dict[str, Any] | None:
     """A folded list of the parts left out, each with where to turn it on, or None."""
-    lines = [
-        f"- {text}"
-        for suffixes, text in _HINTS
-        if any(f"sensor.electricity_tariff_{suffix}" in missing for suffix in suffixes)
-    ]
+    lines = _hint_lines(missing, details)
     if not lines:
         return None
     body = (
         "<details><summary>More you can turn on</summary>\n\n"
         + "\n".join(lines)
-        + "\n\nOpen the options from Settings, Devices & services, Utility Tariffs, Configure."
+        + "\n\nOpen the [Utility Tariffs integration]"
+        + f"(/config/integrations/integration/{DOMAIN}), then **Configure**."
         + "\n\n</details>"
     )
     return {
@@ -117,7 +155,9 @@ def _hint_section(missing: set[str]) -> dict[str, Any] | None:
     }
 
 
-def dashboard_from(text: str, ids: dict[str, str]) -> dict[str, Any]:
+def dashboard_from(
+    text: str, ids: dict[str, str], details: HintDetails | None = None
+) -> dict[str, Any]:
     """The example as a dashboard, each entity id replaced by the one in *ids* when it has one.
 
     A card for a sensor that exists only with an option set, and that *ids* lacks, is left out.
@@ -128,7 +168,7 @@ def dashboard_from(text: str, ids: dict[str, str]) -> dict[str, Any]:
     swapped = _EXAMPLE_ID.sub(lambda match: ids.get(match.group(0), match.group(0)), text)
     loaded = yaml.safe_load(swapped)
     _without_missing(loaded["views"], missing)
-    hint = _hint_section(missing)
+    hint = _hint_section(missing, details)
     if hint is not None and loaded["views"] and "sections" in loaded["views"][0]:
         loaded["views"][0]["sections"].append(hint)
     return {"views": loaded["views"]}
@@ -140,5 +180,18 @@ async def build_dashboard(hass: HomeAssistant) -> dict[str, Any] | None:
         for coordinator in entry.runtime_data.values():
             if coordinator.service != SERVICE_GAS:
                 text = await hass.async_add_executor_job(TEMPLATE.read_text, "utf-8")
-                return dashboard_from(text, entity_ids(hass, coordinator.fuel.key))
+                ids = entity_ids(hass, coordinator.fuel.key)
+                return dashboard_from(text, ids, _hint_details(hass, coordinator))
     return None
+
+
+def _hint_details(hass: HomeAssistant, coordinator: Any) -> HintDetails:
+    """The currency, and for each meter not set the sensors that may fit it."""
+    options = coordinator.fuel.options
+    chosen = {value for key, value in options.items() if key.endswith("_energy_entity")}
+    unset = {
+        option: candidates(hass, option, chosen)
+        for option in _METER_NAMES
+        if not options.get(option)
+    }
+    return HintDetails(coordinator.data.definition.currency, unset)
