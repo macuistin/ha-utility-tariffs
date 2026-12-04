@@ -40,7 +40,7 @@ prices in force on it.
 
 ### The last bill
 
-**Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you follow now. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh` and `lines` (each with `line`, `paid` and `included`) as attributes. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
+**Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you follow now. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh`, `lines` (each with `line`, `paid` and `included`) and `days` (each recorded day with its `date`, `total` and `lines`) as attributes. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
 
 **Cost rate** is what the home is costing right now, in the plan's currency per hour: the power your import meter shows, averaged over the last five minutes, at the import price in force, less the export power at the export price. A negative figure means you are earning. It needs no power sensor, because the power comes from the energy meters you already chose. The standing charge is not in it. Attributes: `import_power_kw`, `export_power_kw` and `import_price`. A meter that updates only every few minutes shows a steadier figure than a fast one, and the sensor is unknown until two readings are held.
 
@@ -104,6 +104,11 @@ days left, each at the average cost of the last seven whole days before today. E
 is priced on its own, so a standing charge is shared by the days priced. It is a pace, not a
 forecast: it knows nothing of the weather, a holiday or a price change still to come. It is
 unknown until one whole day before today is recorded, and it equals the bill once the period ends.
+
+Each of its `lines` has a `projected` figure worked out the same way, so the lines add up to
+`projected_bill`. `days` lists each recorded day of the period with its `date`, its `total` and its
+`lines`, priced on its own with a period charge shared by the day. The bill dashboard draws its
+**Line by line** and **Day by day** panels from them.
 
 ## Cheaper plans
 

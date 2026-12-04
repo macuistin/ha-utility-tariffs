@@ -7,6 +7,7 @@ from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 import yaml
 from freezegun.api import FrozenDateTimeFactory
@@ -129,16 +130,6 @@ def test_every_page_a_card_opens_is_a_page_of_the_dashboard() -> None:
     assert {view.get("back_path") for view in config["views"][1:]} == {"bill"}
 
 
-def test_the_chart_card_uses_only_chart_types_the_card_accepts() -> None:
-    allowed = {"line", "scatter", "pie", "donut", "radialBar"}  # apexcharts-card 2.2
-    charts = [c for c in _cards() if c["type"] == "custom:apexcharts-card"]
-
-    assert charts
-    for chart in charts:
-        assert chart.get("chart_type", "line") in allowed
-        assert chart["all_series_config"]["type"] == "column"  # bars are a series type
-
-
 async def test_the_comparison_with_the_last_bill_renders_when_there_is_one(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
@@ -153,5 +144,43 @@ async def test_the_comparison_with_the_last_bill_renders_when_there_is_one(
 
     out = Template(card["content"], hass).async_render(parse_result=False)
 
-    assert "Last bill</b></td>" in out
-    assert "<td>Standing</td>" in out
+    drawn = unquote(out)
+    assert ">Last bill</text>" in drawn
+    assert ">Standing</text>" in drawn
+
+
+async def test_the_days_of_this_bill_and_the_last_are_drawn(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
+    accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
+    for day in (12, 13):
+        _book(accountant, 5.0, 10, day=day)
+    _book(accountant, 2.0, 10, day=14)
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+    card = next(c for c in _cards() if c["type"] == "markdown" and "days to come" in c["content"])
+
+    drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
+
+    assert ">Thu 12 Nov</text>" in drawn
+    assert "Dearest: " in drawn
+    assert "days to come, at the recent pace" in drawn
+    assert ">last bill</text>" in drawn
+
+
+async def test_each_line_shows_what_it_is_heading_for_once_a_whole_day_is_recorded(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    for day in (12, 13):
+        _book(accountant, 5.0, 10, day=day)
+    _book(accountant, 2.0, 10, day=14)
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+    card = next(c for c in _cards() if c["type"] == "markdown" and "So far" in c["content"])
+
+    drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
+
+    assert ">Heading for</text>" in drawn

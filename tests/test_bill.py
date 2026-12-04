@@ -391,3 +391,76 @@ async def test_a_period_split_in_two_pieces_adds_up_to_the_same_bill(
     assert split.attributes["period_start"] == whole.attributes["period_start"]
     lines = [line for line in split.attributes["lines"] if not line["included"]]
     assert sum(line["paid"] for line in lines) == pytest.approx(float(split.state), abs=0.01)
+
+
+async def test_each_line_is_heading_for_what_the_projected_bill_adds_up_to(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    for day in (12, 13):
+        _book(accountant, 5.0, 10, day=day)
+    _book(accountant, 2.0, 10, day=14)
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.electricity_tariff_bill_so_far")
+
+    assert state is not None
+    lines = [line for line in state.attributes["lines"] if not line["included"]]
+    assert all(line["projected"] >= line["paid"] for line in lines if line["paid"] > 0)
+    heading_for = sum(line["projected"] for line in lines)
+    assert heading_for == pytest.approx(state.attributes["projected_bill"], abs=0.01)
+
+
+async def test_no_line_is_projected_before_a_whole_day_is_recorded(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    _book(accountant, 2.0, 10, day=14)
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.electricity_tariff_bill_so_far")
+
+    assert state is not None
+    assert [line["projected"] for line in state.attributes["lines"]] == [None] * len(
+        state.attributes["lines"]
+    )
+
+
+async def test_the_bill_lists_each_recorded_day_with_its_lines(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    _book(accountant, 5.0, 10, day=12)
+    _book(accountant, 2.0, 10, day=14)  # the 13th holds nothing
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.electricity_tariff_bill_so_far")
+
+    assert state is not None
+    days = state.attributes["days"]
+    assert [row["date"] for row in days] == ["2026-11-12", "2026-11-14"]
+    assert days[0]["total"] > days[1]["total"] > 0
+    assert set(days[0]["lines"]) == {line["line"] for line in state.attributes["lines"]}
+
+
+async def test_a_day_is_priced_again_when_more_energy_is_booked_on_it(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    _book(accountant, 2.0, 10, day=14)
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+    state = hass.states.get("sensor.electricity_tariff_bill_so_far")
+    assert state is not None
+    before = state.attributes["days"][-1]["total"]
+
+    _book(accountant, 3.0, 11, day=14)
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.electricity_tariff_bill_so_far")
+    assert state is not None
+    assert state.attributes["days"][-1]["total"] > before

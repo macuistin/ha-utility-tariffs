@@ -5,8 +5,7 @@
 #
 # The entity ids use `electricity_tariff`, the name a new tariff's device gets. If you renamed
 # the device, replace `electricity_tariff` in every entity id with its name (Settings, Devices &
-# services, Utility Tariffs). One card, the daily chart on the This bill page, is
-# `custom:apexcharts-card` from the Marketplace (HACS). Every other card is a standard one.
+# services, Utility Tariffs). Every card is a standard one, so nothing needs installing.
 # The pictures are drawn by the cards themselves from the sensors. Their text is a mid grey
 # here, so it reads on a light and a dark theme. The bundled dashboard uses your theme's colour.
 #
@@ -786,67 +785,214 @@ views:
             grid_options:
               columns: 6
           - type: heading
-            heading: This bill and the last
-            icon: mdi:compare-horizontal
+            heading: Line by line
+            icon: mdi:format-list-bulleted
           - type: markdown
             grid_options:
               columns: 12
             content: |-
               {% set now_id = 'sensor.electricity_tariff_bill_so_far' %}
               {% set last_id = 'sensor.electricity_tariff_last_bill' %}
-              {% set unit = state_attr(now_id, 'unit_of_measurement') %}
-              {% if not has_value(last_id) %}
-              <font color="grey">The last bill needs a day of the last bill period in the history.</font>
+              {% set unit = state_attr(now_id, 'unit_of_measurement') or '' %}
+              {% set sym = {'EUR': '€', 'GBP': '£', 'USD': '$'}.get(unit, '') %}
+              {% macro m(v) %}{{ '−' if v < 0 else '' }}{{ sym }}{{ '%.2f' | format(v | abs) }}{% endmacro %}
+              {% if not has_value(now_id) %}
+              <ha-alert alert-type="info" title="No bill yet">Choose your import meter in the options.</ha-alert>
               {% else %}
-              {% set mine = state_attr(now_id, 'lines') or [] %}
-              <table width="100%"><thead><tr><td><b>{{ unit }}</b></td><td align="right"><b>So far</b></td><td align="right"><b>Last bill</b></td></tr></thead><tbody>
-              {%- for l in state_attr(last_id, 'lines') if not l.included %}
-              <tr><td>{{ l.line }}</td><td align="right">{{ '%.2f' | format(mine | selectattr('line', 'eq', l.line) | map(attribute='paid') | first | default(0)) }}</td><td align="right">{{ '%.2f' | format(l.paid) }}</td></tr>
-              {%- endfor %}
-              <tr><td><b>Total</b></td><td align="right"><b>{{ '%.2f' | format(states(now_id) | float(0)) }}</b></td><td align="right"><b>{{ '%.2f' | format(states(last_id) | float(0)) }}</b></td></tr>
-              </tbody></table>
+              {% set mine = (state_attr(now_id, 'lines') or []) | rejectattr('included') | list %}
+              {% set old = ((state_attr(last_id, 'lines') or []) | rejectattr('included') | list) if has_value(last_id) else [] %}
+              {% set ns = namespace(rows=[], top=0.0001, far=0, heading=0, known=true) %}
+              {% for l in mine %}
+              {% set was = old | selectattr('line', 'eq', l.line) | map(attribute='paid') | first | default(0) %}
+              {% set ns.known = ns.known and l.projected is not none %}
+              {% set to = l.projected if l.projected is not none else l.paid %}
+              {% set ns.rows = ns.rows + [{'line': l.line, 'paid': l.paid, 'to': to, 'was': was, 'move': to - was}] %}
+              {% endfor %}
+              {% for l in old if l.line not in (mine | map(attribute='line') | list) %}
+              {% set ns.rows = ns.rows + [{'line': l.line, 'paid': 0, 'to': 0, 'was': l.paid, 'move': 0 - l.paid}] %}
+              {% endfor %}
+              {% set compare = old | count > 0 and ns.known %}
+              {% for r in ns.rows %}
+              {% set ns.top = [ns.top, r.move | abs] | max %}
+              {% set ns.far = ns.far + r.paid %}
+              {% set ns.heading = ns.heading + r.to %}
+              {% endfor %}
+              {% set big = namespace(rows=[]) %}
+              {% for r in ns.rows if r.move | abs >= 0.005 %}
+              {% set big.rows = big.rows + [{'line': r.line, 'move': r.move, 'size': r.move | abs}] %}
+              {% endfor %}
+              {% set ups = big.rows | sort(attribute='size', reverse=true) | list %}
+              {% set y0 = 58 if compare and ups else 22 %}
+              {% set h = y0 + 22 * (ns.rows | count) + 34 %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ h }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              {% if compare and ups %}
+              <text x='4' y='12' font-size='11' fill='#8b8f98' fill-opacity='0.7'>Biggest changes on the last bill</text>
+              {% set px = namespace(x=4) %}
+              {% for r in ups[:3] %}
+              {% set label = r.line ~ (' +' if r.move > 0 else ' −') ~ sym ~ ('%.2f' | format(r.size)) %}
+              {% set hue = '#ef5350' if r.move > 0 else '#4caf50' %}
+              {% set w = 16 + 5.6 * (label | length) %}
+              {% if px.x + w <= 396 %}
+              <rect x='{{ px.x }}' y='20' width='{{ w | round(1) }}' height='20' rx='10' fill='{{ hue }}' fill-opacity='0.16'/>
+              <text x='{{ (px.x + w / 2) | round(1) }}' y='34' font-size='10.5' font-weight='600' text-anchor='middle' fill='{{ hue }}'>{{ label | e }}</text>
+              {% set px.x = px.x + w + 6 %}
+              {% endif %}
+              {% endfor %}
+              {% endif %}
+              <g font-size='10' fill='#8b8f98' fill-opacity='0.7' text-anchor='end'>
+              <text x='176' y='{{ y0 }}'>So far</text>
+              <text x='240' y='{{ y0 }}'>{{ 'Heading for' if ns.known else '' }}</text>
+              <text x='298' y='{{ y0 }}'>{{ 'Last bill' if old else '' }}</text>
+              <text x='356' y='{{ y0 }}'>{{ 'Change' if compare else '' }}</text>
+              </g>
+              {% for r in ns.rows %}
+              {% set y = y0 + 22 * loop.index %}
+              <line x1='4' x2='396' y1='{{ y - 15 }}' y2='{{ y - 15 }}' stroke='#8b8f98' stroke-opacity='0.16'/>
+              <text x='4' y='{{ y }}' font-size='11.5' fill='#8b8f98'>{{ r.line | e }}</text>
+              <g font-size='11' text-anchor='end'>
+              <text x='176' y='{{ y }}' fill='#8b8f98' fill-opacity='0.7'>{{ m(r.paid) }}</text>
+              {% if ns.known %}<text x='240' y='{{ y }}' fill='#8b8f98'>{{ m(r.to) }}</text>{% endif %}
+              {% if old %}<text x='298' y='{{ y }}' fill='#8b8f98' fill-opacity='0.7'>{{ m(r.was) }}</text>{% endif %}
+              {% if compare and r.move | abs >= 0.005 %}
+              {% set hue = '#ef5350' if r.move > 0 else '#4caf50' %}
+              <text x='356' y='{{ y }}' font-weight='600' fill='{{ hue }}'>{{ '+' if r.move > 0 else '−' }}{{ sym }}{{ '%.2f' | format(r.move | abs) }}</text>
+              {% set w = 17 * (r.move | abs) / ns.top %}
+              <rect x='{{ (378 if r.move > 0 else 378 - w) | round(1) }}' y='{{ y - 8 }}' width='{{ w | round(1) }}' height='8' rx='1.5' fill='{{ hue }}'/>
+              {% endif %}
+              </g>
+              {% endfor %}
+              {% if compare %}<line x1='378' x2='378' y1='{{ y0 + 8 }}' y2='{{ y0 + 22 * (ns.rows | count) + 4 }}' stroke='#8b8f98' stroke-opacity='0.4'/>{% endif %}
+              {% set y = y0 + 22 * (ns.rows | count) + 26 %}
+              {% set was = states(last_id) | float(0) %}
+              <line x1='4' x2='396' y1='{{ y - 17 }}' y2='{{ y - 17 }}' stroke='#8b8f98' stroke-opacity='0.6' stroke-width='1.5'/>
+              <text x='4' y='{{ y }}' font-size='11.5' font-weight='700' fill='#8b8f98'>Total</text>
+              <g font-size='11' font-weight='700' text-anchor='end'>
+              <text x='176' y='{{ y }}' fill='#8b8f98'>{{ m(ns.far) }}</text>
+              {% if ns.known %}<text x='240' y='{{ y }}' fill='#8b8f98'>{{ m(ns.heading) }}</text>{% endif %}
+              {% if old %}<text x='298' y='{{ y }}' fill='#8b8f98'>{{ m(was) }}</text>{% endif %}
+              {% if compare %}
+              {% set move = ns.heading - was %}
+              <text x='356' y='{{ y }}' fill='{{ '#ef5350' if move > 0 else '#4caf50' }}'>{{ '+' if move > 0 else '−' }}{{ sym }}{{ '%.2f' | format(move | abs) }}</text>
+              {% endif %}
+              </g>
+              </svg>{% endset %}
+              <img width="100%" alt="Each line of the bill so far, where it is going and the last bill" src="data:image/svg+xml,{{ svg | urlencode }}">
+              {% if not sym %}<font color="grey">In {{ unit }}.</font>{% endif %}
               {% endif %}
       - type: grid
         cards:
           - type: heading
-            heading: Each day
+            heading: Day by day
             icon: mdi:calendar-month-outline
-          - type: custom:apexcharts-card
+          - type: markdown
             grid_options:
               columns: 12
-            graph_span: 14d
-            span:
-              end: day
-            header:
-              show: false
-            all_series_config:
-              type: column
-              show:
-                legend_value: false
-            apex_config:
-              chart:
-                height: 240
-              legend:
-                show: true
-              plotOptions:
-                bar:
-                  columnWidth: 70%
-              dataLabels:
-                enabled: false
-            yaxis:
-              - min: 0
-                decimals: 0
-            series:
-              - entity: sensor.electricity_tariff_savings_this_bill_period
-                name: You paid
-                color: "#8e6bd8"
-                data_generator: |
-                  return (entity.attributes.daily || []).map((d) => [new Date(d.date).getTime(), d.paid]);
-              - entity: sensor.electricity_tariff_savings_this_bill_period
-                name: Would have paid
-                color: "#ffb300"
-                data_generator: |
-                  return (entity.attributes.daily || []).map((d) => [new Date(d.date).getTime(), d.would_have_paid]);
+            content: |-
+              {% set now_id = 'sensor.electricity_tariff_bill_so_far' %}
+              {% set last_id = 'sensor.electricity_tariff_last_bill' %}
+              {% set unit = state_attr(now_id, 'unit_of_measurement') or '' %}
+              {% set sym = {'EUR': '€', 'GBP': '£', 'USD': '$'}.get(unit, '') %}
+              {% set days = state_attr(now_id, 'days') or [] %}
+              {% if not days %}
+              <ha-alert alert-type="info" title="No day yet">Each day shows here once the meter has counted it.</ha-alert>
+              {% else %}
+              {% set hues = ['#8e6bd8', '#ffb300', '#26a69a'] %}
+              {% set lines = (state_attr(now_id, 'lines') or []) | rejectattr('included') | selectattr('paid', 'gt', 0) | sort(attribute='paid', reverse=true) | list %}
+              {% set top = (lines | map(attribute='line') | list)[:3] %}
+              {% set rest = (lines | map(attribute='line') | list)[3:] %}
+              {% set start = state_attr(now_id, 'period_start') | as_datetime %}
+              {% set span = [state_attr(now_id, 'days_in_period') | int(1), days | count] | max %}
+              {% set left = state_attr(now_id, 'days_left') | int(0) %}
+              {% set pace = state_attr(now_id, 'projected_bill') %}
+              {% set each = ((pace - states(now_id) | float(0)) / left) if pace is not none and left > 0 else 0 %}
+              {% set before = (state_attr(last_id, 'days') or []) if has_value(last_id) else [] %}
+              {% set then = (state_attr(last_id, 'period_start') | as_datetime) if before else none %}
+              {% set high = [days | map(attribute='total') | max, before | map(attribute='total') | max | default(0), each, 0.01] | max %}
+              {% set bw = 392 / span %}
+              {% set whole = days[:-1] if days | count > 1 else days %}
+              {% set dear = whole | sort(attribute='total') | last %}
+              {% set cheap = whole | sort(attribute='total') | first %}
+              {% set rowh = 17 %}
+              {% set h = 232 + rowh * (days | count) %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ h }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              {% set px = namespace(x=4) %}
+              {% for name in top + (['Other'] if rest else []) %}
+              <circle cx='{{ px.x + 4 }}' cy='8' r='4' fill='{{ hues[loop.index0] if loop.index0 < 3 else '#8b8f98' }}' fill-opacity='{{ 1 if loop.index0 < 3 else 0.5 }}'/>
+              <text x='{{ px.x + 12 }}' y='12' font-size='10' fill='#8b8f98' fill-opacity='0.8'>{{ name | e }}</text>
+              {% set px.x = px.x + 22 + 5.4 * (name | length) %}
+              {% endfor %}
+              {% if before %}
+              <rect x='{{ px.x }}' y='7' width='10' height='2' fill='#8b8f98'/>
+              <text x='{{ px.x + 14 }}' y='12' font-size='10' fill='#8b8f98' fill-opacity='0.8'>last bill</text>
+              {% endif %}
+              <line x1='4' x2='396' y1='150' y2='150' stroke='#8b8f98' stroke-opacity='0.3'/>
+              {% for d in days %}
+              {% set i = ((d.date | as_datetime) - start).days %}
+              {% set x = 4 + bw * i + bw * 0.12 %}
+              {% set w = bw * 0.76 %}
+              {% set full = 112 * ([d.total, 0] | max) / high %}
+              {% set plus = namespace(sum=0.0001) %}
+              {% for name in top + rest %}{% set plus.sum = plus.sum + ([d.lines.get(name, 0), 0] | max) %}{% endfor %}
+              {% set at = namespace(y=150, used=0) %}
+              {% for name in top %}
+              {% set part = full * ([d.lines.get(name, 0), 0] | max) / plus.sum %}
+              {% set at.y = at.y - part %}
+              {% set at.used = at.used + part %}
+              <rect x='{{ x | round(1) }}' y='{{ at.y | round(1) }}' width='{{ w | round(1) }}' height='{{ part | round(1) }}' fill='{{ hues[loop.index0] }}'/>
+              {% endfor %}
+              <rect x='{{ x | round(1) }}' y='{{ (150 - full) | round(1) }}' width='{{ w | round(1) }}' height='{{ ([full - at.used, 0] | max) | round(1) }}' fill='#8b8f98' fill-opacity='0.5'/>
+              <text x='{{ (x + w / 2) | round(1) }}' y='{{ (150 - full - 3) | round(1) }}' font-size='{{ [6.5, bw * 0.55] | min | round(1) }}' text-anchor='middle' fill='#8b8f98'>{{ '%.0f' | format(d.total) }}</text>
+              {% if loop.first or (d.date | as_datetime).day == 1 or loop.last %}
+              <text x='{{ (x + w / 2) | round(1) }}' y='162' font-size='8' text-anchor='{{ 'start' if loop.first else 'middle' }}' fill='#8b8f98' fill-opacity='0.7'>{{ (d.date | as_datetime).strftime('%-d %b') }}</text>
+              {% endif %}
+              {% endfor %}
+              {% if each > 0 %}
+              {% for i in range(span - left, span) %}
+              {% set full = 112 * each / high %}
+              <rect x='{{ (4 + bw * i + bw * 0.12) | round(1) }}' y='{{ (150 - full) | round(1) }}' width='{{ (bw * 0.76) | round(1) }}' height='{{ full | round(1) }}' fill='#8e6bd8' fill-opacity='0.22'/>
+              {% endfor %}
+              {% if left * bw > 120 %}<text x='396' y='162' font-size='8' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>days to come, at the recent pace</text>{% endif %}
+              {% endif %}
+              {% for d in before %}
+              {% set i = ((d.date | as_datetime) - then).days %}
+              {% if i < span %}
+              <rect x='{{ (4 + bw * i + bw * 0.04) | round(1) }}' y='{{ (150 - 112 * ([d.total, 0] | max) / high - 0.75) | round(1) }}' width='{{ (bw * 0.92) | round(1) }}' height='1.5' fill='#8b8f98'/>
+              {% endif %}
+              {% endfor %}
+              {% for d, word, hue in [(dear, 'Dearest', '#ef5350'), (cheap, 'Cheapest', '#4caf50')] %}
+              {% set y = 172 + 24 * loop.index0 %}
+              {% set big = namespace(name='', value=0) %}
+              {% for name in top %}{% if d.lines.get(name, 0) > big.value %}{% set big.name = name %}{% set big.value = d.lines.get(name, 0) %}{% endif %}{% endfor %}
+              <rect x='4' y='{{ y }}' width='392' height='20' rx='10' fill='{{ hue }}' fill-opacity='0.14'/>
+              <text x='14' y='{{ y + 14 }}' font-size='10.5' font-weight='600' fill='{{ hue }}'>{{ word }}: {{ (d.date | as_datetime).strftime('%a %-d %b') }} · {{ sym }}{{ '%.2f' | format(d.total) }}{% if big.name %} · {{ big.name | e }} {{ sym }}{{ '%.2f' | format(big.value) }}{% endif %}</text>
+              {% endfor %}
+              <text x='332' y='228' font-size='9' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>cost</text>
+              {% if before %}<text x='396' y='228' font-size='9' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>last bill</text>{% endif %}
+              {% for d in days | reverse %}
+              {% set y = 232 + rowh * loop.index0 %}
+              {% set when = d.date | as_datetime %}
+              {% set i = (when - start).days %}
+              <line x1='4' x2='396' y1='{{ y }}' y2='{{ y }}' stroke='#8b8f98' stroke-opacity='0.14'/>
+              <text x='4' y='{{ y + 12 }}' font-size='10' fill='#8b8f98'>{{ when.strftime('%a %-d %b') }}</text>
+              {% set full = 200 * ([d.total, 0] | max) / high %}
+              {% set plus = namespace(sum=0.0001) %}
+              {% for name in top + rest %}{% set plus.sum = plus.sum + ([d.lines.get(name, 0), 0] | max) %}{% endfor %}
+              {% set at = namespace(x=78) %}
+              {% for name in top %}
+              {% set part = full * ([d.lines.get(name, 0), 0] | max) / plus.sum %}
+              <rect x='{{ at.x | round(1) }}' y='{{ y + 5 }}' width='{{ part | round(1) }}' height='8' fill='{{ hues[loop.index0] }}'/>
+              {% set at.x = at.x + part %}
+              {% endfor %}
+              <rect x='{{ at.x | round(1) }}' y='{{ y + 5 }}' width='{{ ([78 + full - at.x, 0] | max) | round(1) }}' height='8' fill='#8b8f98' fill-opacity='0.5'/>
+              <text x='332' y='{{ y + 12 }}' font-size='10' font-weight='600' text-anchor='end' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(d.total) }}</text>
+              {% for b in before if ((b.date | as_datetime) - then).days == i %}
+              <text x='396' y='{{ y + 12 }}' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ sym }}{{ '%.2f' | format(b.total) }}</text>
+              {% endfor %}
+              {% endfor %}
+              </svg>{% endset %}
+              <img width="100%" alt="What each day of this bill cost, by rate, against the same day of the last bill" src="data:image/svg+xml,{{ svg | urlencode }}">
+              {% if not sym %}<font color="grey">In {{ unit }}.</font>{% endif %}
+              {% endif %}
   - title: Plan
     path: plan
     icon: mdi:trophy-outline

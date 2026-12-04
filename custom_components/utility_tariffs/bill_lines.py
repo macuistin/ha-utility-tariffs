@@ -26,7 +26,7 @@ PROJECTION_DAYS = 7  # the recent whole days whose average sets the pace of the 
 DAILY_DAYS = 62  # the most recent days listed, so a long bill period keeps the attribute small
 
 
-def _amounts(bill: PeriodBill) -> dict[str, Decimal]:
+def line_amounts(bill: PeriodBill) -> dict[str, Decimal]:
     """The lines of a bill by name. Lines with one name are added together."""
     amounts: dict[str, Decimal] = {}
     for label, amount, _included in statement("bill", bill.priced.root):
@@ -44,7 +44,7 @@ def paid_lines(bill: PeriodBill) -> list[dict[str, Any]]:
     included = _included(bill)
     return [
         {"line": label, "paid": float(amount), "included": label in included}
-        for label, amount in _amounts(bill).items()
+        for label, amount in line_amounts(bill).items()
     ]
 
 
@@ -66,7 +66,7 @@ def compared_lines(saving: DefinitionSavings) -> list[dict[str, Any]]:
     bill has and the other lacks counts as zero in the other, so a band the system emptied
     still shows what it would have cost.
     """
-    paid, without = _amounts(saving.actual), _amounts(saving.without_system)
+    paid, without = line_amounts(saving.actual), line_amounts(saving.without_system)
     zero = Decimal(0)
     included = _included(saving.actual) | _included(saving.without_system)
     return [
@@ -119,12 +119,12 @@ def daily_series(
     return series
 
 
-def _day_total(
+def day_bill(
     history: SlotHistory, data: TariffData, options: Mapping[str, Any], day: date
-) -> Decimal:
-    """What one day cost on its own, with a period charge shared by the days priced."""
+) -> PeriodBill:
+    """One day priced on its own, with a period charge shared by the days priced."""
     rules = replace(period_rules(options, data.is_holiday), since=day)
-    return price_period(history, data.definition, day, rules).priced.total
+    return price_period(history, data.definition, day, rules)
 
 
 def projected_total(
@@ -148,6 +148,6 @@ def projected_total(
     ][-PROJECTION_DAYS:]
     if not recent:
         return None
-    total = sum((_day_total(history, data, options, d) for d in recent), Decimal(0))
+    total = sum((day_bill(history, data, options, d).priced.total for d in recent), Decimal(0))
     average = total / len(recent)
     return float(bill.total + average * days_left)

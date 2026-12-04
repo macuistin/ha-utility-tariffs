@@ -8,7 +8,7 @@ prices as a strip, and five tiles. Each heading and tile opens a page of its own
 
 | Page | What it shows |
 | --- | --- |
-| This bill | The bill so far against the last bill, line by line, and a chart of each day |
+| This bill | Each line of the bill so far, what it is heading for and the same line of the last bill, then each day's cost by rate against the same day of the last bill |
 | Save money | Ways to pay less found in the last four weeks, the biggest first, and what is already right |
 | Savings | What solar and the battery saved, as steps from the bill without them to the bill paid, and each day's saving |
 | Best time | Today's prices round a clock, the cheapest hours, and what a load costs now and at the cheapest price |
@@ -26,10 +26,8 @@ On a phone each page stacks into one column:
 
 The pictures use sample meter readings priced on a published plan.
 
-It needs one Marketplace card, [`apexcharts-card`](https://github.com/RomRider/apexcharts-card), for the
-daily chart on the This bill page. Every other card is a standard one. The rings, bars and charts
-are pictures the markdown card draws from the sensors, so nothing else needs installing. Without
-`apexcharts-card` that one card shows an error and the rest still works.
+Every card is a standard one. The rings, bars and charts are pictures the markdown card draws from
+the sensors, so nothing needs installing.
 
 A page that needs more history says so. **Save money** and most of **Efficiency** need a week of
 recorded energy. Nothing is estimated before that.

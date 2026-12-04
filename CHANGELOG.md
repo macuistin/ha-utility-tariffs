@@ -5,6 +5,16 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Changed**
+
+- **This bill** on the bill dashboard now compares line by line. Each line shows what it has cost so far, what it is heading for and the same line of the last bill, with the change and the lines that rose most on top. The bundled dashboard changes on its own. If you pasted the example, paste the new one from `docs/examples/bill-dashboard.yaml`.
+- **Day by day** on the same page shows every day of the bill period as a bar split by rate, with the same day of the last bill marked, the days to come at the recent pace, the dearest and cheapest day, and a row for each day. It replaces the 14-day chart, so the dashboard no longer needs `apexcharts-card`.
+
+**Added**
+
+- **Bill so far** has a `projected` figure on each of its `lines`: the line so far plus its average over the last seven whole days for the days left. The lines add up to `projected_bill`. It is empty until a whole day is recorded.
+- **Bill so far** and **Last bill** have a `days` attribute: each recorded day of the period with its `total` and its `lines`, priced on its own. Neither is kept in the history.
+
 **Fixes**
 
 - **Saved each day** on the Savings page of the bill dashboard now shows each day's saving above its bar and the day of the month under it. The bars had no values.

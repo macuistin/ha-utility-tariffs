@@ -20,6 +20,7 @@ from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import RevisedBill
 
 from .bill import revised_bill_so_far
+from .bill_days import DayRows, with_projection
 from .bill_lines import projected_total, revised_lines
 from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from .coordinator import TariffCoordinator
@@ -71,10 +72,11 @@ class BillSensor(TariffEntity, SensorEntity):
 
     entity_description: BillSensorDescription
     # The lines change every minute and are not worth keeping in the history.
-    _unrecorded_attributes = frozenset({"lines"})
+    _unrecorded_attributes = frozenset({"lines", "days"})
 
     def __init__(self, coordinator: TariffCoordinator, description: BillSensorDescription) -> None:
         super().__init__(coordinator, description.key)
+        self._days = DayRows()
         self.entity_description = description
         if description.money:
             self._attr_native_unit_of_measurement = coordinator.data.definition.currency
@@ -102,15 +104,31 @@ class BillSensor(TariffEntity, SensorEntity):
             return None
         first, latest = bill.pieces[0][1], bill.latest
         days = sum(piece.days for _, piece in bill.pieces)
+        left = latest.period_days - days
+        rows = self._rows(bill)
+        lines = revised_lines([piece for _, piece in bill.pieces])
         return {
             "period_start": first.first_day.isoformat(),
             "next_period_start": latest.next_first_day.isoformat(),
             "days_priced": days,
             "days_in_period": latest.period_days,
-            "days_left": latest.period_days - days,
+            "days_left": left,
             "projected_bill": self._projection(bill),
-            "lines": revised_lines([piece for _, piece in bill.pieces]),
+            "lines": with_projection(lines, rows, left),
+            "days": rows,
         }
+
+    def _rows(self, bill: RevisedBill) -> list[dict[str, Any]]:
+        accountant = self.coordinator.accountant
+        if accountant is None:
+            return []
+        first = bill.pieces[0][1]
+        return self._days.rows(
+            accountant.store.history,
+            self.coordinator.data,
+            self.coordinator.fuel.options,
+            (first.priced_from or first.first_day, bill.latest.through),
+        )
 
     def _projection(self, bill: RevisedBill) -> float | None:
         accountant = self.coordinator.accountant

@@ -46,3 +46,21 @@ async def test_the_last_bill_prices_the_whole_period_before_this_one(
     assert state.attributes["import_kwh"] == 4.0
     assert state.attributes["days_in_period"] == 31
     assert state.attributes["lines"]
+
+
+async def test_the_last_bill_lists_each_recorded_day(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
+    accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+
+    state = hass.states.get(LAST_BILL)
+
+    assert state is not None
+    [row] = state.attributes["days"]
+    assert row["date"] == "2026-10-20"
+    assert row["total"] > 0
+    assert set(row["lines"]) == {line["line"] for line in state.attributes["lines"]}

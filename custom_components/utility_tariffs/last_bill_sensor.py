@@ -10,6 +10,7 @@ from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import PeriodBill
 
 from .bill import last_bill
+from .bill_days import DayRows
 from .bill_lines import paid_lines
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
@@ -22,11 +23,12 @@ class LastBillSensor(TariffEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.MONETARY
     _attr_suggested_display_precision = 2
     # The lines are big and only change when a period ends.
-    _unrecorded_attributes = frozenset({"lines"})
+    _unrecorded_attributes = frozenset({"lines", "days"})
 
     def __init__(self, coordinator: TariffCoordinator) -> None:
         super().__init__(coordinator, "last_bill")
         self._attr_native_unit_of_measurement = coordinator.data.definition.currency
+        self._days = DayRows()
 
     def _bill(self) -> PeriodBill | None:
         accountant = self.coordinator.accountant
@@ -57,4 +59,16 @@ class LastBillSensor(TariffEntity, SensorEntity):
             "coverage": round(bill.coverage, 3),
             "import_kwh": float(sum(bill.import_kwh_by_band.values())),
             "lines": paid_lines(bill),
+            "days": self._rows(bill),
         }
+
+    def _rows(self, bill: PeriodBill) -> list[dict[str, Any]]:
+        accountant = self.coordinator.accountant
+        if accountant is None:
+            return []
+        return self._days.rows(
+            accountant.store.history,
+            self.coordinator.data,
+            self.coordinator.fuel.options,
+            (bill.priced_from or bill.first_day, bill.through),
+        )
