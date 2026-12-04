@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.8.0b6
+
+This is a beta. It puts the cost rate on the dashboard, fixes an export credit that stayed unknown, and fixes the solar and battery savings split. Tell us if a figure looks wrong.
+
 **Fixes**
 
 - **Solar and battery savings split.** The battery's part counted what it gave back but not the grid energy that charged it, so it was too high and solar's part too low, even negative. The split now needs a battery charge meter, a new optional meter in the Battery options, and prices each half hour as if there were no battery. The two sensors stay hidden until both the discharge and charge meters are set. The Energy dashboard's battery meter is suggested when you set up.
@@ -13,6 +17,10 @@ Each release has a section here. The release workflow publishes the section for 
 **Added**
 
 - **Right now on the bill dashboard.** The dashboard now starts with **Cost right now**, the cost rate sensor as a tile with its last six hours as a graph. It is the whole home's import less export, at the price in force, in the plan's currency per hour. The bill section also gains tiles for the export credit and for what solar and the battery each saved. A tile for a sensor you do not have, because its meter is not set, is left out of the bundled dashboard. The pasteable example shows them all.
+
+**Upgrading**
+
+- The solar and battery savings sensors disappear until you set **Energy put into the battery** in the Battery options. Set it to the meter of energy put into the battery, then reload.
 
 ## 1.8.0b5
 
