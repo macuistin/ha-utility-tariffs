@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **More you can turn on.** When the bundled dashboard leaves out a card because its meter is not set, a folded note at the bottom lists each missing part with where to set it: the export credit needs an export meter, and the solar and battery saved tiles need the whole-home, battery discharge and battery charge meters. Nothing shows when no part is left out.
+
 ## 1.8.0b7
 
 This is a beta. It fixes a blank **This bill and the last** card, cost statistics that were never written for a long history, and the leftover solar and battery savings entities. Tell us if a figure looks wrong.

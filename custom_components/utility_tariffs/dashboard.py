@@ -80,6 +80,43 @@ def _without_missing(views: list[dict[str, Any]], missing: set[str]) -> None:
         ]
 
 
+# What to tell a user whose dashboard leaves a card out, by the sensors that are missing.
+_HINTS = (
+    (
+        {"export_credit_this_bill_period"},
+        "**Export credit this bill period.** Set an export meter in the options, "
+        "under Energy meters.",
+    ),
+    (
+        {"solar_savings_this_bill_period", "battery_savings_this_bill_period"},
+        "**Solar and battery saved.** Set the whole-home, battery discharge and battery charge "
+        "meters in the options, under Energy meters and Battery.",
+    ),
+)
+
+
+def _hint_section(missing: set[str]) -> dict[str, Any] | None:
+    """A folded list of the parts left out, each with where to turn it on, or None."""
+    lines = [
+        f"- {text}"
+        for suffixes, text in _HINTS
+        if any(f"sensor.electricity_tariff_{suffix}" in missing for suffix in suffixes)
+    ]
+    if not lines:
+        return None
+    body = (
+        "<details><summary>More you can turn on</summary>\n\n"
+        + "\n".join(lines)
+        + "\n\nOpen the options from Settings, Devices & services, Utility Tariffs, Configure."
+        + "\n\n</details>"
+    )
+    return {
+        "type": "grid",
+        "column_span": 2,
+        "cards": [{"type": "markdown", "grid_options": {"columns": 24}, "content": body}],
+    }
+
+
 def dashboard_from(text: str, ids: dict[str, str]) -> dict[str, Any]:
     """The example as a dashboard, each entity id replaced by the one in *ids* when it has one.
 
@@ -91,6 +128,9 @@ def dashboard_from(text: str, ids: dict[str, str]) -> dict[str, Any]:
     swapped = _EXAMPLE_ID.sub(lambda match: ids.get(match.group(0), match.group(0)), text)
     loaded = yaml.safe_load(swapped)
     _without_missing(loaded["views"], missing)
+    hint = _hint_section(missing)
+    if hint is not None and loaded["views"] and "sections" in loaded["views"][0]:
+        loaded["views"][0]["sections"].append(hint)
     return {"views": loaded["views"]}
 
 

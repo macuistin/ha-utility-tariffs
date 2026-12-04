@@ -85,6 +85,37 @@ def test_a_card_for_an_optional_sensor_the_install_lacks_is_left_out() -> None:
     assert "sensor.electricity_tariff_cost_rate" in without  # the cost rate always stays
 
 
+def _hint_text(ids: dict[str, str]) -> str:
+    text = TEMPLATE.read_text(encoding="utf-8")
+    sections = dashboard_from(text, ids)["views"][0]["sections"]
+    return "\n".join(
+        str(card.get("content", "")) for s in sections for card in s["cards"] if "turn on" in str(card)
+    )
+
+
+def test_a_folded_note_says_how_to_turn_on_each_part_that_is_left_out() -> None:
+    nothing = _hint_text({})
+    only_export = _hint_text(
+        {
+            f"sensor.electricity_tariff_{suffix}": f"sensor.mine_{suffix}"
+            for suffix in OPTIONAL_ENTITIES
+            if suffix != "export_credit_this_bill_period"
+        }
+    )
+
+    assert "More you can turn on" in nothing
+    assert "Export credit" in nothing
+    assert "Solar and battery saved" in nothing
+    assert "Export credit" in only_export
+    assert "Solar and battery saved" not in only_export
+
+
+def test_no_note_is_shown_when_every_part_is_there() -> None:
+    everything = {f"sensor.electricity_tariff_{s}": f"sensor.mine_{s}" for s in OPTIONAL_ENTITIES}
+
+    assert _hint_text(everything) == ""
+
+
 def test_the_script_defines_the_strategy_under_both_names() -> None:
     script = SCRIPT_FILE.read_text(encoding="utf-8")
 
