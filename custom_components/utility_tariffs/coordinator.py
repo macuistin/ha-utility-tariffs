@@ -77,6 +77,7 @@ FIXED_HORIZON_DAYS = 14  # a fixed tariff is priced this far ahead, over every r
 FEED_HORIZON_DAYS = 2  # a feed is read to the end of tomorrow, the furthest it is ever published
 PAST_DAYS = 1  # yesterday, so the previous price is known just after midnight
 FEED_PAST_DAYS = 28  # what a high and a low price look like is read from this many past days
+HISTORY_DAYS = 3 * 365  # how far back the tariff's earlier prices are read
 REVISION_DAYS = 90  # a revision the store holds is listed this far ahead
 PRICES_DUE_HOUR = 16  # tomorrow's Agile prices appear in the afternoon
 PRICES_LATE_HOUR = 22  # and a repair is raised when they are still missing at night
@@ -115,6 +116,7 @@ class TariffData:
     country_availability: str | None = None  # "available" or "partial", from the store's index
     country_reason: str | None = None  # what the store says is missing for a partial country
     period_revisions: tuple[Revision, ...] = ()  # in force this bill period, if several
+    history: tuple[Revision, ...] = ()  # each set of prices the store holds for the last years
 
     @property
     def on_a_feed(self) -> bool:
@@ -425,7 +427,33 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             definition, slots, holidays_known, is_holiday, tuple(revisions),
             tuple(feed_of(name) for name in names), end, self._read_time(), availability, reason,
             await self._period_revisions(definition, is_holiday, today, names),
+            await self._history(definition, today, names),
         )
+
+    async def _history(
+        self, definition: TariffDefinition, today: date, feeds: tuple[str, ...]
+    ) -> tuple[Revision, ...]:
+        """Each set of prices the store holds from the last years to today, the oldest first.
+
+        Empty for own rates and for prices from a feed, which have no revisions to compare.
+        """
+        if feeds or CONF_MANUAL in self.fuel.data:
+            return ()
+        where, area = self._where(), self.fuel.data[CONF_AREA]
+        first = today - timedelta(days=HISTORY_DAYS)
+        found: list[Revision] = []
+        try:
+            starts = [day for day, _number in await self._access.async_revision_starts(
+                *where, first, today
+            )]
+            for day in dict.fromkeys(starts):
+                found.append(
+                    Revision(day, await self._access.async_definition(*where, day, area=area))
+                )
+        except STORE_ERRORS as err:
+            _LOGGER.warning("The tariff's earlier prices could not be read: %s", err)
+        # A plan whose prices have not moved in that time still has the prices it has now.
+        return tuple(found) or (Revision(first, definition),)
 
     async def _period_revisions(
         self, definition: TariffDefinition, is_holiday: Callable[[date], bool], today: date,

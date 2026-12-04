@@ -26,7 +26,7 @@ whether another plan would have been cheaper for the energy you used.
 [add-button]: https://my.home-assistant.io/badges/config_flow_start.svg
 [add-link]: https://my.home-assistant.io/redirect/config_flow_start/?domain=utility_tariffs
 
-![The example bill dashboard: the bill so far, the saving, the bill line by line and the cheapest plans](docs/images/bill-dashboard.png)
+![The example bill dashboard: the bill so far, the price right now and a tile for each page](docs/images/bill-dashboard.png)
 
 The dashboard above is the [example dashboard](docs/examples/README.md), which you can paste in.
 The pictures on this page show sample meter readings priced on published tariffs.
@@ -180,7 +180,7 @@ own rates.
 | [Configuration](docs/configuration.md) | Options, bill dates, your own rates, changing plan |
 | [Features](docs/features.md) | Bill so far, savings, cheaper plans, Energy dashboard, bill summary |
 | [Entities and actions](docs/entities.md) | Every sensor, the price forecast and the actions |
-| [Example dashboard](docs/examples/README.md) | A bill, savings and cheapest plans view to paste in, using standard cards |
+| [Example dashboard](docs/examples/README.md) | The bill on one page with a page behind each figure, to paste in, using standard cards |
 | [The tariff store](docs/tariff-store.md) | Where prices come from, how tariffs are kept current, the file format |
 | [Troubleshooting](docs/troubleshooting.md) | Common problems, known limitations, reporting a bug |
 

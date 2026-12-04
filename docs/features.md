@@ -25,7 +25,7 @@ Every feature below that uses energy needs an import meter set in the
 
 ## Bill so far
 
-![The example dashboard: the bill so far, the saving, the bill line by line and the cheapest plans](images/bill-dashboard.png)
+![The example dashboard: the bill so far, the price right now and a tile for each page](images/bill-dashboard.png)
 
 The picture is the [example dashboard](examples/README.md), with sample meter readings.
 
@@ -132,6 +132,37 @@ This re-prices what you used. It is not a forecast, it never switches your plan,
 know exit fees, contract terms or whether a plan is open to you. A plan that lists no export price
 is priced with your plan's export rate. Plans that hold only other areas, or cannot be read, are
 left out and counted. To follow a plan, use Reconfigure.
+
+## Ways to pay less
+
+**Possible saving a month** reads the last four weeks of half-hourly history and adds up what the
+ways to pay less it finds are worth, for a month of 30 days. It needs an import meter and a week
+of recorded days, and is unknown before that. Its `ways` attribute lists each one, the biggest
+first, with its `kind`, its `amount` and the figures behind it:
+
+| Kind | What it found | Figures |
+| --- | --- | --- |
+| `battery_empty` | Energy bought at a dear rate after the battery last gave any that day. The amount is that energy priced at the dear rate less the lowest rate. Needs the battery discharge meter | `days`, `of_days`, `kwh` |
+| `always_on` | What 50 W less of the load that never stops is worth, at the average price over the day. Needs the house meter | `watts`, `per_watts` |
+| `move_load` | What a tenth of the energy bought at dear rates would save at the lowest rate | `dear_kwh`, `moved_kwh` |
+
+A rate is dear when it costs more than the middle of the tariff's rates. Every half hour is priced
+at today's rates. These are sums over what the meters recorded, not a forecast, and a tariff with
+one price all day or on a price feed has none.
+
+## How the home uses energy
+
+**Cost per unit used this bill period** is the bill so far divided by the energy the home used,
+so it shows what solar, the battery and cheap-rate use bring the price of a kWh down to. It needs
+the house meter. Its attributes describe the last four weeks, once a week is recorded:
+
+- `sources`: the share of the home's use that came from the grid at cheaper rates, the grid at
+  dear rates, the battery and solar. Solar is the use that neither the grid nor the battery gave.
+- `daily_kwh` and `daily_use`: the average use a day, and each of the last 14 days.
+- `always_on_w` and `always_on_cost`: the power the home stays above nine tenths of the time,
+  and what it costs a month if all of it comes from the grid.
+- `week` and `dearest_hour`: what the imported energy cost in each hour of each weekday, Monday
+  first, and the hour that cost the most.
 
 ## Energy dashboard
 

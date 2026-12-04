@@ -465,6 +465,15 @@
       },
       "gas_import_price_percent_of_highest": {
         "name": "Praghas gáis mar sciar den ceann is airde inniu"
+      },
+      "possible_saving": {
+        "name": "Coigilt fhéideartha in aghaidh na míosa"
+      },
+      "unit_cost": {
+        "name": "Costas in aghaidh an aonaid a úsáideadh sa tréimhse bhille seo"
+      },
+      "tariff_history": {
+        "name": "Athruithe praghais an taraife"
       }
     },
     "binary_sensor": {

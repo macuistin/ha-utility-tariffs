@@ -73,14 +73,14 @@ def _register_command(hass: HomeAssistant) -> None:
         websocket_command,
     )
 
-    schema: dict[Any, Any] = {vol.Required("type"): WS_TYPE}
+    schema: dict[Any, Any] = {vol.Required("type"): WS_TYPE, vol.Optional("dark"): bool}
 
     @websocket_command(schema)
     @async_response
     async def ws_dashboard(
         hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
     ) -> None:
-        config = await build_dashboard(hass)
+        config = await build_dashboard(hass, dark=msg.get("dark"))
         if config is None:
             connection.send_error(msg["id"], "not_found", "Utility Tariffs is not set up")
             return

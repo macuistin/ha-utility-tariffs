@@ -60,7 +60,9 @@ class UtilityTariffsStrategy extends HTMLElement {
     const started = Date.now();
     for (;;) {
       try {
-        return await hass.callWS({ type: WS_TYPE });
+        // The pictures are images and cannot read the theme, so the page says which it uses.
+        const dark = Boolean(hass && hass.themes && hass.themes.darkMode);
+        return await hass.callWS({ type: WS_TYPE, dark });
       } catch (err) {
         if (err && NOT_READY.includes(err.code) && Date.now() - started < this.retryForMs) {
           await new Promise((resolve) => setTimeout(resolve, this.retryEveryMs));
@@ -108,7 +110,7 @@ if (!window.customStrategies.some((entry) => entry.type === NAME)) {
     type: NAME,
     strategyType: "dashboard",
     name: "Utility Tariffs",
-    description: "The bill so far, what solar and a battery saved, and the cheapest plans.",
+    description: "The bill so far on one page, with a page behind each figure.",
     documentationURL: `${DOCS}/examples/README.md`,
   });
 }

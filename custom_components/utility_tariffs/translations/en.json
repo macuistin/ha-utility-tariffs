@@ -465,6 +465,15 @@
       },
       "gas_import_price_percent_of_highest": {
         "name": "Gas price as a share of today's highest"
+      },
+      "possible_saving": {
+        "name": "Possible saving a month"
+      },
+      "unit_cost": {
+        "name": "Cost per unit used this bill period"
+      },
+      "tariff_history": {
+        "name": "Tariff price changes"
       }
     },
     "binary_sensor": {

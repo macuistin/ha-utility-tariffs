@@ -31,6 +31,7 @@ Assistant glue (cache files, timers, repairs, storage, entities) is written here
 | `custom_components/utility_tariffs/` | The integration: `config_flow.py` (country, supplier, plan, area), `coordinator.py` (the tariff and two days of prices, read nightly), `sensor.py`, `entity.py` |
 | `custom_components/utility_tariffs/helper/` | Home Assistant glue meant to be shared with the GivEnergy integration: no domain or constants of its own, no tariff maths. Cache access first, then updater and slot storage |
 | `custom_components/utility_tariffs/{meter,accountant,energy_store,bill,bill_sensor}.py` | The bill from the user's own meters: `meter.py` reads a rising kWh sensor into rises, `accountant.py` books them every minute into the slot history, `energy_store.py` saves it per entry, `bill.py` prices the period with `price_period`, `bill_sensor.py` shows it. Only when an import meter is set in the options. `savings.py` and `savings_sensor.py` add the saving from `utility_tariffs_lib.tariff`'s `definition_savings`, when a house meter is set too |
+| `custom_components/utility_tariffs/{insights,insight_sensor,dashboard,strategy}.py` | `insights.py` reads four weeks of half hours for the ways to pay less and how the home uses energy, `insight_sensor.py` shows them. `dashboard.py` builds the bundled dashboard from `dashboard_bill.yaml`, and `strategy.py` serves it to the script in `frontend/` |
 | `CHANGELOG.md`, `scripts/release_notes.py`, `.github/workflows/release.yml` | The maintainer runs the Release workflow from main (Actions > Release > Run workflow). It tags `vX.Y.Z` from the `manifest.json` version, uses that version's `CHANGELOG.md` section as the notes and refuses a rerun or a red commit. Raise the version in `manifest.json` and `pyproject.toml` and add the section in a PR first. Never run it or push a tag yourself |
 | `tests/` | Unit tests. `tests/support/` builds a small store on disk. The library's own tests run in its repository |
 | `.github/workflows/` | `tests.yml`, `hassfest.yml`, `hacs.yml` |
@@ -55,7 +56,8 @@ Run the first four before pushing. Say plainly which checks you ran.
 
 - Docs, strings and rules follow `.claude/rules/docs-and-style.md` (UK English, generic, no
   maintainer or household details, Conventional Commits, stacked PRs with merge commits).
-- Python limits are in `.claude/rules/python-style.md`.
+- Python limits are in `.claude/rules/python-style.md`. The bill dashboard's rules are in
+  `.claude/rules/dashboard.md`.
 - Search the existing constants before adding a config option, constant or entity. Say so in the
   pull request when you add one.
 - Tests drive behaviour. Do not read a source file and assert a string in it.

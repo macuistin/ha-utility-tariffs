@@ -5,6 +5,20 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.8.0b8
+
+This is a beta. The bill dashboard is rebuilt as a front page with a page behind each figure, and three sensors feed it: ways to pay less, what a kWh used really costs, and the plan's price changes. Tell us if a figure looks wrong.
+
+**Changed**
+
+- **The bill dashboard is new.** The front page shows the bill so far with where it is heading, what the home costs at this moment with today's prices as a strip, and a tile for each page behind it. Tap a heading or a tile to open **This bill**, **Save money**, **Savings**, **Best time**, **Tariff history**, **Efficiency** or **Plan**. The rings, bars and charts are drawn by standard cards and follow a light or a dark theme. If you use the bundled dashboard it changes on its own. If you pasted the example, paste the new one from `docs/examples/bill-dashboard.yaml`. After you change theme, reload the page once so the pictures take the new colours.
+
+**Added**
+
+- **Possible saving a month.** A sensor for what the ways to pay less found in the last four weeks are worth: a battery that ran out before the dear rate ended, the load that is always on, and dear-rate use that could move to the cheapest rate. Each is listed with the figures behind it. It needs an import meter and a week of recorded energy, and is unknown before that.
+- **Cost per unit used this bill period.** The bill so far divided by the energy the home used, with where that energy came from, the average use a day, the always-on load and when the grid costs most. It needs the house consumption meter.
+- **Tariff price changes.** How many times the store holds your plan's prices changing in the last three years, with each set of prices and what moved.
+
 ## 1.8.0b7
 
 This is a beta. It fixes a blank **This bill and the last** card, cost statistics that were never written for a long history, and the leftover solar and battery savings entities. Tell us if a figure looks wrong.
