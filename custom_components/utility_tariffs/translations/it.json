@@ -291,6 +291,12 @@
       "bill_coverage": {
         "name": "Copertura dei dati della bolletta"
       },
+      "solar_savings_this_period": {
+        "name": "Risparmio solare in questo periodo di fatturazione"
+      },
+      "battery_savings_this_period": {
+        "name": "Risparmio della batteria in questo periodo di fatturazione"
+      },
       "savings_this_period": {
         "name": "Risparmio in questo periodo di fatturazione"
       },

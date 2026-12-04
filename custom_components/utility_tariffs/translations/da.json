@@ -291,6 +291,12 @@
       "bill_coverage": {
         "name": "Datadækning for regningen"
       },
+      "solar_savings_this_period": {
+        "name": "Solbesparelse i denne regningsperiode"
+      },
+      "battery_savings_this_period": {
+        "name": "Batteribesparelse i denne regningsperiode"
+      },
       "savings_this_period": {
         "name": "Besparelse i denne regningsperiode"
       },

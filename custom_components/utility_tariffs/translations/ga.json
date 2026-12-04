@@ -291,6 +291,12 @@
       "bill_coverage": {
         "name": "Clúdach sonraí an bhille"
       },
+      "solar_savings_this_period": {
+        "name": "Coigilteas gréine sa tréimhse billeála seo"
+      },
+      "battery_savings_this_period": {
+        "name": "Coigilteas ceallraí sa tréimhse billeála seo"
+      },
       "savings_this_period": {
         "name": "Sábhálacháin sa tréimhse billeála seo"
       },

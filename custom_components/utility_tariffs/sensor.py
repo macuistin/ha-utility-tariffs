@@ -23,6 +23,7 @@ from .band_sensor import async_setup_band_sensors
 from .bill_sensor import BILL_SENSORS, BillSensor, CostRateSensor, ExportCreditSensor
 from .cheap_sensor import CHEAP_SHARE_SENSORS, CheapRatingSensor, CheapShareSensor
 from .const import (
+    CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_EXPORT_ENERGY,
     CONF_HOUSE_ENERGY,
     CONF_WINDOW_MINUTES,
@@ -43,7 +44,12 @@ from .last_bill_sensor import LastBillSensor
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
-from .savings_sensor import SavingsSensor, SavingsShareSensor
+from .savings_sensor import (
+    BatterySavingsSensor,
+    SavingsSensor,
+    SavingsShareSensor,
+    SolarSavingsSensor,
+)
 from .windows import current_window
 
 if TYPE_CHECKING:
@@ -325,6 +331,8 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         add([CheapRatingSensor(coordinator)])
         if coordinator.fuel.options.get(CONF_HOUSE_ENERGY):
             add([SavingsSensor(coordinator), SavingsShareSensor(coordinator)])
+            if coordinator.fuel.options.get(CONF_BATTERY_DISCHARGE_ENERGY):
+                add([SolarSavingsSensor(coordinator), BatterySavingsSensor(coordinator)])
 
 
 class TariffSensor(TariffEntity, SensorEntity):

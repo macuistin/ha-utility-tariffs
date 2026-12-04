@@ -291,6 +291,12 @@
       "bill_coverage": {
         "name": "Datenabdeckung der Rechnung"
       },
+      "solar_savings_this_period": {
+        "name": "Ersparnis durch Solar in diesem Abrechnungszeitraum"
+      },
+      "battery_savings_this_period": {
+        "name": "Ersparnis durch Batterie in diesem Abrechnungszeitraum"
+      },
       "savings_this_period": {
         "name": "Ersparnis in diesem Abrechnungszeitraum"
       },

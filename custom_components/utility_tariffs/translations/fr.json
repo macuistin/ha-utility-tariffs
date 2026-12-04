@@ -291,6 +291,12 @@
       "bill_coverage": {
         "name": "Couverture des données de la facture"
       },
+      "solar_savings_this_period": {
+        "name": "Économies du solaire sur cette période de facturation"
+      },
+      "battery_savings_this_period": {
+        "name": "Économies de la batterie sur cette période de facturation"
+      },
       "savings_this_period": {
         "name": "Économies sur cette période de facturation"
       },

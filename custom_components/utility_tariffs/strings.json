@@ -291,6 +291,12 @@
       "bill_coverage": {
         "name": "Bill data coverage"
       },
+      "solar_savings_this_period": {
+        "name": "Solar savings this bill period"
+      },
+      "battery_savings_this_period": {
+        "name": "Battery savings this bill period"
+      },
       "savings_this_period": {
         "name": "Savings this bill period"
       },

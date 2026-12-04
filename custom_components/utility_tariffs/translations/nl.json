@@ -291,6 +291,12 @@
       "bill_coverage": {
         "name": "Datadekking van de rekening"
       },
+      "solar_savings_this_period": {
+        "name": "Besparing door zon deze factuurperiode"
+      },
+      "battery_savings_this_period": {
+        "name": "Besparing door batterij deze factuurperiode"
+      },
       "savings_this_period": {
         "name": "Besparing deze factuurperiode"
       },

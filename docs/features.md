@@ -44,6 +44,8 @@ prices in force on it.
 
 **Cost rate** is what the home is costing right now, in the plan's currency per hour: the power your import meter shows, averaged over the last five minutes, at the import price in force, less the export power at the export price. A negative figure means you are earning. It needs no power sensor, because the power comes from the energy meters you already chose. The standing charge is not in it. Attributes: `import_power_kw`, `export_power_kw` and `import_price`. A meter that updates only every few minutes shows a steadier figure than a fast one, and the sensor is unknown until two readings are held.
 
+**Solar savings this bill period** and **Battery savings this bill period** split the saving by source. They appear when a battery discharge meter is set, and they add up to **Savings this bill period**. The battery's part is the energy it gave back in each half hour at the price then in force, less its wear and the change in the energy it holds. Solar is the rest. The battery figure does not take off the export that charging it from solar gave up, because no battery charge is recorded, so it can be a little high and solar a little low.
+
 **Export credit this bill period** is what the energy you exported earned, in the plan's currency, each half hour priced at the export price in force. It is the same figure as the export compensation statistic, summed over the bill period, and it updates a few minutes after each hour. It needs an export meter in the options. A plan that pays nothing for export shows 0.
 
 ## Cheap electricity used
