@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- **Export credit this bill period** stayed unknown when an old day in the history had no price revision in the store, for example a plan that began after those days. The cost statistics for the whole history are skipped, as before, but the export credit is now priced from the start of the bill period on its own.
+
 **Added**
 
 - **Right now on the bill dashboard.** The dashboard now starts with **Cost right now**, the cost rate sensor as a tile with its last six hours as a graph. It is the whole home's import less export, at the price in force, in the plan's currency per hour. The bill section also gains tiles for the export credit and for what solar and the battery each saved. A tile for a sensor you do not have, because its meter is not set, is left out of the bundled dashboard. The pasteable example shows them all.
