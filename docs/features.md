@@ -151,6 +151,10 @@ know exit fees, contract terms or whether a plan is open to you. A plan that lis
 is priced with your plan's export rate. Plans that hold only other areas, or cannot be read, are
 left out and counted. To follow a plan, use Reconfigure.
 
+**Plan rank** also has `plan_lines`: the last whole bill line by line on each plan the ranking
+lists, by plan name, with the followed plan under `Your plan`. The bill dashboard's **What if you
+switched** table reads it.
+
 ## Ways to pay less
 
 **Possible saving a month** reads the last four weeks of half-hourly history and adds up what the

@@ -1034,39 +1034,120 @@ views:
     sections:
       - type: grid
         cards:
-          - type: tile
-            entity: sensor.electricity_tariff_plan_rank
-            name: Your plan's rank
-            icon: mdi:trophy-outline
-            color: amber
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.electricity_tariff_cheapest_plan_saving
-            name: Cheapest plan saving
-            icon: mdi:cash-check
-            color: green
-            grid_options:
-              columns: 6
-          - type: heading
-            heading: Cheapest plans
-            icon: mdi:podium
           - type: markdown
             grid_options:
               columns: 12
             content: |-
-              {% macro bar(pct, hex) -%}<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Crect width='100' height='8' rx='1.2' ry='4' fill='%23888' fill-opacity='0.18'/%3E%3Crect width='{{ pct }}' height='8' rx='1.2' ry='4' fill='%23{{ hex }}'/%3E%3C/svg%3E" width="100%" height="10" alt="">{%- endmacro %}
               {% set rank = 'sensor.electricity_tariff_plan_rank' %}
+              {% set unit = state_attr('sensor.electricity_tariff_cheapest_plan_saving', 'unit_of_measurement') or '' %}
+              {% set sym = {'EUR': '€', 'GBP': '£', 'USD': '$'}.get(unit, '') %}
+              {% set tail = '' if sym else ' ' ~ unit %}
               {% set rows = state_attr(rank, 'top_plans') %}
               {% if not rows %}
               <ha-alert alert-type="info" title="Not compared yet">Plans are compared once a whole bill of energy is recorded.</ha-alert>
               {% else %}
-              {% set top = [rows | map(attribute='bill') | max, 0.01] | max %}
-              {% set unit = state_attr('sensor.electricity_tariff_cheapest_plan_saving', 'unit_of_measurement') %}
+              {% set place = states(rank) | int(0) %}
+              {% set of = state_attr(rank, 'plans_compared') | int(0) %}
+              {% set mine = rows | selectattr('yours') | map(attribute='bill') | first | default(0) %}
+              {% set rivals = rows | rejectattr('yours') | list %}
+              {% set best = rivals | map(attribute='bill') | min | default(mine) %}
+              {% set low = rows | map(attribute='bill') | min %}
+              {% set high = rows | map(attribute='bill') | max %}
+              {% set span = [high - low, 0.01] | max %}
+              {% set h = 96 + 30 * (rows | count) %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ h }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              <text x='4' y='16' font-size='11' letter-spacing='1' fill='#8b8f98' fill-opacity='0.7'>YOUR PLAN</text>
+              {% if place == 1 %}
+              <text x='4' y='52' font-size='30' font-weight='700' fill='#4caf50'>The cheapest of {{ of }}</text>
+              {% if rivals %}<text x='4' y='74' font-size='13' fill='#8b8f98' fill-opacity='0.7'>{{ sym }}{{ '%.2f' | format(best - mine) }}{{ tail }} a bill less than the next</text>{% endif %}
+              {% else %}
+              <text x='4' y='52' font-size='30' font-weight='700' fill='#ffb300'>Rank {{ place }} of {{ of }}</text>
+              <text x='4' y='74' font-size='13' fill='#8b8f98' fill-opacity='0.7'>the cheapest would have saved <tspan font-weight='700' fill='#4caf50' fill-opacity='1'>{{ sym }}{{ '%.2f' | format(mine - best) }}{{ tail }}</tspan> on the last bill</text>
+              {% endif %}
               {% for r in rows %}
-              {{ r.rank }}. <b>{{ 'Your plan' if r.yours else r.plan | e }}</b> {{ '%.2f' | format(r.bill) }} {{ unit }}
-              {{ bar((100 * r.bill / top) | round(1), '8e6bd8' if r.yours else '4caf50') }}
-
+              {% set y = 96 + 30 * loop.index0 %}
+              {% set hue = '#8e6bd8' if r.yours else '#4caf50' if r.bill < mine else '#8b8f98' %}
+              <text x='4' y='{{ y + 11 }}' font-size='11' font-weight='{{ 700 if r.yours else 400 }}' fill='#8b8f98'>{{ r.rank }}. {{ ('Your plan' if r.yours else r.plan) | truncate(40, true, '…') | e }}</text>
+              <text x='330' y='{{ y + 11 }}' font-size='11' font-weight='600' text-anchor='end' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(r.bill) }}{{ tail }}</text>
+              {% if not r.yours %}<text x='396' y='{{ y + 11 }}' font-size='10.5' font-weight='600' text-anchor='end' fill='{{ '#4caf50' if r.bill < mine else '#ef5350' }}'>{{ '−' if r.bill < mine else '+' }}{{ sym }}{{ '%.2f' | format((r.bill - mine) | abs) }}</text>{% endif %}
+              <rect x='4' y='{{ y + 17 }}' width='392' height='5' rx='2.5' fill='#8b8f98' fill-opacity='0.16'/>
+              <rect x='4' y='{{ y + 17 }}' width='{{ (392 * (0.25 + 0.75 * (r.bill - low) / span)) | round(1) }}' height='5' rx='2.5' fill='{{ hue }}'/>
               {% endfor %}
-              <font color="grey" size="2">{{ state_attr(rank, 'plans_compared') }} plans, priced over {{ state_attr(rank, 'period_start') }} to {{ state_attr(rank, 'period_end') }}. Your usage re-priced, not a bill.</font>
+              </svg>{% endset %}
+              <img width="100%" alt="Your plan is rank {{ place }} of {{ of }}" src="data:image/svg+xml,{{ svg | urlencode }}">
+              {% set a = state_attr(rank, 'period_start') | as_datetime %}
+              {% set b = state_attr(rank, 'period_end') | as_datetime %}
+              <font color="grey" size="2">Your usage from {{ a.strftime('%-d %b') }} to {{ b.strftime('%-d %b %Y') }} priced on each plan. Not a bill.</font>
+              {% endif %}
+      - type: grid
+        cards:
+          - type: heading
+            heading: What if you switched
+            icon: mdi:swap-horizontal
+          - type: markdown
+            grid_options:
+              columns: 12
+            content: |-
+              {% set rank = 'sensor.electricity_tariff_plan_rank' %}
+              {% set unit = state_attr('sensor.electricity_tariff_cheapest_plan_saving', 'unit_of_measurement') or '' %}
+              {% set sym = {'EUR': '€', 'GBP': '£', 'USD': '$'}.get(unit, '') %}
+              {% macro m(v) %}{{ '−' if v < 0 else '' }}{{ sym }}{{ '%.2f' | format(v | abs) }}{% endmacro %}
+              {% set all = state_attr(rank, 'plan_lines') or {} %}
+              {% set rival = (state_attr(rank, 'top_plans') or []) | rejectattr('yours') | sort(attribute='bill') | first %}
+              {% set mine = all.get('Your plan') %}
+              {% set theirs = all.get(rival.plan) if rival else none %}
+              {% if not mine or not theirs %}
+              <ha-alert alert-type="info" title="Nothing to compare yet">This shows your last bill line by line on another plan once plans are compared.</ha-alert>
+              {% else %}
+              {% set ns = namespace(rows=[], top=0.0001, a=0, b=0) %}
+              {% for l in mine %}
+              {% set other = theirs | selectattr('line', 'eq', l.line) | map(attribute='paid') | first | default(0) %}
+              {% set ns.rows = ns.rows + [{'line': l.line, 'mine': l.paid, 'other': other, 'move': other - l.paid}] %}
+              {% endfor %}
+              {% for l in theirs if l.line not in (mine | map(attribute='line') | list) %}
+              {% set ns.rows = ns.rows + [{'line': l.line, 'mine': 0, 'other': l.paid, 'move': l.paid}] %}
+              {% endfor %}
+              {% for r in ns.rows %}
+              {% set ns.top = [ns.top, r.move | abs] | max %}
+              {% set ns.a = ns.a + r.mine %}
+              {% set ns.b = ns.b + r.other %}
+              {% endfor %}
+              {% set y0 = 52 %}
+              {% set h = y0 + 22 * (ns.rows | count) + 34 %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ h }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              <text x='4' y='12' font-size='11' fill='#8b8f98' fill-opacity='0.7'>Your last bill on</text>
+              <text x='4' y='30' font-size='14' font-weight='700' fill='#8b8f98'>{{ rival.plan | truncate(46, true, '…') | e }}</text>
+              <g font-size='10' fill='#8b8f98' fill-opacity='0.7' text-anchor='end'>
+              <text x='216' y='{{ y0 }}'>Your plan</text>
+              <text x='290' y='{{ y0 }}'>This plan</text>
+              <text x='356' y='{{ y0 }}'>Change</text>
+              </g>
+              {% for r in ns.rows %}
+              {% set y = y0 + 22 * loop.index %}
+              <line x1='4' x2='396' y1='{{ y - 15 }}' y2='{{ y - 15 }}' stroke='#8b8f98' stroke-opacity='0.16'/>
+              <text x='4' y='{{ y }}' font-size='11.5' fill='#8b8f98'>{{ r.line | e }}</text>
+              <g font-size='11' text-anchor='end'>
+              <text x='216' y='{{ y }}' fill='#8b8f98' fill-opacity='0.7'>{{ m(r.mine) if r.mine | abs >= 0.005 else '–' }}</text>
+              <text x='290' y='{{ y }}' fill='#8b8f98'>{{ m(r.other) if r.other | abs >= 0.005 else '–' }}</text>
+              {% if r.move | abs >= 0.005 %}
+              {% set hue = '#ef5350' if r.move > 0 else '#4caf50' %}
+              <text x='356' y='{{ y }}' font-weight='600' fill='{{ hue }}'>{{ '+' if r.move > 0 else '−' }}{{ sym }}{{ '%.2f' | format(r.move | abs) }}</text>
+              {% set w = 17 * (r.move | abs) / ns.top %}
+              <rect x='{{ (378 if r.move > 0 else 378 - w) | round(1) }}' y='{{ y - 8 }}' width='{{ w | round(1) }}' height='8' rx='1.5' fill='{{ hue }}'/>
+              {% endif %}
+              </g>
+              {% endfor %}
+              <line x1='378' x2='378' y1='{{ y0 + 8 }}' y2='{{ y0 + 22 * (ns.rows | count) + 4 }}' stroke='#8b8f98' stroke-opacity='0.4'/>
+              {% set y = y0 + 22 * (ns.rows | count) + 26 %}
+              {% set move = ns.b - ns.a %}
+              <line x1='4' x2='396' y1='{{ y - 17 }}' y2='{{ y - 17 }}' stroke='#8b8f98' stroke-opacity='0.6' stroke-width='1.5'/>
+              <text x='4' y='{{ y }}' font-size='11.5' font-weight='700' fill='#8b8f98'>Total</text>
+              <g font-size='11' font-weight='700' text-anchor='end'>
+              <text x='216' y='{{ y }}' fill='#8b8f98'>{{ m(ns.a) }}</text>
+              <text x='290' y='{{ y }}' fill='#8b8f98'>{{ m(ns.b) }}</text>
+              <text x='356' y='{{ y }}' fill='{{ '#ef5350' if move > 0 else '#4caf50' }}'>{{ '+' if move > 0 else '−' }}{{ sym }}{{ '%.2f' | format(move | abs) }}</text>
+              </g>
+              </svg>{% endset %}
+              <img width="100%" alt="Your last bill line by line on {{ rival.plan | e }}" src="data:image/svg+xml,{{ svg | urlencode }}">
+              <font color="grey" size="2">The same half hours on the {{ 'cheapest' if rival.bill < ns.a else 'next cheapest' }} plan. A rate the other plan does not have shows as a dash.{{ '' if sym else ' In ' ~ unit ~ '.' }}</font>
               {% endif %}

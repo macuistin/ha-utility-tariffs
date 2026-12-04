@@ -14,7 +14,7 @@ prices as a strip, and five tiles. Each heading and tile opens a page of its own
 | Best time | Today's prices round a clock, the cheapest hours, and what a load costs now and at the cheapest price |
 | Tariff history | Each rate over time, the next price change and each change the store holds |
 | Efficiency | What each kWh used really cost, where the home's energy came from, the load that is always on, and when the grid costs most |
-| Plan | Your plan ranked against the others |
+| Plan | Where your plan stands among the others, and your last bill line by line on the cheapest other plan |
 
 ![The Save money, Savings, Best time, Tariff history and Efficiency pages](../images/bill-dashboard-pages.png)
 

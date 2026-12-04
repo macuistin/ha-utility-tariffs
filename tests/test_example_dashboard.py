@@ -107,8 +107,10 @@ async def test_every_entity_exists_and_every_card_renders(
     assert "<td>Standing</td>" in everything  # the line table, with paid, without and saved
     assert "14%20Nov" in everything  # the chart of each day's saving, with today on it
     assert "<img width=\"100%\"" in everything  # the pictures
-    assert "Your plan</b> 100.00" in everything  # the ranking, with its own plan named
-    assert "Other &lt;b&gt;plan&lt;/b&gt;" in everything  # a plan name is escaped
+    drawn = unquote(everything)
+    assert ">1. Your plan</text>" in drawn  # the ranking, with its own plan named
+    assert "Other &lt;b&gt;plan&lt;/b&gt;" in drawn  # a plan name is escaped
+    assert "The cheapest of 2" in drawn
     assert "On the cheapest plan of 2" in everything
     assert "No bill yet" not in everything
     assert "No prices yet" not in everything

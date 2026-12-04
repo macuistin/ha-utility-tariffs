@@ -15,6 +15,7 @@ class PlanRankSensor(TariffEntity, SensorEntity):
     """Where the followed plan stands: 1 is the cheapest for the last whole bill."""
 
     _attr_state_class = SensorStateClass.MEASUREMENT
+    _unrecorded_attributes = frozenset({"plan_lines"})
 
     def __init__(self, coordinator: TariffCoordinator) -> None:
         super().__init__(coordinator, "plan_rank")
@@ -32,7 +33,10 @@ class PlanRankSensor(TariffEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
         ranking = self._ranking()
-        return None if ranking is None else attributes(ranking)
+        if ranking is None:
+            return None
+        ranker = self.coordinator.ranker
+        return {**attributes(ranking), "plan_lines": ranker.lines if ranker else {}}
 
 
 class CheapestPlanSavingSensor(TariffEntity, SensorEntity):
