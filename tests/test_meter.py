@@ -147,3 +147,43 @@ def test_the_kept_exclusions_are_bounded() -> None:
         tracker.update(1000.0 if minute % 2 == 0 else 0.0, T0 + timedelta(minutes=minute))
 
     assert len(tracker.excluded) == 20
+
+
+def test_power_is_averaged_over_the_last_readings() -> None:
+    tracker = RiseTracker()
+    assert tracker.power_kw() is None
+    tracker.update(100.0, T0)
+    assert tracker.power_kw() is None  # one reading is not a span
+
+    for minute in range(1, 5):
+        tracker.update(100.0 + 0.05 * minute, T0 + timedelta(minutes=minute))
+
+    assert tracker.power_kw() == pytest.approx(3.0)  # 0.2 kWh in 4 minutes
+
+
+def test_power_forgets_readings_older_than_the_window() -> None:
+    tracker = RiseTracker()
+    tracker.update(100.0, T0)
+    tracker.update(101.0, T0 + timedelta(minutes=1))  # a burst, then nothing for ten minutes
+    for minute in range(2, 12):
+        tracker.update(101.0, T0 + timedelta(minutes=minute))
+
+    assert tracker.power_kw() == 0.0
+
+
+def test_a_meter_reset_restarts_the_power() -> None:
+    tracker = RiseTracker()
+    tracker.update(100.0, T0)
+    tracker.update(100.5, T0 + timedelta(minutes=1))
+    tracker.update(2.0, T0 + timedelta(minutes=2))  # reset
+
+    assert tracker.power_kw() is None
+
+
+def test_a_missing_reading_clears_the_power() -> None:
+    tracker = RiseTracker()
+    tracker.update(100.0, T0)
+    tracker.update(100.5, T0 + timedelta(minutes=1))
+    tracker.update(None, T0 + timedelta(minutes=2))
+
+    assert tracker.power_kw() is None

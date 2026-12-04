@@ -279,6 +279,9 @@
       "last_bill": {
         "name": "Última fatura"
       },
+      "cost_rate": {
+        "name": "Custo por hora"
+      },
       "export_credit": {
         "name": "Crédito de exportação neste período de faturação"
       },

@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **Cost rate** sensor: what the home costs right now, in the plan's currency per hour. It is the import meter's power over the last five minutes at the price in force, less the export power at the export price, so a negative figure means you are earning. It needs no new option.
 - **Export credit this bill period** sensor: what the energy you exported has earned so far this bill period, in the plan's currency. It needs an export meter in the options and updates a few minutes after each hour.
 
 ## 1.8.0b3

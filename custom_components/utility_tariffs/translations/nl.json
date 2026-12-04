@@ -279,6 +279,9 @@
       "last_bill": {
         "name": "Laatste rekening"
       },
+      "cost_rate": {
+        "name": "Kostenpercentage per uur"
+      },
       "export_credit": {
         "name": "Terugleververgoeding deze factuurperiode"
       },

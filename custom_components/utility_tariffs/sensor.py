@@ -20,7 +20,7 @@ from utility_tariffs_lib.tariff import price_rating
 from utility_tariffs_lib.tariff.price_stats import RATINGS
 
 from .band_sensor import async_setup_band_sensors
-from .bill_sensor import BILL_SENSORS, BillSensor, ExportCreditSensor
+from .bill_sensor import BILL_SENSORS, BillSensor, CostRateSensor, ExportCreditSensor
 from .cheap_sensor import CHEAP_SHARE_SENSORS, CheapRatingSensor, CheapShareSensor
 from .const import (
     CONF_EXPORT_ENERGY,
@@ -318,7 +318,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     if coordinator.accountant is not None:
         add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
         add(BillSensor(coordinator, description) for description in BILL_SENSORS)
-        add([LastBillSensor(coordinator)])
+        add([LastBillSensor(coordinator), CostRateSensor(coordinator)])
         if coordinator.fuel.options.get(CONF_EXPORT_ENERGY):
             add([ExportCreditSensor(coordinator)])
         add(CheapShareSensor(coordinator, description) for description in CHEAP_SHARE_SENSORS)

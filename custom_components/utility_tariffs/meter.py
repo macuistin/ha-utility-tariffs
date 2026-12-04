@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT
 from homeassistant.core import State
@@ -21,6 +21,9 @@ KWH_PER_UNIT = {"kWh": 1.0, "Wh": 0.001, "MWh": 1000.0}
 MAX_POWER_KW = 100.0
 UNUSABLE_STATES = ("unknown", "unavailable", "")
 MAX_KEPT_EXCLUSIONS = 20
+# The span of readings the live power is averaged over. A meter that updates every few minutes
+# still shows a steady figure, not a spike once in a while.
+POWER_WINDOW = timedelta(minutes=5)
 
 # Why a step was left out of the bill. A reset and a gap are ordinary. The other two mean the meter
 # gave a value it could not have counted, so they raise a repair issue.
@@ -77,9 +80,34 @@ class RiseTracker:
         self._had_reading = False
         self.latest_suspect: Exclusion | None = None
         self.excluded: deque[Exclusion] = deque(maxlen=MAX_KEPT_EXCLUSIONS)
+        self._window: deque[tuple[datetime, float]] = deque()
 
     def update(self, value_kwh: float | None, now: datetime) -> Rise | None:
         """The rise since the previous reading, or None when there is none to book."""
+        before = self.excluded[-1] if self.excluded else None
+        rise = self._book(value_kwh, now)
+        left_out = (self.excluded[-1] if self.excluded else None) is not before
+        self._note_reading(value_kwh, now, restart=left_out)
+        return rise
+
+    def power_kw(self) -> float | None:
+        """The average power over the last few minutes, or None until two readings are held."""
+        if len(self._window) < 2:
+            return None
+        (first_at, first), (last_at, last) = self._window[0], self._window[-1]
+        hours = (last_at - first_at).total_seconds() / 3600
+        return (last - first) / hours if hours > 0 else None
+
+    def _note_reading(self, value_kwh: float | None, now: datetime, *, restart: bool) -> None:
+        """Keep the readings that power is averaged over. A step left out starts them afresh."""
+        if value_kwh is None or value_kwh < 0 or restart:
+            self._window.clear()
+        if value_kwh is not None and value_kwh >= 0:
+            self._window.append((now, value_kwh))
+        while self._window and now - self._window[0][0] > POWER_WINDOW:
+            self._window.popleft()
+
+    def _book(self, value_kwh: float | None, now: datetime) -> Rise | None:
         previous, at = self._last, self._at
         if value_kwh is not None and value_kwh < 0:
             self._leave_out(NEGATIVE, now, value_kwh)

@@ -4,19 +4,24 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import timedelta
 from typing import Any
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
     SensorEntityDescription,
+    SensorStateClass,
 )
 from homeassistant.const import PERCENTAGE, UnitOfEnergy
+from homeassistant.core import callback
+from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import RevisedBill
 
 from .bill import revised_bill_so_far
 from .bill_lines import projected_total, revised_lines
+from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 
@@ -138,3 +143,61 @@ class ExportCreditSensor(TariffEntity, SensorEntity):
     def native_value(self) -> float | None:
         stats = self.coordinator.cost_stats
         return None if stats is None else stats.export_credit
+
+
+class CostRateSensor(TariffEntity, SensorEntity):
+    """What the home is costing right now, in the tariff's currency per hour.
+
+    It is the power the import meter shows, averaged over the last five minutes, at the import
+    price in force, less the export power at the export price. A negative figure means the home
+    is earning. The standing charge is not in it. It needs no power sensor: the power comes from
+    the energy meters already chosen.
+    """
+
+    _attr_translation_key = "cost_rate"
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_suggested_display_precision = 3
+    _unrecorded_attributes = frozenset({"import_power_kw", "export_power_kw", "import_price"})
+
+    def __init__(self, coordinator: TariffCoordinator) -> None:
+        super().__init__(coordinator, "cost_rate")
+        self._attr_native_unit_of_measurement = f"{coordinator.data.definition.currency}/h"
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+
+        @callback
+        def refresh(_now: object) -> None:
+            self.async_write_ha_state()
+
+        self.async_on_remove(async_track_time_interval(self.hass, refresh, timedelta(minutes=1)))
+
+    def _powers(self) -> tuple[float, float] | None:
+        accountant = self.coordinator.accountant
+        if accountant is None:
+            return None
+        imported = accountant.power_kw(CONF_IMPORT_ENERGY)
+        if imported is None:
+            return None
+        return imported, accountant.power_kw(CONF_EXPORT_ENERGY) or 0.0
+
+    @property
+    def native_value(self) -> float | None:
+        powers = self._powers()
+        slot = self.coordinator.data.slot_at(dt_util.utcnow())
+        if powers is None or slot is None:
+            return None
+        imported, exported = powers
+        return float(imported * float(slot.import_price) - exported * float(slot.export_price))
+
+    @property
+    def extra_state_attributes(self) -> dict[str, float] | None:
+        powers = self._powers()
+        slot = self.coordinator.data.slot_at(dt_util.utcnow())
+        if powers is None or slot is None:
+            return None
+        return {
+            "import_power_kw": round(powers[0], 3),
+            "export_power_kw": round(powers[1], 3),
+            "import_price": float(slot.import_price),
+        }

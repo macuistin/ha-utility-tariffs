@@ -279,6 +279,9 @@
       "last_bill": {
         "name": "An bille deireanach"
       },
+      "cost_rate": {
+        "name": "Ráta costais"
+      },
       "export_credit": {
         "name": "Creidmheas easpórtála sa tréimhse billeála seo"
       },
