@@ -8,6 +8,14 @@
   price-feed tariff, a repair issue appears if tomorrow's prices are still missing after 22:00.
 - **The bill is empty.** Set an import meter in the options. It must be a kWh sensor that only
   rises.
+- **The integration shows "Not loaded" after an update, with nothing in its own log.** Open
+  **Settings > System > Logs**, choose **Show raw logs** and look for `Setup failed for custom
+  integration 'utility_tariffs'` with `cannot import name`. Home Assistant keeps one copy of the
+  `utility-tariffs-lib` package for every integration. If another installed integration pins an
+  older exact version, it can put the older copy back, and this integration then cannot import
+  what it needs. Update that integration to a release that uses the same library version as this
+  one (the version is in this integration's `manifest.json` under `requirements`), then restart
+  Home Assistant with internet access.
 - **The dashboard shows "Timeout waiting for strategy element".** Home Assistant waits five
   seconds for the dashboard's script and does not ask again. The script defines its element again
   for 30 seconds, asks the integration again while it starts, and rebuilds a page that timed out,
