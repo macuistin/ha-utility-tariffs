@@ -58,7 +58,7 @@ def test_the_note_shows_an_example_and_the_sensors_that_may_fit() -> None:
     assert section is not None
     body = section["cards"][0]["content"]
     assert "for example 4.20 GBP" in body
-    assert "`sensor.grid_export_energy`" in body
-    assert "Energy put into the battery: no likely sensor found" in body
+    assert "this looks right: `sensor.grid_export_energy`." in body
+    assert "**Energy put into the battery** (on the Battery page). No sensor" in body
     assert "(/config/integrations/integration/utility_tariffs)" in body  # a link, not directions
     assert "Energy used by the whole home" not in body  # not listed as unset here
