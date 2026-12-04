@@ -126,11 +126,7 @@ async def async_sync_resource(hass: HomeAssistant, version: str) -> None:
     url = script_url(version)
     try:
         await resources.async_get_info()
-        mine = [
-            item
-            for item in resources.async_items() or []
-            if str(item.get("url", "")).split("?", 1)[0] == SCRIPT_PATH
-        ]
+        mine = _mine(resources)
         current = next((item for item in mine if item.get("url") == url), None)
         for item in mine:
             if item is not current:
@@ -139,3 +135,25 @@ async def async_sync_resource(hass: HomeAssistant, version: str) -> None:
             await resources.async_create_item({"res_type": "module", "url": url})
     except Exception as err:  # noqa: BLE001 - the page still loads the script without the resource
         _LOGGER.warning("Could not keep the dashboard script in the Lovelace resources: %s", err)
+
+
+async def async_remove_resource(hass: HomeAssistant) -> None:
+    """Take the script out of the Lovelace resources, when the last config entry is removed."""
+    resources = _resources(hass)
+    if resources is None:
+        return
+    try:
+        await resources.async_get_info()
+        for item in _mine(resources):
+            await resources.async_delete_item(item["id"])
+    except Exception as err:  # noqa: BLE001 - a leftover resource only fails to load
+        _LOGGER.warning("Could not remove the dashboard script from the resources: %s", err)
+
+
+def _mine(resources: Any) -> list[dict[str, Any]]:
+    """The resources that point at this integration's script, whatever their version."""
+    return [
+        item
+        for item in resources.async_items() or []
+        if str(item.get("url", "")).split("?", 1)[0] == SCRIPT_PATH
+    ]

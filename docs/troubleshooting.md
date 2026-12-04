@@ -8,6 +8,14 @@
   price-feed tariff, a repair issue appears if tomorrow's prices are still missing after 22:00.
 - **The bill is empty.** Set an import meter in the options. It must be a kWh sensor that only
   rises.
+- **The dashboard shows "Timeout waiting for strategy element".** Home Assistant waits five
+  seconds for the dashboard's script and does not ask again. The script defines its element again
+  for 30 seconds, asks the integration again while it starts, and rebuilds a page that timed out,
+  so a reload fixes what is left. If it still shows, type `window.utilityTariffsStrategy` in the
+  browser console: no value means the script never reached the page (check Settings, Dashboards,
+  Resources for `utility-tariffs-strategy.js`), and a value says when it ran. A dashboard in YAML
+  mode keeps its own resource list, so add `/utility_tariffs/utility-tariffs-strategy.js` as a
+  JavaScript module there. The pasteable example in `docs/examples` needs no script.
 - **Reporting a bug.** Open the integration, choose the three dots, **Download diagnostics**, and
   attach the file. Your area and the names of your energy sensors are removed from it.
 

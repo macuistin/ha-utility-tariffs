@@ -35,7 +35,7 @@ from .fuel import Fuel
 from .migrate import async_merge_entries
 from .plan_ranker import PlanRanker
 from .services import async_register_services
-from .strategy import async_register_strategy
+from .strategy import async_register_strategy, async_remove_resource
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -174,7 +174,12 @@ def _async_keep_cost_statistics(hass: HomeAssistant, stats: CostStatistics) -> C
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry[Any]) -> None:
-    """Delete the saved energy history with the entry, unless it moved into another entry."""
+    """Delete the saved energy history with the entry, unless it moved into another entry.
+
+    The dashboard script leaves the Lovelace resources with the last entry.
+    """
+    if not [e for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id != entry.entry_id]:
+        await async_remove_resource(hass)
     if entry.data.get(CONF_MOVED_TO):
         return
     zone = dt_util.get_default_time_zone()
