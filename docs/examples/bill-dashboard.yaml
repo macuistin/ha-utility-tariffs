@@ -1093,7 +1093,7 @@ views:
               <text x='4' y='16' font-size='11' letter-spacing='1' fill='#8b8f98' fill-opacity='0.7'>THE LAST {{ bills | length }} BILLS</text>
               {% if ns.days %}
               <text x='4' y='46' font-size='28' font-weight='700' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(ns.sum / ns.days) }}</text>
-              <text x='396' y='46' font-size='13' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>a day over the {{ ns.days }} days of the whole bills</text>
+              <text x='396' y='46' font-size='13' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>a day over {{ ns.days }} days, whole bills only</text>
               {% endif %}
               <text x='330' y='66' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>Bill</text>
               <text x='396' y='66' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>A day</text>
@@ -1104,15 +1104,16 @@ views:
               {% set a = b.period_start | as_datetime %}
               <text x='4' y='{{ y + 14 }}' font-size='12' fill='#8b8f98'>{{ a.strftime('%-d %b %y') }}</text>
               <rect x='78' y='{{ y + 3 }}' width='{{ ([190 * b.total / ns.top, 2] | max) | round(1) }}' height='14' rx='3' fill='#8e6bd8' fill-opacity='{{ 0.4 if part else 1 }}'/>
-              {% if part %}<text x='{{ (84 + 190 * b.total / ns.top) | round(1) }}' y='{{ y + 14 }}' font-size='10' fill='#8b8f98' fill-opacity='0.7'>{{ b.days_recorded }} of {{ b.days_in_period }} days recorded</text>
-              {% elif b.plan != seen.plan %}<text x='{{ (84 + 190 * b.total / ns.top) | round(1) }}' y='{{ y + 14 }}' font-size='10' fill='#26a69a'>new plan</text>{% endif %}
+              {% if part %}<text x='396' y='{{ y + 14 }}' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ b.days_recorded }} of {{ b.days_in_period }} days</text>
+              {% endif %}
+              {% if b.plan != seen.plan %}<text x='{{ (84 + 190 * b.total / ns.top) | round(1) }}' y='{{ y + 14 }}' font-size='10' fill='#26a69a'>new plan</text>{% endif %}
               {% set seen.plan = b.plan %}
               <text x='330' y='{{ y + 14 }}' font-size='12' font-weight='600' text-anchor='end' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(b.total) }}</text>
               {% if not part %}<text x='396' y='{{ y + 14 }}' font-size='12' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ sym }}{{ '%.2f' | format(b.total / [b.days_priced, 1] | max) }}</text>{% endif %}
               {% endfor %}
               </svg>{% endset %}
               <img width="100%" alt="What each of the last {{ bills | length }} bills cost, and what that was a day" src="data:image/svg+xml,{{ svg | urlencode }}">
-              <font color="grey" size="2">Each at the prices of the plan followed then, as they stand today.{% if not sym %} In {{ unit }}.{% endif %}</font>
+              <font color="grey" size="2">At each plan's prices as they stand today.{% if not sym %} In {{ unit }}.{% endif %}</font>
               {% endif %}
   - title: Plan
     path: plan

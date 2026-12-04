@@ -204,7 +204,7 @@ async def test_each_earlier_bill_is_a_row_once_two_have_closed(
     assert ">THE LAST 2 BILLS</text>" in drawn
     assert ">1 Sep 26</text>" in drawn
     assert ">1 Oct 26</text>" in drawn
-    assert "1 of 30 days recorded" in drawn
+    assert ">1 of 30 days</text>" in drawn
 
 
 async def test_the_cheapest_hours_are_clock_times(
