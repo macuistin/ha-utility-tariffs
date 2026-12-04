@@ -19,6 +19,7 @@ from homeassistant.helpers import entity_registry as er
 from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY, DOMAIN
 from custom_components.utility_tariffs.dashboard import (
     EXAMPLE_ENTITIES,
+    OPTIONAL_ENTITIES,
     TEMPLATE,
     build_dashboard,
     dashboard_from,
@@ -58,6 +59,30 @@ def test_an_id_the_install_does_not_have_stays_as_the_example_names_it() -> None
         {"sensor.electricity_tariff_plan_rank": "sensor.my_rank"},
     )
     assert swapped["views"][0]["title"] == "sensor.my_rank"
+
+
+def _entities(dashboard: dict[str, object]) -> set[str]:
+    return set(re.findall(r"sensor\.\w+", str(dashboard)))
+
+
+def test_a_card_for_an_optional_sensor_the_install_lacks_is_left_out() -> None:
+    text = TEMPLATE.read_text(encoding="utf-8")
+
+    without = _entities(dashboard_from(text, {}))
+    with_all = _entities(
+        dashboard_from(
+            text,
+            {
+                f"sensor.electricity_tariff_{suffix}": f"sensor.mine_{suffix}"
+                for suffix in OPTIONAL_ENTITIES
+            },
+        )
+    )
+
+    for suffix in OPTIONAL_ENTITIES:
+        assert f"sensor.electricity_tariff_{suffix}" not in without
+        assert f"sensor.mine_{suffix}" in with_all
+    assert "sensor.electricity_tariff_cost_rate" in without  # the cost rate always stays
 
 
 def test_the_script_defines_the_strategy_under_both_names() -> None:

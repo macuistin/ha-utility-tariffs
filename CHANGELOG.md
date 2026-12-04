@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Right now on the bill dashboard.** The dashboard now starts with **Cost right now**, the cost rate sensor as a tile with its last six hours as a graph. It is the whole home's import less export, at the price in force, in the plan's currency per hour. The bill section also gains tiles for the export credit and for what solar and the battery each saved. A tile for a sensor you do not have, because its meter is not set, is left out of the bundled dashboard. The pasteable example shows them all.
+
 ## 1.8.0b5
 
 This is a beta. It fixes a clash with another integration that uses the same tariff library, which could leave Utility Tariffs showing **Not loaded** after an update.
