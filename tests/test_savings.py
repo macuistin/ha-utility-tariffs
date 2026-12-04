@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from utility_tariffs_lib.tariff import SlotHistory
 
 from custom_components.utility_tariffs.const import (
@@ -24,7 +25,7 @@ from custom_components.utility_tariffs.const import (
 from custom_components.utility_tariffs.savings import battery_of, opening_charge
 from tests.options_support import configure
 from tests.test_bill import METER, _minute, _set
-from tests.test_sensor import NOON, _options, _setup, _state
+from tests.test_sensor import NOON, _coordinator, _options, _setup, _state
 
 HOUSE = "sensor.house_energy"
 SOC = "sensor.battery_charge"
@@ -304,3 +305,23 @@ async def test_the_lines_and_days_are_not_kept_in_the_history(
     from custom_components.utility_tariffs.savings_sensor import SavingsSensor
 
     assert {"lines", "daily"} <= SavingsSensor._unrecorded_attributes
+
+
+async def test_savings_split_entities_left_over_without_the_meters_are_removed(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    _set(hass, METER, 100.0)
+    _set(hass, HOUSE, 50.0)
+    options = {CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE}
+    entry = await _setup(hass, options=options)
+    registry = er.async_get(hass)
+    key = _coordinator(entry).fuel.key
+    for name in ("solar_savings_this_period", "battery_savings_this_period"):
+        registry.async_get_or_create("sensor", "utility_tariffs", f"{key}_{name}", config_entry=entry)
+
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+
+    for name in ("solar_savings_this_period", "battery_savings_this_period"):
+        assert registry.async_get_entity_id("sensor", "utility_tariffs", f"{key}_{name}") is None

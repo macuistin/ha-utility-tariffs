@@ -15,6 +15,7 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import PERCENTAGE
+from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import price_rating
 from utility_tariffs_lib.tariff.price_stats import RATINGS
@@ -29,6 +30,7 @@ from .const import (
     CONF_HOUSE_ENERGY,
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
+    DOMAIN,
     SERVICE_GAS,
 )
 from .coordinator import TariffConfigEntry, TariffCoordinator, TariffData
@@ -336,6 +338,20 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
                 coordinator.fuel.options.get(CONF_BATTERY_CHARGE_ENERGY)
             ):
                 add([SolarSavingsSensor(coordinator), BatterySavingsSensor(coordinator)])
+                return
+    _remove_savings_split(coordinator)
+
+
+def _remove_savings_split(coordinator: TariffCoordinator) -> None:
+    """Remove the solar and battery savings entities left over from before their meters were set.
+
+    Without them Home Assistant keeps listing each as unavailable and "no longer provided".
+    """
+    registry = er.async_get(coordinator.hass)
+    for key in ("solar_savings_this_period", "battery_savings_this_period"):
+        entity_id = registry.async_get_entity_id("sensor", DOMAIN, f"{coordinator.fuel.key}_{key}")
+        if entity_id is not None:
+            registry.async_remove(entity_id)
 
 
 class TariffSensor(TariffEntity, SensorEntity):
