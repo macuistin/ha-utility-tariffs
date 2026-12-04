@@ -34,15 +34,26 @@ TEMPLATE = Path(__file__).parent / "dashboard_bill.yaml"
 EXAMPLE_ENTITIES = {
     "battery_savings_this_bill_period": "battery_savings_this_period",
     "bill_so_far": "bill_so_far",
+    "cheap_electricity_used_this_bill_period": "cheap_share_period",
     "cheapest_plan_saving": "cheapest_plan_saving",
+    "cheapest_window_end": "cheapest_window_end",
+    "cheapest_window_start": "cheapest_window_start",
+    "cost_per_unit_used_this_bill_period": "unit_cost",
     "cost_rate": "cost_rate",
     "export_credit_this_bill_period": "export_credit",
+    "import_price": "import_price",
+    "import_rate_band": "import_band",
     "import_this_bill_period": "period_import",
     "last_bill": "last_bill",
+    "next_import_price": "next_import_price",
+    "next_price_change": "next_price_change",
+    "next_tariff_change": "next_tariff_change",
     "plan_rank": "plan_rank",
+    "possible_saving_a_month": "possible_saving",
     "savings_share_this_bill_period": "savings_share_this_period",
     "savings_this_bill_period": "savings_this_period",
     "solar_savings_this_bill_period": "solar_savings_this_period",
+    "tariff_price_changes": "tariff_history",
 }
 # Sensors that exist only when an option is set. A card for one the install lacks is left out.
 EXPORT_SUFFIX = "export_credit_this_bill_period"
@@ -52,8 +63,16 @@ OPTIONAL_ENTITIES = frozenset(
         "export_credit_this_bill_period",
         "solar_savings_this_bill_period",
         "battery_savings_this_bill_period",
+        "savings_this_bill_period",
+        "savings_share_this_bill_period",
+        "cost_per_unit_used_this_bill_period",
     }
 )
+# The pictures are images, which cannot read the theme. Their text is drawn in this grey, which
+# reads on a light and a dark page, and the built dashboard swaps it for the colour of the theme.
+EXAMPLE_INK = "#8b8f98"
+DARK_INK = "#e6e7ec"
+LIGHT_INK = "#1c1e26"
 _EXAMPLE_ID = re.compile(r"sensor\.electricity_tariff_(\w+)")
 
 
@@ -183,6 +202,11 @@ def _hint_section(missing: set[str], details: HintDetails | None = None) -> dict
     }
 
 
+def with_ink(text: str, *, dark: bool) -> str:
+    """The example with the text of its pictures in the colour that suits the theme."""
+    return text.replace(EXAMPLE_INK, DARK_INK if dark else LIGHT_INK)
+
+
 def dashboard_from(
     text: str, ids: dict[str, str], details: HintDetails | None = None
 ) -> dict[str, Any]:
@@ -202,13 +226,20 @@ def dashboard_from(
     return {"views": loaded["views"]}
 
 
-async def build_dashboard(hass: HomeAssistant) -> dict[str, Any] | None:
-    """The dashboard for the first loaded electricity tariff, or None when none is loaded."""
+async def build_dashboard(
+    hass: HomeAssistant, *, dark: bool | None = None
+) -> dict[str, Any] | None:
+    """The dashboard for the first loaded electricity tariff, or None when none is loaded.
+
+    *dark* is the theme of the page that asked. Without it the pictures keep the example's grey.
+    """
     for entry in hass.config_entries.async_loaded_entries(DOMAIN):
         for coordinator in entry.runtime_data.values():
             if coordinator.service != SERVICE_GAS:
                 text = await hass.async_add_executor_job(TEMPLATE.read_text, "utf-8")
                 ids = entity_ids(hass, coordinator.fuel.key)
+                if dark is not None:
+                    text = with_ink(text, dark=dark)
                 return dashboard_from(text, ids, _hint_details(hass, coordinator))
     return None
 

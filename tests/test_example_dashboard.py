@@ -40,7 +40,7 @@ def _text() -> str:
 
 def _cards() -> list[dict[str, Any]]:
     config = yaml.safe_load(_text())
-    return [c for s in config["views"][0]["sections"] for c in s["cards"]]
+    return [c for view in config["views"] for s in view["sections"] for c in s["cards"]]
 
 
 def test_the_file_is_a_whole_dashboard_with_a_list_of_views() -> None:
@@ -102,15 +102,31 @@ async def test_every_entity_exists_and_every_card_renders(
     ]
     everything = "\n".join(rendered)
     assert "so far" in everything  # the bill card
-    assert "Heading for" not in everything  # no whole day is recorded yet, so no projection
-    assert "<td>Standing</td>" in everything  # the line table, with paid, would have paid and saved
-    assert "Sat 14 Nov" in everything  # one row for today, with its bar
-    assert "<img src=\"data:image/svg+xml," in everything  # the bars
+    assert "heading for" not in everything  # no whole day is recorded yet, so no projection
+    assert "<td>Standing</td>" in everything  # the line table, with paid, without and saved
+    assert "14%20Nov" in everything  # the chart of each day's saving, with today on it
+    assert "<img width=\"100%\"" in everything  # the pictures
     assert "Your plan</b> 100.00" in everything  # the ranking, with its own plan named
     assert "Other &lt;b&gt;plan&lt;/b&gt;" in everything  # a plan name is escaped
-    assert "The bill is not available" not in everything
-    assert "The lines are not available" not in everything
+    assert "On the cheapest plan of 2" in everything
+    assert "No bill yet" not in everything
+    assert "No prices yet" not in everything
+    assert "No saving to show yet" not in everything
     assert "No days are priced" not in everything
+    assert "Not enough data yet" in everything  # the last four weeks hold too little so far
+
+
+def test_every_page_a_card_opens_is_a_page_of_the_dashboard() -> None:
+    config = yaml.safe_load(_text())
+    paths = {view["path"] for view in config["views"]}
+    opened = {
+        card["tap_action"]["navigation_path"] for card in _cards() if "tap_action" in card
+    }
+
+    assert opened
+    assert opened <= paths
+    assert all(view.get("subview") for view in config["views"][1:])
+    assert {view.get("back_path") for view in config["views"][1:]} == {"bill"}
 
 
 def test_the_chart_card_uses_only_chart_types_the_card_accepts() -> None:

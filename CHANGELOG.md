@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Changed**
+
+- **The bill dashboard is new.** The front page shows the bill so far with where it is heading, what the home costs at this moment with today's prices as a strip, and a tile for each page behind it. Tap a heading or a tile to open **This bill**, **Save money**, **Savings**, **Best time**, **Tariff history**, **Efficiency** or **Plan**. The rings, bars and charts are drawn by standard cards and follow a light or a dark theme. If you use the bundled dashboard it changes on its own. If you pasted the example, paste the new one from `docs/examples/bill-dashboard.yaml`. After you change theme, reload the page once so the pictures take the new colours.
+
 **Added**
 
 - **Possible saving a month.** A sensor for what the ways to pay less found in the last four weeks are worth: a battery that ran out before the dear rate ended, the load that is always on, and dear-rate use that could move to the cheapest rate. Each is listed with the figures behind it. It needs an import meter and a week of recorded energy, and is unknown before that.

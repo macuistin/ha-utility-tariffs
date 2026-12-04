@@ -18,11 +18,15 @@ from homeassistant.helpers import entity_registry as er
 
 from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY, DOMAIN
 from custom_components.utility_tariffs.dashboard import (
+    DARK_INK,
     EXAMPLE_ENTITIES,
+    EXAMPLE_INK,
+    LIGHT_INK,
     OPTIONAL_ENTITIES,
     TEMPLATE,
     build_dashboard,
     dashboard_from,
+    with_ink,
 )
 from custom_components.utility_tariffs.strategy import (
     SCRIPT_FILE,
@@ -61,8 +65,15 @@ def test_an_id_the_install_does_not_have_stays_as_the_example_names_it() -> None
     assert swapped["views"][0]["title"] == "sensor.my_rank"
 
 
-def _entities(dashboard: dict[str, object]) -> set[str]:
-    return set(re.findall(r"sensor\.\w+", str(dashboard)))
+def _entities(dashboard: dict[str, Any]) -> set[str]:
+    """The sensor each tile shows. A picture names its sensors too, and says when one is missing."""
+    return {
+        card["entity"]
+        for view in dashboard["views"]
+        for section in view["sections"]
+        for card in section["cards"]
+        if card["type"] == "tile"
+    }
 
 
 def test_a_card_for_an_optional_sensor_the_install_lacks_is_left_out() -> None:
@@ -82,7 +93,7 @@ def test_a_card_for_an_optional_sensor_the_install_lacks_is_left_out() -> None:
     for suffix in OPTIONAL_ENTITIES:
         assert f"sensor.electricity_tariff_{suffix}" not in without
         assert f"sensor.mine_{suffix}" in with_all
-    assert "sensor.electricity_tariff_cost_rate" in without  # the cost rate always stays
+    assert "sensor.electricity_tariff_bill_so_far" in without  # the bill always stays
 
 
 def _hint_text(ids: dict[str, str]) -> str:
@@ -114,6 +125,15 @@ def test_no_note_is_shown_when_every_part_is_there() -> None:
     everything = {f"sensor.electricity_tariff_{s}": f"sensor.mine_{s}" for s in OPTIONAL_ENTITIES}
 
     assert _hint_text(everything) == ""
+
+
+def test_the_pictures_take_the_colour_of_the_theme() -> None:
+    text = TEMPLATE.read_text(encoding="utf-8")
+
+    assert EXAMPLE_INK in text
+    assert EXAMPLE_INK not in with_ink(text, dark=True)
+    assert DARK_INK in with_ink(text, dark=True)
+    assert LIGHT_INK in with_ink(text, dark=False)
 
 
 def test_the_script_defines_the_strategy_under_both_names() -> None:
@@ -163,6 +183,13 @@ async def test_the_websocket_command_returns_the_dashboard(
 
     assert reply["success"], reply
     assert reply["result"]["views"][0]["path"] == "bill"
+    assert EXAMPLE_INK in str(reply["result"])  # no theme was named, so the example's grey stays
+
+    await client.send_json({"id": 2, "type": f"{DOMAIN}/dashboard", "dark": True})
+    dark = await client.receive_json()
+
+    assert DARK_INK in str(dark["result"])
+    assert EXAMPLE_INK not in str(dark["result"])
 
 
 # The script runs under node, with the few browser objects it touches replaced by stubs.
@@ -259,7 +286,7 @@ def test_the_script_lists_itself_once_beside_other_strategies(script_run: dict[s
 
 
 def test_the_script_asks_again_while_the_integration_starts(script_run: dict[str, Any]) -> None:
-    assert script_run["ok"] == {"type": WS_TYPE}
+    assert script_run["ok"] == {"type": WS_TYPE, "dark": False}  # the page's theme goes along
     assert script_run["tries"] == 3
     assert script_run["slow"] == {"views": [{"title": "ready"}]}
     assert script_run["calls"] > 1  # kept asking until the wait ran out
