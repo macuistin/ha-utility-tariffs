@@ -91,14 +91,42 @@ def _without_missing(views: list[dict[str, Any]], missing: set[str]) -> None:
         ]
 
 
-# What to tell a user whose dashboard leaves a card out, by the sensors that are missing.
-_EXPORT = "**Export credit this bill period** (for example 4.20 {currency}). "
-_SPLIT = "**Solar and battery saved** (for example 12.50 {currency} each). "
-_METER_NAMES = {
-    CONF_EXPORT_ENERGY: "Energy exported to the grid",
-    CONF_HOUSE_ENERGY: "Energy used by the whole home",
-    CONF_BATTERY_DISCHARGE_ENERGY: "Energy taken out of the battery",
-    CONF_BATTERY_CHARGE_ENERGY: "Energy put into the battery",
+# The note for a user whose dashboard leaves a card out: what each part shows, and what to choose.
+_LINK = f"[Utility Tariffs](/config/integrations/integration/{DOMAIN})"
+_EXPORT = (
+    "**Export credit**\n\n"
+    "Shows what the energy you sent to the grid has earned this bill period, "
+    "for example 4.20 {currency}.\n\n"
+    "To turn it on, choose a sensor for this meter:"
+)
+_SPLIT = (
+    "**Solar and battery savings**\n\n"
+    "Shows how much of your saving came from solar and how much from the battery, "
+    "for example 12.50 {currency} and 6.30 {currency}.\n\n"
+    "To turn it on, choose a sensor for each of these meters:"
+)
+# Each meter: the name of its field in the options, the options page it is on, what it counts.
+_METERS = {
+    CONF_EXPORT_ENERGY: (
+        "Energy exported to the grid",
+        "Energy meters",
+        "the energy sent to the grid",
+    ),
+    CONF_HOUSE_ENERGY: (
+        "Energy used by the whole home",
+        "Energy meters",
+        "all the energy the home used",
+    ),
+    CONF_BATTERY_DISCHARGE_ENERGY: (
+        "Energy taken out of the battery",
+        "Battery",
+        "the energy the battery gave out",
+    ),
+    CONF_BATTERY_CHARGE_ENERGY: (
+        "Energy put into the battery",
+        "Battery",
+        "the energy that went into the battery",
+    ),
 }
 _EXPORT_OPTIONS = (CONF_EXPORT_ENERGY,)
 _SPLIT_OPTIONS = (CONF_HOUSE_ENERGY, CONF_BATTERY_DISCHARGE_ENERGY, CONF_BATTERY_CHARGE_ENERGY)
@@ -112,40 +140,40 @@ class HintDetails:
     unset: dict[str, list[str]]  # each meter option not set, with the sensors that may fit it
 
 
-def _meter_lines(options: tuple[str, ...], details: HintDetails) -> list[str]:
-    lines = []
-    for option in options:
-        if option not in details.unset:
-            continue
-        found = ", ".join(f"`{entity}`" for entity in details.unset[option])
-        lines.append(f"  - {_METER_NAMES[option]}: {found if found else 'no likely sensor found'}")
-    return lines
+def _meter_line(option: str, found: list[str]) -> str:
+    name, page, counts = _METERS[option]
+    if found:
+        fits = "On your system, this looks right: " + " or ".join(f"`{e}`" for e in found) + "."
+    else:
+        fits = f"No sensor on your system looks right. You need a kWh sensor that counts {counts}."
+    return f"- **{name}** (on the {page} page). {fits}"
 
 
-def _hint_lines(missing: set[str], details: HintDetails | None) -> list[str]:
+def _part(intro: str, options: tuple[str, ...], details: HintDetails) -> str:
+    wanted = [option for option in options if option in details.unset] or list(options)
+    lines = [_meter_line(option, details.unset.get(option, [])) for option in wanted]
+    return intro.format(currency=details.currency) + "\n\n" + "\n".join(lines)
+
+
+def _hint_parts(missing: set[str], details: HintDetails | None) -> list[str]:
     shown = details or HintDetails("EUR", {})
-    lines = []
+    parts = []
     if f"sensor.electricity_tariff_{EXPORT_SUFFIX}" in missing:
-        intro = _EXPORT.format(currency=shown.currency)
-        lines.append(f"- {intro}Set an export meter in the options.")
-        lines.extend(_meter_lines(_EXPORT_OPTIONS, shown))
+        parts.append(_part(_EXPORT, _EXPORT_OPTIONS, shown))
     if any(f"sensor.electricity_tariff_{suffix}" in missing for suffix in SPLIT_SUFFIXES):
-        intro = _SPLIT.format(currency=shown.currency)
-        lines.append(f"- {intro}Set these meters in the options:")
-        lines.extend(_meter_lines(_SPLIT_OPTIONS, shown))
-    return lines
+        parts.append(_part(_SPLIT, _SPLIT_OPTIONS, shown))
+    return parts
 
 
 def _hint_section(missing: set[str], details: HintDetails | None = None) -> dict[str, Any] | None:
-    """A folded list of the parts left out, each with where to turn it on, or None."""
-    lines = _hint_lines(missing, details)
-    if not lines:
+    """A folded note on the parts left out: what each shows and what to choose, or None."""
+    parts = _hint_parts(missing, details)
+    if not parts:
         return None
     body = (
         "<details><summary>More you can turn on</summary>\n\n"
-        + "\n".join(lines)
-        + "\n\nOpen the [Utility Tariffs integration]"
-        + f"(/config/integrations/integration/{DOMAIN}), then **Configure**."
+        + "\n\n".join(parts)
+        + f"\n\nTo choose a sensor, open {_LINK} and press **Configure**."
         + "\n\n</details>"
     )
     return {
@@ -191,7 +219,7 @@ def _hint_details(hass: HomeAssistant, coordinator: Any) -> HintDetails:
     chosen = {value for key, value in options.items() if key.endswith("_energy_entity")}
     unset = {
         option: candidates(hass, option, chosen)
-        for option in _METER_NAMES
+        for option in _METERS
         if not options.get(option)
     }
     return HintDetails(coordinator.data.definition.currency, unset)

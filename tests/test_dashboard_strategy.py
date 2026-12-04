@@ -105,9 +105,9 @@ def test_a_folded_note_says_how_to_turn_on_each_part_that_is_left_out() -> None:
 
     assert "More you can turn on" in nothing
     assert "Export credit" in nothing
-    assert "Solar and battery saved" in nothing
+    assert "Solar and battery savings" in nothing
     assert "Export credit" in only_export
-    assert "Solar and battery saved" not in only_export
+    assert "Solar and battery savings" not in only_export
 
 
 def test_no_note_is_shown_when_every_part_is_there() -> None:
