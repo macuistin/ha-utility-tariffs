@@ -3,7 +3,7 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
+## 1.8.0b9
 
 **Changed**
 
