@@ -5,6 +5,34 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Changed**
+
+- **Plan** on the bill dashboard says where your plan stands in words, with what the next plan would cost more or the cheapest would have saved, and shows each listed plan's difference from yours. **What if you switched** beside it sets your last bill line by line against the cheapest other plan.
+- **Keep the battery for the dear hours** on the Save money page now says when the battery usually runs out and how many kWh that leaves to buy each time. With a battery charge sensor set, it also says on how many of those days the battery had been full, which tells a battery not filled overnight from one too small.
+- **Possible saving a month** no longer counts one kWh twice. Energy bought after the battery ran out is the battery's to save, so it is left out of **Move a tenth of dear-rate use**. That figure, and the total, can be lower than before.
+- **When the grid costs it most** on the Efficiency page now shows only what was bought at the dear rates, so a planned cheap-rate charge no longer shows as the dearest hour. A plan with one price shows all spend, as before.
+- **Always on, hour by hour** is new on the Efficiency page: the power the home stays above in each hour of the day.
+- **Last bill** is priced under the plan followed in that period, where a change of plan is remembered. It was priced under the plan followed now.
+- **This bill** on the bill dashboard now compares line by line. Each line shows what it has cost so far, what it is heading for and the same line of the last bill, with the change and the lines that rose most on top. The bundled dashboard changes on its own. If you pasted the example, paste the new one from `docs/examples/bill-dashboard.yaml`.
+- **Day by day** on the same page shows every day of the bill period as a bar split by rate, with the same day of the last bill marked, the days to come at the recent pace, the dearest and cheapest day, and a row for each day. It replaces the 14-day chart, so the dashboard no longer needs `apexcharts-card`.
+
+**Added**
+
+- **Bill by bill** is new on the This bill page of the bill dashboard: a row for each earlier bill the history holds, up to twelve, with what it cost and what that was a day. A bill the history holds only part of is faded and says how many days were recorded. **Last bill** has the same figures in a `bills` attribute, which is not kept in the history.
+- **Plan rank** and **Tariff price changes** have a `standing` attribute, the state in words ("Cheapest of 14", "None on record"). The front page tiles of the bill dashboard show it, where they showed a bare number.
+- **A change of plan or supplier is remembered.** When you choose a different plan (Settings, Devices & services, Utility Tariffs, the three dots, Reconfigure), the last step asks for the first day on the new plan. Days before it keep the plan and prices they were billed at. The bill period holding the change is priced in two parts, the last bill stays on the plan it was billed at, and **This bill** on the dashboard shows both plans with what each cost and what the change has saved so far. A plan changed before this release is not remembered: its earlier days are priced under the plan followed now, as before.
+- **Plan rank** has `plan_lines`: the last whole bill line by line on each plan the ranking lists, by plan name. It is not kept in the history.
+- **Cost per unit used** has `always_on_hours`, `dear_week` and `dear_hour`, and each `battery_empty` way of **Possible saving a month** has `stops_at` (minutes after midnight), `short_kwh` and, with a charge sensor, `filled_days`.
+- **Bill so far** has `plans` (each plan the period was billed under, with its first day, its days and what it cost) and `switch_saving` (what the days since the change would have cost more on the plan before, empty when the period holds no change). **Last bill** has `plan`, the plan it was billed at.
+- **Bill so far** has a `projected` figure on each of its `lines`: the line so far plus its average over the last seven whole days for the days left. The lines add up to `projected_bill`. It is empty until a whole day is recorded.
+- **Bill so far** and **Last bill** have a `days` attribute: each recorded day of the period with its `total` and its `lines`, priced on its own. Neither is kept in the history.
+
+**Fixes**
+
+- **Saved this bill** on the Savings page no longer shows a doubled minus sign when the battery or solar part is a cost. A part that added to the bill shows with a plus.
+- **Cheapest hours** on the Best time page shows the clock times of the window and how long until it starts or ends. The two tiles showed only "in 3 hours".
+- **Saved each day** on the Savings page of the bill dashboard now shows each day's saving above its bar and the day of the month under it. The bars had no values.
+
 ## 1.8.0b8
 
 This is a beta. The bill dashboard is rebuilt as a front page with a page behind each figure, and three sensors feed it: ways to pay less, what a kWh used really costs, and the plan's price changes. Tell us if a figure looks wrong.

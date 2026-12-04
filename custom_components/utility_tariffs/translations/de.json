@@ -187,6 +187,16 @@
         "data_description": {
           "service": "Der Tarif, der geändert werden soll."
         }
+      },
+      "switch_day": {
+        "title": "Wann hat der neue Tarif begonnen?",
+        "description": "Die Tage davor behalten den Tarif und die Preise, zu denen sie abgerechnet wurden.",
+        "data": {
+          "switch_day": "Erster Tag im neuen Tarif"
+        },
+        "data_description": {
+          "switch_day": "Das Datum, an dem der neue Tarif oder Anbieter übernommen hat. Heute, wenn Sie nichts ändern."
+        }
       }
     },
     "abort": {

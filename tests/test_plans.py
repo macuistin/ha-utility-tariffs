@@ -5,12 +5,15 @@ from __future__ import annotations
 from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.parse import unquote
 from zoneinfo import ZoneInfo
 
 import pytest
+import yaml
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.template import Template
 from utility_tariffs_lib.tariff import SlotEnergy
 from utility_tariffs_lib.tariffstore import AsyncMemoryCache, AsyncStore, StoreError, folder_reader
 
@@ -19,11 +22,12 @@ from custom_components.utility_tariffs import plan_steps
 from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY, DOMAIN
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
 from custom_components.utility_tariffs.plan_search import attributes
-from tests.helpers import async_reader
+from tests.helpers import ROOT, async_reader
 from tests.support.building import build_store
 from tests.support.fixtures import country, flat, tariff, write_store
 from tests.test_sensor import DATA, NOON, _coordinator, _setup, _state
 
+EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
 METER = "sensor.meter_in"
 DUBLIN = ZoneInfo("Europe/Dublin")
 TODAY = date(2026, 11, 14)
@@ -77,8 +81,23 @@ async def test_a_cheaper_plan_is_ranked_first_and_suggested(
     assert float(_state(hass, "cheapest_plan_saving")) > 0
     attributes = hass.states.get("sensor.electricity_tariff_plan_rank").attributes
     assert attributes["plans_compared"] == 2
+    assert attributes["standing"] == "2 of 2"
     assert attributes["top_plans"][0]["plan"] == "P Energy Flat"
     assert attributes["top_plans"][1]["yours"] is True
+    for plan in attributes["top_plans"]:  # the last bill line by line, on each plan listed
+        lines = attributes["plan_lines"]["Your plan" if plan["yours"] else plan["plan"]]
+        assert sum(line["paid"] for line in lines) == pytest.approx(plan["bill"], abs=0.02)
+    assert {line["line"] for line in attributes["plan_lines"]["P Energy Flat"]} != {
+        line["line"] for line in attributes["plan_lines"]["Your plan"]
+    }
+    card = next(
+        c for v in yaml.safe_load(EXAMPLE.read_text(encoding="utf-8"))["views"]
+        for s in v["sections"] for c in s["cards"]
+        if c["type"] == "markdown" and "Your last bill on" in c["content"]
+    )
+    drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
+    assert ">P Energy Flat</text>" in drawn  # the what-if table, on the cheapest plan
+    assert ">Total</text>" in drawn
     issue = ir.async_get(hass).async_get_issue(DOMAIN, "cheaper_plan")
     assert issue is not None
     saving = hass.states.get("sensor.electricity_tariff_cheapest_plan_saving").attributes

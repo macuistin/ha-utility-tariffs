@@ -25,3 +25,6 @@ paths:
   put an example number on a page.
 - Check a change on a real Home Assistant at phone and laptop width, in both themes, before
   replacing the pictures in `docs/images/`.
+- Every card is a standard one. Do not add a card that needs installing: draw it as a picture.
+- A table is a picture too. Keep a picture 400 units wide, so it reads on a phone, and work out
+  its height from the rows it draws.

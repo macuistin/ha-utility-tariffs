@@ -18,8 +18,22 @@ from homeassistant.core import callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import Revision
-from utility_tariffs_lib.tariffranking import Candidate, SearchResult, Usage, ranges, search
+from utility_tariffs_lib.tariff import (
+    MissingLoad,
+    PeriodRules,
+    Revision,
+    SlotHistory,
+    TariffDefinition,
+    price_period,
+)
+from utility_tariffs_lib.tariffranking import (
+    Candidate,
+    SearchResult,
+    Usage,
+    ranges,
+    search,
+    with_export_rate,
+)
 
 from .bill_period import period_dates, period_rules
 from .const import CONF_AREA, CONF_MANUAL, CONF_PROVIDER, CONF_REGION, CONF_TARIFF, DOMAIN
@@ -51,6 +65,8 @@ class PlanRanker:
     def __init__(self, coordinator: TariffCoordinator) -> None:
         self._coordinator = coordinator
         self.ranking: PlanRanking | None = None
+        # The last whole bill line by line on each plan the ranking lists, by plan name.
+        self.lines: dict[str, list[dict[str, Any]]] = {}
 
     async def async_refresh(self, today: date) -> PlanRanking | None:
         """Price every plan again. Returns the new ranking, or None when none could be made."""
@@ -61,12 +77,11 @@ class PlanRanker:
         data = coordinator.data
         definition = data.definition
         entry = coordinator.fuel
-        area = entry.data.get(CONF_AREA)
         through = today - timedelta(days=1)
         try:
             await coordinator.access.async_refresh()
             where = Where(
-                definition.country, through, area, _current_key(entry.data),
+                definition.country, through, entry.data.get(CONF_AREA), _current_key(entry.data),
                 entry.data.get(CONF_REGION),
             )
             found = await gather(coordinator.access, where)
@@ -96,8 +111,25 @@ class PlanRanker:
             result, found.other_area + found.unreadable, found.other_kind,
             after=_after_label(results),
         )
+        self.lines = await self._price_lines(self.ranking, others, rules)
         self._report(self.ranking)
         return self.ranking
+
+    async def _price_lines(
+        self, ranking: PlanRanking, others: list[Candidate], rules: PeriodRules
+    ) -> dict[str, list[dict[str, Any]]]:
+        """The last whole bill line by line on each plan the ranking lists."""
+        coordinator = self._coordinator
+        accountant = coordinator.accountant
+        if accountant is None:
+            return {}
+        priced = {"Your plan": coordinator.data.definition} | {
+            c.label: with_export_rate(c.definition, c.export_rate or Decimal(0)) for c in others
+        }
+        listed = {p.name: priced[p.name] for p in ranking.plans if p.name in priced}
+        return await coordinator.hass.async_add_executor_job(
+            _lines, accountant.store.history, listed, (ranking.last_day, rules)
+        )
 
     def _report(self, ranking: PlanRanking) -> None:
         """Raise a repair issue when a cheaper plan would have saved a real share, else clear it."""
@@ -154,6 +186,30 @@ def _search(
         search(usage, staged[0], staged[1:])
         for staged in (stage_candidates(candidates, plans, i) for i in range(count))
     ]
+
+
+def _lines(
+    history: SlotHistory,
+    plans: Mapping[str, TariffDefinition],
+    priced: tuple[date, PeriodRules],
+) -> dict[str, list[dict[str, Any]]]:
+    """The bill period ending on a day, line by line on each plan. A plan that cannot be priced
+    is left out."""
+    from .bill_lines import paid_lines  # noqa: PLC0415 - it imports the coordinator, which imports this
+
+    last_day, rules = priced
+    found: dict[str, list[dict[str, Any]]] = {}
+    for name, definition in plans.items():
+        try:
+            bill = price_period(history, definition, last_day, rules)
+        except (MissingLoad, ValueError, KeyError):
+            continue
+        found[name] = [
+            {"line": line["line"], "paid": round(line["paid"], 2)}
+            for line in paid_lines(bill)
+            if not line["included"]
+        ]
+    return found
 
 
 def _after_label(results: list[SearchResult]) -> str | None:

@@ -5,6 +5,7 @@ The plan pages are in `plan_steps.py` and the Configure pages in `options_flow.p
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 import voluptuous as vol
@@ -18,15 +19,20 @@ from homeassistant.config_entries import (
 )
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
+    DateSelector,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
 )
+from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_COUNTRY,
     CONF_ENTITY_KEY,
+    CONF_NAME,
+    CONF_PAST_PLANS,
     CONF_SERVICE,
+    CONF_SWITCH_DAY,
     DOMAIN,
     FUEL_TITLES,
     HUB_NAME,
@@ -39,6 +45,11 @@ from .migrate import ENTRY_VERSION
 from .option_fields import _bill_fields, _gas_meter_fields, _meter_fields, _saved_setup
 from .options_flow import TariffOptionsFlow
 from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, service_data
+
+
+def _plans_before(rows: Any, switch_day: date) -> list[dict[str, Any]]:
+    """The remembered plans that ended before *switch_day*. A later one is a change made again."""
+    return [dict(row) for row in rows if row[CONF_SWITCH_DAY] < switch_day.isoformat()]
 
 
 class UtilityTariffsConfigFlow(PlanSteps, ConfigFlow, domain=DOMAIN):
@@ -55,6 +66,7 @@ class UtilityTariffsConfigFlow(PlanSteps, ConfigFlow, domain=DOMAIN):
         super().__init__()
         self._pending: tuple[str, str, dict[str, Any]] = ("", "", {})
         self._reconfigured: ConfigSubentry | None = None
+        self._switch_day: date | None = None
 
     def _current_country(self) -> str | None:
         """On reconfigure the list starts at the followed plan's country."""
@@ -154,11 +166,30 @@ class UtilityTariffsConfigFlow(PlanSteps, ConfigFlow, domain=DOMAIN):
             followed = {sub.unique_id for sub in others if sub is not self._reconfigured}
             if unique in followed:
                 return self.async_abort(reason="already_configured")
-            return self._save(unique, title, plan)
+            self._pending = (unique, title, plan)
+            if self._reconfigured is None or unique == self._reconfigured.unique_id:
+                return self._save(unique, title, plan)
+            return await self.async_step_switch_day()
         self._pending = (unique, title, plan)
         if self._service == SERVICE_GAS:
             return await self.async_step_options_gas()
         return await self.async_step_options()
+
+    async def async_step_switch_day(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the first day on the new plan, so earlier days keep the plan they had."""
+        today = dt_util.now().date()
+        if user_input is None:
+            return self.async_show_form(
+                step_id="switch_day",
+                data_schema=_schema(
+                    {vol.Required(CONF_SWITCH_DAY, default=today.isoformat()): DateSelector()}
+                ),
+            )
+        chosen = date.fromisoformat(user_input[CONF_SWITCH_DAY])
+        self._switch_day = min(chosen, today)  # a plan cannot be remembered from a day to come
+        return self._save(*self._pending)
 
     def _service_data(self) -> dict[str, str]:
         """The service, written only when it is not the default so older entries read the same."""
@@ -190,6 +221,12 @@ class UtilityTariffsConfigFlow(PlanSteps, ConfigFlow, domain=DOMAIN):
         entry = self._get_reconfigure_entry()
         key = subentry.data.get(CONF_ENTITY_KEY) or subentry.unique_id or subentry.subentry_id
         kept = {k: v for k, v in subentry.data.items() if k not in PLAN_KEYS}
+        before = {k: subentry.data[k] for k in PLAN_KEYS if k in subentry.data}
+        if self._switch_day is not None and CONF_NAME in before:
+            kept[CONF_PAST_PLANS] = [
+                *_plans_before(subentry.data.get(CONF_PAST_PLANS, ()), self._switch_day),
+                {**before, CONF_SWITCH_DAY: self._switch_day.isoformat()},
+            ]
         self.hass.config_entries.async_update_subentry(
             entry,
             subentry,

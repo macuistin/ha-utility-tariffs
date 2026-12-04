@@ -25,9 +25,11 @@ from .insights import (
     MONTH_DAYS,
     Rates,
     Slot,
+    always_on_by_hour,
     always_on_kw,
     average_price,
     dearest_hour,
+    is_dear,
     recorded_days,
     savings_of,
     slots_of,
@@ -129,7 +131,7 @@ class UnitCostSensor(_InsightSensor):
 
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_suggested_display_precision = 3
-    _unrecorded_attributes = frozenset({"week", "daily_use"})
+    _unrecorded_attributes = frozenset({"week", "dear_week", "always_on_hours", "daily_use"})
 
     def __init__(self, coordinator: TariffCoordinator) -> None:
         super().__init__(coordinator, "unit_cost")
@@ -160,6 +162,7 @@ class UnitCostSensor(_InsightSensor):
         if base is None:
             return None
         week = week_costs(found.days)
+        dear = week_costs(found.days, is_dear)
         daily = [round(sum(slot.house for slot in day), 2) for day in found.days]
         return {
             "days": len(found.days),
@@ -168,8 +171,11 @@ class UnitCostSensor(_InsightSensor):
             "always_on_cost": round(base * 24 * MONTH_DAYS * average_price(slots), 2),
             "dearest_import_price": max(found.rates.prices.values()),
             "sources": sources_of(slots).shares(),
+            "always_on_hours": always_on_by_hour(slots),
             "dearest_hour": dearest_hour(week),
+            "dear_hour": dearest_hour(dear),
             "week": week,
+            "dear_week": dear,
             "daily_use": daily[-RECENT_DAYS:],
         }
 
@@ -207,7 +213,12 @@ class TariffHistorySensor(TariffEntity, SensorEntity):
         rows = self._rows()
         if not rows:
             return None
-        return {"revisions": rows, "changes": _changes(rows)}
+        count = len(rows) - 1
+        return {
+            "revisions": rows,
+            "changes": _changes(rows),
+            "standing": f"{count} on record" if count else "None on record",
+        }
 
 
 def _changes(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:

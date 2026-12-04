@@ -187,6 +187,16 @@
         "data_description": {
           "service": "Het tarief dat moet worden gewijzigd."
         }
+      },
+      "switch_day": {
+        "title": "Wanneer is het nieuwe contract ingegaan?",
+        "description": "De dagen daarvoor houden het contract en de prijzen waartegen ze zijn afgerekend.",
+        "data": {
+          "switch_day": "Eerste dag op het nieuwe contract"
+        },
+        "data_description": {
+          "switch_day": "De datum waarop het nieuwe contract of de nieuwe leverancier inging. Vandaag als je niets wijzigt."
+        }
       }
     },
     "abort": {

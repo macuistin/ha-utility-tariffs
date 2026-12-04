@@ -187,6 +187,16 @@
         "data_description": {
           "service": "La tarifa que cambiar."
         }
+      },
+      "switch_day": {
+        "title": "¿Cuándo empezó la nueva tarifa?",
+        "description": "Los días anteriores conservan la tarifa y los precios con los que se facturaron.",
+        "data": {
+          "switch_day": "Primer día con la nueva tarifa"
+        },
+        "data_description": {
+          "switch_day": "La fecha en que empezó la nueva tarifa o el nuevo proveedor. Hoy si no la cambia."
+        }
       }
     },
     "abort": {
