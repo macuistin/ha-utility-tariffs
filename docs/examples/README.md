@@ -23,7 +23,7 @@ card and the tables are HTML tables that fill the card, so nothing else needs in
 
 1. Open your dashboard, choose **Edit**, then the three dots, then **Raw configuration editor**.
 2. Replace the whole contents with this file. To keep your other views, paste the part from `- title: Bill` down as one more item under your own `views:`.
-3. Replace `service_electricity_tariff` in each entity id with your tariff's device name.
+3. The entity ids use `electricity_tariff`, the name a new tariff's device gets. If you renamed the device, replace `electricity_tariff` in each entity id with its name.
 
 Set an import meter in the options first. The saving needs a house consumption meter too.
 

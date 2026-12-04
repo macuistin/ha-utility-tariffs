@@ -5,9 +5,10 @@
 # To add it to a dashboard you already have, paste the part from `- title: Bill` down as one
 # more item under that dashboard's `views:`.
 #
-# Before you paste, replace `service_electricity_tariff` in every entity id with the name of your
-# tariff's device (Settings, Devices & services, Utility Tariffs). One card, the daily chart, is
-# `custom:apexcharts-card` from HACS. Every other card is a standard one.
+# The entity ids use `electricity_tariff`, the name a new tariff's device gets. If you renamed
+# the device, replace `electricity_tariff` in every entity id with its name (Settings, Devices &
+# services, Utility Tariffs). One card, the daily chart, is `custom:apexcharts-card` from the
+# Marketplace (HACS). Every other card is a standard one.
 # Days are priced on their own, so a standing charge is shared by the days priced.
 #
 # What needs a setup option:
@@ -30,8 +31,8 @@ views:
               columns: 12
             content: |-
               {% macro bar(pct, hex) -%}<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Crect width='100' height='8' rx='1.2' ry='4' fill='%23888' fill-opacity='0.18'/%3E%3Crect width='{{ pct }}' height='8' rx='1.2' ry='4' fill='%23{{ hex }}'/%3E%3C/svg%3E" width="100%" height="10" alt="">{%- endmacro %}
-              {% set bill_id = 'sensor.service_electricity_tariff_bill_so_far' %}
-              {% set save_id = 'sensor.service_electricity_tariff_savings_this_bill_period' %}
+              {% set bill_id = 'sensor.electricity_tariff_bill_so_far' %}
+              {% set save_id = 'sensor.electricity_tariff_savings_this_bill_period' %}
               {% set paid = states(bill_id) | float(0) %}
               {% set unit = state_attr(bill_id, 'unit_of_measurement') %}
               {% set without = state_attr(save_id, 'bill_without_system') | float(0) %}
@@ -46,7 +47,7 @@ views:
 
               <font color='grey'>Heading for {{ '%.2f' | format(projected) }} {{ unit }} at the recent pace.</font>
               {% endif %}
-              {% set last_id = 'sensor.service_electricity_tariff_last_bill' %}
+              {% set last_id = 'sensor.electricity_tariff_last_bill' %}
               {% if has_value(last_id) %}
               {% set last = states(last_id) | float(0) %}
               {% set pace = state_attr(bill_id, 'projected_bill') %}
@@ -91,39 +92,39 @@ views:
               - min: 0
                 decimals: 0
             series:
-              - entity: sensor.service_electricity_tariff_savings_this_bill_period
+              - entity: sensor.electricity_tariff_savings_this_bill_period
                 name: You paid
                 color: "#7e57c2"
                 data_generator: |
                   return (entity.attributes.daily || []).map((d) => [new Date(d.date).getTime(), d.paid]);
-              - entity: sensor.service_electricity_tariff_savings_this_bill_period
+              - entity: sensor.electricity_tariff_savings_this_bill_period
                 name: Would have paid
                 color: "#ffa000"
                 data_generator: |
                   return (entity.attributes.daily || []).map((d) => [new Date(d.date).getTime(), d.would_have_paid]);
           - type: tile
-            entity: sensor.service_electricity_tariff_savings_share_this_bill_period
+            entity: sensor.electricity_tariff_savings_share_this_bill_period
             name: Share of the bill saved
             icon: mdi:piggy-bank-outline
             color: green
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.service_electricity_tariff_import_this_bill_period
+            entity: sensor.electricity_tariff_import_this_bill_period
             name: Imported this bill period
             icon: mdi:transmission-tower-import
             color: blue
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.service_electricity_tariff_plan_rank
+            entity: sensor.electricity_tariff_plan_rank
             name: Your plan's rank
             icon: mdi:podium
             color: amber
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.service_electricity_tariff_cheapest_plan_saving
+            entity: sensor.electricity_tariff_cheapest_plan_saving
             name: Cheapest plan saving
             icon: mdi:cash-check
             color: purple
@@ -138,7 +139,7 @@ views:
             grid_options:
               columns: 12
             content: |-
-              {% set e = 'sensor.service_electricity_tariff_savings_this_bill_period' %}
+              {% set e = 'sensor.electricity_tariff_savings_this_bill_period' %}
               {% set lines = state_attr(e, 'lines') %}
               {% set unit = state_attr(e, 'unit_of_measurement') %}
               {% if lines is none %}
@@ -164,8 +165,8 @@ views:
             grid_options:
               columns: 12
             content: |-
-              {% set now_id = 'sensor.service_electricity_tariff_bill_so_far' %}
-              {% set last_id = 'sensor.service_electricity_tariff_last_bill' %}
+              {% set now_id = 'sensor.electricity_tariff_bill_so_far' %}
+              {% set last_id = 'sensor.electricity_tariff_last_bill' %}
               {% set unit = state_attr(now_id, 'unit_of_measurement') %}
               {% if not has_value(last_id) %}
               The last bill is not available yet. It needs a day of the last bill period in the history.
@@ -191,14 +192,14 @@ views:
               columns: 12
             content: |-
               {% macro bar(pct, hex) -%}<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Crect width='100' height='8' rx='1.2' ry='4' fill='%23888' fill-opacity='0.18'/%3E%3Crect width='{{ pct }}' height='8' rx='1.2' ry='4' fill='%23{{ hex }}'/%3E%3C/svg%3E" width="100%" height="10" alt="">{%- endmacro %}
-              {% set rank = 'sensor.service_electricity_tariff_plan_rank' %}
+              {% set rank = 'sensor.electricity_tariff_plan_rank' %}
               {% set rows = state_attr(rank, 'top_plans') %}
               {% if not rows %}
               Plans are compared once a whole bill of energy is recorded. The ranking shows here after that.
               {% else %}
               ### {{ state_attr(rank, 'summary') }}
               {% set top = [rows | map(attribute='bill') | max, 0.01] | max %}
-              {% set unit = state_attr('sensor.service_electricity_tariff_cheapest_plan_saving', 'unit_of_measurement') %}
+              {% set unit = state_attr('sensor.electricity_tariff_cheapest_plan_saving', 'unit_of_measurement') %}
               {% for r in rows %}
               {{ r.rank }}. <b>{{ 'Your plan' if r.yours else r.plan | e }}</b> {{ '%.2f' | format(r.bill) }} {{ unit }}
               {{ bar((100 * r.bill / top) | round(1), '7e57c2' if r.yours else '43a047') }}
@@ -216,7 +217,7 @@ views:
             grid_options:
               columns: 24
             content: |-
-              {% set e = 'sensor.service_electricity_tariff_savings_this_bill_period' %}
+              {% set e = 'sensor.electricity_tariff_savings_this_bill_period' %}
               {% set days = state_attr(e, 'daily') %}
               {% if not days %}
               No days are priced yet.
