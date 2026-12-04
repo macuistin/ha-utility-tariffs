@@ -1,4 +1,9 @@
-"""The tariff library is pinned once, in the manifest, and the test environments install the same pin."""
+"""The manifest names a range of the tariff library, and the test environments install its floor.
+
+Home Assistant keeps one copy of each package. A range lets this integration and any other that
+uses the library share one copy, where two exact pins would each put their own version back.
+The floor is the version tested here, so the test environments install exactly that.
+"""
 
 from __future__ import annotations
 
@@ -7,21 +12,27 @@ import re
 
 from tests.helpers import PKG, ROOT
 
-MARKER = "utility-tariffs-lib=="
+RANGE = re.compile(r"utility-tariffs-lib>=(\d+\.\d+\.\d+),<1\.0")
 
 
-def _pins(text: str) -> set[str]:
-    return {line.strip() for line in text.splitlines() if line.startswith(MARKER)}
+def _manifest_requirements() -> list[str]:
+    return json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))["requirements"]
 
 
-def test_the_manifest_pins_one_archive_of_the_library() -> None:
-    requirements = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))["requirements"]
-    assert len(requirements) == 1
-    assert re.fullmatch(MARKER + r"\d+\.\d+\.\d+", requirements[0])
+def _floor() -> str:
+    (requirement,) = _manifest_requirements()
+    match = RANGE.fullmatch(requirement)
+    assert match, requirement
+    return match.group(1)
 
 
-def test_both_test_environments_install_the_manifest_pin() -> None:
-    manifest = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))["requirements"]
+def test_the_manifest_names_one_range_of_the_library_below_the_next_major_version() -> None:
+    assert len(_manifest_requirements()) == 1
+    assert _floor()
+
+
+def test_both_test_environments_install_the_floor_of_the_range() -> None:
     for name in ("requirements-test.txt", "tests/requirements-floor.txt"):
         text = (ROOT / name).read_text(encoding="utf-8")
-        assert _pins(text) == set(manifest), name
+        pins = {line.strip() for line in text.splitlines() if line.startswith("utility-tariffs-lib")}
+        assert pins == {f"utility-tariffs-lib=={_floor()}"}, name
