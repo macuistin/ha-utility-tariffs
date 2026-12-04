@@ -36,11 +36,11 @@ views:
             icon: mdi:cash-clock
             color: deep-purple
             grid_options:
-              columns: 12
+              columns: 24
           - type: history-graph
             hours_to_show: 6
             grid_options:
-              columns: 12
+              columns: 24
             entities:
               - entity: sensor.electricity_tariff_cost_rate
                 name: Cost right now
@@ -216,11 +216,10 @@ views:
               {% if not has_value(last_id) %}
               The last bill is not available yet. It needs a day of the last bill period in the history.
               {% else %}
-              {% set mine = {} %}
-              {% for l in state_attr(now_id, 'lines') or [] %}{% set _ = mine.update({l.line: l.paid}) %}{% endfor %}
+              {% set mine = state_attr(now_id, 'lines') or [] %}
               <table width="100%"><thead><tr><td><b>{{ unit }}</b></td><td align="right"><b>So far</b></td><td align="right"><b>Last bill</b></td></tr></thead><tbody>
               {%- for l in state_attr(last_id, 'lines') if not l.included %}
-              <tr><td>{{ l.line }}</td><td align="right">{{ '%.2f' | format(mine.get(l.line, 0)) }}</td><td align="right">{{ '%.2f' | format(l.paid) }}</td></tr>
+              <tr><td>{{ l.line }}</td><td align="right">{{ '%.2f' | format(mine | selectattr('line', 'eq', l.line) | map(attribute='paid') | first | default(0)) }}</td><td align="right">{{ '%.2f' | format(l.paid) }}</td></tr>
               {%- endfor %}
               <tr><td><b>Total</b></td><td align="right"><b>{{ '%.2f' | format(states(now_id) | float(0)) }}</b></td><td align="right"><b>{{ '%.2f' | format(states(last_id) | float(0)) }}</b></td></tr>
               </tbody></table>

@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- **This bill and the last** was blank on the bill dashboard when a last bill existed, because the card used a template step Home Assistant refuses. It now shows the table. **Cost right now** and its graph also take the full width, so the tile no longer sits beside a blank area.
+
 ## 1.8.0b6
 
 This is a beta. It puts the cost rate on the dashboard, fixes an export credit that stayed unknown, and fixes the solar and battery savings split. Tell us if a figure looks wrong.

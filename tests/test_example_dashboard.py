@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +12,7 @@ import yaml
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.template import Template
+from utility_tariffs_lib.tariff import SlotEnergy
 
 from custom_components.utility_tariffs.const import (
     CONF_BATTERY_CHARGE_ENERGY,
@@ -21,7 +23,8 @@ from custom_components.utility_tariffs.const import (
 )
 from tests.helpers import ROOT
 from tests.test_bill import METER, _minute, _set
-from tests.test_sensor import NOON, _setup
+from tests.test_cheap_share import _book, _meter_setup
+from tests.test_sensor import NOON, _coordinator, _setup
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
 HOUSE = "sensor.house_energy"
@@ -118,3 +121,21 @@ def test_the_chart_card_uses_only_chart_types_the_card_accepts() -> None:
     for chart in charts:
         assert chart.get("chart_type", "line") in allowed
         assert chart["all_series_config"]["type"] == "column"  # bars are a series type
+
+
+async def test_the_comparison_with_the_last_bill_renders_when_there_is_one(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    """Home Assistant's templates refuse `dict.update`, which once left this card blank."""
+    entry, accountant = await _meter_setup(hass, freezer)
+    start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
+    accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
+    _book(accountant, 9.0, 10, day=5)
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+    card = next(c for c in _cards() if c["type"] == "markdown" and "So far" in c["content"])
+
+    out = Template(card["content"], hass).async_render(parse_result=False)
+
+    assert "Last bill</b></td>" in out
+    assert "<td>Standing</td>" in out
