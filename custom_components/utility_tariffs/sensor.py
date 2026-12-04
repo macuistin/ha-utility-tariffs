@@ -43,6 +43,7 @@ from .forecast_sensor import (
     PriceLevelSensor,
 )
 from .info_sensor import info_sensors
+from .insight_sensor import PossibleSavingSensor, TariffHistorySensor, UnitCostSensor
 from .last_bill_sensor import LastBillSensor
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import price_attributes
@@ -319,6 +320,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     add([
         PriceForecastSensor(coordinator),
         NextTariffChangeSensor(coordinator),
+        TariffHistorySensor(coordinator),
         NextPeriodSensor(coordinator, high=False),
         NextPeriodSensor(coordinator, high=True),
     ])
@@ -331,9 +333,10 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         if coordinator.fuel.options.get(CONF_EXPORT_ENERGY):
             add([ExportCreditSensor(coordinator)])
         add(CheapShareSensor(coordinator, description) for description in CHEAP_SHARE_SENSORS)
-        add([CheapRatingSensor(coordinator)])
+        add([CheapRatingSensor(coordinator), PossibleSavingSensor(coordinator)])
         if coordinator.fuel.options.get(CONF_HOUSE_ENERGY):
             add([SavingsSensor(coordinator), SavingsShareSensor(coordinator)])
+            add([UnitCostSensor(coordinator)])
             if coordinator.fuel.options.get(CONF_BATTERY_DISCHARGE_ENERGY) and (
                 coordinator.fuel.options.get(CONF_BATTERY_CHARGE_ENERGY)
             ):

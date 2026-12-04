@@ -455,3 +455,19 @@ async def test_a_fixed_tariff_has_no_price_spike_sensor(
     await _setup(hass, FLAT)
 
     assert hass.states.get("binary_sensor.electricity_tariff_price_spike") is None
+
+async def test_a_price_the_store_changed_is_listed_with_its_day(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
+) -> None:
+    freezer.move_to("2026-11-25 12:00:00+00:00")
+    await _setup(hass, FLAT)
+
+    state = hass.states.get("sensor.electricity_tariff_tariff_price_changes")
+
+    assert state is not None
+    assert state.state == "1"
+    assert [row["from"] for row in state.attributes["revisions"]] == ["2026-01-01", "2026-11-20"]
+    (change,) = state.attributes["changes"]
+    assert (change["date"], change["what"]) == ("2026-11-20", "All day")
+    assert change["after"] > change["before"]
+    assert change["change"] == pytest.approx(change["after"] - change["before"])

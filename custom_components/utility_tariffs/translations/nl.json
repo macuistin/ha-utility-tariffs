@@ -465,6 +465,15 @@
       },
       "gas_import_price_percent_of_highest": {
         "name": "Gasprijs als aandeel van de hoogste van vandaag"
+      },
+      "possible_saving": {
+        "name": "Mogelijke besparing per maand"
+      },
+      "unit_cost": {
+        "name": "Kosten per gebruikte eenheid deze factuurperiode"
+      },
+      "tariff_history": {
+        "name": "Prijswijzigingen van het tarief"
       }
     },
     "binary_sensor": {

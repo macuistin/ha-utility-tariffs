@@ -231,5 +231,6 @@ async def test_the_store_is_read_again_every_night_after_midnight(
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
-    assert len(reads) == 1
+    # One read of the prices in force on the new day. The earlier prices are read apart from it.
+    assert [args[3].isoformat() for args in reads].count("2026-11-15") == 1
     assert _state(hass, "next_price_change") == "2026-11-15T08:00:00+00:00"

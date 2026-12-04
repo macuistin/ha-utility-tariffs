@@ -5,6 +5,12 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Possible saving a month.** A sensor for what the ways to pay less found in the last four weeks are worth: a battery that ran out before the dear rate ended, the load that is always on, and dear-rate use that could move to the cheapest rate. Each is listed with the figures behind it. It needs an import meter and a week of recorded energy, and is unknown before that.
+- **Cost per unit used this bill period.** The bill so far divided by the energy the home used, with where that energy came from, the average use a day, the always-on load and when the grid costs most. It needs the house consumption meter.
+- **Tariff price changes.** How many times the store holds your plan's prices changing in the last three years, with each set of prices and what moved.
+
 ## 1.8.0b7
 
 This is a beta. It fixes a blank **This bill and the last** card, cost statistics that were never written for a long history, and the leftover solar and battery savings entities. Tell us if a figure looks wrong.

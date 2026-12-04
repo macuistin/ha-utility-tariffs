@@ -465,6 +465,15 @@
       },
       "gas_import_price_percent_of_highest": {
         "name": "Gaspris som andel af dagens højeste"
+      },
+      "possible_saving": {
+        "name": "Mulig besparelse pr. måned"
+      },
+      "unit_cost": {
+        "name": "Pris pr. brugt enhed i denne regningsperiode"
+      },
+      "tariff_history": {
+        "name": "Prisændringer i tariffen"
       }
     },
     "binary_sensor": {

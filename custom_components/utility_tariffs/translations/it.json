@@ -465,6 +465,15 @@
       },
       "gas_import_price_percent_of_highest": {
         "name": "Prezzo del gas come quota del più alto di oggi"
+      },
+      "possible_saving": {
+        "name": "Risparmio possibile al mese"
+      },
+      "unit_cost": {
+        "name": "Costo per unità usata in questo periodo di fatturazione"
+      },
+      "tariff_history": {
+        "name": "Variazioni di prezzo della tariffa"
       }
     },
     "binary_sensor": {
