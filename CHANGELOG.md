@@ -7,11 +7,14 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Changed**
 
+- **Last bill** is priced under the plan followed in that period, where a change of plan is remembered. It was priced under the plan followed now.
 - **This bill** on the bill dashboard now compares line by line. Each line shows what it has cost so far, what it is heading for and the same line of the last bill, with the change and the lines that rose most on top. The bundled dashboard changes on its own. If you pasted the example, paste the new one from `docs/examples/bill-dashboard.yaml`.
 - **Day by day** on the same page shows every day of the bill period as a bar split by rate, with the same day of the last bill marked, the days to come at the recent pace, the dearest and cheapest day, and a row for each day. It replaces the 14-day chart, so the dashboard no longer needs `apexcharts-card`.
 
 **Added**
 
+- **A change of plan or supplier is remembered.** When you choose a different plan (Settings, Devices & services, Utility Tariffs, the three dots, Reconfigure), the last step asks for the first day on the new plan. Days before it keep the plan and prices they were billed at. The bill period holding the change is priced in two parts, the last bill stays on the plan it was billed at, and **This bill** on the dashboard shows both plans with what each cost and what the change has saved so far. A plan changed before this release is not remembered: its earlier days are priced under the plan followed now, as before.
+- **Bill so far** has `plans` (each plan the period was billed under, with its first day, its days and what it cost) and `switch_saving` (what the days since the change would have cost more on the plan before, empty when the period holds no change). **Last bill** has `plan`, the plan it was billed at.
 - **Bill so far** has a `projected` figure on each of its `lines`: the line so far plus its average over the last seven whole days for the days left. The lines add up to `projected_bill`. It is empty until a whole day is recorded.
 - **Bill so far** and **Last bill** have a `days` attribute: each recorded day of the period with its `total` and its `lines`, priced on its own. Neither is kept in the history.
 

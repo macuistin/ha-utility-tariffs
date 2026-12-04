@@ -148,6 +148,7 @@ async def test_a_store_plan_can_be_swapped_for_own_rates_and_keep_its_entities(
     result = await _step(hass, result, {"template": "blank"})
     result = await _step(hass, result, BASE)
     result = await _step(hass, result, {"next_step_id": "manual_done"})
+    result = await _step(hass, result, {})
     await hass.async_block_till_done()
 
     assert result["reason"] == "reconfigure_successful"

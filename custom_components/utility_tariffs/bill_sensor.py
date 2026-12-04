@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -19,12 +19,13 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import RevisedBill
 
-from .bill import revised_bill_so_far
+from .bill import revised_bill_so_far, switch_saving
 from .bill_days import DayRows, with_projection
 from .bill_lines import projected_total, revised_lines
 from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
+from .plan_memory import name_on
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -72,7 +73,7 @@ class BillSensor(TariffEntity, SensorEntity):
 
     entity_description: BillSensorDescription
     # The lines change every minute and are not worth keeping in the history.
-    _unrecorded_attributes = frozenset({"lines", "days"})
+    _unrecorded_attributes = frozenset({"lines", "days", "plans"})
 
     def __init__(self, coordinator: TariffCoordinator, description: BillSensorDescription) -> None:
         super().__init__(coordinator, description.key)
@@ -114,9 +115,37 @@ class BillSensor(TariffEntity, SensorEntity):
             "days_in_period": latest.period_days,
             "days_left": left,
             "projected_bill": self._projection(bill),
-            "lines": with_projection(lines, rows, left),
+            "lines": with_projection(lines, rows, left, self._changed_on()),
             "days": rows,
+            "plans": self._plans(bill),
+            "switch_saving": self._switch_saving(bill),
         }
+
+    def _changed_on(self) -> date | None:
+        past = self.coordinator.data.past_plans
+        return past[-1].until if past else None
+
+    def _plans(self, bill: RevisedBill) -> list[dict[str, Any]]:
+        """Each plan the period was billed under, with its first day here and what it cost."""
+        past, title = self.coordinator.data.past_plans, self.coordinator.fuel.title
+        found: list[dict[str, Any]] = []
+        for _revision, piece in bill.pieces:
+            name = name_on(past, title, piece.priced_from or piece.first_day)
+            if not found or found[-1]["plan"] != name:
+                start = (piece.priced_from or piece.first_day).isoformat()
+                found.append({"plan": name, "from": start, "days": 0, "paid": 0.0})
+            found[-1]["days"] += piece.days
+            found[-1]["paid"] += float(piece.priced.total)
+        return found
+
+    def _switch_saving(self, bill: RevisedBill) -> float | None:
+        accountant = self.coordinator.accountant
+        if accountant is None:
+            return None
+        saving = switch_saving(
+            accountant.store.history, self.coordinator.data, self.coordinator.fuel.options, bill
+        )
+        return None if saving is None else round(saving, 2)
 
     def _rows(self, bill: RevisedBill) -> list[dict[str, Any]]:
         accountant = self.coordinator.accountant

@@ -40,7 +40,7 @@ prices in force on it.
 
 ### The last bill
 
-**Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you follow now. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh`, `lines` (each with `line`, `paid` and `included`) and `days` (each recorded day with its `date`, `total` and `lines`) as attributes. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
+**Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you followed then, where the change of plan is remembered (see below), and otherwise under the plan you follow now. Its `plan` attribute names it. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh`, `lines` (each with `line`, `paid` and `included`) and `days` (each recorded day with its `date`, `total` and `lines`) as attributes. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
 
 **Cost rate** is what the home is costing right now, in the plan's currency per hour: the power your import meter shows, averaged over the last five minutes, at the import price in force, less the export power at the export price. A negative figure means you are earning. It needs no power sensor, because the power comes from the energy meters you already chose. The standing charge is not in it. Attributes: `import_power_kw`, `export_power_kw` and `import_price`. A meter that updates only every few minutes shows a steadier figure than a fast one, and the sensor is unknown until two readings are held.
 
@@ -109,6 +109,19 @@ Each of its `lines` has a `projected` figure worked out the same way, so the lin
 `projected_bill`. `days` lists each recorded day of the period with its `date`, its `total` and its
 `lines`, priced on its own with a period charge shared by the day. The bill dashboard draws its
 **Line by line** and **Day by day** panels from them.
+
+## Changing plan or supplier
+
+Choose a different plan with **Reconfigure** on the integration's page. The entities keep their ids
+and the meter history stays. The last step asks for the first day on the new plan, today unless you
+change it. A date to come is taken as today.
+
+Days before that day keep the plan they were billed at, as it stood on its last day. The bill period
+holding the change is priced in two parts and **Bill so far** lists them in `plans`. `switch_saving`
+is what the days since the change would have cost more on the plan before: negative when the new
+plan costs more. The projection takes its pace only from the days on the new plan. The saving from
+solar and a battery, the cost per unit used and the cheaper plans still price a period under one
+plan, the one followed now.
 
 ## Cheaper plans
 

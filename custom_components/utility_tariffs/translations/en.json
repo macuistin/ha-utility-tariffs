@@ -187,6 +187,16 @@
         "data_description": {
           "service": "The tariff to change."
         }
+      },
+      "switch_day": {
+        "title": "When did the new plan start?",
+        "description": "Days before this keep the plan and prices they were billed at.",
+        "data": {
+          "switch_day": "First day on the new plan"
+        },
+        "data_description": {
+          "switch_day": "The date the new plan or supplier took over. Today when left as it is."
+        }
       }
     },
     "abort": {

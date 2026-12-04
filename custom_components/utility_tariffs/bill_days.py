@@ -64,15 +64,20 @@ def _row(
 
 
 def with_projection(
-    lines: Sequence[dict[str, Any]], rows: Sequence[dict[str, Any]], days_left: int
+    lines: Sequence[dict[str, Any]],
+    rows: Sequence[dict[str, Any]],
+    days_left: int,
+    since: date | None = None,
 ) -> list[dict[str, Any]]:
     """Each line with what it is heading for: so far, plus the recent pace for the days left.
 
     The pace is the line's average over the last whole days in *rows*, today left out, as the
-    projected bill uses. `projected` is None while no whole day is recorded. A line the recent
-    days had and the bill so far lacks is added with nothing paid.
+    projected bill uses. Days before *since*, the day the plan last changed, set no pace: their
+    lines are another plan's. `projected` is None while no whole day is recorded. A line the
+    recent days had and the bill so far lacks is added with nothing paid.
     """
-    recent = [row["lines"] for row in rows[:-1]][-PROJECTION_DAYS:]
+    first = since.isoformat() if since else ""
+    recent = [row["lines"] for row in rows[:-1] if row["date"] >= first][-PROJECTION_DAYS:]
     if days_left <= 0:
         return [{**line, "projected": line["paid"]} for line in lines]
     if not recent:

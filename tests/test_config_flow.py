@@ -339,6 +339,8 @@ async def test_changing_plan_keeps_the_entities_and_their_ids(
     result = await _reconfigure(hass, entry)
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"country": "IE"})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"tariff": "P Energy \u2013 Flat"})
+    assert result["step_id"] == "switch_day"
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.ABORT
@@ -381,6 +383,7 @@ async def test_reconfigure_asks_which_fuel_when_both_are_followed(
         result["flow_id"], {"tariff": "P Energy \u2013 Plan"}
     )
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"area": "urban"})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
     assert _sub(other).data["tariff"] == "plan"

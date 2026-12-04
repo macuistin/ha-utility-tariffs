@@ -822,9 +822,38 @@ views:
               {% set big.rows = big.rows + [{'line': r.line, 'move': r.move, 'size': r.move | abs}] %}
               {% endfor %}
               {% set ups = big.rows | sort(attribute='size', reverse=true) | list %}
-              {% set y0 = 58 if compare and ups else 22 %}
-              {% set h = y0 + 22 * (ns.rows | count) + 34 %}
+              {% set plans = state_attr(now_id, 'plans') or [] %}
+              {% set split = plans | count > 1 %}
+              {% set gain = state_attr(now_id, 'switch_saving') %}
+              {% set off = (30 + 15 * (plans | count) + (28 if gain is not none else 6)) if split else 0 %}
+              {% set then = state_attr(last_id, 'plan') if old else none %}
+              {% set moved = then is not none and plans | count > 0 and then != (plans | last).plan %}
+              {% set y0 = off + (58 if compare and ups else 22) %}
+              {% set h = y0 + 22 * (ns.rows | count) + 34 + (16 if moved else 0) %}
               {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ h }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              {% if split %}
+              {% set shades = ['#8e6bd8', '#26a69a', '#42a5f5'] %}
+              {% set of = [state_attr(now_id, 'days_in_period') | int(1), 1] | max %}
+              <rect x='4' y='4' width='392' height='14' rx='4' fill='#8b8f98' fill-opacity='0.18'/>
+              {% set bar = namespace(x=4) %}
+              {% for plan in plans %}
+              {% set w = 392 * plan.days / of %}
+              <rect x='{{ bar.x | round(1) }}' y='4' width='{{ w | round(1) }}' height='14' fill='{{ shades[loop.index0 % 3] }}'/>
+              {% set bar.x = bar.x + w %}
+              {% set y = 36 + 15 * loop.index0 %}
+              <circle cx='8' cy='{{ y - 4 }}' r='4' fill='{{ shades[loop.index0 % 3] }}'/>
+              <text x='18' y='{{ y }}' font-size='11' fill='#8b8f98'>{{ plan.plan | truncate(34, true, '…') | e }}</text>
+              <text x='300' y='{{ y }}' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>from {{ (plan.from | as_datetime).strftime('%-d %b') }}</text>
+              <text x='396' y='{{ y }}' font-size='11' font-weight='600' text-anchor='end' fill='#8b8f98'>{{ m(plan.paid) }}</text>
+              {% endfor %}
+              {% if gain is not none %}
+              {% set y = 26 + 15 * (plans | count) %}
+              {% set hue = '#4caf50' if gain >= 0 else '#ef5350' %}
+              <rect x='4' y='{{ y }}' width='392' height='20' rx='10' fill='{{ hue }}' fill-opacity='0.14'/>
+              <text x='14' y='{{ y + 14 }}' font-size='10.5' font-weight='600' fill='{{ hue }}'>The change of plan has {{ 'saved' if gain >= 0 else 'cost' }} {{ sym }}{{ '%.2f' | format(gain | abs) }} so far</text>
+              {% endif %}
+              {% endif %}
+              <g transform='translate(0 {{ off }})'>
               {% if compare and ups %}
               <text x='4' y='12' font-size='11' fill='#8b8f98' fill-opacity='0.7'>Biggest changes on the last bill</text>
               {% set px = namespace(x=4) %}
@@ -839,6 +868,7 @@ views:
               {% endif %}
               {% endfor %}
               {% endif %}
+              </g>
               <g font-size='10' fill='#8b8f98' fill-opacity='0.7' text-anchor='end'>
               <text x='176' y='{{ y0 }}'>So far</text>
               <text x='240' y='{{ y0 }}'>{{ 'Heading for' if ns.known else '' }}</text>
@@ -875,6 +905,7 @@ views:
               <text x='356' y='{{ y }}' fill='{{ '#ef5350' if move > 0 else '#4caf50' }}'>{{ '+' if move > 0 else '−' }}{{ sym }}{{ '%.2f' | format(move | abs) }}</text>
               {% endif %}
               </g>
+              {% if moved %}<text x='4' y='{{ y + 18 }}' font-size='10' fill='#8b8f98' fill-opacity='0.7'>The last bill was on {{ then | truncate(48, true, '…') | e }}.</text>{% endif %}
               </svg>{% endset %}
               <img width="100%" alt="Each line of the bill so far, where it is going and the last bill" src="data:image/svg+xml,{{ svg | urlencode }}">
               {% if not sym %}<font color="grey">In {{ unit }}.</font>{% endif %}

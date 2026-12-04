@@ -14,11 +14,11 @@ again every half hour until they are held. Nothing is guessed for the part not y
 from __future__ import annotations
 
 import logging
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from functools import cached_property
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from homeassistant.core import callback
 from homeassistant.exceptions import HomeAssistantError
@@ -51,7 +51,9 @@ from .const import (
     CONF_COUNTRY,
     CONF_MANUAL,
     CONF_NAME,
+    CONF_PAST_PLANS,
     CONF_PROVIDER,
+    CONF_SWITCH_DAY,
     CONF_TARIFF,
     DOMAIN,
 )
@@ -60,6 +62,7 @@ from .discounts import DiscountEnd, discount_end, ends_soon, price_text, with_di
 from .freshness import STATUS_CURRENT, days_unreached, plan_ending, plan_status
 from .fuel import Fuel
 from .manual import definition_from, uses_holidays
+from .plan_memory import PastPlan
 from .price_rebuild import PriceRebuilder, revisions_since
 from .store import price_access, store_access
 
@@ -117,6 +120,7 @@ class TariffData:
     country_reason: str | None = None  # what the store says is missing for a partial country
     period_revisions: tuple[Revision, ...] = ()  # in force this bill period, if several
     history: tuple[Revision, ...] = ()  # each set of prices the store holds for the last years
+    past_plans: tuple[PastPlan, ...] = ()  # the plans followed before this one, oldest first
 
     @property
     def on_a_feed(self) -> bool:
@@ -428,6 +432,27 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             tuple(feed_of(name) for name in names), end, self._read_time(), availability, reason,
             await self._period_revisions(definition, is_holiday, today, names),
             await self._history(definition, today, names),
+            await self._past_plans(),
+        )
+
+    async def _past_plans(self) -> tuple[PastPlan, ...]:
+        """Each plan followed before, as it stood on its last day. One that cannot be read is
+        left out, and its days are then priced under the plan that followed."""
+        found: list[PastPlan] = []
+        for row in self.fuel.data.get(CONF_PAST_PLANS, ()):
+            until = date.fromisoformat(row[CONF_SWITCH_DAY])
+            try:
+                found.append(PastPlan(until, row[CONF_NAME], await self._plan_of(row, until)))
+            except STORE_ERRORS as err:
+                _LOGGER.warning("The plan followed until %s could not be read: %s", until, err)
+        return tuple(sorted(found, key=lambda plan: plan.until))
+
+    async def _plan_of(self, row: Mapping[str, Any], until: date) -> TariffDefinition:
+        if CONF_MANUAL in row:
+            return definition_from(row[CONF_MANUAL], row[CONF_NAME])
+        return await self._access.async_definition(
+            row[CONF_COUNTRY], row[CONF_PROVIDER], row[CONF_TARIFF], until - timedelta(days=1),
+            area=row[CONF_AREA],
         )
 
     async def _history(

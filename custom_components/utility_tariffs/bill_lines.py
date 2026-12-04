@@ -21,6 +21,7 @@ from utility_tariffs_lib.tariff import (
 from .bill_period import period_rules
 from .bill_summary import statement
 from .coordinator import TariffData
+from .plan_memory import definition_on
 
 PROJECTION_DAYS = 7  # the recent whole days whose average sets the pace of the projection
 DAILY_DAYS = 62  # the most recent days listed, so a long bill period keeps the attribute small
@@ -124,7 +125,8 @@ def day_bill(
 ) -> PeriodBill:
     """One day priced on its own, with a period charge shared by the days priced."""
     rules = replace(period_rules(options, data.is_holiday), since=day)
-    return price_period(history, data.definition, day, rules)
+    plan = definition_on(data.past_plans, data.definition, day)
+    return price_period(history, plan, day, rules)
 
 
 def projected_total(
@@ -141,6 +143,8 @@ def projected_total(
     if days_left <= 0:
         return float(bill.total)
     first = first_piece.priced_from or first_piece.first_day
+    if data.past_plans:  # days on the plan before set no pace for the days to come
+        first = max(first, data.past_plans[-1].until)
     recent = [
         day.day
         for day in history.between(first, latest.through - timedelta(days=1))
