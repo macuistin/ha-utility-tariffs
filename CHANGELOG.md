@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.8.0b7
+
+This is a beta. It fixes a blank **This bill and the last** card, cost statistics that were never written for a long history, and the leftover solar and battery savings entities. Tell us if a figure looks wrong.
+
 **Fixes**
 
 - **Solar and battery savings entities** that an install no longer has, because their meters are not set, are now removed instead of staying listed as unavailable and "no longer provided". They come back when you set the discharge and charge meters.
