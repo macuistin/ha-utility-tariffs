@@ -19,8 +19,18 @@ from pytest_homeassistant_custom_component.components.recorder.common import (
 )
 from utility_tariffs_lib.tariff import SlotEnergy, standing_charge_per_day
 
+from custom_components.utility_tariffs.const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from custom_components.utility_tariffs.cost_statistics import statistic_id
-from tests.test_cheap_share import _at, _book, _coordinator, _meter_setup
+from tests.test_cheap_share import (
+    DATA,
+    METER,
+    NOON,
+    _at,
+    _book,
+    _coordinator,
+    _meter_setup,
+    _setup,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -79,6 +89,32 @@ async def test_export_is_written_as_compensation(
 
     assert totals[23] >= 0
     assert totals[12] == pytest.approx(totals[23])
+
+
+async def test_export_credit_is_a_sensor_when_an_export_meter_is_set(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
+    hass.states.async_set("sensor.meter_out", "20", {"unit_of_measurement": "kWh"})
+    entry = await _setup(
+        hass, DATA, options={CONF_IMPORT_ENERGY: METER, CONF_EXPORT_ENERGY: "sensor.meter_out"}
+    )
+    coordinator = _coordinator(entry)
+    entity_id = "sensor.electricity_tariff_export_credit_this_bill_period"
+    assert coordinator.accountant is not None
+    start = _at(8, 14)
+    coordinator.accountant.store.record(
+        SlotEnergy(flows={"export": 2.0}), start, start + timedelta(minutes=30)
+    )
+
+    await coordinator.cost_stats.async_rebuild()
+    await hass.async_block_till_done()
+
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert float(state.state) >= 0  # this plan pays nothing for export; the pricing is in test_cost_hours
+    assert state.attributes["unit_of_measurement"] == "EUR"
 
 
 async def test_a_second_run_does_not_double_the_totals(

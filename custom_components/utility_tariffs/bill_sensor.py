@@ -117,3 +117,24 @@ class BillSensor(TariffEntity, SensorEntity):
             self.coordinator.fuel.options,
             bill,
         )
+
+
+class ExportCreditSensor(TariffEntity, SensorEntity):
+    """What the exported energy earned this bill period, priced half hour by half hour.
+
+    It is worked out with the compensation statistic, so it moves when that is written, a few
+    minutes after each hour.
+    """
+
+    _attr_translation_key = "export_credit"
+    _attr_device_class = SensorDeviceClass.MONETARY
+    _attr_suggested_display_precision = 2
+
+    def __init__(self, coordinator: TariffCoordinator) -> None:
+        super().__init__(coordinator, "export_credit")
+        self._attr_native_unit_of_measurement = coordinator.data.definition.currency
+
+    @property
+    def native_value(self) -> float | None:
+        stats = self.coordinator.cost_stats
+        return None if stats is None else stats.export_credit

@@ -59,6 +59,15 @@ def hourly_costs(days: Iterable[SlotDay], flow: Flow, basis: CostBasis) -> list[
     ]
 
 
+def export_credit(days: Iterable[SlotDay], basis: CostBasis) -> float:
+    """What the exported energy of the days given earned, over every finished half hour.
+
+    A half hour with no price held earns nothing here, as in the hourly statistic.
+    """
+    starts = [slot.start for slot in basis.prices]
+    return sum(amount for day in days for _, amount in _half_hours(day, "export", basis, starts))
+
+
 def _half_hours(
     day: SlotDay, flow: Flow, basis: CostBasis, starts: list[datetime]
 ) -> Iterator[tuple[datetime, float]]:

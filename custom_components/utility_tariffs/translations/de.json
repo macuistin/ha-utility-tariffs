@@ -279,6 +279,9 @@
       "last_bill": {
         "name": "Letzte Rechnung"
       },
+      "export_credit": {
+        "name": "Einspeisevergütung in diesem Abrechnungszeitraum"
+      },
       "period_import": {
         "name": "Bezug in diesem Abrechnungszeitraum"
       },

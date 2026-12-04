@@ -279,6 +279,9 @@
       "last_bill": {
         "name": "An bille deireanach"
       },
+      "export_credit": {
+        "name": "Creidmheas easpórtála sa tréimhse billeála seo"
+      },
       "period_import": {
         "name": "Allmhairiú sa tréimhse billeála seo"
       },

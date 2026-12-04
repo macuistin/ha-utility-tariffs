@@ -42,6 +42,8 @@ prices in force on it.
 
 **Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you follow now. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh` and `lines` (each with `line`, `paid` and `included`) as attributes. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
 
+**Export credit this bill period** is what the energy you exported earned, in the plan's currency, each half hour priced at the export price in force. It is the same figure as the export compensation statistic, summed over the bill period, and it updates a few minutes after each hour. It needs an export meter in the options. A plan that pays nothing for export shows 0.
+
 ## Cheap electricity used
 
 With an import meter set, three sensors give the share of the electricity you imported that was

@@ -279,6 +279,9 @@
       "last_bill": {
         "name": "Laatste rekening"
       },
+      "export_credit": {
+        "name": "Terugleververgoeding deze factuurperiode"
+      },
       "period_import": {
         "name": "Afname deze factuurperiode"
       },

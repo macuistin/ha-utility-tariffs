@@ -279,6 +279,9 @@
       "last_bill": {
         "name": "Dernière facture"
       },
+      "export_credit": {
+        "name": "Crédit d'export sur cette période de facturation"
+      },
       "period_import": {
         "name": "Achat sur cette période de facturation"
       },

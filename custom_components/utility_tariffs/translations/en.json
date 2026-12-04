@@ -279,6 +279,9 @@
       "last_bill": {
         "name": "Last bill"
       },
+      "export_credit": {
+        "name": "Export credit this bill period"
+      },
       "period_import": {
         "name": "Import this bill period"
       },

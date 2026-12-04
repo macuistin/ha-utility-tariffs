@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Export credit this bill period** sensor: what the energy you exported has earned so far this bill period, in the plan's currency. It needs an export meter in the options and updates a few minutes after each hour.
+
 ## 1.8.0b3
 
 This is a beta. It adds discounts that end: the price after the discount, a repair before it ends, and a plan ranking over the year ahead. It moves to version 0.9.0 of the tariff library. Tell us if a discount end date, a price after it or a ranking looks wrong.

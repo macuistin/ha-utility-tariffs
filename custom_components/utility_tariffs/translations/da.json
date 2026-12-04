@@ -279,6 +279,9 @@
       "last_bill": {
         "name": "Sidste regning"
       },
+      "export_credit": {
+        "name": "Eksportkredit i denne regningsperiode"
+      },
       "period_import": {
         "name": "Import i denne regningsperiode"
       },
