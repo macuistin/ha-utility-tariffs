@@ -20,5 +20,5 @@
 ## Checklist
 
 - [ ] The title follows Conventional Commits
-- [ ] The tariff library pin moves in `manifest.json`, `requirements-test.txt` and `tests/requirements-floor.txt` together
+- [ ] The tariff library floor moves in `manifest.json`, `requirements-test.txt` and `tests/requirements-floor.txt` together
 - [ ] Docs are updated
