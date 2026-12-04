@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- **Saved each day** on the Savings page of the bill dashboard now shows each day's saving above its bar and the day of the month under it. The bars had no values.
+
 ## 1.8.0b8
 
 This is a beta. The bill dashboard is rebuilt as a front page with a page behind each figure, and three sensors feed it: ways to pay less, what a kWh used really costs, and the plan's price changes. Tell us if a figure looks wrong.

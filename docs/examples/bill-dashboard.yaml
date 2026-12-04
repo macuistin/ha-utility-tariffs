@@ -384,19 +384,23 @@ views:
             content: |-
               {% set e = 'sensor.electricity_tariff_savings_this_bill_period' %}
               {% set days = state_attr(e, 'daily') or [] %}
+              {% set unit = state_attr(e, 'unit_of_measurement') or '' %}
               {% if not days %}
               <font color="grey">No days are priced yet.</font>
               {% else %}
               {% set top = [days | map(attribute='saved') | map('abs') | max, 0.01] | max %}
               {% set step = 392 / days | length %}
-              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 132' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 176' font-family='Roboto, Helvetica, Arial, sans-serif'>
               {% for d in days %}
-              {% set h = [(d.saved | abs) * 100 / top, 2] | max %}
-              <rect x='{{ (4 + loop.index0 * step + step * 0.12) | round(1) }}' y='{{ (106 - h) | round(1) }}' width='{{ (step * 0.76) | round(1) }}' height='{{ h | round(1) }}' rx='2' fill='{{ '#4caf50' if d.saved >= 0 else '#ef5350' }}'/>
+              {% set h = [(d.saved | abs) * 92 / top, 2] | max %}
+              {% set x = 4 + loop.index0 * step %}
+              <rect x='{{ (x + step * 0.12) | round(1) }}' y='{{ (136 - h) | round(1) }}' width='{{ (step * 0.76) | round(1) }}' height='{{ h | round(1) }}' rx='2' fill='{{ '#4caf50' if d.saved >= 0 else '#ef5350' }}'/>
+              <text transform='translate({{ (x + step / 2 + 3) | round(1) }} {{ (132 - h) | round(1) }}) rotate(-90)' font-size='9' fill='#8b8f98'>{{ '%.2f' | format(d.saved) }}</text>
+              <text x='{{ (x + step / 2) | round(1) }}' y='148' font-size='8' text-anchor='middle' fill='#8b8f98' fill-opacity='0.7'>{{ (d.date | as_datetime).day }}</text>
               {% endfor %}
-              <text x='4' y='126' font-size='11' fill='#8b8f98' fill-opacity='0.7'>{{ (days[0].date | as_datetime).strftime('%-d %b') }}</text>
-              <text x='396' y='126' font-size='11' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ (days[-1].date | as_datetime).strftime('%-d %b') }}</text>
-              <text x='200' y='126' font-size='11' text-anchor='middle' fill='#8b8f98' fill-opacity='0.7'>best day {{ '%.2f' | format(days | map(attribute='saved') | max) }}</text>
+              <text x='4' y='168' font-size='11' fill='#8b8f98' fill-opacity='0.7'>{{ (days[0].date | as_datetime).strftime('%-d %b') }}</text>
+              <text x='396' y='168' font-size='11' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ (days[-1].date | as_datetime).strftime('%-d %b') }}</text>
+              <text x='200' y='168' font-size='11' text-anchor='middle' fill='#8b8f98' fill-opacity='0.7'>{{ unit }} saved each day</text>
               </svg>{% endset %}
               <img width="100%" alt="The saving of each day this bill period" src="data:image/svg+xml,{{ svg | urlencode }}">
               {% endif %}
