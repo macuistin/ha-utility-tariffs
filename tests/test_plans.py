@@ -81,6 +81,7 @@ async def test_a_cheaper_plan_is_ranked_first_and_suggested(
     assert float(_state(hass, "cheapest_plan_saving")) > 0
     attributes = hass.states.get("sensor.electricity_tariff_plan_rank").attributes
     assert attributes["plans_compared"] == 2
+    assert attributes["standing"] == "2 of 2"
     assert attributes["top_plans"][0]["plan"] == "P Energy Flat"
     assert attributes["top_plans"][1]["yours"] is True
     for plan in attributes["top_plans"]:  # the last bill line by line, on each plan listed

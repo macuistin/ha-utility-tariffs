@@ -161,6 +161,7 @@ views:
             entity: sensor.electricity_tariff_plan_rank
             name: Your plan's rank
             icon: mdi:trophy-outline
+            state_content: standing
             color: amber
             grid_options:
               columns: 6
@@ -171,6 +172,7 @@ views:
             entity: sensor.electricity_tariff_tariff_price_changes
             name: Tariff price changes
             icon: mdi:chart-line
+            state_content: standing
             color: teal
             grid_options:
               columns: 6
@@ -325,10 +327,10 @@ views:
               {% if split %}
               {% set rest = saved - battery %}
               <rect x='112' y='{{ (206 - without * k) | round(1) }}' width='80' height='{{ [battery * k, 3] | max | round(1) }}' rx='4' fill='#4caf50'/>
-              <text x='152' y='{{ (206 - without * k + [battery * k, 3] | max + 16) | round(1) }}' font-size='12' font-weight='600' text-anchor='middle' fill='#4caf50'>−{{ sym }}{{ '%.2f' | format(battery) }}</text>
+              <text x='152' y='{{ (206 - without * k + [battery * k, 3] | max + 16) | round(1) }}' font-size='12' font-weight='600' text-anchor='middle' fill='#4caf50'>{{ '−' if battery >= 0 else '+' }}{{ sym }}{{ '%.2f' | format(battery | abs) }}</text>
               <text x='152' y='226' font-size='11' text-anchor='middle' fill='#8b8f98' fill-opacity='0.7'>Battery</text>
               <rect x='214' y='{{ (206 - (without - battery) * k) | round(1) }}' width='80' height='{{ [rest * k, 3] | max | round(1) }}' rx='4' fill='#26a69a'/>
-              <text x='254' y='{{ (206 - (without - battery) * k + [rest * k, 3] | max + 16) | round(1) }}' font-size='12' font-weight='600' text-anchor='middle' fill='#26a69a'>−{{ sym }}{{ '%.2f' | format(rest) }}</text>
+              <text x='254' y='{{ (206 - (without - battery) * k + [rest * k, 3] | max + 16) | round(1) }}' font-size='12' font-weight='600' text-anchor='middle' fill='#26a69a'>{{ '−' if rest >= 0 else '+' }}{{ sym }}{{ '%.2f' | format(rest | abs) }}</text>
               <text x='254' y='226' font-size='11' text-anchor='middle' fill='#8b8f98' fill-opacity='0.7'>Solar</text>
               {% else %}
               <rect x='163' y='{{ (206 - without * k) | round(1) }}' width='80' height='{{ [saved * k, 3] | max | round(1) }}' rx='4' fill='#4caf50'/>
@@ -483,20 +485,30 @@ views:
           - type: heading
             heading: Cheapest hours
             icon: mdi:weather-night
-          - type: tile
-            entity: sensor.electricity_tariff_cheapest_window_start
-            name: Cheapest hours start
-            icon: mdi:clock-start
-            color: teal
+          - type: markdown
             grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.electricity_tariff_cheapest_window_end
-            name: Cheapest hours end
-            icon: mdi:clock-end
-            color: teal
-            grid_options:
-              columns: 6
+              columns: 12
+            content: |-
+              {% set a = states('sensor.electricity_tariff_cheapest_window_start') | as_datetime %}
+              {% set b = states('sensor.electricity_tariff_cheapest_window_end') | as_datetime %}
+              {% if not a or not b %}
+              <ha-alert alert-type="info" title="No cheapest hours yet">Today's prices are not read yet, or the plan has one price all day.</ha-alert>
+              {% else %}
+              {% set a = a | as_local %}
+              {% set b = b | as_local %}
+              {% set t = now() %}
+              {% set on = a <= t < b %}
+              {% set gap = (((b if on else a) - t).total_seconds() / 60) | int %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 66' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              <text x='4' y='38' font-size='34' font-weight='700' fill='#26a69a'>{{ a.strftime('%H:%M') }} to {{ b.strftime('%H:%M') }}</text>
+              <text x='4' y='58' font-size='13' fill='#8b8f98' fill-opacity='0.7'>{{ 'today' if a.date() == t.date() else 'tomorrow' if a.date() > t.date() else 'since yesterday' }}</text>
+              {% if gap >= 0 %}
+              <rect x='256' y='14' width='140' height='24' rx='12' fill='{{ '#4caf50' if on else '#8b8f98' }}' fill-opacity='0.18'/>
+              <text x='326' y='31' font-size='13' font-weight='600' text-anchor='middle' fill='{{ '#4caf50' if on else '#8b8f98' }}'>{{ 'on now, ' if on else 'starts in ' }}{{ gap // 60 }} h {{ gap % 60 }} min{{ ' left' if on else '' }}</text>
+              {% endif %}
+              </svg>{% endset %}
+              <img width="100%" alt="The cheapest hours run from {{ a.strftime('%H:%M') }} to {{ b.strftime('%H:%M') }}" src="data:image/svg+xml,{{ svg | urlencode }}">
+              {% endif %}
           - type: heading
             heading: What it costs to run
             icon: mdi:washing-machine
@@ -1055,6 +1067,52 @@ views:
               </svg>{% endset %}
               <img width="100%" alt="What each day of this bill cost, by rate, against the same day of the last bill" src="data:image/svg+xml,{{ svg | urlencode }}">
               {% if not sym %}<font color="grey">In {{ unit }}.</font>{% endif %}
+              {% endif %}
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bill by bill
+            icon: mdi:calendar-month-outline
+          - type: markdown
+            grid_options:
+              columns: 12
+            content: |-
+              {% set e = 'sensor.electricity_tariff_last_bill' %}
+              {% set unit = state_attr(e, 'unit_of_measurement') or '' %}
+              {% set sym = {'EUR': '€', 'GBP': '£', 'USD': '$'}.get(unit, '') %}
+              {% set bills = state_attr(e, 'bills') or [] %}
+              {% if bills | length < 2 %}
+              <ha-alert alert-type="info" title="One bill so far">Each bill that closes adds a row here, up to twelve.</ha-alert>
+              {% else %}
+              {% set ns = namespace(top=0.01, sum=0, days=0) %}
+              {% for b in bills %}
+              {% set ns.top = [ns.top, b.total] | max %}
+              {% if b.coverage >= 0.95 %}{% set ns.sum = ns.sum + b.total %}{% set ns.days = ns.days + b.days_priced %}{% endif %}
+              {% endfor %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ 74 + 26 * bills | length }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              <text x='4' y='16' font-size='11' letter-spacing='1' fill='#8b8f98' fill-opacity='0.7'>THE LAST {{ bills | length }} BILLS</text>
+              {% if ns.days %}
+              <text x='4' y='46' font-size='28' font-weight='700' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(ns.sum / ns.days) }}</text>
+              <text x='396' y='46' font-size='13' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>a day over the {{ ns.days }} days of the whole bills</text>
+              {% endif %}
+              <text x='330' y='66' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>Bill</text>
+              <text x='396' y='66' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>A day</text>
+              {% set seen = namespace(plan=bills[0].plan) %}
+              {% for b in bills %}
+              {% set y = 74 + 26 * loop.index0 %}
+              {% set part = b.coverage < 0.95 %}
+              {% set a = b.period_start | as_datetime %}
+              <text x='4' y='{{ y + 14 }}' font-size='12' fill='#8b8f98'>{{ a.strftime('%-d %b %y') }}</text>
+              <rect x='78' y='{{ y + 3 }}' width='{{ ([190 * b.total / ns.top, 2] | max) | round(1) }}' height='14' rx='3' fill='#8e6bd8' fill-opacity='{{ 0.4 if part else 1 }}'/>
+              {% if part %}<text x='{{ (84 + 190 * b.total / ns.top) | round(1) }}' y='{{ y + 14 }}' font-size='10' fill='#8b8f98' fill-opacity='0.7'>{{ b.days_recorded }} of {{ b.days_in_period }} days recorded</text>
+              {% elif b.plan != seen.plan %}<text x='{{ (84 + 190 * b.total / ns.top) | round(1) }}' y='{{ y + 14 }}' font-size='10' fill='#26a69a'>new plan</text>{% endif %}
+              {% set seen.plan = b.plan %}
+              <text x='330' y='{{ y + 14 }}' font-size='12' font-weight='600' text-anchor='end' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(b.total) }}</text>
+              {% if not part %}<text x='396' y='{{ y + 14 }}' font-size='12' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ sym }}{{ '%.2f' | format(b.total / [b.days_priced, 1] | max) }}</text>{% endif %}
+              {% endfor %}
+              </svg>{% endset %}
+              <img width="100%" alt="What each of the last {{ bills | length }} bills cost, and what that was a day" src="data:image/svg+xml,{{ svg | urlencode }}">
+              <font color="grey" size="2">Each at the prices of the plan followed then, as they stand today.{% if not sym %} In {{ unit }}.{% endif %}</font>
               {% endif %}
   - title: Plan
     path: plan

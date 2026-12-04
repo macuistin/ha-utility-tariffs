@@ -18,6 +18,8 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **Bill by bill** is new on the This bill page of the bill dashboard: a row for each earlier bill the history holds, up to twelve, with what it cost and what that was a day. A bill the history holds only part of is faded and says how many days were recorded. **Last bill** has the same figures in a `bills` attribute, which is not kept in the history.
+- **Plan rank** and **Tariff price changes** have a `standing` attribute, the state in words ("Cheapest of 14", "None on record"). The front page tiles of the bill dashboard show it, where they showed a bare number.
 - **A change of plan or supplier is remembered.** When you choose a different plan (Settings, Devices & services, Utility Tariffs, the three dots, Reconfigure), the last step asks for the first day on the new plan. Days before it keep the plan and prices they were billed at. The bill period holding the change is priced in two parts, the last bill stays on the plan it was billed at, and **This bill** on the dashboard shows both plans with what each cost and what the change has saved so far. A plan changed before this release is not remembered: its earlier days are priced under the plan followed now, as before.
 - **Plan rank** has `plan_lines`: the last whole bill line by line on each plan the ranking lists, by plan name. It is not kept in the history.
 - **Cost per unit used** has `always_on_hours`, `dear_week` and `dear_hour`, and each `battery_empty` way of **Possible saving a month** has `stops_at` (minutes after midnight), `short_kwh` and, with a charge sensor, `filled_days`.
@@ -27,6 +29,8 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
+- **Saved this bill** on the Savings page no longer shows a doubled minus sign when the battery or solar part is a cost. A part that added to the bill shows with a plus.
+- **Cheapest hours** on the Best time page shows the clock times of the window and how long until it starts or ends. The two tiles showed only "in 3 hours".
 - **Saved each day** on the Savings page of the bill dashboard now shows each day's saving above its bar and the day of the month under it. The bars had no values.
 
 ## 1.8.0b8

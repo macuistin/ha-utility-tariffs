@@ -467,6 +467,7 @@ async def test_a_price_the_store_changed_is_listed_with_its_day(
     assert state is not None
     assert state.state == "1"
     assert [row["from"] for row in state.attributes["revisions"]] == ["2026-01-01", "2026-11-20"]
+    assert state.attributes["standing"] == "1 on record"
     (change,) = state.attributes["changes"]
     assert (change["date"], change["what"]) == ("2026-11-20", "All day")
     assert change["after"] > change["before"]

@@ -186,3 +186,35 @@ async def test_each_line_shows_what_it_is_heading_for_once_a_whole_day_is_record
     drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
 
     assert ">Heading for</text>" in drawn
+
+
+async def test_each_earlier_bill_is_a_row_once_two_have_closed(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _meter_setup(hass, freezer)
+    for month in (9, 10):
+        start = datetime(2026, month, 20, 10, tzinfo=timezone.utc)
+        accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+    card = next(c for c in _cards() if c["type"] == "markdown" and "'bills'" in c["content"])
+
+    drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
+
+    assert ">THE LAST 2 BILLS</text>" in drawn
+    assert ">1 Sep 26</text>" in drawn
+    assert ">1 Oct 26</text>" in drawn
+    assert "1 of 30 days recorded" in drawn
+
+
+async def test_the_cheapest_hours_are_clock_times(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    await _meter_setup(hass, freezer)
+    card = next(
+        c for c in _cards() if c["type"] == "markdown" and "cheapest_window_start" in c["content"]
+    )
+
+    drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
+
+    assert re.search(r">\d\d:\d\d to \d\d:\d\d</text>", drawn)

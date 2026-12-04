@@ -22,6 +22,9 @@ from .bill_period import period_rules
 from .coordinator import TariffData
 from .plan_memory import plans_between
 
+# Enough for a year of monthly bills. The history holds a little over a year.
+MAX_EARLIER_BILLS = 12
+
 
 def bill_so_far(
     history: SlotHistory, data: TariffData, options: Mapping[str, Any], now: datetime
@@ -124,3 +127,26 @@ def last_bill(
     last_day = current.first_day - timedelta(days=1)
     previous = _across_plans(history, data, options, (last_day, ()))
     return previous if previous is not None and previous.coverage > 0 else None
+
+
+def earlier_bills(
+    history: SlotHistory, data: TariffData, options: Mapping[str, Any], now: datetime
+) -> list[RevisedBill]:
+    """The whole bill periods before the current one, the newest first, while the history lasts.
+
+    Each is priced as `last_bill` prices the first: under the plan in force then, at that plan's
+    prices as they stood on its last day. So two bills differ by what was used, and by a change
+    of plan, but not by a price the same plan changed since.
+    """
+    current = bill_so_far(history, data, options, now)
+    found: list[RevisedBill] = []
+    if current is None:
+        return found
+    last_day = current.first_day - timedelta(days=1)
+    for _ in range(MAX_EARLIER_BILLS):
+        bill = _across_plans(history, data, options, (last_day, ()))
+        if bill is None or bill.coverage <= 0:
+            break
+        found.append(bill)
+        last_day = bill.pieces[0][1].first_day - timedelta(days=1)
+    return found

@@ -242,12 +242,20 @@ def summarise(
     )
 
 
+def _standing(ranking: PlanRanking) -> str:
+    """The rank in words, for a tile that would show a bare number."""
+    if ranking.current_rank == 1:
+        return f"Cheapest of {ranking.compared}"
+    return f"{ranking.current_rank} of {ranking.compared}"
+
+
 def attributes(ranking: PlanRanking) -> dict[str, Any]:
     """The state attributes of the rank sensor."""
     year = {"priced_over": "the next twelve months"} if ranking.twelve_months else {}
     return {
         **year,
         "summary": ranking.sentence,
+        "standing": _standing(ranking),
         "plans_compared": ranking.compared,
         "period_start": ranking.first_day.isoformat(),
         "period_end": ranking.last_day.isoformat(),

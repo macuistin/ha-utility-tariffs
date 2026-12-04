@@ -213,7 +213,12 @@ class TariffHistorySensor(TariffEntity, SensorEntity):
         rows = self._rows()
         if not rows:
             return None
-        return {"revisions": rows, "changes": _changes(rows)}
+        count = len(rows) - 1
+        return {
+            "revisions": rows,
+            "changes": _changes(rows),
+            "standing": f"{count} on record" if count else "None on record",
+        }
 
 
 def _changes(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
