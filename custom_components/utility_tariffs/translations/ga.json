@@ -132,6 +132,7 @@
           "export_energy_entity": "Fuinneamh easpórtáilte chuig an eangach",
           "house_energy_entity": "Fuinneamh a d'úsáid an teach ar fad",
           "battery_discharge_energy_entity": "Fuinneamh a baineadh den bhaitéir",
+          "battery_charge_energy_entity": "Fuinneamh a cuireadh sa cheallra",
           "battery_soc_entity": "Muirear an bhaitéir (céatadán)",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -145,6 +146,7 @@
           "export_energy_entity": "Roghnach. Creidiúnaíonn sé an méid a easpórtálann tú.",
           "house_energy_entity": "Ag teastáil do na sábháilníochtaí. Méadar de gach fuinneamh a d'úsáid an teach, ón eangach, ón ngrian agus ón mbaitéir.",
           "battery_discharge_energy_entity": "Roghnach. Baineann sé caitheamh an bhaitéir de na sábháilníochtaí.",
+          "battery_charge_energy_entity": "Roghnach. Leis an méadar díluchtaithe, roinneann sé an coigilteas idir an ghrian agus an ceallra.",
           "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luachálann sé an fuinneamh atá sa bhaitéir.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
@@ -570,12 +572,14 @@
         "description": "Roghnach. Le muirear agus méid an bhaitéir, luacháiltear an fuinneamh atá ann sna sábháilteachtaí, agus baineann a mhéadar sceite caitheamh de na sábháilteachtaí.",
         "data": {
           "battery_discharge_energy_entity": "Fuinneamh a baineadh den bhaitéir",
+          "battery_charge_energy_entity": "Fuinneamh a cuireadh sa cheallra",
           "battery_soc_entity": "Muirear an bhaitéir (céatadán)",
           "battery_capacity_kwh": "Méid an bhaitéir (kWh)",
           "battery_wear_per_kwh": "Caitheamh an bhaitéir in aghaidh an kWh"
         },
         "data_description": {
           "battery_discharge_energy_entity": "Roghnach. Baineann caitheamh an bhaitéir de na sábháilteachtaí.",
+          "battery_charge_energy_entity": "Roghnach. Leis an méadar díluchtaithe, roinneann sé an coigilteas idir an ghrian agus an ceallra.",
           "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luacháiltear an fuinneamh atá sa bhaitéir.",
           "battery_capacity_kwh": "Roghnach. Méid inúsáidte an bhaitéir.",
           "battery_wear_per_kwh": "Roghnach. An costas caithimh ar gach kWh a bhaintear den bhaitéir, in airgeadra na taraife."
@@ -745,6 +749,7 @@
           "export_energy_entity": "Fuinneamh a easpórtáladh chuig an eangach",
           "house_energy_entity": "Fuinneamh a úsáid an teach ar fad",
           "battery_discharge_energy_entity": "Fuinneamh a baineadh den bhaitéir",
+          "battery_charge_energy_entity": "Fuinneamh a cuireadh sa cheallra",
           "battery_soc_entity": "Muirear an bhaitéir (céatadán)",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -758,6 +763,7 @@
           "export_energy_entity": "Roghnach. Creidiúnaíonn sé an méid a easpórtálann tú.",
           "house_energy_entity": "Riachtanach do na sábháilteachtaí. Méadar de gach fuinneamh a úsáid an teach, ón eangach, ón ngrian agus ón mbaitéar.",
           "battery_discharge_energy_entity": "Roghnach. Baineann caitheamh an bhaitéir de na sábháilteachtaí.",
+          "battery_charge_energy_entity": "Roghnach. Leis an méadar díluchtaithe, roinneann sé an coigilteas idir an ghrian agus an ceallra.",
           "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luacháiltear an fuinneamh atá sa bhaitéir.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",

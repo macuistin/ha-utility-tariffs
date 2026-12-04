@@ -12,13 +12,22 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.template import Template
 
-from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY
+from custom_components.utility_tariffs.const import (
+    CONF_BATTERY_CHARGE_ENERGY,
+    CONF_BATTERY_DISCHARGE_ENERGY,
+    CONF_EXPORT_ENERGY,
+    CONF_HOUSE_ENERGY,
+    CONF_IMPORT_ENERGY,
+)
 from tests.helpers import ROOT
 from tests.test_bill import METER, _minute, _set
 from tests.test_sensor import NOON, _setup
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
 HOUSE = "sensor.house_energy"
+EXPORT = "sensor.export_energy"
+DISCHARGE = "sensor.battery_discharge_energy"
+CHARGE = "sensor.battery_charge_energy"
 
 
 def _text() -> str:
@@ -45,7 +54,17 @@ async def test_every_entity_exists_and_every_card_renders(
     freezer.move_to(NOON)
     _set(hass, METER, 100.0)
     _set(hass, HOUSE, 50.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    _set(hass, EXPORT, 10.0)
+    _set(hass, DISCHARGE, 5.0)
+    _set(hass, CHARGE, 8.0)
+    options = {
+        CONF_IMPORT_ENERGY: METER,
+        CONF_HOUSE_ENERGY: HOUSE,
+        CONF_EXPORT_ENERGY: EXPORT,
+        CONF_BATTERY_DISCHARGE_ENERGY: DISCHARGE,
+        CONF_BATTERY_CHARGE_ENERGY: CHARGE,
+    }
+    await _setup(hass, options=options)
     _set(hass, METER, 100.5)
     _set(hass, HOUSE, 51.0)
     await _minute(hass, freezer)

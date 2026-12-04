@@ -132,6 +132,7 @@
           "export_energy_entity": "Energia immessa in rete",
           "house_energy_entity": "Energia usata dall'intera casa",
           "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
+          "battery_charge_energy_entity": "Energia immessa nella batteria",
           "battery_soc_entity": "Carica della batteria (percentuale)",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
@@ -145,6 +146,7 @@
           "export_energy_entity": "Facoltativo. Accredita ciò che immetti.",
           "house_energy_entity": "Necessario per i risparmi. Un contatore di tutta l'energia usata dalla casa, da rete, fotovoltaico e batteria.",
           "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
+          "battery_charge_energy_entity": "Facoltativo. Con il contatore di scarica, divide il risparmio tra solare e batteria.",
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
@@ -570,12 +572,14 @@
         "description": "Facoltativo. Con la carica e la capacità della batteria, i risparmi valorizzano l'energia che contiene, e il suo contatore di scarica toglie l'usura dai risparmi.",
         "data": {
           "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
+          "battery_charge_energy_entity": "Energia immessa nella batteria",
           "battery_soc_entity": "Carica della batteria (percentuale)",
           "battery_capacity_kwh": "Capacità della batteria (kWh)",
           "battery_wear_per_kwh": "Usura della batteria per kWh"
         },
         "data_description": {
           "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
+          "battery_charge_energy_entity": "Facoltativo. Con il contatore di scarica, divide il risparmio tra solare e batteria.",
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "battery_capacity_kwh": "Facoltativo. Capacità utilizzabile della batteria.",
           "battery_wear_per_kwh": "Facoltativo. Quanto costa in usura ogni kWh prelevato dalla batteria, nella valuta della tariffa."
@@ -745,6 +749,7 @@
           "export_energy_entity": "Energia immessa in rete",
           "house_energy_entity": "Energia usata dall'intera casa",
           "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
+          "battery_charge_energy_entity": "Energia immessa nella batteria",
           "battery_soc_entity": "Carica della batteria (percentuale)",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
@@ -758,6 +763,7 @@
           "export_energy_entity": "Facoltativo. Accredita ciò che immetti.",
           "house_energy_entity": "Necessario per i risparmi. Un contatore di tutta l'energia usata dalla casa, da rete, fotovoltaico e batteria.",
           "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
+          "battery_charge_energy_entity": "Facoltativo. Con il contatore di scarica, divide il risparmio tra solare e batteria.",
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",

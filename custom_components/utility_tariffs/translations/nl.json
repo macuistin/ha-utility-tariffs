@@ -132,6 +132,7 @@
           "export_energy_entity": "Aan het net teruggeleverde energie",
           "house_energy_entity": "Door het hele huis verbruikte energie",
           "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
+          "battery_charge_energy_entity": "Energie in de batterij geladen",
           "battery_soc_entity": "Batterijlading (procent)",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
@@ -145,6 +146,7 @@
           "export_energy_entity": "Optioneel. Schrijft bij wat je teruglevert.",
           "house_energy_entity": "Nodig voor de besparing. Een meter van alle energie die het huis verbruikte, van net, zon en batterij.",
           "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
+          "battery_charge_energy_entity": "Optioneel. Verdeelt met de ontlaadmeter de besparing over zonne-energie en batterij.",
           "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
@@ -570,12 +572,14 @@
         "description": "Optioneel. Met de lading en grootte van de batterij waardeert de besparing de energie die erin zit, en haalt de ontlaadmeter slijtage van de besparing af.",
         "data": {
           "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
+          "battery_charge_energy_entity": "Energie in de batterij geladen",
           "battery_soc_entity": "Batterijlading (procent)",
           "battery_capacity_kwh": "Batterijgrootte (kWh)",
           "battery_wear_per_kwh": "Batterijslijtage per kWh"
         },
         "data_description": {
           "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
+          "battery_charge_energy_entity": "Optioneel. Verdeelt met de ontlaadmeter de besparing over zonne-energie en batterij.",
           "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
           "battery_capacity_kwh": "Optioneel. Bruikbare grootte van de batterij.",
           "battery_wear_per_kwh": "Optioneel. Wat elke uit de batterij gehaalde kWh aan slijtage kost, in de valuta van het tarief."
@@ -745,6 +749,7 @@
           "export_energy_entity": "Aan het net teruggeleverde energie",
           "house_energy_entity": "Door het hele huis verbruikte energie",
           "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
+          "battery_charge_energy_entity": "Energie in de batterij geladen",
           "battery_soc_entity": "Batterijlading (procent)",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
@@ -758,6 +763,7 @@
           "export_energy_entity": "Optioneel. Schrijft bij wat je teruglevert.",
           "house_energy_entity": "Nodig voor de besparing. Een meter van alle energie die het huis verbruikte, van net, zon en batterij.",
           "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
+          "battery_charge_energy_entity": "Optioneel. Verdeelt met de ontlaadmeter de besparing over zonne-energie en batterij.",
           "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",

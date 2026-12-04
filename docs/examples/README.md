@@ -2,7 +2,9 @@
 
 [`bill-dashboard.yaml`](bill-dashboard.yaml) is a dashboard you can paste in. It is a bill view
 with a large figure for the bill so far, with and without bars, a bar chart of each day, the
-bill line by line, and your plan ranked against the others.
+bill line by line, and your plan ranked against the others. It opens with **Cost right now**, a tile
+and a six hour graph of what the home costs each hour, and adds tiles for the export credit and for
+what solar and the battery each saved.
 
 ![The example dashboard on a wide screen](../images/bill-dashboard.png)
 

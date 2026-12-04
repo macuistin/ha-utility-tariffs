@@ -35,6 +35,7 @@ from utility_tariffs_lib.tariff import (
     series_runs,
     standing_charge_per_day,
 )
+from utility_tariffs_lib.tariffstore import StoreError
 
 from .bill_period import period_dates, period_rules
 from .const import CONF_AREA, CONF_COUNTRY, CONF_MANUAL, DOMAIN
@@ -108,6 +109,8 @@ class CostStatistics:
         first = days[0].day
         prices = await self._price_slots(first, today)
         if prices is None:
+            # The whole history could not be priced, but the bill period may still be.
+            await self._refresh_export_credit()
             return Written()
         basis = CostBasis(
             prices,
@@ -197,7 +200,7 @@ class CostStatistics:
                     price_timeline, revisions, start, end, runs, data.is_holiday
                 )
             )
-        except (OSError, ValueError, KeyError, TypeError) as err:
+        except (StoreError, OSError, ValueError, KeyError, TypeError) as err:
             _LOGGER.warning("Cost statistics skipped, the prices could not be read: %s", err)
             return None
 

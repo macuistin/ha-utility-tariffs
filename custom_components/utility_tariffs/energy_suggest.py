@@ -6,7 +6,12 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_BATTERY_DISCHARGE_ENERGY, CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
+from .const import (
+    CONF_BATTERY_CHARGE_ENERGY,
+    CONF_BATTERY_DISCHARGE_ENERGY,
+    CONF_EXPORT_ENERGY,
+    CONF_IMPORT_ENERGY,
+)
 
 
 async def energy_dashboard_meters(hass: HomeAssistant) -> dict[str, str]:
@@ -23,6 +28,7 @@ async def energy_dashboard_meters(hass: HomeAssistant) -> dict[str, str]:
             _first(found, CONF_EXPORT_ENERGY, source.get("flow_to"), "stat_energy_to")
         elif source.get("type") == "battery":
             found.setdefault(CONF_BATTERY_DISCHARGE_ENERGY, source.get("stat_energy_from", ""))
+            found.setdefault(CONF_BATTERY_CHARGE_ENERGY, source.get("stat_energy_to", ""))
     return {key: value for key, value in found.items() if value}
 
 

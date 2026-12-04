@@ -14,12 +14,36 @@
 # What needs a setup option:
 #   Bill so far, Savings and the plan sensors need an import meter in the options.
 #   Savings also needs a house consumption meter. Without it those sensors stay unknown.
+#   Cost right now needs an import meter, and counts an export meter too when one is set.
+#   Export credit needs an export meter. Solar and battery saved need a house consumption meter
+#   and a battery discharge meter. The bundled dashboard leaves out the cards whose sensor you
+#   do not have. This pasteable copy shows them all, so delete the cards you do not need.
 views:
   - title: Bill
     path: bill
     type: sections
     max_columns: 2
     sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Right now
+            icon: mdi:flash
+          - type: tile
+            entity: sensor.electricity_tariff_cost_rate
+            name: Cost right now
+            icon: mdi:cash-clock
+            color: deep-purple
+            grid_options:
+              columns: 12
+          - type: history-graph
+            hours_to_show: 6
+            grid_options:
+              columns: 12
+            entities:
+              - entity: sensor.electricity_tariff_cost_rate
+                name: Cost right now
       - type: grid
         column_span: 2
         cards:
@@ -128,6 +152,27 @@ views:
             name: Cheapest plan saving
             icon: mdi:cash-check
             color: purple
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.electricity_tariff_export_credit_this_bill_period
+            name: Export credit this bill period
+            icon: mdi:transmission-tower-export
+            color: teal
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.electricity_tariff_solar_savings_this_bill_period
+            name: Solar saved this bill period
+            icon: mdi:solar-power
+            color: orange
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.electricity_tariff_battery_savings_this_bill_period
+            name: Battery saved this bill period
+            icon: mdi:battery-charging
+            color: green
             grid_options:
               columns: 6
       - type: grid

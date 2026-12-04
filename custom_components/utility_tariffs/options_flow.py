@@ -36,6 +36,7 @@ from .const import (
     CHEAP_RULES,
     CONF_BACKFILL_NOW,
     CONF_BATTERY_CAPACITY,
+    CONF_BATTERY_CHARGE_ENERGY,
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_BATTERY_SOC,
     CONF_BATTERY_WEAR,
@@ -90,6 +91,7 @@ _METER_KEYS = (CONF_IMPORT_ENERGY, CONF_EXPORT_ENERGY, CONF_HOUSE_ENERGY, CONF_H
 _GAS_METER_KEYS = (CONF_IMPORT_ENERGY, CONF_HISTORY_START)
 _BATTERY_KEYS = (
     CONF_BATTERY_DISCHARGE_ENERGY,
+    CONF_BATTERY_CHARGE_ENERGY,
     CONF_BATTERY_SOC,
     CONF_BATTERY_CAPACITY,
     CONF_BATTERY_WEAR,
@@ -406,6 +408,7 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
         charge = EntitySelector(EntitySelectorConfig(domain="sensor", device_class="battery"))
         fields = {
             _suggest(CONF_BATTERY_DISCHARGE_ENERGY, options): energy,
+            _suggest(CONF_BATTERY_CHARGE_ENERGY, options): energy,
             _suggest(CONF_BATTERY_SOC, options): charge,
             _suggest(CONF_BATTERY_CAPACITY, options): _number("kWh"),
             _suggest(CONF_BATTERY_WEAR, options): _number(),

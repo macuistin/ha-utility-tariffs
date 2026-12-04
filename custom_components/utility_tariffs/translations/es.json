@@ -132,6 +132,7 @@
           "export_energy_entity": "Energía exportada a la red",
           "house_energy_entity": "Energía consumida por toda la vivienda",
           "battery_discharge_energy_entity": "Energía extraída de la batería",
+          "battery_charge_energy_entity": "Energía introducida en la batería",
           "battery_soc_entity": "Carga de la batería (porcentaje)",
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
@@ -145,6 +146,7 @@
           "export_energy_entity": "Opcional. Abona lo que exportas.",
           "house_energy_entity": "Necesario para los ahorros. Un contador de toda la energía que consumió la vivienda, de la red, la solar y la batería.",
           "battery_discharge_energy_entity": "Opcional. Resta el desgaste de la batería de los ahorros.",
+          "battery_charge_energy_entity": "Opcional. Con el contador de descarga, reparte el ahorro entre la solar y la batería.",
           "battery_soc_entity": "Opcional. Con el tamaño de la batería, valora la energía que almacena.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
@@ -570,12 +572,14 @@
         "description": "Opcional. Con la carga y el tamaño de la batería, los ahorros valoran la energía que almacena, y su contador de descarga resta el desgaste de los ahorros.",
         "data": {
           "battery_discharge_energy_entity": "Energía extraída de la batería",
+          "battery_charge_energy_entity": "Energía introducida en la batería",
           "battery_soc_entity": "Carga de la batería (porcentaje)",
           "battery_capacity_kwh": "Tamaño de la batería (kWh)",
           "battery_wear_per_kwh": "Desgaste de la batería por kWh"
         },
         "data_description": {
           "battery_discharge_energy_entity": "Opcional. Resta el desgaste de la batería de los ahorros.",
+          "battery_charge_energy_entity": "Opcional. Con el contador de descarga, reparte el ahorro entre la solar y la batería.",
           "battery_soc_entity": "Opcional. Con el tamaño de la batería, valora la energía que almacena.",
           "battery_capacity_kwh": "Opcional. Tamaño útil de la batería.",
           "battery_wear_per_kwh": "Opcional. Lo que cuesta en desgaste cada kWh extraído de la batería, en la moneda de la tarifa."
@@ -745,6 +749,7 @@
           "export_energy_entity": "Energía exportada a la red",
           "house_energy_entity": "Energía consumida por toda la vivienda",
           "battery_discharge_energy_entity": "Energía extraída de la batería",
+          "battery_charge_energy_entity": "Energía introducida en la batería",
           "battery_soc_entity": "Carga de la batería (porcentaje)",
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
@@ -758,6 +763,7 @@
           "export_energy_entity": "Opcional. Abona lo que exportas.",
           "house_energy_entity": "Necesario para los ahorros. Un contador de toda la energía que consumió la vivienda, de la red, la solar y la batería.",
           "battery_discharge_energy_entity": "Opcional. Resta el desgaste de la batería de los ahorros.",
+          "battery_charge_energy_entity": "Opcional. Con el contador de descarga, reparte el ahorro entre la solar y la batería.",
           "battery_soc_entity": "Opcional. Con el tamaño de la batería, valora la energía que almacena.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",

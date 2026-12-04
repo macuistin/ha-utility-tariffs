@@ -14,6 +14,7 @@ from utility_tariffs_lib.tariff import SlotHistory
 
 from custom_components.utility_tariffs.const import (
     CONF_BATTERY_CAPACITY,
+    CONF_BATTERY_CHARGE_ENERGY,
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_BATTERY_SOC,
     CONF_BATTERY_WEAR,
@@ -28,6 +29,7 @@ from tests.test_sensor import NOON, _options, _setup, _state
 HOUSE = "sensor.house_energy"
 SOC = "sensor.battery_charge"
 DISCHARGE = "sensor.battery_out"
+CHARGE = "sensor.battery_in"
 SAVING = "sensor.electricity_tariff_savings_this_bill_period"
 SHARE = "sensor.electricity_tariff_savings_share_this_bill_period"
 DUBLIN = ZoneInfo("Europe/Dublin")
@@ -131,10 +133,12 @@ async def test_the_saving_is_split_between_solar_and_the_battery(
     _set(hass, METER, 100.0)
     _set(hass, HOUSE, 50.0)
     _set(hass, DISCHARGE, 10.0)
+    _set(hass, CHARGE, 20.0)
     options = {
         CONF_IMPORT_ENERGY: METER,
         CONF_HOUSE_ENERGY: HOUSE,
         CONF_BATTERY_DISCHARGE_ENERGY: DISCHARGE,
+        CONF_BATTERY_CHARGE_ENERGY: CHARGE,
     }
     await _setup(hass, options=options)
 
@@ -151,13 +155,46 @@ async def test_the_saving_is_split_between_solar_and_the_battery(
     assert solar + battery == pytest.approx(total)
 
 
-async def test_no_split_without_a_battery_discharge_meter(
+async def test_grid_energy_that_charged_the_battery_is_taken_off_its_saving(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
     _set(hass, METER, 100.0)
     _set(hass, HOUSE, 50.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    _set(hass, DISCHARGE, 10.0)
+    _set(hass, CHARGE, 20.0)
+    options = {
+        CONF_IMPORT_ENERGY: METER,
+        CONF_HOUSE_ENERGY: HOUSE,
+        CONF_BATTERY_DISCHARGE_ENERGY: DISCHARGE,
+        CONF_BATTERY_CHARGE_ENERGY: CHARGE,
+    }
+    await _setup(hass, options=options)
+
+    _set(hass, METER, 101.5)  # 1.5 kWh from the grid
+    _set(hass, HOUSE, 50.5)  # half a kWh used
+    _set(hass, DISCHARGE, 10.2)  # 0.2 kWh given back
+    _set(hass, CHARGE, 21.0)  # and 1 kWh put in
+    await _minute(hass, freezer)
+
+    battery = float(_state(hass, "battery_savings_this_bill_period"))
+    # Without the battery 0.3 kWh would be imported, not 1.5, so it cost the home money.
+    assert battery < 0
+
+
+async def test_no_split_without_a_battery_charge_meter(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    _set(hass, METER, 100.0)
+    _set(hass, HOUSE, 50.0)
+    _set(hass, DISCHARGE, 10.0)
+    options = {
+        CONF_IMPORT_ENERGY: METER,
+        CONF_HOUSE_ENERGY: HOUSE,
+        CONF_BATTERY_DISCHARGE_ENERGY: DISCHARGE,
+    }
+    await _setup(hass, options=options)
 
     assert hass.states.get("sensor.electricity_tariff_battery_savings_this_bill_period") is None
     assert hass.states.get("sensor.electricity_tariff_solar_savings_this_bill_period") is None

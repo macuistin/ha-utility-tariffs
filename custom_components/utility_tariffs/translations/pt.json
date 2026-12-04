@@ -132,6 +132,7 @@
           "export_energy_entity": "Energia exportada para a rede",
           "house_energy_entity": "Energia usada por toda a casa",
           "battery_discharge_energy_entity": "Energia retirada da bateria",
+          "battery_charge_energy_entity": "Energia colocada na bateria",
           "battery_soc_entity": "Carga da bateria (percentagem)",
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
@@ -145,6 +146,7 @@
           "export_energy_entity": "Opcional. Credita o que exporta.",
           "house_energy_entity": "Necessário para as poupanças. Um contador de toda a energia usada pela casa, da rede, solar e bateria.",
           "battery_discharge_energy_entity": "Opcional. Deduz o desgaste da bateria às poupanças.",
+          "battery_charge_energy_entity": "Opcional. Com o contador de descarga, reparte a poupança entre o solar e a bateria.",
           "battery_soc_entity": "Opcional. Com a capacidade da bateria, valoriza a energia que a bateria contém.",
           "bill_start_day": "De 1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
@@ -570,12 +572,14 @@
         "description": "Opcional. Com a carga e o tamanho da bateria, as poupanças avaliam a energia que ela contém, e o contador de descarga desconta o desgaste das poupanças.",
         "data": {
           "battery_discharge_energy_entity": "Energia retirada da bateria",
+          "battery_charge_energy_entity": "Energia colocada na bateria",
           "battery_soc_entity": "Carga da bateria (percentagem)",
           "battery_capacity_kwh": "Tamanho da bateria (kWh)",
           "battery_wear_per_kwh": "Desgaste da bateria por kWh"
         },
         "data_description": {
           "battery_discharge_energy_entity": "Opcional. Desconta o desgaste da bateria das poupanças.",
+          "battery_charge_energy_entity": "Opcional. Com o contador de descarga, reparte a poupança entre o solar e a bateria.",
           "battery_soc_entity": "Opcional. Com o tamanho da bateria, avalia a energia que a bateria contém.",
           "battery_capacity_kwh": "Opcional. Tamanho útil da bateria.",
           "battery_wear_per_kwh": "Opcional. O que cada kWh retirado da bateria custa em desgaste, na moeda do tarifário."
@@ -745,6 +749,7 @@
           "export_energy_entity": "Energia exportada para a rede",
           "house_energy_entity": "Energia usada por toda a casa",
           "battery_discharge_energy_entity": "Energia retirada da bateria",
+          "battery_charge_energy_entity": "Energia colocada na bateria",
           "battery_soc_entity": "Carga da bateria (percentagem)",
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
@@ -758,6 +763,7 @@
           "export_energy_entity": "Opcional. Credita o que exporta.",
           "house_energy_entity": "Necessário para as poupanças. Um contador de toda a energia usada pela casa, vinda da rede, do solar e da bateria.",
           "battery_discharge_energy_entity": "Opcional. Desconta o desgaste da bateria das poupanças.",
+          "battery_charge_energy_entity": "Opcional. Com o contador de descarga, reparte a poupança entre o solar e a bateria.",
           "battery_soc_entity": "Opcional. Com o tamanho da bateria, avalia a energia que a bateria contém.",
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",

@@ -132,6 +132,7 @@
           "export_energy_entity": "Energy exported to the grid",
           "house_energy_entity": "Energy used by the whole home",
           "battery_discharge_energy_entity": "Energy taken out of the battery",
+          "battery_charge_energy_entity": "Energy put into the battery",
           "battery_soc_entity": "Battery charge (percent)",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -145,6 +146,7 @@
           "export_energy_entity": "Optional. Credits what you export.",
           "house_energy_entity": "Needed for the savings. A meter of all the energy the home used, from the grid, solar and battery.",
           "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
+          "battery_charge_energy_entity": "Optional. With the discharge meter, splits the saving between solar and the battery.",
           "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
@@ -570,12 +572,14 @@
         "description": "Optional. With the battery's charge and size the savings value the energy it holds, and its discharge meter takes wear off the savings.",
         "data": {
           "battery_discharge_energy_entity": "Energy taken out of the battery",
+          "battery_charge_energy_entity": "Energy put into the battery",
           "battery_soc_entity": "Battery charge (percent)",
           "battery_capacity_kwh": "Battery size (kWh)",
           "battery_wear_per_kwh": "Battery wear per kWh"
         },
         "data_description": {
           "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
+          "battery_charge_energy_entity": "Optional. With the discharge meter, splits the saving between solar and the battery.",
           "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
           "battery_capacity_kwh": "Optional. Usable size of the battery.",
           "battery_wear_per_kwh": "Optional. What each kWh taken out of the battery costs in wear, in the tariff's currency."
@@ -745,6 +749,7 @@
           "export_energy_entity": "Energy exported to the grid",
           "house_energy_entity": "Energy used by the whole home",
           "battery_discharge_energy_entity": "Energy taken out of the battery",
+          "battery_charge_energy_entity": "Energy put into the battery",
           "battery_soc_entity": "Battery charge (percent)",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -758,6 +763,7 @@
           "export_energy_entity": "Optional. Credits what you export.",
           "house_energy_entity": "Needed for the savings. A meter of all the energy the home used, from the grid, solar and battery.",
           "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
+          "battery_charge_energy_entity": "Optional. With the discharge meter, splits the saving between solar and the battery.",
           "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",

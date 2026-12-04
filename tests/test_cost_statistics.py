@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -18,7 +18,9 @@ from pytest_homeassistant_custom_component.components.recorder.common import (
     async_wait_recording_done,
 )
 from utility_tariffs_lib.tariff import SlotEnergy, standing_charge_per_day
+from utility_tariffs_lib.tariffstore import StoreError
 
+from custom_components.utility_tariffs import cost_statistics
 from custom_components.utility_tariffs.const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from custom_components.utility_tariffs.cost_statistics import statistic_id
 from tests.test_cheap_share import (
@@ -115,6 +117,45 @@ async def test_export_credit_is_a_sensor_when_an_export_meter_is_set(
     assert state is not None
     assert float(state.state) >= 0  # this plan pays nothing for export; the pricing is in test_cost_hours
     assert state.attributes["unit_of_measurement"] == "EUR"
+
+
+async def test_a_history_before_the_first_revision_still_gives_the_export_credit(
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    use_store: Callable[..., Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Days the store has no revision for stop the whole-history run, not the bill period."""
+    freezer.move_to(NOON)
+    hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
+    hass.states.async_set("sensor.meter_out", "20", {"unit_of_measurement": "kWh"})
+    entry = await _setup(
+        hass, DATA, options={CONF_IMPORT_ENERGY: METER, CONF_EXPORT_ENERGY: "sensor.meter_out"}
+    )
+    coordinator = _coordinator(entry)
+    assert coordinator.accountant is not None
+    start = _at(8, 14)
+    coordinator.accountant.store.record(
+        SlotEnergy(flows={"export": 2.0}), start, start + timedelta(minutes=30)
+    )
+    real = cost_statistics.revisions_since
+    calls: list[date] = []
+
+    async def refuse_the_whole_history(coordinator: object, first: date, last: date) -> object:
+        calls.append(first)
+        if len(calls) == 1:  # the run over the whole history
+            raise StoreError("no revision is in force on 2026-07-24")
+        return await real(coordinator, first, last)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(cost_statistics, "revisions_since", refuse_the_whole_history)
+
+    written = await coordinator.cost_stats.async_rebuild()
+    await hass.async_block_till_done()
+
+    assert written.hours == 0
+    state = hass.states.get("sensor.electricity_tariff_export_credit_this_bill_period")
+    assert state is not None
+    assert state.state not in ("unknown", "unavailable")
 
 
 async def test_a_second_run_does_not_double_the_totals(

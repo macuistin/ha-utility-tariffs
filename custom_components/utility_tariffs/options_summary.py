@@ -8,6 +8,7 @@ from typing import Any
 from .const import (
     CHEAP_BAND,
     CONF_BATTERY_CAPACITY,
+    CONF_BATTERY_CHARGE_ENERGY,
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_BATTERY_SOC,
     CONF_BILL_MONTHS,
@@ -56,6 +57,8 @@ def battery_line(options: Mapping[str, Any]) -> str:
         parts.append(f"battery {options[CONF_BATTERY_CAPACITY]:g} kWh")
     if options.get(CONF_BATTERY_SOC):
         parts.append(f"charge {options[CONF_BATTERY_SOC]}")
+    if options.get(CONF_BATTERY_CHARGE_ENERGY):
+        parts.append(f"charging {options[CONF_BATTERY_CHARGE_ENERGY]}")
     if options.get(CONF_BATTERY_DISCHARGE_ENERGY):
         parts.append(f"discharge {options[CONF_BATTERY_DISCHARGE_ENERGY]}")
     return ", ".join(parts) if parts else "no battery set"
