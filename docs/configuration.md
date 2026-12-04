@@ -12,7 +12,7 @@ with a line saying what is set now. Open a page, change it and you come back to 
 | --- | --- |
 | Electricity tariff, Gas tariff | **Choose a different plan** with the same pages as setup: country, supplier and plan, area, or your own rates. A Bills page follows, for the day a bill starts, how long it runs and, for electricity, the connected load. The same page, and the window length and cheap rule, can also be opened from the tariff page without changing the plan, because they belong to that fuel's tariff. The sensors keep their entity IDs and history. Either fuel is changed from this one Configure. A fuel that is not followed yet shows "not followed yet" and is added when you come back to the list |
 | Energy meters (Gas meter for gas) | The import, export and whole-home sensors, the start of history and the largest rise a meter can show. **Fill history now** reads the meters' statistics and fills the half hours nothing was booked for when you save. It is the same as the `backfill` action |
-| Battery | The battery's discharge meter, charge, size and wear. Electricity only |
+| Battery | The battery's discharge and charge meters, charge level, size and wear. Electricity only |
 | Tariff store | Read the store again, or delete the saved files. Both happen when you save |
 
 | Option | Meaning |

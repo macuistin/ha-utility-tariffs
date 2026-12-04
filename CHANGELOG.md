@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
+- **Solar and battery savings split.** The battery's part counted what it gave back but not the grid energy that charged it, so it was too high and solar's part too low, even negative. The split now needs a battery charge meter, a new optional meter in the Battery options, and prices each half hour as if there were no battery. The two sensors stay hidden until both the discharge and charge meters are set. The Energy dashboard's battery meter is suggested when you set up.
 - **Export credit this bill period** stayed unknown when an old day in the history had no price revision in the store, for example a plan that began after those days. The cost statistics for the whole history are skipped, as before, but the export credit is now priced from the start of the bill period on its own.
 
 **Added**

@@ -73,26 +73,33 @@ def battery_saving(
 ) -> Decimal:
     """The part of the saving the battery made, so the rest is solar.
 
-    Each half hour's discharge is added back to the import, and the bill that gives is compared
-    with the bill paid. Then the change in stored energy is added and the wear taken off, as in
-    the whole saving. The solar that charged the battery would otherwise have been exported,
-    and that export is not taken off here, because no battery charge is recorded. With no
-    battery discharge recorded the battery saved nothing.
+    Each half hour is priced again as if there were no battery. What the home took from the grid
+    and gave to it would then change by what the battery gave back, less what it took in, so the
+    grid exchange is the import less the export, plus the discharge, less the charge. A positive
+    exchange is imported and a negative one exported. The bill that gives is compared with the
+    bill paid. Then the change in stored energy is added and the wear taken off, as in the whole
+    saving. It needs the charge meter, because without it grid energy that charged the battery
+    would count as saved. With no battery discharge recorded the battery saved nothing.
     """
     actual = saving.actual
     first = actual.priced_from or actual.first_day
     days = history.between(first, actual.through)
     if not any(day.total("battery_discharge") for day in days):
         return Decimal(0)
-    without = SlotHistory.from_days(history.tz, [_discharge_as_import(day) for day in days])
+    without = SlotHistory.from_days(history.tz, [_without_battery(day) for day in days])
     rules = replace(period_rules(options, data.is_holiday), since=actual.priced_from)
     bill = price_period(without, data.definition, actual.through, rules)
     difference = (bill.priced.total - actual.priced.total).quantize(_CENT, ROUND_HALF_UP)
     return difference + saving.stored_energy_value - saving.battery_wear
 
 
-def _discharge_as_import(day: SlotDay) -> SlotDay:
+def _without_battery(day: SlotDay) -> SlotDay:
+    """The day's grid flows if the battery had not charged or discharged."""
     flows = dict(day.flows)
-    given, back = day.flows["import"], day.flows["battery_discharge"]
-    flows["import"] = [i + d for i, d in zip(given, back, strict=True)]
+    zeros = [0.0] * len(day.flows["import"])
+    taken, given = day.flows["import"], day.flows.get("export", zeros)
+    out, into = day.flows["battery_discharge"], day.flows.get("battery_charge", zeros)
+    net = [i - e + d - c for i, e, d, c in zip(taken, given, out, into, strict=True)]
+    flows["import"] = [max(n, 0.0) for n in net]
+    flows["export"] = [max(-n, 0.0) for n in net]
     return replace(day, flows=flows)

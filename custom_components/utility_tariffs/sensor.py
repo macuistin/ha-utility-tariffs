@@ -23,6 +23,7 @@ from .band_sensor import async_setup_band_sensors
 from .bill_sensor import BILL_SENSORS, BillSensor, CostRateSensor, ExportCreditSensor
 from .cheap_sensor import CHEAP_SHARE_SENSORS, CheapRatingSensor, CheapShareSensor
 from .const import (
+    CONF_BATTERY_CHARGE_ENERGY,
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_EXPORT_ENERGY,
     CONF_HOUSE_ENERGY,
@@ -331,7 +332,9 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         add([CheapRatingSensor(coordinator)])
         if coordinator.fuel.options.get(CONF_HOUSE_ENERGY):
             add([SavingsSensor(coordinator), SavingsShareSensor(coordinator)])
-            if coordinator.fuel.options.get(CONF_BATTERY_DISCHARGE_ENERGY):
+            if coordinator.fuel.options.get(CONF_BATTERY_DISCHARGE_ENERGY) and (
+                coordinator.fuel.options.get(CONF_BATTERY_CHARGE_ENERGY)
+            ):
                 add([SolarSavingsSensor(coordinator), BatterySavingsSensor(coordinator)])
 
 

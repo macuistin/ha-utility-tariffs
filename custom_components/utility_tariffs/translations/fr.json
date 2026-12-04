@@ -132,6 +132,7 @@
           "export_energy_entity": "Énergie injectée dans le réseau",
           "house_energy_entity": "Énergie consommée par toute la maison",
           "battery_discharge_energy_entity": "Énergie sortie de la batterie",
+          "battery_charge_energy_entity": "Énergie injectée dans la batterie",
           "battery_soc_entity": "Charge de la batterie (pourcentage)",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -145,6 +146,7 @@
           "export_energy_entity": "Facultatif. Crédite ce que vous injectez.",
           "house_energy_entity": "Nécessaire pour les économies. Un compteur de toute l'énergie consommée par la maison, du réseau, du solaire et de la batterie.",
           "battery_discharge_energy_entity": "Facultatif. Déduit l'usure de la batterie des économies.",
+          "battery_charge_energy_entity": "Facultatif. Avec le compteur de décharge, répartit l'économie entre le solaire et la batterie.",
           "battery_soc_entity": "Facultatif. Avec la capacité de la batterie, valorise l'énergie qu'elle contient.",
           "bill_start_day": "De 1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
@@ -570,12 +572,14 @@
         "description": "Facultatif. Avec la charge et la capacité de la batterie, les économies valorisent l'énergie qu'elle contient, et son compteur de décharge déduit l'usure des économies.",
         "data": {
           "battery_discharge_energy_entity": "Énergie sortie de la batterie",
+          "battery_charge_energy_entity": "Énergie injectée dans la batterie",
           "battery_soc_entity": "Charge de la batterie (pourcentage)",
           "battery_capacity_kwh": "Capacité de la batterie (kWh)",
           "battery_wear_per_kwh": "Usure de la batterie par kWh"
         },
         "data_description": {
           "battery_discharge_energy_entity": "Facultatif. Déduit l'usure de la batterie des économies.",
+          "battery_charge_energy_entity": "Facultatif. Avec le compteur de décharge, répartit l'économie entre le solaire et la batterie.",
           "battery_soc_entity": "Facultatif. Avec la capacité de la batterie, valorise l'énergie qu'elle contient.",
           "battery_capacity_kwh": "Facultatif. Capacité utile de la batterie.",
           "battery_wear_per_kwh": "Facultatif. Ce que chaque kWh sorti de la batterie coûte en usure, dans la devise du tarif."
@@ -745,6 +749,7 @@
           "export_energy_entity": "Énergie revendue au réseau",
           "house_energy_entity": "Énergie consommée par tout le logement",
           "battery_discharge_energy_entity": "Énergie sortie de la batterie",
+          "battery_charge_energy_entity": "Énergie injectée dans la batterie",
           "battery_soc_entity": "Charge de la batterie (pourcentage)",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -758,6 +763,7 @@
           "export_energy_entity": "Facultatif. Crédite ce que vous revendez.",
           "house_energy_entity": "Nécessaire pour les économies. Un compteur de toute l'énergie consommée par le logement, issue du réseau, du solaire et de la batterie.",
           "battery_discharge_energy_entity": "Facultatif. Déduit l'usure de la batterie des économies.",
+          "battery_charge_energy_entity": "Facultatif. Avec le compteur de décharge, répartit l'économie entre le solaire et la batterie.",
           "battery_soc_entity": "Facultatif. Avec la capacité de la batterie, valorise l'énergie qu'elle contient.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",

@@ -132,6 +132,7 @@
           "export_energy_entity": "Energi eksporteret til nettet",
           "house_energy_entity": "Energi brugt af hele hjemmet",
           "battery_discharge_energy_entity": "Energi taget ud af batteriet",
+          "battery_charge_energy_entity": "Energi lagt i batteriet",
           "battery_soc_entity": "Batteriets opladning (procent)",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -145,6 +146,7 @@
           "export_energy_entity": "Valgfri. Krediterer det, du eksporterer.",
           "house_energy_entity": "Nødvendig for besparelserne. En måler for al den energi, hjemmet brugte, fra nettet, solen og batteriet.",
           "battery_discharge_energy_entity": "Valgfri. Trækker batterislid fra besparelserne.",
+          "battery_charge_energy_entity": "Valgfri. Med afladningsmåleren fordeles besparelsen mellem solenergi og batteriet.",
           "battery_soc_entity": "Valgfri. Sammen med batteriets størrelse værdisætter den energien i batteriet.",
           "bill_start_day": "1 til 28. Lad den stå tom for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
@@ -570,12 +572,14 @@
         "description": "Valgfrit. Med batteriets opladning og størrelse værdisætter besparelserne den energi, det indeholder, og afladningsmåleren trækker slid fra besparelserne.",
         "data": {
           "battery_discharge_energy_entity": "Energi taget ud af batteriet",
+          "battery_charge_energy_entity": "Energi lagt i batteriet",
           "battery_soc_entity": "Batteriets opladning (procent)",
           "battery_capacity_kwh": "Batteristørrelse (kWh)",
           "battery_wear_per_kwh": "Batterislid pr. kWh"
         },
         "data_description": {
           "battery_discharge_energy_entity": "Valgfrit. Trækker batterislid fra besparelserne.",
+          "battery_charge_energy_entity": "Valgfri. Med afladningsmåleren fordeles besparelsen mellem solenergi og batteriet.",
           "battery_soc_entity": "Valgfrit. Sammen med batteriets størrelse værdisættes den energi, batteriet indeholder.",
           "battery_capacity_kwh": "Valgfrit. Batteriets anvendelige størrelse.",
           "battery_wear_per_kwh": "Valgfrit. Hvad hver kWh taget ud af batteriet koster i slid, i tarifens valuta."
@@ -745,6 +749,7 @@
           "export_energy_entity": "Energi eksporteret til nettet",
           "house_energy_entity": "Energi brugt af hele hjemmet",
           "battery_discharge_energy_entity": "Energi taget ud af batteriet",
+          "battery_charge_energy_entity": "Energi lagt i batteriet",
           "battery_soc_entity": "Batteriets opladning (procent)",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -758,6 +763,7 @@
           "export_energy_entity": "Valgfrit. Krediterer det, du eksporterer.",
           "house_energy_entity": "Nødvendig for besparelserne. En måler for al den energi, hjemmet brugte, fra nettet, solceller og batteri.",
           "battery_discharge_energy_entity": "Valgfrit. Trækker batterislid fra besparelserne.",
+          "battery_charge_energy_entity": "Valgfri. Med afladningsmåleren fordeles besparelsen mellem solenergi og batteriet.",
           "battery_soc_entity": "Valgfrit. Sammen med batteriets størrelse værdisættes den energi, batteriet indeholder.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",

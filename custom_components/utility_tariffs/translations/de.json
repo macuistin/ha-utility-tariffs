@@ -132,6 +132,7 @@
           "export_energy_entity": "Ins Netz eingespeiste Energie",
           "house_energy_entity": "Von der ganzen Wohnung verbrauchte Energie",
           "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
+          "battery_charge_energy_entity": "In die Batterie geladene Energie",
           "battery_soc_entity": "Batterieladestand (Prozent)",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
@@ -145,6 +146,7 @@
           "export_energy_entity": "Optional. Schreibt dir gut, was du einspeist.",
           "house_energy_entity": "Für die Ersparnis erforderlich. Ein Zähler für die gesamte im Haushalt verbrauchte Energie aus Netz, Solaranlage und Batterie.",
           "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
+          "battery_charge_energy_entity": "Optional. Teilt mit dem Entlade-Zähler die Ersparnis auf Solar und Batterie auf.",
           "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
@@ -570,12 +572,14 @@
         "description": "Optional. Mit Ladestand und Größe der Batterie bewertet die Ersparnis die gespeicherte Energie, und der Entladezähler zieht den Verschleiß von der Ersparnis ab.",
         "data": {
           "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
+          "battery_charge_energy_entity": "In die Batterie geladene Energie",
           "battery_soc_entity": "Batterieladestand (Prozent)",
           "battery_capacity_kwh": "Batteriegröße (kWh)",
           "battery_wear_per_kwh": "Batterieverschleiß pro kWh"
         },
         "data_description": {
           "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
+          "battery_charge_energy_entity": "Optional. Teilt mit dem Entlade-Zähler die Ersparnis auf Solar und Batterie auf.",
           "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
           "battery_capacity_kwh": "Optional. Nutzbare Größe der Batterie.",
           "battery_wear_per_kwh": "Optional. Was jede der Batterie entnommene kWh an Verschleiß kostet, in der Währung des Tarifs."
@@ -745,6 +749,7 @@
           "export_energy_entity": "Ins Netz eingespeiste Energie",
           "house_energy_entity": "Von der ganzen Wohnung verbrauchte Energie",
           "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
+          "battery_charge_energy_entity": "In die Batterie geladene Energie",
           "battery_soc_entity": "Batterieladestand (Prozent)",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
@@ -758,6 +763,7 @@
           "export_energy_entity": "Optional. Schreibt dir gut, was du einspeist.",
           "house_energy_entity": "Für die Ersparnis erforderlich. Ein Zähler für die gesamte im Haushalt verbrauchte Energie aus Netz, Solaranlage und Batterie.",
           "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
+          "battery_charge_energy_entity": "Optional. Teilt mit dem Entlade-Zähler die Ersparnis auf Solar und Batterie auf.",
           "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
