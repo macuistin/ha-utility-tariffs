@@ -8,6 +8,7 @@ Each release has a section here. The release workflow publishes the section for 
 **Fixes**
 
 - **This bill and the last** was blank on the bill dashboard when a last bill existed, because the card used a template step Home Assistant refuses. It now shows the table. **Cost right now** and its graph also take the full width, so the tile no longer sits beside a blank area.
+- **Cost and compensation statistics** were never written when the history reached back before the plan's first revision in the store, for example a year of history for a plan the store holds from a few months ago. Each hourly run stopped with "Cost statistics skipped, the prices could not be read". The days before the plan's first revision are now left out and the rest are written.
 
 ## 1.8.0b6
 

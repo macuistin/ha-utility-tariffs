@@ -77,6 +77,23 @@ async def test_the_cost_of_a_day_is_priced_under_the_plan_with_the_standing_char
     assert totals[10] > totals[9]  # the running total only grows
 
 
+async def test_days_before_the_plan_began_in_the_store_do_not_stop_the_later_days(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    """The store holds this plan from 1 November, so a day in October has no price."""
+    entry, accountant = await _meter_setup(hass, freezer)
+    early = datetime(2026, 10, 5, 10, tzinfo=timezone.utc)
+    accountant.store.record(SlotEnergy(flows={"import": 2.0}), early, early.replace(minute=30))
+    _book(accountant, 3.0, 10, day=13)
+
+    written = await _coordinator(entry).cost_stats.async_rebuild()
+    totals = await _rows(hass, entry, "import")
+
+    assert written.hours >= 24
+    assert written.first_day == date(2026, 11, 1)
+    assert totals[23] > 0
+
+
 async def test_export_is_written_as_compensation(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:

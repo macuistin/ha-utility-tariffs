@@ -38,7 +38,7 @@ from utility_tariffs_lib.tariff import (
 from utility_tariffs_lib.tariffstore import StoreError
 
 from .bill_period import period_dates, period_rules
-from .const import CONF_AREA, CONF_COUNTRY, CONF_MANUAL, DOMAIN
+from .const import CONF_AREA, CONF_COUNTRY, CONF_MANUAL, CONF_PROVIDER, CONF_TARIFF, DOMAIN
 from .cost_hours import CostBasis, HourCost, export_credit, hourly_costs, running_sum
 from .price_rebuild import revisions_since
 
@@ -106,7 +106,8 @@ class CostStatistics:
         days = history.between(first, today)
         if not days:
             return Written()
-        first = days[0].day
+        first = await self._first_priced_day(days[0].day, today)
+        days = history.between(first, today)
         prices = await self._price_slots(first, today)
         if prices is None:
             # The whole history could not be priced, but the bill period may still be.
@@ -131,6 +132,24 @@ class CostStatistics:
         _LOGGER.info("Wrote %d hours of cost statistics for %s", written, coordinator.fuel.title)
         await self._refresh_export_credit()
         return Written(written, first)
+
+    async def _first_priced_day(self, first: date, today: date) -> date:
+        """*first*, or the day the plan's first revision starts when that is later.
+
+        A history can reach back before the store holds the plan, and the days before it have
+        no price. They are left out, so the days that can be priced still are.
+        """
+        coordinator = self._coordinator
+        entry = coordinator.fuel.data
+        if CONF_MANUAL in entry or coordinator.data is None:
+            return first
+        where = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF])
+        try:
+            await coordinator.access.async_definition(*where, first, area=entry[CONF_AREA])
+        except StoreError:
+            starts = await coordinator.access.async_revision_starts(*where, first, today)
+            return starts[0][0] if starts else first
+        return first
 
     async def _refresh_export_credit(self) -> None:
         """Price the export recorded since the bill period began, for the Export credit sensor."""
