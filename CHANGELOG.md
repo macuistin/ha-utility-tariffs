@@ -7,7 +7,17 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.8.0
 
-This release prices the bill from your own meters in much more detail and puts it on a bill dashboard that needs no setup. It adds cost statistics for the Energy dashboard, discounts that end, a remembered change of plan, and the dashboard and attribute words in nine languages. Tell us if a price, a bill, a saving or a translation looks wrong.
+This is the biggest release so far. It introduces a full bill dashboard, built to make use of everything the integration records about your energy and your tariff, and it overhauls how the bill is calculated to feed it.
+
+**Highlights**
+
+- **A full dashboard, with no setup.** A front page with seven pages behind it: the bill line by line, day by day and bill by bill, ways to pay less, what solar and a battery saved, the best time to use electricity, your tariff's history, how the home uses energy, and where your plan stands. Standard cards only, light and dark, phone and wide screen.
+- **The bill calculation, overhauled.** Each day is priced on its own, under the plan and the prices in force that day. Every line of the bill is projected to the end of the period and set against the same line of the last bill. The last bill and up to twelve before it are priced from the history. A change of plan or supplier is remembered, and a discount ends on its day.
+- **It tells you what to do.** A new sensor puts a monthly figure on each way to pay less that the last four weeks show.
+- **Costs in the Energy dashboard**, with the standing charge in them.
+- **Nine languages**, on the dashboard as well as in the settings.
+
+Twelve betas went into it. Tell us if a price, a bill, a saving or a translation looks wrong.
 
 **Added**
 
