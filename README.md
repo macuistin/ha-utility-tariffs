@@ -187,7 +187,8 @@ is still growing. Coverage is uneven: some countries have every supplier, others
 tariff. Sync jobs keep the rates current, but suppliers change their pages and a source can break.
 
 To see what is available before you install, browse the plans for each country on
-[powercompare.org](https://powercompare.org).
+[powercompare.org](https://powercompare.org), a sister site. It is a separate project, not where
+this integration gets its data.
 
 **Is your supplier missing, or does a rate look wrong?** Please
 [tell us](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
