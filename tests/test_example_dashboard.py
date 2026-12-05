@@ -106,7 +106,7 @@ async def test_every_entity_exists_and_every_card_renders(
     everything = "\n".join(rendered)
     assert "so far" in everything  # the bill card
     assert "heading for" not in everything  # no whole day is recorded yet, so no projection
-    assert "<td>Standing</td>" in everything  # the line table, with paid, without and saved
+    assert ">Without them</text>" in unquote(everything)  # the line table of the saving
     assert "14%20Nov" in everything  # the chart of each day's saving, with today on it
     assert "<img width=\"100%\"" in everything  # the pictures
     drawn = unquote(everything)

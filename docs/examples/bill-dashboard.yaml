@@ -414,16 +414,43 @@ views:
             content: |-
               {% set e = 'sensor.electricity_tariff_savings_this_bill_period' %}
               {% set lines = state_attr(e, 'lines') %}
-              {% set unit = state_attr(e, 'unit_of_measurement') %}
+              {% set unit = state_attr(e, 'unit_of_measurement') or '' %}
+              {% set sym = {'EUR': '€', 'GBP': '£', 'USD': '$'}.get(unit, '') %}
               {% if lines is none %}
-              <font color="grey">The lines need a house consumption meter.</font>
+              <ha-alert alert-type="info" title="No lines to show yet">Choose a sensor for the energy the whole home uses in the options.</ha-alert>
               {% else %}
-              <table width="100%"><thead><tr><td><b>{{ unit }}</b></td><td align="right"><b>You paid</b></td><td align="right"><b>Without them</b></td><td align="right"><b>Saved</b></td></tr></thead><tbody>
-              {%- for l in lines if not l.included %}
-              <tr><td>{{ l.line }}</td><td align="right">{{ '%.2f' | format(l.paid) }}</td><td align="right">{{ '%.2f' | format(l.would_have_paid) }}</td><td align="right">{% if l.saved | abs >= 0.005 %}<font color="{{ '#43a047' if l.saved > 0 else '#e53935' }}">{{ '%+.2f' | format(l.saved) }}</font>{% endif %}</td></tr>
-              {%- endfor %}
-              <tr><td><b>Total</b></td><td align="right"><b>{{ '%.2f' | format(state_attr(e, 'bill_so_far')) }}</b></td><td align="right"><b>{{ '%.2f' | format(state_attr(e, 'bill_without_system')) }}</b></td><td align="right"><font color="#43a047"><b>{{ '%+.2f' | format(state_attr(e, 'bill_difference')) }}</b></font></td></tr>
-              </tbody></table>
+              {% macro m(v) %}{{ '−' if v < 0 else '' }}{{ sym }}{{ '%.2f' | format(v | abs) }}{% endmacro %}
+              {% macro gain(v, y, bold) %}{% if v | abs >= 0.005 %}<text x='396' y='{{ y }}' font-size='11.5' text-anchor='end' font-weight='{{ 700 if bold else 600 }}' fill='{{ '#4caf50' if v > 0 else '#ef5350' }}'>{{ m(v) }}</text>{% endif %}{% endmacro %}
+              {% set shown = lines | rejectattr('included') | list %}
+              {% set extra = [('Energy held in the battery', state_attr(e, 'stored_energy_value') | float(0)), ('Battery wear', 0 - (state_attr(e, 'battery_wear') | float(0)))] | selectattr('1', 'ne', 0) | list %}
+              {% set rows = shown | length + extra | length %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ 58 + 22 * rows }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              <g font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>
+              <text x='220' y='12'>You paid</text><text x='316' y='12'>Without them</text><text x='396' y='12'>Saved</text>
+              </g>
+              {% for l in shown %}
+              {% set y = 36 + 22 * loop.index0 %}
+              <line x1='4' x2='396' y1='{{ y - 15 }}' y2='{{ y - 15 }}' stroke='#8b8f98' stroke-opacity='0.2'/>
+              <text x='4' y='{{ y }}' font-size='11.5' fill='#8b8f98'>{{ l.line | truncate(22, true, '…') | e }}</text>
+              <text x='220' y='{{ y }}' font-size='11.5' text-anchor='end' fill='#8b8f98' fill-opacity='0.8'>{{ m(l.paid) }}</text>
+              <text x='316' y='{{ y }}' font-size='11.5' text-anchor='end' fill='#8b8f98' fill-opacity='0.8'>{{ m(l.would_have_paid) }}</text>
+              {{ gain(l.saved, y, false) }}
+              {% endfor %}
+              {% for name, value in extra %}
+              {% set y = 36 + 22 * (shown | length + loop.index0) %}
+              <line x1='4' x2='396' y1='{{ y - 15 }}' y2='{{ y - 15 }}' stroke='#8b8f98' stroke-opacity='0.2'/>
+              <text x='4' y='{{ y }}' font-size='11.5' fill='#8b8f98'>{{ name }}</text>
+              {{ gain(value, y, false) }}
+              {% endfor %}
+              {% set y = 40 + 22 * rows %}
+              <line x1='4' x2='396' y1='{{ y - 17 }}' y2='{{ y - 17 }}' stroke='#8b8f98' stroke-opacity='0.6' stroke-width='1.5'/>
+              <text x='4' y='{{ y }}' font-size='11.5' font-weight='700' fill='#8b8f98'>Total</text>
+              <text x='220' y='{{ y }}' font-size='11.5' font-weight='700' text-anchor='end' fill='#8b8f98'>{{ m(state_attr(e, 'bill_so_far') | float(0)) }}</text>
+              <text x='316' y='{{ y }}' font-size='11.5' font-weight='700' text-anchor='end' fill='#8b8f98'>{{ m(state_attr(e, 'bill_without_system') | float(0)) }}</text>
+              {{ gain(states(e) | float(0), y, true) }}
+              </svg>{% endset %}
+              <img width="100%" alt="Each line of the bill as paid and as it would have been without solar and a battery" src="data:image/svg+xml,{{ svg | urlencode }}">
+              {% if not sym %}<font color="grey">In {{ unit }}.</font>{% endif %}
               {% endif %}
   - title: Best time
     path: best-time
@@ -739,7 +766,7 @@ views:
               {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 118' font-family='Roboto, Helvetica, Arial, sans-serif'>
               {% for w in hours %}
               {% set full = 78 * w / top %}
-              <rect x='{{ (4 + 16.33 * loop.index0 + 1.5) | round(1) }}' y='{{ (96 - full) | round(1) }}' width='13.3' height='{{ full | round(1) }}' rx='2' fill='{{ '#ef5350' if w == top else '#4caf50' if w == low else '#ffb300' }}'/>
+              <rect x='{{ (4 + 16.33 * loop.index0 + 1.5) | round(1) }}' y='{{ (96 - full) | round(1) }}' width='13.3' height='{{ full | round(1) }}' rx='2' fill='{{ '#4caf50' if w == low else '#ffb300' }}'/>
               {% if w == top or w == low %}<text x='{{ (4 + 16.33 * loop.index0 + 8.2) | round(1) }}' y='{{ (96 - full - 4) | round(1) }}' font-size='8' text-anchor='middle' fill='#8b8f98'>{{ w }}</text>{% endif %}
               {% endfor %}
               {% for hour in [0, 6, 12, 18] %}
