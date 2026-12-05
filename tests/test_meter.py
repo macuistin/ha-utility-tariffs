@@ -187,3 +187,29 @@ def test_a_missing_reading_clears_the_power() -> None:
     tracker.update(None, T0 + timedelta(minutes=2))
 
     assert tracker.power_kw() is None
+
+
+def test_a_meter_that_reports_once_an_hour_is_judged_over_the_hour() -> None:
+    """A slow meter's step covers the time since its value last changed, not the last poll."""
+    tracker = RiseTracker()
+    tracker.update(100.0, T0)
+    for minute in range(1, 60):  # polled every minute, the meter has not reported again
+        assert tracker.update(100.0, T0 + timedelta(minutes=minute)) is None
+
+    rise = tracker.update(103.0, T0 + timedelta(minutes=60))  # 3 kWh in an hour is 3 kW
+
+    assert not tracker.excluded
+    assert rise is not None
+    assert (rise.kwh, rise.start) == (3.0, T0 + timedelta(minutes=59))  # booked when it appears
+
+
+def test_a_jump_after_a_long_idle_spell_is_still_left_out() -> None:
+    tracker = RiseTracker(max_kw=6.0)
+    tracker.update(100.0, T0)
+    for hour in range(1, 10):
+        tracker.update(100.0, T0 + timedelta(hours=hour))
+
+    rise = tracker.update(120.0, T0 + timedelta(hours=10))  # 20 kWh, at most 6 in the hour judged
+
+    assert rise is None
+    assert tracker.excluded[-1].reason == "too_large"
