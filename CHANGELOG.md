@@ -5,9 +5,14 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- Polish joins the other languages. The setup, options, entity names, service actions and repairs, the words in the attributes and the bill dashboard follow the language Home Assistant is set to. The translation was not written by a native speaker, so tell us about a wrong or clumsy phrase.
+
 **Fixes**
 
-- **Cost statistics no longer book energy with no price as free.** On a plan that follows a price feed, energy used on a day with no price held was written as costing nothing, and the saved checkpoint moved past it, so the total stayed low after the price arrived. The statistics now stop at the first hour with unpriced energy for up to three days, then carry on from that day when the price arrives. Energy still unpriced after three days is counted as zero, logged and listed in the diagnostics under `energy_without_price`.
+- **Costs in the Energy dashboard are repriced when a late price arrives.** On a plan that follows a price feed, a day whose prices were not yet published was written with no energy cost and never revisited until a reload. The next refresh now starts again from the first day, up to a week back, whose prices were missing, so the day is repriced as soon as they arrive. The energy still without a price is logged as a warning.
+- **Diagnostics show the energy with no price.** `energy_without_price_kwh` is what the last cost statistics write found with no price held. The docs no longer say such an hour is counted as free or left out: it costs only the standing charge until the price arrives.
 
 ## 1.8.0
 

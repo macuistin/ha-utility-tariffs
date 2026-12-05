@@ -63,25 +63,12 @@ def _held(coordinator: TariffCoordinator) -> dict[str, Any]:
         "meter_readings_left_out": (
             coordinator.accountant.excluded() if coordinator.accountant else []
         ),
-        "energy_without_price": _unpriced(coordinator),
+        "energy_without_price_kwh": (
+            round(coordinator.cost_stats.unpriced_kwh, 3) if coordinator.cost_stats else 0.0
+        ),
         "energy_by_day": (
             coordinator.accountant.store.history.summary(DAYS_OF_ENERGY)
             if coordinator.accountant
             else []
         ),
-    }
-
-
-def _unpriced(coordinator: TariffCoordinator) -> dict[str, Any]:
-    """Energy the last cost statistics write found with no price held, by flow."""
-    stats = coordinator.cost_stats
-    found = stats.unpriced if stats is not None else {}
-    return {
-        flow: {
-            "kwh": round(item.kwh, 3),
-            "half_hours": item.half_hours,
-            "first": item.first.isoformat() if item.first else None,
-        }
-        for flow, item in found.items()
-        if item.half_hours
     }

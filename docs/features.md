@@ -241,7 +241,7 @@ plan, so look for "import cost" and "export compensation" in the picker. The
   under the new plan.
 - A tiered, demand or capacity charge is not a price per kWh, so it is not in an hour's figure. The
   **Bill so far** sensor still includes it.
-- Energy with no price held is not free. The statistics wait up to three days for the price, and stop at that hour until it arrives, so the totals after it are not written as if it cost nothing. Energy still unpriced after three days is counted as zero and listed in the diagnostics under `energy_without_price`, and a warning goes in the log.
+- An hour with energy but no price held costs only the standing charge until the price arrives. The next refresh starts again from the first day, up to a week back, whose prices were missing, so the day is priced once they are there. The energy still without a price is logged as a warning and shown in the diagnostics as `energy_without_price_kwh`.
 
 ## History from your meters
 
