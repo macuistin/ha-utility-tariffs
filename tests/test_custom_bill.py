@@ -30,7 +30,7 @@ async def _home(hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: 
     [
         ("l", "L", 5.0, 5.0, "L"),
         ("l", "m³", 0.005, 5.0, "L"),
-        ("m3", "L", 5000.0, 5.0, "m³"),
+        ("m3", "L", 1000.0, 1.0, "m³"),
         ("kg", "g", 5000.0, 5.0, "kg"),
         ("unit", "lifts", 5.0, 5.0, "unit"),
         ("kWh", "Wh", 1000.0, 1.0, "kWh"),
