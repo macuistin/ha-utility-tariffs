@@ -352,7 +352,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         is_holiday: Callable[[date], bool]
         if CONF_MANUAL in entry:  # the household's own rates: priced here, holidays from the store
             rates = entry[CONF_MANUAL]
-            definition = definition_from(rates, entry[CONF_NAME])
+            definition = definition_from(rates, entry[CONF_NAME], self.hass.config.currency)
             is_holiday = no_holidays
             if uses_holidays(rates):
                 try:
@@ -394,7 +394,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             tuple(feed_of(name) for name in names), end, self._read_time(), availability, reason,
             await self._period_revisions(definition, is_holiday, today, names),
             await self.reader.history(definition, today, names),
-            await self.reader.past_plans(),
+            await self.reader.past_plans(self.hass.config.currency),
         )
 
     async def _period_revisions(

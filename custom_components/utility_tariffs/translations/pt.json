@@ -67,7 +67,6 @@
         "data": {
           "name": "Nome",
           "country": "País",
-          "currency": "Código da moeda",
           "base_rate_name": "Nome do preço principal",
           "base_rate": "Preço principal",
           "export_rate": "Preço de exportação",
@@ -83,7 +82,6 @@
         "data_description": {
           "name": "Um nome para o tarifário, mostrado como título da integração.",
           "country": "O país do fornecimento.",
-          "currency": "O código da moeda de três letras, como EUR ou GBP.",
           "base_rate_name": "O nome mostrado para o preço que se aplica quando nenhum preço por horário se aplica.",
           "base_rate": "O preço de um kWh ao preço principal, tal como consta da sua fatura. Por exemplo, 0,30.",
           "export_rate": "O que recebe por cada kWh exportado. Deixe 0 se não receber nada.",
@@ -208,7 +206,7 @@
       "no_tariff": "Ainda não é seguido nenhum tarifário."
     },
     "error": {
-      "invalid_tariff": "Estes preços não podem ser usados. Verifique o código da moeda e os valores.",
+      "invalid_tariff": "Estes preços não podem ser usados. Verifique os valores.",
       "empty_period": "O preço tem de começar e terminar a horas diferentes.",
       "unknown_plan": "Escolha um plano da lista."
     }
@@ -703,7 +701,6 @@
         "data": {
           "name": "Nome",
           "country": "País",
-          "currency": "Código da moeda",
           "base_rate_name": "Nome do preço principal",
           "base_rate": "Preço principal",
           "export_rate": "Preço de exportação",
@@ -719,7 +716,6 @@
         "data_description": {
           "name": "Um nome para o tarifário, mostrado como título da integração.",
           "country": "O país do fornecimento.",
-          "currency": "O código da moeda de três letras, como EUR ou GBP.",
           "base_rate_name": "O nome mostrado para o preço que se aplica quando nenhum preço por horário se aplica.",
           "base_rate": "O preço de um kWh ao preço principal, tal como consta da sua fatura. Por exemplo, 0,30.",
           "export_rate": "O que recebe por cada kWh exportado. Deixe 0 se não receber nada.",
@@ -837,7 +833,7 @@
     },
     "error": {
       "clear_while_offline": "Não é possível aceder ao repositório de tarifários, pelo que apagar os ficheiros guardados não deixaria preços. Tente novamente quando estiver acessível.",
-      "invalid_tariff": "Estas tarifas não podem ser usadas. Verifique o código da moeda e os valores.",
+      "invalid_tariff": "Estes preços não podem ser usados. Verifique os valores.",
       "empty_period": "A tarifa deve começar e terminar a horas diferentes.",
       "unknown_plan": "Escolha um plano da lista.",
       "backfill_needs_meter": "Escolha primeiro o contador de importação. O preenchimento lê as suas estatísticas."

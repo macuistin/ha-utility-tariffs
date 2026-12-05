@@ -67,7 +67,6 @@
         "data": {
           "name": "Ainm",
           "country": "Tír",
-          "currency": "Cód airgeadra",
           "base_rate_name": "Ainm an phríomhráta",
           "base_rate": "Príomhráta",
           "export_rate": "Ráta easpórtála",
@@ -83,7 +82,6 @@
         "data_description": {
           "name": "Ainm don taraif, a thaispeántar mar theideal an lánpháirtithe.",
           "country": "Tír an tsoláthair.",
-          "currency": "An cód airgeadra trí litir, mar EUR nó GBP.",
           "base_rate_name": "An t-ainm a thaispeántar don ráta a bhaineann nuair nach mbaineann aon ráta ama.",
           "base_rate": "Praghas aon kWh amháin ag an bpríomhráta, mar atá ar do bhille. Mar shampla 0.30.",
           "export_rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear. Fág ag 0 mura n-íoctar tada leat.",
@@ -208,7 +206,7 @@
       "no_tariff": "Níl taraif ar bith á leanúint go fóill."
     },
     "error": {
-      "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil an cód airgeadra agus na luachanna.",
+      "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil na luachanna.",
       "empty_period": "Caithfidh an ráta tosú agus deireadh a chur ag amanna éagsúla.",
       "unknown_plan": "Roghnaigh plean ón liosta."
     }
@@ -703,7 +701,6 @@
         "data": {
           "name": "Ainm",
           "country": "Tír",
-          "currency": "Cód airgeadra",
           "base_rate_name": "Ainm an phríomhráta",
           "base_rate": "Príomhráta",
           "export_rate": "Ráta easpórtála",
@@ -719,7 +716,6 @@
         "data_description": {
           "name": "Ainm don taraif, a thaispeántar mar theideal an lánpháirtithe.",
           "country": "Tír an tsoláthair.",
-          "currency": "An cód airgeadra trí litir, mar EUR nó GBP.",
           "base_rate_name": "An t-ainm a thaispeántar don ráta a bhaineann nuair nach mbaineann aon ráta ama.",
           "base_rate": "Praghas aon kWh amháin ag an bpríomhráta, mar atá ar do bhille. Mar shampla 0.30.",
           "export_rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear. Fág ag 0 mura n-íoctar tada leat.",
@@ -837,7 +833,7 @@
     },
     "error": {
       "clear_while_offline": "Ní féidir teacht ar an stór taraifí, mar sin ní bheadh aon phraghsanna fágtha dá scriosfaí na comhaid shábháilte. Bain triail eile as nuair a bheidh sé inrochtana.",
-      "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil cód an airgeadra agus na luachanna.",
+      "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil na luachanna.",
       "empty_period": "Caithfidh an ráta tosú agus críochnú ag amanna difriúla.",
       "unknown_plan": "Roghnaigh plean ón liosta.",
       "backfill_needs_meter": "Roghnaigh an méadar allmhairiúcháin ar dtús. Léann an líonadh a staitisticí."

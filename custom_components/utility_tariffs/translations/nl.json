@@ -67,7 +67,6 @@
         "data": {
           "name": "Naam",
           "country": "Land",
-          "currency": "Valutacode",
           "base_rate_name": "Naam van het hoofdtarief",
           "base_rate": "Hoofdtarief",
           "export_rate": "Terugleververgoeding",
@@ -83,7 +82,6 @@
         "data_description": {
           "name": "Een naam voor het tarief, getoond als titel van de integratie.",
           "country": "Het land van de levering.",
-          "currency": "De valutacode van drie letters, bijvoorbeeld EUR of GBP.",
           "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
           "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
           "export_rate": "Wat je krijgt voor elke teruggeleverde kWh. Laat op 0 staan als je niets krijgt.",
@@ -208,7 +206,7 @@
       "no_tariff": "Er wordt nog geen tarief gevolgd."
     },
     "error": {
-      "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de valutacode en de waarden.",
+      "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de waarden.",
       "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
       "unknown_plan": "Kies een contract uit de lijst."
     }
@@ -703,7 +701,6 @@
         "data": {
           "name": "Naam",
           "country": "Land",
-          "currency": "Valutacode",
           "base_rate_name": "Naam van het hoofdtarief",
           "base_rate": "Hoofdtarief",
           "export_rate": "Terugleververgoeding",
@@ -719,7 +716,6 @@
         "data_description": {
           "name": "Een naam voor het tarief, getoond als titel van de integratie.",
           "country": "Het land van de levering.",
-          "currency": "De valutacode van drie letters, bijvoorbeeld EUR of GBP.",
           "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
           "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
           "export_rate": "Wat je krijgt voor elke teruggeleverde kWh. Laat op 0 staan als je niets krijgt.",
@@ -837,7 +833,7 @@
     },
     "error": {
       "clear_while_offline": "Het archief is niet bereikbaar, dus het verwijderen van de opgeslagen bestanden zou geen prijzen overlaten. Probeer het opnieuw als het bereikbaar is.",
-      "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de valutacode en de waarden.",
+      "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de waarden.",
       "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
       "unknown_plan": "Kies een contract uit de lijst.",
       "backfill_needs_meter": "Kies eerst de afnamemeter. Het vullen leest de statistieken ervan."

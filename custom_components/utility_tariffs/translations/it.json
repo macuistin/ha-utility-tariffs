@@ -67,7 +67,6 @@
         "data": {
           "name": "Nome",
           "country": "Paese",
-          "currency": "Codice valuta",
           "base_rate_name": "Nome del prezzo principale",
           "base_rate": "Prezzo principale",
           "export_rate": "Prezzo di immissione",
@@ -83,7 +82,6 @@
         "data_description": {
           "name": "Un nome per la tariffa, mostrato come titolo dell'integrazione.",
           "country": "Il paese della fornitura.",
-          "currency": "Il codice valuta di tre lettere, ad esempio EUR o GBP.",
           "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
           "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
           "export_rate": "Quanto ti viene pagato per ogni kWh immesso. Lascia 0 se non ricevi nulla.",
@@ -208,7 +206,7 @@
       "no_tariff": "Non si segue ancora nessuna tariffa."
     },
     "error": {
-      "invalid_tariff": "Questi prezzi non possono essere usati. Controlla il codice valuta e i valori.",
+      "invalid_tariff": "Questi prezzi non possono essere usati. Controlla i valori.",
       "empty_period": "Il prezzo deve iniziare e finire in orari diversi.",
       "unknown_plan": "Scegli un'offerta dall'elenco."
     }
@@ -703,7 +701,6 @@
         "data": {
           "name": "Nome",
           "country": "Paese",
-          "currency": "Codice valuta",
           "base_rate_name": "Nome del prezzo principale",
           "base_rate": "Prezzo principale",
           "export_rate": "Prezzo di immissione",
@@ -719,7 +716,6 @@
         "data_description": {
           "name": "Un nome per la tariffa, mostrato come titolo dell'integrazione.",
           "country": "Il paese della fornitura.",
-          "currency": "Il codice valuta di tre lettere, ad esempio EUR o GBP.",
           "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
           "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
           "export_rate": "Quanto ti viene pagato per ogni kWh immesso. Lascia 0 se non ricevi nulla.",
@@ -837,7 +833,7 @@
     },
     "error": {
       "clear_while_offline": "L'archivio non è raggiungibile, quindi eliminare i file salvati non lascerebbe alcun prezzo. Riprova quando sarà raggiungibile.",
-      "invalid_tariff": "Questi prezzi non possono essere usati. Controlla il codice valuta e i valori.",
+      "invalid_tariff": "Questi prezzi non possono essere usati. Controlla i valori.",
       "empty_period": "Il prezzo deve iniziare e finire in orari diversi.",
       "unknown_plan": "Scegli un'offerta dall'elenco.",
       "backfill_needs_meter": "Scegli prima il contatore di prelievo. Il riempimento ne legge le statistiche."

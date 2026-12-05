@@ -67,7 +67,6 @@
         "data": {
           "name": "Name",
           "country": "Country",
-          "currency": "Currency code",
           "base_rate_name": "Name of the main rate",
           "base_rate": "Main rate",
           "export_rate": "Export rate",
@@ -83,7 +82,6 @@
         "data_description": {
           "name": "A name for the tariff, shown as the integration's title.",
           "country": "The country of the supply.",
-          "currency": "The three-letter currency code, such as EUR or GBP.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
           "export_rate": "What you are paid for one kWh exported. Leave at 0 if you are paid nothing.",
@@ -208,7 +206,7 @@
       "no_tariff": "No tariff is followed yet."
     },
     "error": {
-      "invalid_tariff": "These rates cannot be used. Check the currency code and the values.",
+      "invalid_tariff": "These rates cannot be used. Check the values.",
       "empty_period": "The rate must start and end at different times.",
       "unknown_plan": "Choose a plan from the list."
     }
@@ -703,7 +701,6 @@
         "data": {
           "name": "Name",
           "country": "Country",
-          "currency": "Currency code",
           "base_rate_name": "Name of the main rate",
           "base_rate": "Main rate",
           "export_rate": "Export rate",
@@ -719,7 +716,6 @@
         "data_description": {
           "name": "A name for the tariff, shown as the integration's title.",
           "country": "The country of the supply.",
-          "currency": "The three-letter currency code, such as EUR or GBP.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
           "export_rate": "What you are paid for one kWh exported. Leave at 0 if you are paid nothing.",
@@ -837,7 +833,7 @@
     },
     "error": {
       "clear_while_offline": "The store cannot be reached, so deleting the saved files would leave no prices. Try again when it is reachable.",
-      "invalid_tariff": "These rates cannot be used. Check the currency code and the values.",
+      "invalid_tariff": "These rates cannot be used. Check the values.",
       "empty_period": "The rate must start and end at different times.",
       "unknown_plan": "Choose a plan from the list.",
       "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics."

@@ -67,7 +67,6 @@
         "data": {
           "name": "Nom",
           "country": "Pays",
-          "currency": "Code de la devise",
           "base_rate_name": "Nom du tarif principal",
           "base_rate": "Tarif principal",
           "export_rate": "Tarif de rachat",
@@ -83,7 +82,6 @@
         "data_description": {
           "name": "Un nom pour le tarif, affiché comme titre de l'intégration.",
           "country": "Le pays de l'alimentation.",
-          "currency": "Le code de devise à trois lettres, comme EUR ou GBP.",
           "base_rate_name": "Le nom affiché pour le tarif qui s'applique quand aucun tarif horaire ne s'applique.",
           "base_rate": "Le prix d'un kWh au tarif principal, tel qu'il figure sur votre facture. Par exemple 0,30.",
           "export_rate": "Ce que vous recevez pour un kWh exporté. Laissez 0 si vous ne recevez rien.",
@@ -208,7 +206,7 @@
       "no_tariff": "Aucun tarif n'est encore suivi."
     },
     "error": {
-      "invalid_tariff": "Ces tarifs ne peuvent pas être utilisés. Vérifiez le code de devise et les valeurs.",
+      "invalid_tariff": "Ces tarifs ne peuvent pas être utilisés. Vérifiez les valeurs.",
       "empty_period": "Le tarif doit commencer et se terminer à des heures différentes.",
       "unknown_plan": "Choisissez une offre dans la liste."
     }
@@ -703,7 +701,6 @@
         "data": {
           "name": "Nom",
           "country": "Pays",
-          "currency": "Code de la devise",
           "base_rate_name": "Nom du tarif principal",
           "base_rate": "Tarif principal",
           "export_rate": "Tarif de rachat",
@@ -719,7 +716,6 @@
         "data_description": {
           "name": "Un nom pour le tarif, affiché comme titre de l'intégration.",
           "country": "Le pays de l'alimentation.",
-          "currency": "Le code de devise à trois lettres, comme EUR ou GBP.",
           "base_rate_name": "Le nom affiché pour le tarif qui s'applique quand aucun tarif horaire ne s'applique.",
           "base_rate": "Le prix d'un kWh au tarif principal, tel qu'il figure sur votre facture. Par exemple 0,30.",
           "export_rate": "Ce que vous recevez pour un kWh exporté. Laissez 0 si vous ne recevez rien.",
@@ -837,7 +833,7 @@
     },
     "error": {
       "clear_while_offline": "La base de tarifs est inaccessible : supprimer les fichiers enregistrés ne laisserait aucun prix. Réessayez quand elle sera accessible.",
-      "invalid_tariff": "Ces tarifs ne peuvent pas être utilisés. Vérifiez le code de la devise et les valeurs.",
+      "invalid_tariff": "Ces tarifs ne peuvent pas être utilisés. Vérifiez les valeurs.",
       "empty_period": "Le tarif doit commencer et finir à des heures différentes.",
       "unknown_plan": "Choisissez une offre dans la liste.",
       "backfill_needs_meter": "Choisissez d'abord le compteur d'achat. Le remplissage lit ses statistiques."

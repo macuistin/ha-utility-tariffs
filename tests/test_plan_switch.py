@@ -18,12 +18,14 @@ from utility_tariffs_lib.tariff import SlotEnergy
 
 from custom_components.utility_tariffs.const import (
     CONF_IMPORT_ENERGY,
+    CONF_MANUAL,
     CONF_PAST_PLANS,
     CONF_SWITCH_DAY,
     DOMAIN,
 )
 from tests.helpers import ROOT
 from tests.support.fuel import DATA, NOON, coordinator_of, setup_fuel, subentry_of
+from tests.support.manual import BASE
 from tests.support.meters import METER, book_import
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
@@ -179,3 +181,17 @@ async def test_the_dashboard_shows_both_plans_of_a_bill_and_the_plan_of_the_last
     assert ">from 13 Nov</text>" in drawn
     assert "The change of plan has " in drawn
     assert "The last bill was on P Energy Plan (Urban)." in drawn
+
+
+async def test_an_earlier_plan_typed_by_hand_is_priced_in_the_homes_currency(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    hass.config.currency = "SEK"
+    typed = {**DATA, CONF_MANUAL: {**BASE, "timezone": "Europe/Dublin", "periods": []}}
+    data = {**FLAT, CONF_PAST_PLANS: [{**typed, CONF_SWITCH_DAY: "2026-11-13"}]}
+
+    entry = await setup_fuel(hass, data)
+
+    [before] = await coordinator_of(entry).reader.past_plans(hass.config.currency)
+    assert before.definition.currency == "SEK"
