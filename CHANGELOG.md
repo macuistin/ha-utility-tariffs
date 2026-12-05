@@ -9,6 +9,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **Bill so far** has a `rows` attribute: the bill line by line as a table that adds up, with what each line is heading for, the same line on the last bill, the change and a total row. **Last bill** says for each earlier bill whether it is `whole`, its `per_day` cost and whether it is on a `new_plan`, and has `bills_per_day`, the cost a day over the whole bills. **Line by line** and **Bill by bill** on the This bill page of the bill dashboard read them and look the same. None is kept in the history. If you pasted the example dashboard, paste the new one from `docs/examples/bill-dashboard.yaml`.
+
+- **Cost per unit used** has a `spend` attribute: what the grid spend by day and hour adds up to and its worst hour of the week. **Grid spend by day and hour** on the Efficiency page reads it and looks the same.
+
 - **Savings this bill period** has a `rows` attribute: the saving line by line as a table that adds up, with the battery's rows and a total row. A card or a template can show it as it is. **Line by line** on the Savings page of the bill dashboard reads it and looks the same. It is not kept in the history. If you pasted the example dashboard, paste the new one from `docs/examples/bill-dashboard.yaml`.
 
 - The words the integration writes into attributes are in the language Home Assistant is set to: the total and battery rows of `rows` on **Savings this bill period**, and the rank and count words on the plan and tariff history sensors. They were always English. The sentences on the plan sensors and the text of the bill dashboard are still English.

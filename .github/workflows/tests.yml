@@ -60,8 +60,9 @@ jobs:
           cache-dependency-path: ${{ matrix.requirements }}
       - name: Install dependencies
         run: pip install -r ${{ matrix.requirements }}
+      # Coverage is measured once, on the latest release. pyproject.toml holds the least allowed.
       - name: Run tests
-        run: python -m pytest tests -q
+        run: python -m pytest tests -q ${{ matrix.home-assistant == 'latest' && '--cov --cov-report=term-missing:skip-covered' || '' }}
 
   # Early warning for the next Home Assistant release, run by the nightly schedule only. A
   # failure here does not fail the workflow. Until a beta is out it resolves to the latest

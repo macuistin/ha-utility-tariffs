@@ -21,12 +21,12 @@ from utility_tariffs_lib.tariff import RevisedBill
 
 from .bill import switch_saving
 from .bill_days import DayRows, with_projection
-from .bill_lines import projected_total, revised_lines
+from .bill_lines import LastBill, bill_rows, projected_total, revised_lines
 from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .plan_memory import name_on
-from .priced import revised_bill_now
+from .priced import last_bill_now, revised_bill_now
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -74,7 +74,7 @@ class BillSensor(TariffEntity, SensorEntity):
 
     entity_description: BillSensorDescription
     # The lines change every minute and are not worth keeping in the history.
-    _unrecorded_attributes = frozenset({"lines", "days", "plans"})
+    _unrecorded_attributes = frozenset({"lines", "rows", "days", "plans"})
 
     def __init__(self, coordinator: TariffCoordinator, description: BillSensorDescription) -> None:
         super().__init__(coordinator, description.key)
@@ -100,7 +100,9 @@ class BillSensor(TariffEntity, SensorEntity):
         days = sum(piece.days for _, piece in bill.pieces)
         left = latest.period_days - days
         rows = self._rows(bill)
-        lines = revised_lines([piece for _, piece in bill.pieces])
+        lines = with_projection(
+            revised_lines([piece for _, piece in bill.pieces]), rows, left, self._changed_on()
+        )
         return {
             "period_start": first.first_day.isoformat(),
             "next_period_start": latest.next_first_day.isoformat(),
@@ -108,11 +110,18 @@ class BillSensor(TariffEntity, SensorEntity):
             "days_in_period": latest.period_days,
             "days_left": left,
             "projected_bill": self._projection(bill),
-            "lines": with_projection(lines, rows, left, self._changed_on()),
+            "lines": lines,
+            "rows": bill_rows(lines, self._last(), self.coordinator.labels),
             "days": rows,
             "plans": self._plans(bill),
             "switch_saving": self._switch_saving(bill),
         }
+
+    def _last(self) -> LastBill:
+        bill = last_bill_now(self.coordinator)
+        if bill is None:
+            return LastBill()
+        return LastBill(revised_lines([piece for _, piece in bill.pieces]), float(bill.total))
 
     def _changed_on(self) -> date | None:
         past = self.coordinator.data.past_plans

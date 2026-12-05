@@ -10,6 +10,7 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from utility_tariffs_lib.tariff import SlotEnergy
 
+from custom_components.utility_tariffs.last_bill_sensor import per_day_of, with_days
 from tests.support.fuel import coordinator_of
 from tests.support.meters import book_import, import_meter_setup
 
@@ -99,3 +100,36 @@ async def test_the_earlier_bills_stop_at_a_period_the_history_does_not_hold(
 
     assert state is not None
     assert [bill["period_start"] for bill in state.attributes["bills"]] == ["2026-10-01"]
+
+
+def _bill(total: float, coverage: float, plan: str = "Plan") -> dict[str, object]:
+    return {"total": total, "days_priced": 30, "coverage": coverage, "plan": plan}
+
+
+def test_a_whole_bill_has_its_cost_a_day_and_a_part_bill_has_none() -> None:
+    bills = with_days([_bill(90.0, 1.0), _bill(60.0, 0.5), _bill(120.0, 0.96, "Other")])
+
+    assert [bill["whole"] for bill in bills] == [True, False, True]
+    assert [bill["per_day"] for bill in bills] == [3.0, None, 4.0]
+    assert [bill["new_plan"] for bill in bills] == [False, False, True]
+    assert per_day_of(bills) == {"cost": 3.5, "days": 60}
+
+
+def test_no_cost_a_day_when_no_bill_is_whole() -> None:
+    assert per_day_of(with_days([_bill(60.0, 0.5)])) is None
+
+
+async def test_part_bills_say_so_on_the_sensor(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await import_meter_setup(hass, freezer)
+    start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
+    accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
+    coordinator_of(entry).async_update_listeners()
+    await hass.async_block_till_done()
+
+    state = hass.states.get(LAST_BILL)
+
+    assert state is not None
+    assert [bill["whole"] for bill in state.attributes["bills"]] == [False]
+    assert state.attributes["bills_per_day"] is None
