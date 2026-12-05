@@ -105,6 +105,19 @@ async def test_a_plan_the_library_refuses_says_why_and_gives_no_figure(
     assert "usage" not in bill.attributes
 
 
+async def test_a_stated_connected_load_lets_the_plan_be_estimated(
+    hass: HomeAssistant, follow: Follow
+) -> None:
+    await follow({**TYPICAL, "connected_load_kw": 5}, bill=LOAD)
+
+    bill = hass.states.get(BILL)
+
+    assert bill is not None
+    # 10 for each of the 5 kW
+    assert float(bill.state) == pytest.approx(50.0, abs=0.01)
+    assert "cannot_estimate" not in bill.attributes
+
+
 async def test_with_no_typical_use_there_is_no_estimate(
     hass: HomeAssistant, follow: Follow
 ) -> None:
