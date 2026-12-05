@@ -9,8 +9,9 @@ from typing import TYPE_CHECKING
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, FUEL_TITLES, SERVICE_GAS
+from .const import CONF_ICON, DOMAIN, FUEL_TITLES, SERVICE_CUSTOM, SERVICE_ELECTRICITY
 from .coordinator import TariffConfigEntry, TariffCoordinator
+from .units import UNIT_ICONS
 
 if TYPE_CHECKING:
     from homeassistant.helpers.entity import Entity
@@ -53,6 +54,9 @@ GAS_NAMES = frozenset(
     }
 )
 
+# A custom utility's main sensors carry its icon. The others keep icons with a meaning of their own.
+ICON_KEYS = frozenset({"import_price", "import_band", "estimated_bill", "bill_so_far"})
+
 
 class TariffEntity(CoordinatorEntity[TariffCoordinator]):
     """Base of the tariff's entities."""
@@ -65,9 +69,13 @@ class TariffEntity(CoordinatorEntity[TariffCoordinator]):
         # id but not this key, so the entities, their ids and their history stay as they were.
         stable = coordinator.fuel.key
         self._attr_unique_id = f"{stable}_{key}"
+        custom = coordinator.service == SERVICE_CUSTOM
+        if custom and key in ICON_KEYS:
+            chosen = coordinator.fuel.data.get(CONF_ICON)
+            self._attr_icon = str(chosen or UNIT_ICONS[coordinator.data.definition.unit])
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, stable)},
-            name=FUEL_TITLES[coordinator.service],
+            name=coordinator.fuel.title if custom else FUEL_TITLES[coordinator.service],
             manufacturer=coordinator.data.definition.provider.name,
             model=coordinator.fuel.title,
             entry_type=DeviceEntryType.SERVICE,
@@ -75,11 +83,13 @@ class TariffEntity(CoordinatorEntity[TariffCoordinator]):
 
     @property
     def translation_key(self) -> str | None:
-        """A gas entry says gas where the electricity name says import or electricity.
+        """A gas entry says gas, and a custom utility says neither, where the electricity name
+        says import or electricity.
 
-        The key is the same for both, so the entity ids of an electricity entry do not change.
+        The key is the same for all, so the entity ids of an electricity entry do not change.
         """
         key = super().translation_key
-        if key and self.coordinator.service == SERVICE_GAS and f"gas_{key}" in GAS_NAMES:
-            return f"gas_{key}"
+        service = self.coordinator.service
+        if key and service != SERVICE_ELECTRICITY and f"gas_{key}" in GAS_NAMES:
+            return f"{service}_{key}"
         return key

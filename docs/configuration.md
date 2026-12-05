@@ -55,14 +55,45 @@ First pick the shape closest to your tariff: a flat rate, day and night (night 2
 and off-peak (peak 17:00 to 19:00), a cheap midday (11:00 to 15:00) or a cheap overnight window
 (02:00 to 06:00), or start from nothing. The shape only fills in the rate names and hours. You type
 the prices, and can add more timed rates afterwards.
-The form starts from the country you chose: its currency and the VAT rate in force there today, read
-from the store, which you can change. Each price shows its unit, such as `EUR/kWh`.
+The form starts from the country you chose and the VAT rate in force there today, read from the
+store, which you can change. Prices are in the currency Home Assistant is set to (**Settings,
+System, General**), and each shows its unit, such as `EUR/kWh`. There is no currency setting: if
+you change the currency in Home Assistant, typed prices are read in the new one without
+conversion.
 Enter the main unit rate, export rate, standing charge per day, monthly levy, discount on energy,
 VAT, whether your prices already include VAT, and the day of the month a bill starts (1 to 28). Then
 add any timed rates, such as a night rate, with their hours. Where timed rates overlap, the
 cheapest applies. Rates are entered as they appear on your bill, before VAT unless you say the
 prices include it. They are kept in your own Home Assistant and are never sent to the store.
 Public holidays are not applied. Changing the rates means reconfiguring again.
+
+## Your own utility
+
+For something the store does not hold, such as LPG from a tank, heating oil or water, choose
+**Your own utility** at setup, or **Add a custom utility** on the integration's page. You can add
+several, each with its own name.
+
+| Page | What it asks |
+|---|---|
+| Your own utility | A name, what one price is for (kWh, cubic metres, litres, kilograms or items counted) and an optional icon. The unit cannot be changed later |
+| Prices | The price of one unit, a standing charge, a monthly charge, tax and the day a bill starts. Prices are in the currency Home Assistant is set to |
+| Timed rates | Optional rates for part of the day |
+| How much is used | A usage sensor, a typical use for each day, month or year, or both. One of the two is needed |
+
+Change a utility with **Change this utility** on its row. Its entities and their IDs stay. The
+usage sensor only rises as the utility is used, and measures what the price is for: for volume, a
+sensor in m³ or L, and for weight, g, kg or t. With it the utility has a bill so far, the amount
+used and the last bill. It has no plan ranking, cost rate or Energy dashboard cost statistics.
+With a typical use and no meter, the utility has an **Estimated bill** sensor instead. The `find_window`, `get_prices` and `bill_summary`
+actions take `service: custom`, with `utility` naming which one when you have several.
+
+## A typical use for gas
+
+With no gas meter, give a typical use on the Gas meter page. The **Estimated bill** sensor then
+says what this bill period would cost. The use is spread evenly over the period, so it is an
+estimate, marked by its `estimate` attribute. A tariff that needs a connected load, a measured
+peak or published prices has no figure, and the `cannot_estimate` attribute says why. With a
+meter, the real bill replaces the estimate.
 
 ## Changing plan
 

@@ -20,10 +20,12 @@ from utility_tariffs_lib.tariff import (
     definition_from_config,
 )
 
+from .const import SERVICE_CUSTOM
+
 
 @dataclass(frozen=True)
 class CountryDefaults:
-    """What the form starts from: the country, its currency and the VAT rate in force there."""
+    """What the form starts from: the country, the home's currency and the VAT rate in force."""
 
     country: str
     currency: str
@@ -62,16 +64,24 @@ def config_from(rates: dict[str, Any]) -> TariffConfig:
     )
 
 
-def definition_from(rates: dict[str, Any], name: str) -> TariffDefinition:
-    """The definition for saved rates. Raises DefinitionError when they cannot be written down."""
-    locale = Locale(rates["currency"], rates["country"], rates["timezone"], OPEN_SINCE)
-    return replace(definition_from_config(config_from(rates), locale), name=name)
+def definition_from(rates: dict[str, Any], name: str, currency: str) -> TariffDefinition:
+    """The definition for saved rates, their prices in *currency*, which is the home's.
+
+    Raises DefinitionError when they cannot be written down.
+    """
+    locale = Locale(currency, rates["country"], rates["timezone"], OPEN_SINCE)
+    config = config_from(rates)
+    if "unit" in rates:  # a custom utility says what its prices are for one of
+        built = definition_from_config(config, locale, SERVICE_CUSTOM, rates["unit"])
+    else:
+        built = definition_from_config(config, locale)
+    return replace(built, name=name)
 
 
-def problem_with(rates: dict[str, Any], name: str) -> str | None:
+def problem_with(rates: dict[str, Any], name: str, currency: str) -> str | None:
     """Why the rates cannot be used, or None when they can."""
     try:
-        definition_from(rates, name)
+        definition_from(rates, name, currency)
     except (DefinitionError, ValueError, KeyError) as err:
         return str(err)
     return None

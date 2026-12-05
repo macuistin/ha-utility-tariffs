@@ -68,6 +68,30 @@ def test_a_meter_reset_is_not_booked_and_counting_restarts() -> None:
     assert round(rise.kwh, 6) == 0.4
 
 
+def test_a_lifetime_meter_that_reads_zero_once_does_not_book_its_total_again() -> None:
+    tracker = RiseTracker()
+    tracker.update(5000.0, T0)
+    tracker.update(0.0, T0 + timedelta(minutes=1))
+
+    assert tracker.update(5000.0, T0 + timedelta(minutes=2)) is None
+    assert [item.reason for item in tracker.excluded] == ["reset", "too_large"]
+
+    rise = tracker.update(5000.2, T0 + timedelta(minutes=3))
+
+    assert rise is not None
+    assert rise.kwh == pytest.approx(0.2)
+
+
+def test_a_lifetime_meter_that_reads_zero_for_hours_does_not_book_its_total_again() -> None:
+    tracker = RiseTracker()
+    tracker.update(5000.0, T0)
+    for hour in range(1, 10):
+        tracker.update(0.0, T0 + timedelta(hours=hour))
+
+    assert tracker.update(5000.0, T0 + timedelta(hours=10)) is None
+    assert tracker.excluded[-1].reason == "too_large"
+
+
 def test_a_hole_in_the_readings_is_not_bridged() -> None:
     tracker = RiseTracker()
     tracker.update(100.0, T0)

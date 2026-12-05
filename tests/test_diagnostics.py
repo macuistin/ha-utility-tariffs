@@ -32,5 +32,6 @@ async def test_the_report_holds_the_held_prices_and_hides_the_household(
     assert held["own_rates"] is False
     assert held["slots"] > 0
     assert held["bill_kept"] is True
+    assert held["energy_without_price_kwh"] == 0
     assert isinstance(held["energy_by_day"], list)  # each recorded day's totals, by series
     assert METER not in str(report)

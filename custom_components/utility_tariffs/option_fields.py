@@ -37,7 +37,11 @@ from .const import (
     CONF_IMPORT_ENERGY,
     CONF_MAX_METER_KW,
     CONF_SIGNED_UP_ON,
+    CONF_TYPICAL_AMOUNT,
+    CONF_TYPICAL_PER,
+    DEFAULT_TYPICAL_PER,
     MAX_BILL_START_DAY,
+    TYPICAL_PER,
 )
 
 _METERS = (
@@ -65,6 +69,35 @@ def _gas_meter_fields(options: Any) -> dict[Any, Any]:
         vol.Optional(
             CONF_HISTORY_START, description={"suggested_value": options.get(CONF_HISTORY_START)}
         ): DateSelector(),
+        **typical_fields(options, "kWh"),
+    }
+
+
+def typical_fields(options: Any, unit: str) -> dict[Any, Any]:
+    """What the home typically uses, for an estimated bill where there is no meter."""
+    amount = NumberSelectorConfig(
+        min=0, step="any", mode=NumberSelectorMode.BOX, unit_of_measurement=unit
+    )
+    return {
+        vol.Optional(
+            CONF_TYPICAL_AMOUNT,
+            description={"suggested_value": options.get(CONF_TYPICAL_AMOUNT)},
+        ): NumberSelector(amount),
+        vol.Required(
+            CONF_TYPICAL_PER, default=options.get(CONF_TYPICAL_PER, DEFAULT_TYPICAL_PER)
+        ): SelectSelector(
+            SelectSelectorConfig(options=list(TYPICAL_PER), translation_key="typical_per")
+        ),
+    }
+
+
+def saved_typical(user_input: dict[str, Any]) -> dict[str, Any]:
+    """The typical use that was filled in. Zero is a use, an empty box is not."""
+    if user_input.get(CONF_TYPICAL_AMOUNT) is None:
+        return {}
+    return {
+        CONF_TYPICAL_AMOUNT: float(user_input[CONF_TYPICAL_AMOUNT]),
+        CONF_TYPICAL_PER: user_input.get(CONF_TYPICAL_PER, DEFAULT_TYPICAL_PER),
     }
 
 
@@ -132,4 +165,4 @@ def _saved_setup(user_input: dict[str, Any]) -> dict[str, Any]:
     data.update({k: int(user_input[k]) for k in bills if user_input.get(k)})
     if user_input.get(CONF_CONDITIONS):
         data[CONF_CONDITIONS] = list(user_input[CONF_CONDITIONS])
-    return data
+    return data | saved_typical(user_input)

@@ -12,7 +12,6 @@ from custom_components.utility_tariffs.const import DOMAIN
 BASE = {
     "name": "My plan",
     "country": "IE",
-    "currency": "EUR",
     "base_rate_name": "Day",
     "base_rate": 0.30,
     "export_rate": 0.19,
