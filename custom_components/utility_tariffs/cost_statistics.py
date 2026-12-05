@@ -12,8 +12,9 @@ checkpoint. A rebuild redoes every day the history holds, which is what a histor
 from __future__ import annotations
 
 import logging
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, tzinfo
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any, Literal
 
@@ -39,7 +40,7 @@ from utility_tariffs_lib.tariffstore import StoreError
 
 from .bill_period import period_dates, period_rules
 from .const import CONF_AREA, CONF_COUNTRY, CONF_MANUAL, CONF_PROVIDER, CONF_TARIFF, DOMAIN
-from .cost_hours import CostBasis, HourCost, export_credit, hourly_costs, running_sum
+from .cost_hours import CostBasis, Costed, HourCost, Unpriced, costed, export_credit, running_sum
 from .price_rebuild import revisions_since
 
 if TYPE_CHECKING:
@@ -51,6 +52,8 @@ _LOGGER = logging.getLogger(__name__)
 _VERSION = 1
 _EARLIEST = date(2000, 1, 1)
 FLOWS: tuple[Literal["import", "export"], ...] = ("import", "export")
+# Energy with no price held waits this long for it. After that it is booked at zero and counted.
+WAIT_FOR_PRICES = timedelta(days=3)
 _NAMES = {"import": "import cost", "export": "export compensation"}
 
 
@@ -77,6 +80,8 @@ class CostStatistics:
         key = coordinator.fuel.store_key
         self._store: Store[dict[str, Any]] = Store(hass, _VERSION, f"{DOMAIN}.cost_stats_{key}")
         self.export_credit: float | None = None  # earned this bill period, set by each write
+        # Energy the last write found with no price held, by flow. Not a complete total while any.
+        self.unpriced: dict[str, Unpriced] = {}
 
     async def async_refresh(self) -> Written:
         """Write the hours since the saved checkpoint, or everything when there is none."""
@@ -113,25 +118,39 @@ class CostStatistics:
             # The whole history could not be priced, but the bill period may still be.
             await self._refresh_export_credit()
             return Written()
+        until = dt_util.utcnow().replace(minute=0, second=0, microsecond=0)
         basis = CostBasis(
-            prices,
-            standing_charge_per_day(data.definition),
-            dt_util.utcnow().replace(minute=0, second=0, microsecond=0),
+            prices, standing_charge_per_day(data.definition), until, until - WAIT_FOR_PRICES
         )
-        checkpoint_at = datetime.combine(today - timedelta(days=1), time.min, zone)
+        results: dict[str, Costed] = {flow: costed(days, flow, basis) for flow in FLOWS}
+        checkpoint_at = _checkpoint(results.values(), today, zone)
         sums: dict[str, float] = {}
         written = 0
         for flow in FLOWS:
-            rows = running_sum(hourly_costs(days, flow, basis), base[flow])
+            rows = running_sum(results[flow].rows, base[flow])
             self._publish(flow, rows, data.definition.currency)
             sums[flow] = _total_before(rows, checkpoint_at, base[flow])
             written += len(rows)
-        await self._store.async_save(
-            {"day": (today - timedelta(days=1)).isoformat(), **sums}
-        )
+        await self._store.async_save({"day": checkpoint_at.date().isoformat(), **sums})
+        self._report_unpriced(results)
         _LOGGER.info("Wrote %d hours of cost statistics for %s", written, coordinator.fuel.title)
         await self._refresh_export_credit()
         return Written(written, first)
+
+    def _report_unpriced(self, results: Mapping[str, Costed]) -> None:
+        """Keep what had no price, and say so in the log when it changes."""
+        found = {flow: result.unpriced for flow, result in results.items()}
+        if found != self.unpriced and any(item.half_hours for item in found.values()):
+            _LOGGER.warning(
+                "Cost statistics for %s leave out energy with no price held: %s",
+                self._coordinator.fuel.title,
+                ", ".join(
+                    f"{flow} {item.kwh:.2f} kWh in {item.half_hours} half hours"
+                    for flow, item in found.items()
+                    if item.half_hours
+                ),
+            )
+        self.unpriced = found
 
     async def _first_priced_day(self, first: date, today: date) -> date:
         """*first*, or the day the plan's first revision starts when that is later.
@@ -222,6 +241,19 @@ class CostStatistics:
         except (StoreError, OSError, ValueError, KeyError, TypeError) as err:
             _LOGGER.warning("Cost statistics skipped, the prices could not be read: %s", err)
             return None
+
+
+def _checkpoint(results: Iterable[Costed], today: date, zone: tzinfo) -> datetime:
+    """The start of the day a later refresh begins from: yesterday, or earlier when a run stopped.
+
+    A run that stopped for a missing price must be done again from the day it stopped on.
+    """
+    at = datetime.combine(today - timedelta(days=1), time.min, zone)
+    for result in results:
+        if result.held_from is not None:
+            held = result.held_from.astimezone(zone).date()
+            at = min(at, datetime.combine(held, time.min, zone))
+    return at
 
 
 def _total_before(rows: list[tuple[HourCost, float]], moment: datetime, base: float) -> float:

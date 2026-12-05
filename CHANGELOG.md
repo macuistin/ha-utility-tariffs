@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- **Cost statistics no longer book energy with no price as free.** On a plan that follows a price feed, energy used on a day with no price held was written as costing nothing, and the saved checkpoint moved past it, so the total stayed low after the price arrived. The statistics now stop at the first hour with unpriced energy for up to three days, then carry on from that day when the price arrives. Energy still unpriced after three days is counted as zero, logged and listed in the diagnostics under `energy_without_price`.
+
 ## 1.8.0
 
 This is the biggest release so far. It introduces a full bill dashboard, built to make use of everything the integration records about your energy and your tariff, and it overhauls how the bill is calculated to feed it.
