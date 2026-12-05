@@ -20,6 +20,8 @@ source = ["custom_components/utility_tariffs"]
 omit = ["tests/*"]
 
 [tool.coverage.report]
+# Measured at 97%. The gate sits a little under it, so a change that drops tests fails CI.
+fail_under = 95
 exclude_lines = [
     "pragma: no cover",
     "if TYPE_CHECKING:",
