@@ -9,7 +9,19 @@ DOMAIN = "utility_tariffs"
 CONF_SERVICE = "service"
 SERVICE_ELECTRICITY = "electricity"
 SERVICE_GAS = "gas"
-SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS)
+SERVICE_CUSTOM = "custom"  # a utility the household describes itself: LPG, water and so on
+SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS)  # the services the tariff store holds
+ALL_SERVICES = (*SERVICES, SERVICE_CUSTOM)
+
+# The units a custom utility can count in, as the tariff library names them.
+CONF_UNIT = "unit"
+UNITS = ("kWh", "m3", "l", "kg", "unit")
+CONF_ICON = "icon"  # a custom utility's own icon, unset for the one its unit gives
+# What a home with no meter typically uses, for an estimated bill.
+CONF_TYPICAL_AMOUNT = "typical_amount"
+CONF_TYPICAL_PER = "typical_per"
+TYPICAL_PER = ("day", "month", "year")
+DEFAULT_TYPICAL_PER = "month"
 
 # What each fuel's device and its row on the integration page are called. The device name is part
 # of the entity ids (sensor.electricity_tariff_<thing>), and gas has its own so they never clash.

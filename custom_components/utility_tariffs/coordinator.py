@@ -52,6 +52,8 @@ from .const import (
     CONF_PROVIDER,
     CONF_TARIFF,
     DOMAIN,
+    SERVICE_CUSTOM,
+    SERVICE_ELECTRICITY,
 )
 from .discounts import DiscountEnd, discount_end, with_discounts
 from .freshness import STATUS_CURRENT, plan_status
@@ -174,7 +176,9 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=None
         )
         self.fuel = Fuel(entry, subentry_id)
-        self._access = access if access is not None else store_access(hass, self.fuel.service)
+        # A custom utility has no store of its own: only public holidays are read for it.
+        held = SERVICE_ELECTRICITY if self.fuel.service == SERVICE_CUSTOM else self.fuel.service
+        self._access = access if access is not None else store_access(hass, held)
         self._prices = prices if prices is not None else price_access(hass)
         # Set at start-up when the user has chosen an energy meter. None means no bill is kept.
         self.accountant: EnergyAccountant | None = None
@@ -376,7 +380,10 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                 self.fuel.options,
             )
         definition = revisions[0].definition  # today's, with any discount that ended already gone
-        availability, reason = await self.reader.country_status(self.hass.config.language)
+        availability, reason = (
+            (None, None) if self.service == SERVICE_CUSTOM
+            else await self.reader.country_status(self.hass.config.language)
+        )
         names = tuple(dict.fromkeys(n for r in revisions for n in series_names(r.definition)))
         runs = await self._feeds(names, today)
         start, end = self._range(definition, today, feed=bool(names))

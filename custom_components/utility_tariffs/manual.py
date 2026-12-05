@@ -20,6 +20,8 @@ from utility_tariffs_lib.tariff import (
     definition_from_config,
 )
 
+from .const import SERVICE_CUSTOM
+
 
 @dataclass(frozen=True)
 class CountryDefaults:
@@ -68,7 +70,12 @@ def definition_from(rates: dict[str, Any], name: str, currency: str) -> TariffDe
     Raises DefinitionError when they cannot be written down.
     """
     locale = Locale(currency, rates["country"], rates["timezone"], OPEN_SINCE)
-    return replace(definition_from_config(config_from(rates), locale), name=name)
+    config = config_from(rates)
+    if "unit" in rates:  # a custom utility says what its prices are for one of
+        built = definition_from_config(config, locale, SERVICE_CUSTOM, rates["unit"])
+    else:
+        built = definition_from_config(config, locale)
+    return replace(built, name=name)
 
 
 def problem_with(rates: dict[str, Any], name: str, currency: str) -> str | None:

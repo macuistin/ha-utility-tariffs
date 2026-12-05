@@ -164,7 +164,9 @@
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
-          "bill_start_month": "Een maand waarin een rekening begint"
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
@@ -173,7 +175,9 @@
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
-          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint."
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       },
       "reconfigure": {
@@ -195,6 +199,65 @@
         "data_description": {
           "switch_day": "De datum waarop het nieuwe contract of de nieuwe leverancier inging. Vandaag als je niets wijzigt."
         }
+      },
+      "utility": {
+        "title": "Your own utility",
+        "description": "For a utility the store does not hold, such as LPG, heating oil or water. Prices stay in Home Assistant.",
+        "data": {
+          "name": "Name",
+          "unit": "Counted in",
+          "icon": "Icon"
+        },
+        "data_description": {
+          "name": "Shown as the device name. Each utility needs its own.",
+          "unit": "What one price is for. It cannot be changed later.",
+          "icon": "Optional. Leave empty for the icon of the unit."
+        }
+      },
+      "utility_rates": {
+        "title": "Prices",
+        "description": "Prices are in the currency Home Assistant is set to.",
+        "data": {
+          "base_rate_name": "Name of the rate",
+          "base_rate": "Price for one unit",
+          "standing_charge": "Standing charge",
+          "levy": "Monthly charge",
+          "vat_rate": "VAT or sales tax, percent",
+          "vat_included": "The prices already include the tax",
+          "bill_start_day": "Day of the month a bill starts"
+        }
+      },
+      "utility_more": {
+        "title": "Timed rates",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "menu_options": {
+          "utility_period": "Add a timed rate",
+          "utility_clear": "Remove the timed rates",
+          "utility_usage": "Continue"
+        }
+      },
+      "utility_period": {
+        "title": "Timed rate",
+        "data": {
+          "name": "Name",
+          "rate": "Price for one unit",
+          "start": "Starts",
+          "end": "Ends"
+        }
+      },
+      "utility_usage": {
+        "title": "How much is used",
+        "description": "Give a usage sensor, a typical use, or both. With no sensor, the bill is an estimate from the typical use.",
+        "data": {
+          "import_energy_entity": "Usage sensor",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "A sensor that only rises as the utility is used. It is saved now and not yet billed from.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
       }
     },
     "abort": {
@@ -203,12 +266,15 @@
       "single_instance_allowed": "Utility Tariffs is al ingesteld. Open Configureren om gas of stroom toe te voegen of een contract te wijzigen.",
       "already_configured": "Dit contract is al ingesteld.",
       "reconfigure_successful": "Het contract is gewijzigd. De sensoren behouden hun namen en geschiedenis.",
-      "no_tariff": "Er wordt nog geen tarief gevolgd."
+      "no_tariff": "Er wordt nog geen tarief gevolgd.",
+      "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}"
     },
     "error": {
       "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de waarden.",
       "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
-      "unknown_plan": "Kies een contract uit de lijst."
+      "unknown_plan": "Kies een contract uit de lijst.",
+      "name_used": "Give a name that no other utility of yours has.",
+      "usage_needed": "Give a usage sensor or a typical use."
     }
   },
   "entity": {
@@ -482,6 +548,75 @@
       },
       "tariff_history": {
         "name": "Prijswijzigingen van het tarief"
+      },
+      "custom_import_price": {
+        "name": "Price"
+      },
+      "custom_import_band": {
+        "name": "Rate band"
+      },
+      "custom_next_import_price": {
+        "name": "Next price"
+      },
+      "custom_previous_import_price": {
+        "name": "Previous price"
+      },
+      "custom_import_price_rating": {
+        "name": "Price rating"
+      },
+      "custom_lowest_import_price_today": {
+        "name": "Lowest price today"
+      },
+      "custom_highest_import_price_today": {
+        "name": "Highest price today"
+      },
+      "custom_average_import_price_today": {
+        "name": "Average price today"
+      },
+      "custom_period_import": {
+        "name": "Used this bill period"
+      },
+      "custom_import_band_price": {
+        "name": "Price: {band}"
+      },
+      "custom_lowest_import_price_tomorrow": {
+        "name": "Lowest price tomorrow"
+      },
+      "custom_highest_import_price_tomorrow": {
+        "name": "Highest price tomorrow"
+      },
+      "custom_average_import_price_tomorrow": {
+        "name": "Average price tomorrow"
+      },
+      "custom_cheap_share_today": {
+        "name": "Cheap use today"
+      },
+      "custom_cheap_share_period": {
+        "name": "Cheap use this bill period"
+      },
+      "custom_cheap_share_30_days": {
+        "name": "Cheap use, last 30 days"
+      },
+      "custom_cheap_use_rating": {
+        "name": "Cheap use rating today"
+      },
+      "custom_lowest_price_time_today": {
+        "name": "Lowest price time today"
+      },
+      "custom_lowest_price_time_tomorrow": {
+        "name": "Lowest price time tomorrow"
+      },
+      "custom_highest_price_time_today": {
+        "name": "Highest price time today"
+      },
+      "custom_highest_price_time_tomorrow": {
+        "name": "Highest price time tomorrow"
+      },
+      "custom_import_price_percent_of_highest": {
+        "name": "Price as a share of today's highest"
+      },
+      "estimated_bill": {
+        "name": "Estimated bill"
       }
     },
     "binary_sensor": {
@@ -576,12 +711,16 @@
         "data": {
           "import_energy_entity": "Verbruikt gas",
           "history_start": "Begin van de geschiedenis",
-          "backfill_now": "Geschiedenis nu vullen"
+          "backfill_now": "Geschiedenis nu vullen",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
-          "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig."
+          "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       },
       "battery": {
@@ -798,7 +937,9 @@
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
-          "bill_start_month": "Een maand waarin een rekening begint"
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
@@ -807,7 +948,9 @@
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
-          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint."
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       },
       "plan_bills": {
@@ -880,6 +1023,10 @@
         "latest_end": {
           "name": "Uiterste einde",
           "description": "Het venster moet uiterlijk op dit tijdstip eindigen."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     },
@@ -902,6 +1049,10 @@
         "end": {
           "name": "Einde",
           "description": "Het einde van het bereik. Standaard 24 uur na het begin."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     },
@@ -916,6 +1067,10 @@
         "service": {
           "name": "Dienst",
           "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     },
@@ -934,6 +1089,10 @@
         "start": {
           "name": "Eerste dag",
           "description": "Optioneel. De eerste dag om vanaf te vullen. Laat leeg om het begin van de geschiedenis uit de opties te gebruiken."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     },
@@ -952,6 +1111,10 @@
         "start": {
           "name": "Eerste dag",
           "description": "De eerste dag om vanaf te herberekenen."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     }
@@ -987,7 +1150,8 @@
     "service": {
       "options": {
         "electricity": "Stroom",
-        "gas": "Gas"
+        "gas": "Gas",
+        "custom": "Your own utility"
       }
     },
     "weekday": {
@@ -1049,6 +1213,22 @@
         "after_yours": "Zodra de kortingen aflopen, is uw contract het goedkoopste.",
         "after_other": "Zodra de kortingen aflopen, is {plan} het goedkoopste."
       }
+    },
+    "unit": {
+      "options": {
+        "kWh": "Energy in kWh",
+        "m3": "Cubic metres",
+        "l": "Litres",
+        "kg": "Kilograms",
+        "unit": "Items counted"
+      }
+    },
+    "typical_per": {
+      "options": {
+        "day": "Day",
+        "month": "Month",
+        "year": "Year"
+      }
     }
   },
   "exceptions": {
@@ -1081,6 +1261,9 @@
     },
     "fuel_not_followed": {
       "message": "Er wordt geen {service}-tarief gevolgd."
+    },
+    "utility_not_named": {
+      "message": "More than one tariff is of the service {service}. Give the utility's name."
     }
   },
   "issues": {
@@ -1119,6 +1302,86 @@
     "tariff_corrected": {
       "title": "Het archief heeft de prijzen van {tariff} gecorrigeerd",
       "description": "De opgeslagen prijzen van {tariff} vanaf {date} kwamen uit een versie die het archief sindsdien heeft vervangen. Voer de actie Prijzen herberekenen uit vanaf {date} om de juiste prijzen over je opgeslagen geschiedenis te schrijven, of wijzig in de opties onder Tarievenarchief wat er gebeurt."
+    }
+  },
+  "config_subentries": {
+    "custom": {
+      "entry_type": "Custom utility",
+      "initiate_flow": {
+        "user": "Add a custom utility",
+        "reconfigure": "Change this utility"
+      },
+      "step": {
+        "utility": {
+          "title": "Your own utility",
+          "description": "For a utility the store does not hold, such as LPG, heating oil or water. Prices stay in Home Assistant.",
+          "data": {
+            "name": "Name",
+            "unit": "Counted in",
+            "icon": "Icon"
+          },
+          "data_description": {
+            "name": "Shown as the device name. Each utility needs its own.",
+            "unit": "What one price is for. It cannot be changed later.",
+            "icon": "Optional. Leave empty for the icon of the unit."
+          }
+        },
+        "utility_rates": {
+          "title": "Prices",
+          "description": "Prices are in the currency Home Assistant is set to.",
+          "data": {
+            "base_rate_name": "Name of the rate",
+            "base_rate": "Price for one unit",
+            "standing_charge": "Standing charge",
+            "levy": "Monthly charge",
+            "vat_rate": "VAT or sales tax, percent",
+            "vat_included": "The prices already include the tax",
+            "bill_start_day": "Day of the month a bill starts"
+          }
+        },
+        "utility_more": {
+          "title": "Timed rates",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "menu_options": {
+            "utility_period": "Add a timed rate",
+            "utility_clear": "Remove the timed rates",
+            "utility_usage": "Continue"
+          }
+        },
+        "utility_period": {
+          "title": "Timed rate",
+          "data": {
+            "name": "Name",
+            "rate": "Price for one unit",
+            "start": "Starts",
+            "end": "Ends"
+          }
+        },
+        "utility_usage": {
+          "title": "How much is used",
+          "description": "Give a usage sensor, a typical use, or both. With no sensor, the bill is an estimate from the typical use.",
+          "data": {
+            "import_energy_entity": "Usage sensor",
+            "typical_amount": "Typical use",
+            "typical_per": "Typical use is for each"
+          },
+          "data_description": {
+            "import_energy_entity": "A sensor that only rises as the utility is used. It is saved now and not yet billed from.",
+            "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+            "typical_per": "The span the typical use is for."
+          }
+        }
+      },
+      "error": {
+        "invalid_tariff": "These rates cannot be used. Check the values.",
+        "empty_period": "The rate must start and end at different times.",
+        "name_used": "Give a name that no other utility of yours has.",
+        "usage_needed": "Give a usage sensor or a typical use."
+      },
+      "abort": {
+        "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
+        "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+      }
     }
   }
 }

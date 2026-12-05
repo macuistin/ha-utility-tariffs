@@ -15,7 +15,8 @@ from utility_tariffs_lib.tariff import WindowSearch, find_window
 
 from .bill import bill_so_far
 from .bill_summary import render_bill_html
-from .const import CONF_NAME, DOMAIN, SERVICE_ELECTRICITY, SERVICES
+from .const import ALL_SERVICES, CONF_NAME, DOMAIN, SERVICE_ELECTRICITY
+from .units import price_unit
 from .windows import end_of_tomorrow
 
 if TYPE_CHECKING:
@@ -30,12 +31,14 @@ SERVICE_BACKFILL = "backfill"
 SERVICE_REBUILD_PRICES = "rebuild_prices"
 ATTR_ENTRY = "config_entry_id"
 ATTR_SERVICE = "service"
+ATTR_UTILITY = "utility"  # which custom utility, by its name
 FLOWS = ("import", "export")
 
 FIND_WINDOW_SCHEMA: Any = vol.Schema(
     {
         vol.Required(ATTR_ENTRY): cv.string,
-        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(SERVICES),
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
         vol.Required("duration"): vol.All(cv.time_period, vol.Range(min=timedelta(minutes=1))),
         vol.Optional("flow", default="import"): vol.In(FLOWS),
         vol.Optional("highest", default=False): cv.boolean,
@@ -48,7 +51,8 @@ FIND_WINDOW_SCHEMA: Any = vol.Schema(
 GET_PRICES_SCHEMA: Any = vol.Schema(
     {
         vol.Required(ATTR_ENTRY): cv.string,
-        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(SERVICES),
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
         vol.Optional("start"): cv.datetime,
         vol.Optional("end"): cv.datetime,
     }
@@ -58,14 +62,16 @@ GET_PRICES_SCHEMA: Any = vol.Schema(
 BILL_SUMMARY_SCHEMA: Any = vol.Schema(
     {
         vol.Required(ATTR_ENTRY): cv.string,
-        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(SERVICES),
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
     }
 )
 
 BACKFILL_SCHEMA: Any = vol.Schema(
     {
         vol.Required(ATTR_ENTRY): cv.string,
-        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(SERVICES),
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
         vol.Optional("start"): cv.date,
     }
 )
@@ -73,22 +79,28 @@ BACKFILL_SCHEMA: Any = vol.Schema(
 REBUILD_PRICES_SCHEMA: Any = vol.Schema(
     {
         vol.Required(ATTR_ENTRY): cv.string,
-        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(SERVICES),
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
         vol.Required("start"): cv.date,
     }
 )
 
 
 def _coordinator(call: ServiceCall) -> TariffCoordinator:
-    """The coordinator of the fuel the call names, from the integration's one entry."""
+    """The coordinator of the tariff the call names, from the integration's one entry."""
     entry = _entry(call.hass, call.data[ATTR_ENTRY])
-    for coordinator in entry.runtime_data.values():
-        if coordinator.service == call.data[ATTR_SERVICE]:
-            return coordinator
+    service, name = call.data[ATTR_SERVICE], call.data.get(ATTR_UTILITY)
+    found = [
+        coordinator
+        for coordinator in entry.runtime_data.values()
+        if coordinator.service == service and name in (None, coordinator.fuel.title)
+    ]
+    if len(found) == 1:
+        return found[0]
     raise ServiceValidationError(
         translation_domain=DOMAIN,
-        translation_key="fuel_not_followed",
-        translation_placeholders={"service": call.data[ATTR_SERVICE]},
+        translation_key="utility_not_named" if found else "fuel_not_followed",
+        translation_placeholders={"service": service},
     )
 
 
@@ -149,7 +161,7 @@ async def _get_prices(call: ServiceCall) -> ServiceResponse:
     known = data.known_until(start)
     return {
         "currency": data.definition.currency,
-        "unit": f"{data.definition.currency}/kWh",
+        "unit": price_unit(data.definition),
         "complete": covered,
         "known_until": None if known is None else known.isoformat(),
         "holidays_known": data.holidays_known,

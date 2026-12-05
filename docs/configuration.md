@@ -67,6 +67,32 @@ cheapest applies. Rates are entered as they appear on your bill, before VAT unle
 prices include it. They are kept in your own Home Assistant and are never sent to the store.
 Public holidays are not applied. Changing the rates means reconfiguring again.
 
+## Your own utility
+
+For something the store does not hold, such as LPG from a tank, heating oil or water, choose
+**Your own utility** at setup, or **Add a custom utility** on the integration's page. You can add
+several, each with its own name.
+
+| Page | What it asks |
+|---|---|
+| Your own utility | A name, what one price is for (kWh, cubic metres, litres, kilograms or items counted) and an optional icon. The unit cannot be changed later |
+| Prices | The price of one unit, a standing charge, a monthly charge, tax and the day a bill starts. Prices are in the currency Home Assistant is set to |
+| Timed rates | Optional rates for part of the day |
+| How much is used | A usage sensor, a typical use for each day, month or year, or both. One of the two is needed |
+
+Change a utility with **Change this utility** on its row. Its entities and their IDs stay. The
+usage sensor is saved but no bill is read from it yet. With a typical use and no meter, the
+utility has an **Estimated bill** sensor. The `find_window`, `get_prices` and `bill_summary`
+actions take `service: custom`, with `utility` naming which one when you have several.
+
+## A typical use for gas
+
+With no gas meter, give a typical use on the Gas meter page. The **Estimated bill** sensor then
+says what this bill period would cost. The use is spread evenly over the period, so it is an
+estimate, marked by its `estimate` attribute. A tariff that needs a connected load, a measured
+peak or published prices has no figure, and the `cannot_estimate` attribute says why. With a
+meter, the real bill replaces the estimate.
+
 ## Changing plan
 
 Open the integration, choose the three dots, then **Reconfigure** (or use the Electricity tariff or

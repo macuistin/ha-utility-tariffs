@@ -31,10 +31,11 @@ from .const import (
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
     DOMAIN,
-    SERVICE_GAS,
+    SERVICE_ELECTRICITY,
 )
 from .coordinator import TariffConfigEntry, TariffCoordinator, TariffData
 from .entity import AddEntities, TariffEntity, per_fuel
+from .estimate_sensor import estimate_sensors
 from .forecast import band_prices
 from .forecast_sensor import (
     NextPeriodSensor,
@@ -54,6 +55,7 @@ from .savings_sensor import (
     SavingsShareSensor,
     SolarSavingsSensor,
 )
+from .units import price_unit
 from .windows import current_window
 
 if TYPE_CHECKING:
@@ -313,10 +315,11 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     add(
         TariffSensor(coordinator, description)
         for description in SENSORS
-        if coordinator.service != SERVICE_GAS or not _is_export(description.key)
+        if coordinator.service == SERVICE_ELECTRICITY or not _is_export(description.key)
     )
     add(info_sensors(coordinator))
     async_setup_band_sensors(coordinator, add)
+    add(estimate_sensors(coordinator))
     add([
         PriceForecastSensor(coordinator),
         NextTariffChangeSensor(coordinator),
@@ -370,9 +373,7 @@ class TariffSensor(TariffEntity, SensorEntity):
         super().__init__(coordinator, description.key)
         self.entity_description = description
         if description.per_kwh:
-            self._attr_native_unit_of_measurement = (
-                f"{coordinator.data.definition.currency}/kWh"
-            )
+            self._attr_native_unit_of_measurement = price_unit(coordinator.data.definition)
 
     @property
     def native_value(self) -> str | float | datetime | None:

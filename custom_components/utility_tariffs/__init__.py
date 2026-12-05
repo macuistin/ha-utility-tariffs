@@ -26,6 +26,7 @@ from .const import (
     DOMAIN,
     FUEL_TITLES,
     METER_TARGETS,
+    SERVICE_CUSTOM,
     hub_identifier,
 )
 from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
@@ -118,7 +119,8 @@ async def _async_start_accounting(
         for key in (*METER_TARGETS, CONF_BATTERY_SOC)
         if fuel.options.get(key)
     }
-    if CONF_IMPORT_ENERGY not in meters:
+    # A custom utility's meter counts its own unit, which the bill cannot read yet.
+    if CONF_IMPORT_ENERGY not in meters or fuel.service == SERVICE_CUSTOM:
         return
     store = EnergyStore(hass, fuel.store_key, coordinator.data.definition.timezone)
     accountant = EnergyAccountant(

@@ -7,6 +7,8 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **Utilities of your own.** Describe a utility the store does not hold, such as LPG, heating oil or water, with its unit, prices and an optional icon. A home can have several.
+- **An estimated bill with no meter.** Give a typical use for gas or your own utility and an Estimated bill sensor says what this bill period would cost.
 - **A dashboard tab for each tariff.** The bundled dashboard shows electricity and gas on tabs of their own, and a home with gas alone now gets a dashboard.
 - Polish joins the other languages. The setup, options, entity names, service actions and repairs, the words in the attributes and the bill dashboard follow the language Home Assistant is set to. The translation was not written by a native speaker, so tell us about a wrong or clumsy phrase.
 
