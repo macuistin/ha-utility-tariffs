@@ -2,57 +2,24 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any
 
-import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from utility_tariffs_lib.tariffstore import AsyncMemoryCache, AsyncStore, folder_reader
 
-from custom_components.utility_tariffs import coordinator, plan_steps
 from custom_components.utility_tariffs.const import DOMAIN
 from custom_components.utility_tariffs.energy_store import storage_key
-from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
-from tests.helpers import async_reader
 from tests.options_support import open_menu
-from tests.support.building import build_store
-from tests.support.fixtures import flat, write_store
-from tests.test_sensor import DATA, NOON, _options, _setup, _sub
-
-GAS = {**DATA, "service": "gas", "tariff": "flat", "area": "all", "name": "Gas Flat",
-       "entity_key": "gas/IE/p/flat/all"}
-
-
-@pytest.fixture
-def stores(hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[str]:
-    """An electricity store and a gas store at different prices. Lists the services asked for."""
-    asked: list[str] = []
-    accesses = {}
-    for service, price in (("electricity", "0.25"), ("gas", "0.07")):
-        # A gas tariff file says so, and the library only accepts that from the release that added gas.
-        extra = {"service": "gas"} if service == "gas" else {}
-        folder = write_store(tmp_path / service, {"p/flat/1.json": flat(price, **extra)})
-        build_store(folder)
-        store = AsyncStore(async_reader(folder_reader(folder)), AsyncMemoryCache())
-        accesses[service] = TariffStoreAccess(hass, store)
-
-    def access(_hass: HomeAssistant, service: str = "electricity") -> TariffStoreAccess:
-        asked.append(service)
-        return accesses[service]
-
-    monkeypatch.setattr(plan_steps, "store_access", access)
-    monkeypatch.setattr(coordinator, "store_access", access)
-    return asked
+from tests.support.fuel import DATA, GAS, NOON, options_of, setup_fuel, subentry_of
 
 
 async def test_a_gas_entry_reads_the_gas_store_on_its_own_device(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, GAS)
+    entry = await setup_fuel(hass, GAS)
 
     assert "gas" in stores
     state = hass.states.get("sensor.gas_tariff_gas_price")
@@ -62,14 +29,14 @@ async def test_a_gas_entry_reads_the_gas_store_on_its_own_device(
     assert [(d.identifiers, d.name) for d in devices] == [
         ({(DOMAIN, "gas/IE/p/flat/all")}, "Gas tariff")
     ]
-    assert _sub(entry, "gas").data["service"] == "gas"
+    assert subentry_of(entry, "gas").data["service"] == "gas"
 
 
 async def test_a_gas_entry_has_no_export_sensors(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, GAS)
+    entry = await setup_fuel(hass, GAS)
 
     ids = [e.unique_id for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)]
     assert ids
@@ -80,8 +47,8 @@ async def test_electricity_and_gas_entries_sit_side_by_side(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
-    await _setup(hass, {**GAS, "name": "Gas Flat"})
+    await setup_fuel(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
+    await setup_fuel(hass, {**GAS, "name": "Gas Flat"})
 
     power = hass.states.get("sensor.electricity_tariff_import_price")
     gas = hass.states.get("sensor.gas_tariff_gas_price")
@@ -94,8 +61,8 @@ async def test_gas_entities_are_named_gas_and_electricity_keeps_its_names(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
-    await _setup(hass, GAS)
+    await setup_fuel(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
+    await setup_fuel(hass, GAS)
 
     registry = er.async_get(hass)
     ids = [e.entity_id for e in registry.entities.values() if e.platform == DOMAIN]
@@ -110,8 +77,8 @@ async def test_each_service_has_its_own_device_and_no_entity_is_on_both(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
 ) -> None:
     freezer.move_to(NOON)
-    power = await _setup(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
-    gas = await _setup(hass, GAS)
+    power = await setup_fuel(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
+    gas = await setup_fuel(hass, GAS)
 
     devices = dr.async_get(hass)
     registry = er.async_get(hass)
@@ -119,7 +86,7 @@ async def test_each_service_has_its_own_device_and_no_entity_is_on_both(
     seen: dict[str, set[str | None]] = {}
     for entity in er.async_entries_for_config_entry(registry, power.entry_id):
         seen.setdefault(entity.config_subentry_id or "", set()).add(entity.device_id)
-    elec, gas_id = _sub(power, "electricity").subentry_id, _sub(power, "gas").subentry_id
+    elec, gas_id = subentry_of(power, "electricity").subentry_id, subentry_of(power, "gas").subentry_id
     assert seen[elec].isdisjoint(seen[gas_id])
     assert {devices.async_get(d).name for d in seen[elec]} == {"Electricity tariff"}  # type: ignore[union-attr]
     assert {devices.async_get(d).name for d in seen[gas_id]} == {"Gas tariff"}  # type: ignore[union-attr]
@@ -131,7 +98,7 @@ async def test_the_gas_options_ask_only_for_gas_things(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, GAS)
+    entry = await setup_fuel(hass, GAS)
 
     menu = await open_menu(hass, entry.entry_id)
 
@@ -156,7 +123,7 @@ async def test_the_gas_options_ask_only_for_gas_things(
         page["flow_id"], {"next_step_id": "done"}
     )
     assert saved["type"] == "create_entry"
-    assert _options(entry, "gas")["import_energy_entity"] == "sensor.gas_kwh"
+    assert options_of(entry, "gas")["import_energy_entity"] == "sensor.gas_kwh"
     await hass.async_block_till_done()
     await hass.config_entries.async_unload(entry.entry_id)
 
@@ -167,15 +134,15 @@ async def test_removing_the_gas_tariff_removes_its_device_and_saved_history(
 ) -> None:
     freezer.move_to(NOON)
     hass.states.async_set("sensor.gas_kwh", "100", {"unit_of_measurement": "kWh"})
-    power = await _setup(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
-    await _setup(hass, {**GAS, "import_energy_entity": "sensor.gas_kwh"})
-    key = storage_key(_sub(power, "gas").subentry_id)
+    power = await setup_fuel(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
+    await setup_fuel(hass, {**GAS, "import_energy_entity": "sensor.gas_kwh"})
+    key = storage_key(subentry_of(power, "gas").subentry_id)
     gas_device = next(
         d.id for d in dr.async_entries_for_config_entry(dr.async_get(hass), power.entry_id)
         if d.name == "Gas tariff"
     )
 
-    hass.config_entries.async_remove_subentry(power, _sub(power, "gas").subentry_id)
+    hass.config_entries.async_remove_subentry(power, subentry_of(power, "gas").subentry_id)
     await hass.async_block_till_done()
 
     assert hass.states.get("sensor.gas_tariff_gas_price") is None
@@ -188,8 +155,8 @@ async def test_an_action_names_the_fuel_it_uses(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
 ) -> None:
     freezer.move_to(NOON)
-    power = await _setup(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
-    await _setup(hass, GAS)
+    power = await setup_fuel(hass, {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"})
+    await setup_fuel(hass, GAS)
     call = {"config_entry_id": power.entry_id, "start": NOON, "end": "2026-11-14 13:00:00+00:00"}
 
     elec = await hass.services.async_call(

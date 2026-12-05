@@ -89,8 +89,14 @@ without the saving is zero.
 
 The bill and savings sensors hold the detail as attributes, so a card needs no template engine
 beyond reading them. **Bill so far** has `lines`, a list of `line`, `paid` and `included`.
-**Savings this bill period** has `lines` (each with `paid`, `would_have_paid` and `saved`) and
+**Savings this bill period** has `lines` (each with `paid`, `would_have_paid` and `saved`),
+`rows` (the same lines as a table that adds up: the lines that are not part of another, a row for
+the energy held in the battery and one for its wear when there is any, then a row with `total`
+true whose `saved` is the sensor's value) and
 `daily` (each recent day, up to 62, with `date`, `paid`, `would_have_paid` and `saved`).
+The words the integration writes into an attribute (the total row, the battery rows, the plan's
+rank) are in the language Home Assistant is set to, where the integration has that language, and
+in English otherwise. The lines of a bill keep the names the supplier's tariff gives them.
 
 - A line with `included: true` is a tax already in the prices. It is part of the other lines, so
   leave it out when you add them up.
@@ -179,7 +185,10 @@ so it shows what solar, the battery and cheap-rate use bring the price of a kWh 
 the house meter. Its attributes describe the last four weeks, once a week is recorded:
 
 - `sources`: the share of the home's use that came from the grid at cheaper rates, the grid at
-  dear rates, the battery and solar. Solar is the use that neither the grid nor the battery gave.
+  dear rates, the battery and solar. Solar is the use that neither the grid nor the battery gave
+  in each half hour, held to what the day's meters leave over (use, export and battery charge,
+  less import and battery discharge). Meters that count in steps would otherwise show solar on a
+  day with none.
 - `daily_kwh` and `daily_use`: the average use a day, and each of the last 14 days.
 - `always_on_w` and `always_on_cost`: the power the home stays above nine tenths of the time,
   and what it costs a month if all of it comes from the grid.
@@ -227,8 +236,9 @@ plan, so look for "import cost" and "export compensation" in the picker.
 When a plan starts, and each time Home Assistant starts, the history is filled from your meters'
 hourly long-term statistics, so a new plan does not begin with an empty bill. Each hour is spread
 evenly over its two half hours. The result is exact only for a price that does not change within
-the hour. A half hour that was counted live is never changed. An hour the statistics have no
-figure for, or a rise no supply could deliver, is left empty and not counted as zero.
+the hour. What a meter counted live is never changed. A meter set in the options after a day was
+counted live has nothing for that day, so its half hours are filled beside the others. An hour the
+statistics have no figure for, or a rise no supply could deliver, is left empty and not counted as zero.
 
 The `utility_tariffs.backfill` action runs the fill again. Use it after you add or change a meter.
 Give `start` to fill from a later day than the one in the options. It replaces what an earlier fill

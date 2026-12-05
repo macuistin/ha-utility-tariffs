@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 from utility_tariffs_lib.tariff import DefinitionError, TariffDefinition
 from utility_tariffs_lib.tariffranking import (
@@ -23,6 +23,9 @@ from utility_tariffs_lib.tariffranking import (
     rank_sentence,
 )
 from utility_tariffs_lib.tariffstore import StoreError
+
+if TYPE_CHECKING:
+    from .labels import Labels
 
 _LOG = logging.getLogger(__name__)
 ALL_AREAS = "all"
@@ -242,20 +245,20 @@ def summarise(
     )
 
 
-def _standing(ranking: PlanRanking) -> str:
+def _standing(ranking: PlanRanking, labels: Labels) -> str:
     """The rank in words, for a tile that would show a bare number."""
     if ranking.current_rank == 1:
-        return f"Cheapest of {ranking.compared}"
-    return f"{ranking.current_rank} of {ranking.compared}"
+        return labels.text("cheapest_of", count=ranking.compared)
+    return labels.text("rank_of", rank=ranking.current_rank, count=ranking.compared)
 
 
-def attributes(ranking: PlanRanking) -> dict[str, Any]:
+def attributes(ranking: PlanRanking, labels: Labels) -> dict[str, Any]:
     """The state attributes of the rank sensor."""
     year = {"priced_over": "the next twelve months"} if ranking.twelve_months else {}
     return {
         **year,
         "summary": ranking.sentence,
-        "standing": _standing(ranking),
+        "standing": _standing(ranking, labels),
         "plans_compared": ranking.compared,
         "period_start": ranking.first_day.isoformat(),
         "period_end": ranking.last_day.isoformat(),

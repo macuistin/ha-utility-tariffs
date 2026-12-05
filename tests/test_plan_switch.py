@@ -23,10 +23,8 @@ from custom_components.utility_tariffs.const import (
     DOMAIN,
 )
 from tests.helpers import ROOT
-from tests.test_bill import METER
-from tests.test_cheap_share import _book
-from tests.test_config_flow import _sub
-from tests.test_sensor import DATA, NOON, _coordinator, _setup
+from tests.support.fuel import DATA, NOON, coordinator_of, setup_fuel, subentry_of
+from tests.support.meters import METER, book_import
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
 BILL = "sensor.electricity_tariff_bill_so_far"
@@ -41,14 +39,14 @@ async def _switched(
     freezer.move_to(NOON)
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
     data = {**FLAT, CONF_PAST_PLANS: [{**DATA, CONF_SWITCH_DAY: switch_day}]}
-    entry = await _setup(hass, data, options={CONF_IMPORT_ENERGY: METER})
-    accountant = _coordinator(entry).accountant
+    entry = await setup_fuel(hass, data, options={CONF_IMPORT_ENERGY: METER})
+    accountant = coordinator_of(entry).accountant
     assert accountant is not None
     return entry, accountant
 
 
 async def _refresh(hass: HomeAssistant, entry: Any) -> None:
-    _coordinator(entry).async_update_listeners()
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
 
@@ -56,7 +54,7 @@ async def test_changing_plan_asks_the_day_and_remembers_the_plan_before(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
     flow = hass.config_entries.flow
     result = await flow.async_init(
         DOMAIN, context={"source": SOURCE_RECONFIGURE, "entry_id": entry.entry_id}
@@ -69,16 +67,16 @@ async def test_changing_plan_asks_the_day_and_remembers_the_plan_before(
     await hass.async_block_till_done()
 
     assert result["reason"] == "reconfigure_successful"
-    [before] = _sub(entry).data[CONF_PAST_PLANS]
+    [before] = subentry_of(entry).data[CONF_PAST_PLANS]
     assert (before["tariff"], before[CONF_SWITCH_DAY]) == ("plan", "2026-11-10")
-    assert _sub(entry).data["tariff"] == "flat"
+    assert subentry_of(entry).data["tariff"] == "flat"
 
 
 async def test_a_switch_day_to_come_is_taken_as_today(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
     flow = hass.config_entries.flow
     result = await flow.async_init(
         DOMAIN, context={"source": SOURCE_RECONFIGURE, "entry_id": entry.entry_id}
@@ -88,15 +86,15 @@ async def test_a_switch_day_to_come_is_taken_as_today(
     await flow.async_configure(result["flow_id"], {CONF_SWITCH_DAY: "2027-01-01"})
     await hass.async_block_till_done()
 
-    assert _sub(entry).data[CONF_PAST_PLANS][0][CONF_SWITCH_DAY] == "2026-11-14"
+    assert subentry_of(entry).data[CONF_PAST_PLANS][0][CONF_SWITCH_DAY] == "2026-11-14"
 
 
 async def test_a_bill_period_holding_the_change_is_priced_in_two_parts(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     entry, accountant = await _switched(hass, freezer, "2026-11-13")
-    _book(accountant, 5.0, 10, day=12)  # the banded plan's day rate, 0.30
-    _book(accountant, 5.0, 10, day=13)  # the flat plan, 0.25
+    book_import(accountant, 5.0, 10, day=12)  # the banded plan's day rate, 0.30
+    book_import(accountant, 5.0, 10, day=13)  # the flat plan, 0.25
     await _refresh(hass, entry)
 
     state = hass.states.get(BILL)
@@ -115,9 +113,9 @@ async def test_the_days_on_the_plan_before_set_no_pace_for_the_days_to_come(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     entry, accountant = await _switched(hass, freezer, "2026-11-13")
-    _book(accountant, 5.0, 10, day=12)
-    _book(accountant, 5.0, 10, day=13)
-    _book(accountant, 1.0, 10, day=14)
+    book_import(accountant, 5.0, 10, day=12)
+    book_import(accountant, 5.0, 10, day=13)
+    book_import(accountant, 1.0, 10, day=14)
     await _refresh(hass, entry)
 
     state = hass.states.get(BILL)
@@ -133,7 +131,7 @@ async def test_a_bill_with_no_change_in_it_names_one_plan_and_no_saving(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     entry, accountant = await _switched(hass, freezer, "2026-10-20")
-    _book(accountant, 5.0, 10, day=12)
+    book_import(accountant, 5.0, 10, day=12)
     await _refresh(hass, entry)
 
     state = hass.states.get(BILL)
@@ -149,7 +147,7 @@ async def test_the_last_bill_keeps_the_plan_it_was_billed_at(
     entry, accountant = await _switched(hass, freezer, "2026-11-05")
     start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
     accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
-    _book(accountant, 2.0, 10, day=12)
+    book_import(accountant, 2.0, 10, day=12)
     await _refresh(hass, entry)
 
     state = hass.states.get(LAST_BILL)
@@ -168,8 +166,8 @@ async def test_the_dashboard_shows_both_plans_of_a_bill_and_the_plan_of_the_last
     entry, accountant = await _switched(hass, freezer, "2026-11-13")
     start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
     accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
-    _book(accountant, 5.0, 10, day=12)
-    _book(accountant, 5.0, 10, day=13)
+    book_import(accountant, 5.0, 10, day=12)
+    book_import(accountant, 5.0, 10, day=13)
     await _refresh(hass, entry)
     cards = [c for v in yaml.safe_load(EXAMPLE.read_text(encoding="utf-8"))["views"]
              for s in v["sections"] for c in s["cards"]]

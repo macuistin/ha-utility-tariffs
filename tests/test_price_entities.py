@@ -12,45 +12,45 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.utility_tariffs.const import DOMAIN
-from tests.test_sensor import NOON, _setup, _state
+from tests.support.fuel import NOON, setup_fuel, state_of
 
 
 async def test_the_previous_price_is_the_one_before_the_current_band(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
-    assert _state(hass, "previous_import_price") == "0.15"
+    assert state_of(hass, "previous_import_price") == "0.15"
 
 
 async def test_the_previous_price_is_known_just_after_midnight(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to("2026-11-15 00:30:00+00:00")  # night since 23:00, day before it at 0.30
-    await _setup(hass)
+    await setup_fuel(hass)
 
-    assert _state(hass, "import_price") == "0.15"
-    assert _state(hass, "previous_import_price") == "0.3"
+    assert state_of(hass, "import_price") == "0.15"
+    assert state_of(hass, "previous_import_price") == "0.3"
 
 
 async def test_the_day_figures_weight_each_price_by_its_time(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
-    assert _state(hass, "lowest_import_price_today") == "0.15"
-    assert _state(hass, "highest_import_price_today") == "0.3"
+    assert state_of(hass, "lowest_import_price_today") == "0.15"
+    assert state_of(hass, "highest_import_price_today") == "0.3"
     # 9 hours at 0.15 and 15 hours at 0.30
-    assert float(_state(hass, "average_import_price_today")) == pytest.approx(0.24375)
+    assert float(state_of(hass, "average_import_price_today")) == pytest.approx(0.24375)
 
 
 async def test_the_export_day_figures_are_off_until_asked_for(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     registry = er.async_get(hass)
     for key in ("lowest", "highest", "average"):
@@ -63,13 +63,13 @@ async def test_the_rating_places_the_price_in_the_day(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
-    assert _state(hass, "import_price_rating") == "very_high"
+    assert state_of(hass, "import_price_rating") == "very_high"
     freezer.move_to("2026-11-14 03:00:00+00:00")
     await hass.config_entries.async_reload(hass.config_entries.async_entries(DOMAIN)[0].entry_id)
     await hass.async_block_till_done()
-    assert _state(hass, "import_price_rating") == "very_low"
+    assert state_of(hass, "import_price_rating") == "very_low"
 
 
 async def _prices(hass: HomeAssistant, entry_id: str, **fields: str) -> dict:
@@ -83,7 +83,7 @@ async def test_get_prices_returns_each_stretch_cut_to_the_range(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
     reply = await _prices(
         hass, entry.entry_id, start="2026-11-14 22:00:00", end="2026-11-15 01:00:00"
@@ -104,7 +104,7 @@ async def test_get_prices_defaults_to_the_next_day_from_now(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
     reply = await _prices(hass, entry.entry_id)
 
@@ -116,7 +116,7 @@ async def test_get_prices_says_when_the_range_goes_past_the_held_prices(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
     reply = await _prices(
         hass, entry.entry_id, start="2026-11-27 20:00:00", end="2026-12-01 06:00:00"
@@ -130,7 +130,7 @@ async def test_get_prices_for_a_range_with_no_prices_is_empty_not_complete(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
     reply = await _prices(hass, entry.entry_id, start="2026-12-01 00:00:00", end="2026-12-02 00:00:00")
 
@@ -141,7 +141,7 @@ async def test_get_prices_refuses_an_end_before_the_start(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
     with pytest.raises(ServiceValidationError):
         await _prices(hass, entry.entry_id, start="2026-11-14 12:00:00", end="2026-11-14 11:00:00")
@@ -157,7 +157,7 @@ async def test_tomorrows_figures_are_off_until_asked_for(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     registry = er.async_get(hass)
     for flow in ("import", "export"):
@@ -171,15 +171,15 @@ async def test_tomorrows_figures_are_the_prices_of_the_whole_day(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
     _enable(hass, ["lowest_import_price_tomorrow", "highest_import_price_tomorrow",
                    "average_import_price_tomorrow"])
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
 
-    assert _state(hass, "lowest_import_price_tomorrow") == "0.15"
-    assert _state(hass, "highest_import_price_tomorrow") == "0.3"
-    assert float(_state(hass, "average_import_price_tomorrow")) == pytest.approx(0.24375)
+    assert state_of(hass, "lowest_import_price_tomorrow") == "0.15"
+    assert state_of(hass, "highest_import_price_tomorrow") == "0.3"
+    assert float(state_of(hass, "average_import_price_tomorrow")) == pytest.approx(0.24375)
 
 
 PRICE_FIGURES = (
@@ -193,7 +193,7 @@ PRICE_FIGURES = (
 
 async def _setup_with_price_figures(hass: HomeAssistant) -> None:
     """Set up, enable the figures that are off by default, and reload so they exist."""
-    await _setup(hass)
+    await setup_fuel(hass)
     registry = er.async_get(hass)
     for key in PRICE_FIGURES:
         entity = registry.async_get(f"sensor.electricity_tariff_{key}")
@@ -209,11 +209,11 @@ async def test_the_price_figures_report_the_day_from_the_held_slots(
     freezer.move_to(NOON)
     await _setup_with_price_figures(hass)
 
-    assert _state(hass, "lowest_import_price_time_today") == "2026-11-14T00:00:00+00:00"
-    assert _state(hass, "highest_import_price_time_today") == "2026-11-14T08:00:00+00:00"
-    assert _state(hass, "lowest_import_price_time_tomorrow") == "2026-11-15T00:00:00+00:00"
-    assert _state(hass, "import_price_as_a_share_of_today_s_highest") == "100.0"
-    assert _state(hass, "cheaper_periods_today") == "18"
+    assert state_of(hass, "lowest_import_price_time_today") == "2026-11-14T00:00:00+00:00"
+    assert state_of(hass, "highest_import_price_time_today") == "2026-11-14T08:00:00+00:00"
+    assert state_of(hass, "lowest_import_price_time_tomorrow") == "2026-11-15T00:00:00+00:00"
+    assert state_of(hass, "import_price_as_a_share_of_today_s_highest") == "100.0"
+    assert state_of(hass, "cheaper_periods_today") == "18"
 
 
 def _attributes(hass: HomeAssistant, key: str) -> dict:
@@ -231,7 +231,7 @@ async def test_the_price_sensor_lists_today_in_the_nordpool_shape(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     attributes = _attributes(hass, "import_price")
 
@@ -247,7 +247,7 @@ async def test_tomorrow_is_listed_once_its_whole_day_is_priced(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     attributes = _attributes(hass, "import_price")
 
@@ -260,7 +260,7 @@ async def test_the_forecast_runs_from_now_in_the_evcc_shape(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     forecast = _attributes(hass, "import_price")["forecast"]
 
@@ -274,6 +274,6 @@ async def test_other_sensors_carry_no_day_lists(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     assert "raw_today" not in _attributes(hass, "previous_import_price")

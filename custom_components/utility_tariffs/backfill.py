@@ -2,9 +2,10 @@
 
 A meter has been counting long before the plan was set up, and while Home Assistant was off. Its
 hourly statistics are spread evenly over the two half hours of each hour, so the result is exact
-only for a price that does not change within the hour. A half hour that was booked live is never
+only for a price that does not change within the hour. What a meter booked live is never
 touched. A half hour filled here may be filled again, so a second run after a meter change
-replaces it rather than adding to it.
+replaces it rather than adding to it. A meter set after a day was booked live booked nothing for
+that day, so its half hours are filled beside what the other meters booked.
 """
 
 from __future__ import annotations
@@ -125,14 +126,21 @@ class Filler:
         self._marks = marks
         self._targets = targets
         self._required = required  # the series that must be read for a half hour to count
+        self._unbooked: dict[date, list[str]] = {}
 
     def fill(self, totals: Mapping[tuple[date, int], _Slot]) -> BackfillResult:
-        """Write each fully read half hour that was not booked live."""
+        """Write each fully read half hour that was not booked live.
+
+        In a half hour that was, only a series the whole day holds nothing for is written.
+        """
         filled: list[date] = []
         for (day, index), slot in sorted(totals.items()):
-            if slot.covered.get(self._required, 0) < _COMPLETE or not self._writable(day, index):
+            if slot.covered.get(self._required, 0) < _COMPLETE:
                 continue
-            self._write(day, index, slot)
+            if self._writable(day, index):
+                self._write(day, index, slot)
+            elif not self._add_unbooked(day, index, slot):
+                continue
             filled.append(day)
         if not filled:
             return BackfillResult()
@@ -150,6 +158,28 @@ class Filler:
             values[index] = slot.kwh.get(series, 0.0) if read else 0.0
         held.seconds[index] = float(SLOT_SECONDS)
         self._marks.setdefault(day, set()).add(index)
+
+    def _add_unbooked(self, day: date, index: int, slot: _Slot) -> bool:
+        """Write the series the day held nothing for when this run began. True when one was."""
+        held = self._day(day, index)
+        wrote = False
+        for series in self._unbooked_on(day, held):
+            kwh = slot.kwh.get(series, 0.0)
+            if slot.covered.get(series, 0) >= _COMPLETE and kwh > 0:
+                group, name = self._targets[series]
+                getattr(held, group).setdefault(name, [0.0] * held.slot_count)[index] = kwh
+                wrote = True
+        return wrote
+
+    def _unbooked_on(self, day: date, held: SlotDay) -> list[str]:
+        """The series with no energy on the day, read once so a run does not stop part way."""
+        if day not in self._unbooked:
+            self._unbooked[day] = [
+                series
+                for series, (group, name) in self._targets.items()
+                if series != self._required and not any(getattr(held, group).get(name, ()))
+            ]
+        return self._unbooked[day]
 
     def _day(self, day: date, index: int) -> SlotDay:
         held = self._history.get(day)

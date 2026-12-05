@@ -1034,6 +1034,17 @@
         "smart_meter": "Ik heb een slimme meter",
         "solar": "Ik heb zonnepanelen"
       }
+    },
+    "label": {
+      "options": {
+        "total": "Totaal",
+        "energy_held": "Energie opgeslagen in de batterij",
+        "battery_wear": "Batterijslijtage",
+        "cheapest_of": "Goedkoopste van {count}",
+        "rank_of": "{rank} van {count}",
+        "on_record": "{count} geregistreerd",
+        "none_on_record": "Geen geregistreerd"
+      }
     }
   },
   "exceptions": {

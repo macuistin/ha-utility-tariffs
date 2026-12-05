@@ -3,8 +3,8 @@
 A meter is a sensor whose value only ever rises. A reading that is missing, not a number, negative,
 in an unknown unit or lower than the last one gives no energy for that step: the next reading
 becomes the new starting point, so a restart or a meter reset never books a false total. A rise
-larger than the supply could deliver in the time is left out too. Each exclusion is kept with its
-reason, so it can be reported.
+larger than the supply could deliver since the meter's value last changed is left out too. Each
+exclusion is kept with its reason, so it can be reported.
 """
 
 from __future__ import annotations
@@ -24,6 +24,9 @@ MAX_KEPT_EXCLUSIONS = 20
 # The span of readings the live power is averaged over. A meter that updates every few minutes
 # still shows a steady figure, not a spike once in a while.
 POWER_WINDOW = timedelta(minutes=5)
+# A meter that reports now and then steps by all it counted since its last report. Its rise is
+# judged over that time, up to this long, so a jump after a long idle spell is still caught.
+MAX_STEP_WINDOW = timedelta(hours=1)
 
 # Why a step was left out of the bill. A reset and a gap are ordinary. The other two mean the meter
 # gave a value it could not have counted, so they raise a repair issue.
@@ -76,6 +79,7 @@ class RiseTracker:
     def __init__(self, max_kw: float = MAX_POWER_KW) -> None:
         self._last: float | None = None
         self._at: datetime | None = None
+        self._changed_at: datetime | None = None  # when the value last differed from the one before
         self._max_kw = max_kw if max_kw > 0 else MAX_POWER_KW
         self._had_reading = False
         self.latest_suspect: Exclusion | None = None
@@ -113,6 +117,9 @@ class RiseTracker:
             self._leave_out(NEGATIVE, now, value_kwh)
             value_kwh = None
         self._last, self._at = value_kwh, now
+        since = self._changed_at
+        if value_kwh != previous:
+            self._changed_at = now
         if value_kwh is None:
             return None
         if previous is None or at is None:
@@ -120,11 +127,15 @@ class RiseTracker:
                 self._leave_out(GAP, now, None)  # the meter is back, the use in between is unknown
             self._had_reading = True
             return None
-        return self._rise(previous, at, value_kwh, now)
+        return self._rise(previous, (at, since or at), value_kwh, now)
 
-    def _rise(self, previous: float, at: datetime, value_kwh: float, now: datetime) -> Rise | None:
+    def _rise(
+        self, previous: float, times: tuple[datetime, datetime], value_kwh: float, now: datetime
+    ) -> Rise | None:
+        """The step since the last reading, judged over the time since the value last changed."""
+        at, since = times
         kwh = value_kwh - previous
-        hours = (now - at).total_seconds() / 3600
+        hours = min(now - since, MAX_STEP_WINDOW).total_seconds() / 3600
         if kwh < 0:
             self._leave_out(RESET, now, kwh)  # a new baseline, no use for this step
         elif kwh > self._max_kw * hours:

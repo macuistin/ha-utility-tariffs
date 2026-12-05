@@ -17,8 +17,8 @@ from custom_components.utility_tariffs.helper.store_access import TariffStoreAcc
 from tests.helpers import async_reader
 from tests.support.building import build_store
 from tests.support.fixtures import flat, write_store
-from tests.test_manual import BASE, _step, _to_base_form
-from tests.test_sensor import DATA, _setup
+from tests.support.fuel import DATA, setup_fuel
+from tests.support.manual import BASE, flow_step, to_base_form
 
 # 0.30 a kWh, 9% VAT: 0.327 at the standard rate and 0.2943 with 10% off the energy.
 STANDARD, DISCOUNTED = "0.327", "0.2943"
@@ -26,11 +26,11 @@ STANDARD, DISCOUNTED = "0.327", "0.2943"
 
 async def _make(hass: HomeAssistant, *, months: int, signed_up: str | None) -> None:
     await hass.config.async_set_time_zone("Europe/Dublin")
-    result = await _to_base_form(hass)
+    result = await to_base_form(hass)
     rates = {**BASE, "discount_rate": 10.0, "discount_months": months}
-    result = await _step(hass, result, rates)
-    result = await _step(hass, result, {"next_step_id": "manual_done"})
-    result = await _step(hass, result, {"signed_up_on": signed_up} if signed_up else {})
+    result = await flow_step(hass, result, rates)
+    result = await flow_step(hass, result, {"next_step_id": "manual_done"})
+    result = await flow_step(hass, result, {"signed_up_on": signed_up} if signed_up else {})
     await hass.async_block_till_done()
 
 
@@ -119,7 +119,7 @@ async def test_a_store_discount_ends_on_its_day_when_the_conditions_are_met(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, promo: None
 ) -> None:
     freezer.move_to("2026-11-14 12:00:00+00:00")
-    await _setup(hass, PLAN, {"signed_up_on": "2026-09-01", "conditions": ["direct_debit"]})
+    await setup_fuel(hass, PLAN, {"signed_up_on": "2026-09-01", "conditions": ["direct_debit"]})
 
     assert _price(hass) == "0.225"
     change = hass.states.get("sensor.electricity_tariff_next_tariff_change")
@@ -131,7 +131,7 @@ async def test_a_store_discount_is_left_out_when_the_condition_is_not_met(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, promo: None
 ) -> None:
     freezer.move_to("2026-11-14 12:00:00+00:00")
-    await _setup(hass, PLAN, {"signed_up_on": "2026-09-01"})
+    await setup_fuel(hass, PLAN, {"signed_up_on": "2026-09-01"})
 
     assert _price(hass) == "0.25"
     assert _state(hass, "next_tariff_change") == "unknown"
@@ -141,7 +141,7 @@ async def test_without_a_sign_up_day_only_the_conditions_apply(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, promo: None
 ) -> None:
     freezer.move_to("2026-11-14 12:00:00+00:00")
-    await _setup(hass, PLAN, {"conditions": ["direct_debit"]})
+    await setup_fuel(hass, PLAN, {"conditions": ["direct_debit"]})
 
     assert _price(hass) == "0.225"
     assert _state(hass, "next_tariff_change") == "unknown"

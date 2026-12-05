@@ -1034,6 +1034,17 @@
         "smart_meter": "Ich habe einen Smart Meter",
         "solar": "Ich habe eine Solaranlage"
       }
+    },
+    "label": {
+      "options": {
+        "total": "Gesamt",
+        "energy_held": "Im Akku gespeicherte Energie",
+        "battery_wear": "Akkuverschleiß",
+        "cheapest_of": "Günstigster von {count}",
+        "rank_of": "{rank} von {count}",
+        "on_record": "{count} erfasst",
+        "none_on_record": "Keine erfasst"
+      }
     }
   },
   "exceptions": {

@@ -12,7 +12,7 @@ from homeassistant.components.energy.validate import async_validate
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
 
-from tests.test_sensor import NOON, _setup
+from tests.support.fuel import NOON, setup_fuel
 
 
 @pytest.fixture(autouse=True)
@@ -44,7 +44,7 @@ async def test_the_dashboard_accepts_both_prices_as_grid_price_entities(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
     assert await async_setup_component(hass, "energy", {})
     hass.states.async_set(BAD, "0.2", {"unit_of_measurement": "EUR"})
     manager = await async_get_manager(hass)

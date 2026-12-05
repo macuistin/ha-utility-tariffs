@@ -27,7 +27,7 @@ from pytest_homeassistant_custom_component.components.recorder.common import (
 
 from custom_components.utility_tariffs.const import CONF_CORRECTIONS, DOMAIN
 from custom_components.utility_tariffs.price_rebuild import ISSUE_CORRECTED
-from tests.test_sensor import NOON, _coordinator, _setup, _sub_id
+from tests.support.fuel import NOON, coordinator_of, setup_fuel, subentry_id
 
 IMPORT = "sensor.electricity_tariff_import_price"
 DAY = date(2026, 11, 13)
@@ -97,10 +97,10 @@ async def test_a_rebuild_writes_the_price_each_hour_should_have_had(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
     await _seed_wrong_prices(hass)
 
-    result = await _coordinator(entry).rebuilder.async_rebuild(DAY)
+    result = await coordinator_of(entry).rebuilder.async_rebuild(DAY)
     await async_wait_recording_done(hass)
 
     saved = await _saved(hass)
@@ -115,8 +115,8 @@ async def test_the_first_read_only_notes_the_revisions_and_a_correction_rebuilds
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
-    coordinator = _coordinator(entry)
+    entry = await setup_fuel(hass)
+    coordinator = coordinator_of(entry)
     rebuilt: list[date] = []
 
     async def spy(first_day: date) -> None:
@@ -141,8 +141,8 @@ async def test_ask_raises_a_repair_and_never_leaves_the_history_alone(
     monkeypatch: pytest.MonkeyPatch, mode: str, issue: bool, rebuilds: int,
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, options={CONF_CORRECTIONS: mode})
-    coordinator = _coordinator(entry)
+    entry = await setup_fuel(hass, options={CONF_CORRECTIONS: mode})
+    coordinator = coordinator_of(entry)
     rebuilt: list[date] = []
 
     async def spy(first_day: date) -> None:
@@ -154,6 +154,6 @@ async def test_ask_raises_a_repair_and_never_leaves_the_history_alone(
     _correct(rows)
     await coordinator.rebuilder.async_check()
 
-    raised = ir.async_get(hass).async_get_issue(DOMAIN, f"{ISSUE_CORRECTED}_{_sub_id(entry)}")
+    raised = ir.async_get(hass).async_get_issue(DOMAIN, f"{ISSUE_CORRECTED}_{subentry_id(entry)}")
     assert (raised is not None) is issue
     assert len(rebuilt) == rebuilds

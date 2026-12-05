@@ -23,16 +23,8 @@ from utility_tariffs_lib.tariffstore import StoreError
 from custom_components.utility_tariffs import cost_statistics
 from custom_components.utility_tariffs.const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from custom_components.utility_tariffs.cost_statistics import statistic_id
-from tests.test_cheap_share import (
-    DATA,
-    METER,
-    NOON,
-    _at,
-    _book,
-    _coordinator,
-    _meter_setup,
-    _setup,
-)
+from tests.support.fuel import DATA, NOON, coordinator_of, setup_fuel
+from tests.support.meters import METER, at_hour, book_import, import_meter_setup
 
 
 @pytest.fixture(autouse=True)
@@ -46,7 +38,7 @@ MIDNIGHT = datetime(2026, 11, 13, tzinfo=timezone.utc)  # Dublin is on UTC in No
 async def _rows(hass: HomeAssistant, entry: object, flow: str) -> dict[int, float]:
     """The saved total after each hour of 13 November, by hour."""
     await async_wait_recording_done(hass)
-    key = _coordinator(entry).fuel.store_key
+    key = coordinator_of(entry).fuel.store_key
     wanted = statistic_id(key, flow)  # type: ignore[arg-type]
     found = await get_instance(hass).async_add_executor_job(
         statistics_during_period, hass, MIDNIGHT, MIDNIGHT + timedelta(days=1), {wanted}, "hour",
@@ -61,10 +53,10 @@ async def _rows(hass: HomeAssistant, entry: object, flow: str) -> dict[int, floa
 async def test_the_cost_of_a_day_is_priced_under_the_plan_with_the_standing_charge(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 1.0, 2, day=13)  # night, 0.15
-    _book(accountant, 3.0, 10, day=13)  # day, 0.30
-    coordinator = _coordinator(entry)
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 1.0, 2, day=13)  # night, 0.15
+    book_import(accountant, 3.0, 10, day=13)  # day, 0.30
+    coordinator = coordinator_of(entry)
     standing = float(standing_charge_per_day(coordinator.data.definition))
 
     written = await coordinator.cost_stats.async_rebuild()
@@ -81,12 +73,12 @@ async def test_days_before_the_plan_began_in_the_store_do_not_stop_the_later_day
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     """The store holds this plan from 1 November, so a day in October has no price."""
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     early = datetime(2026, 10, 5, 10, tzinfo=timezone.utc)
     accountant.store.record(SlotEnergy(flows={"import": 2.0}), early, early.replace(minute=30))
-    _book(accountant, 3.0, 10, day=13)
+    book_import(accountant, 3.0, 10, day=13)
 
-    written = await _coordinator(entry).cost_stats.async_rebuild()
+    written = await coordinator_of(entry).cost_stats.async_rebuild()
     totals = await _rows(hass, entry, "import")
 
     assert written.hours >= 24
@@ -97,13 +89,13 @@ async def test_days_before_the_plan_began_in_the_store_do_not_stop_the_later_day
 async def test_export_is_written_as_compensation(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    start = _at(12, 13)
+    entry, accountant = await import_meter_setup(hass, freezer)
+    start = at_hour(12, 13)
     accountant.store.record(
         SlotEnergy(flows={"export": 2.0}), start, start + timedelta(minutes=30)
     )
 
-    await _coordinator(entry).cost_stats.async_rebuild()
+    await coordinator_of(entry).cost_stats.async_rebuild()
     totals = await _rows(hass, entry, "export")
 
     assert totals[23] >= 0
@@ -116,13 +108,13 @@ async def test_export_credit_is_a_sensor_when_an_export_meter_is_set(
     freezer.move_to(NOON)
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
     hass.states.async_set("sensor.meter_out", "20", {"unit_of_measurement": "kWh"})
-    entry = await _setup(
+    entry = await setup_fuel(
         hass, DATA, options={CONF_IMPORT_ENERGY: METER, CONF_EXPORT_ENERGY: "sensor.meter_out"}
     )
-    coordinator = _coordinator(entry)
+    coordinator = coordinator_of(entry)
     entity_id = "sensor.electricity_tariff_export_credit_this_bill_period"
     assert coordinator.accountant is not None
-    start = _at(8, 14)
+    start = at_hour(8, 14)
     coordinator.accountant.store.record(
         SlotEnergy(flows={"export": 2.0}), start, start + timedelta(minutes=30)
     )
@@ -146,12 +138,12 @@ async def test_a_history_before_the_first_revision_still_gives_the_export_credit
     freezer.move_to(NOON)
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
     hass.states.async_set("sensor.meter_out", "20", {"unit_of_measurement": "kWh"})
-    entry = await _setup(
+    entry = await setup_fuel(
         hass, DATA, options={CONF_IMPORT_ENERGY: METER, CONF_EXPORT_ENERGY: "sensor.meter_out"}
     )
-    coordinator = _coordinator(entry)
+    coordinator = coordinator_of(entry)
     assert coordinator.accountant is not None
-    start = _at(8, 14)
+    start = at_hour(8, 14)
     coordinator.accountant.store.record(
         SlotEnergy(flows={"export": 2.0}), start, start + timedelta(minutes=30)
     )
@@ -178,9 +170,9 @@ async def test_a_history_before_the_first_revision_still_gives_the_export_credit
 async def test_a_second_run_does_not_double_the_totals(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 3.0, 10, day=13)
-    stats = _coordinator(entry).cost_stats
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 3.0, 10, day=13)
+    stats = coordinator_of(entry).cost_stats
     await stats.async_rebuild()
     first = await _rows(hass, entry, "import")
 
@@ -194,14 +186,14 @@ async def test_a_second_run_does_not_double_the_totals(
 async def test_no_statistics_are_written_without_any_history(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, _accountant = await _meter_setup(hass, freezer)
+    entry, _accountant = await import_meter_setup(hass, freezer)
 
-    written = await _coordinator(entry).cost_stats.async_rebuild()
+    written = await coordinator_of(entry).cost_stats.async_rebuild()
 
     assert written.hours == 0
     last = await get_instance(hass).async_add_executor_job(
         get_last_statistics, hass, 1,
-        statistic_id(_coordinator(entry).fuel.store_key, "import"), True, {"sum"},
+        statistic_id(coordinator_of(entry).fuel.store_key, "import"), True, {"sum"},
     )
     assert last == {}
 
@@ -210,13 +202,13 @@ async def test_reloading_the_entry_writes_the_history_again(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     """Following a different plan reloads the entry, and the whole history is priced again."""
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 3.0, 10, day=13)
-    await _coordinator(entry).cost_stats.async_rebuild()
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 3.0, 10, day=13)
+    await coordinator_of(entry).cost_stats.async_rebuild()
     before = await _rows(hass, entry, "import")
     assert before
     get_instance(hass).async_clear_statistics(
-        [statistic_id(_coordinator(entry).fuel.store_key, "import")]
+        [statistic_id(coordinator_of(entry).fuel.store_key, "import")]
     )
     await async_wait_recording_done(hass)
     assert not await _rows(hass, entry, "import")

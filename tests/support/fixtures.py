@@ -5,7 +5,7 @@ import copy
 import json
 from pathlib import Path
 
-from utility_tariffs_lib.tariffstore import layout
+from utility_tariffs_lib.tariffstore import folder_reader, layout
 
 BILL = {"period": {"rule": "monthly", "start_day": "$input.bill_start_day"},
         "total": {"kind": "tax", "name": "VAT", "mode": "included", "percent": "$country.vat_percent",
@@ -72,3 +72,21 @@ def write_store(root: Path, files: dict[str, dict] | None = None, block: dict | 
         unavailable or {"schema": 1, "countries": {"XX": {"reason": "No source", "checked": "2026-11-10"}}}),
         encoding="utf-8")
     return tariffs
+
+
+class CountingReader:
+    """Reads a built store from disk, counts each path, and can be made to fail."""
+
+    def __init__(self, folder: Path) -> None:
+        self._read = folder_reader(folder)
+        self.reads: list[str] = []
+        self.down = False
+
+    def __call__(self, path: str) -> bytes:
+        if self.down:
+            raise OSError("no network")
+        self.reads.append(path)
+        return self._read(path)
+
+    def count(self, ending: str) -> int:
+        return sum(path.endswith(ending) for path in self.reads)

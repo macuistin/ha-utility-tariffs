@@ -18,7 +18,7 @@ from tests.helpers import without_bands
 from tests.options_support import configure
 from tests.support.building import build_store
 from tests.support.fixtures import country, flat, tariff, write_store
-from tests.test_sensor import _options, _sub
+from tests.support.fuel import options_of, subentry_of
 
 
 async def _start(hass: HomeAssistant):
@@ -48,9 +48,9 @@ async def test_a_plan_with_areas_is_chosen_in_three_pages(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Utility Tariffs"
     assert result["data"] == {}
-    assert _sub(result["result"]).data["name"] == "P Energy Plan (Urban)"
-    assert _sub(result["result"]).title == "Electricity tariff"
-    assert dict(_sub(result["result"]).data) == {
+    assert subentry_of(result["result"]).data["name"] == "P Energy Plan (Urban)"
+    assert subentry_of(result["result"]).title == "Electricity tariff"
+    assert dict(subentry_of(result["result"]).data) == {
         "country": "IE",
         "provider": "p",
         "tariff": "plan",
@@ -58,7 +58,7 @@ async def test_a_plan_with_areas_is_chosen_in_three_pages(
         "name": "P Energy Plan (Urban)",
         "entity_key": "IE/p/plan/urban",
     }
-    assert _sub(result["result"]).unique_id == "IE/p/plan/urban"
+    assert subentry_of(result["result"]).unique_id == "IE/p/plan/urban"
 
 
 async def test_the_pages_say_where_the_person_is_and_what_comes_next(
@@ -188,8 +188,8 @@ async def test_a_plan_with_one_price_skips_the_area_step(
     result = await _skip_options(hass, result)
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert _sub(result["result"]).data["name"] == "P Energy Flat"
-    assert _sub(result["result"]).data["area"] == "all"
+    assert subentry_of(result["result"]).data["name"] == "P Energy Flat"
+    assert subentry_of(result["result"]).data["area"] == "all"
 
 
 async def test_the_integration_is_set_up_once_and_the_other_fuel_is_added_in_configure(
@@ -345,9 +345,9 @@ async def test_changing_plan_keeps_the_entities_and_their_ids(
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
-    assert _sub(entry).unique_id == "IE/p/flat/all"
-    assert _sub(entry).data["tariff"] == "flat"
-    assert _sub(entry).data["name"] == "P Energy Flat"
+    assert subentry_of(entry).unique_id == "IE/p/flat/all"
+    assert subentry_of(entry).data["tariff"] == "flat"
+    assert subentry_of(entry).data["name"] == "P Energy Flat"
     after = {
         e.unique_id: e.entity_id
         for e in er.async_entries_for_config_entry(registry, entry.entry_id)
@@ -386,8 +386,8 @@ async def test_reconfigure_asks_which_fuel_when_both_are_followed(
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
-    assert _sub(other).data["tariff"] == "plan"
-    assert _sub(other, "gas").data["entity_key"] == "x"  # the other fuel is untouched
+    assert subentry_of(other).data["tariff"] == "plan"
+    assert subentry_of(other, "gas").data["entity_key"] == "x"  # the other fuel is untouched
 
     await hass.async_block_till_done()
     await hass.config_entries.async_unload(other.entry_id)
@@ -407,9 +407,9 @@ async def test_the_bill_dates_are_saved_as_options(
     )
 
     assert flow["type"] is FlowResultType.CREATE_ENTRY
-    assert _options(entry)["bill_start_day"] == 16
-    assert _options(entry)["bill_months"] == 2
-    assert _options(entry)["bill_start_month"] == 2
+    assert options_of(entry)["bill_start_day"] == 16
+    assert options_of(entry)["bill_months"] == 2
+    assert options_of(entry)["bill_start_month"] == 2
     await hass.async_block_till_done()
     await hass.config_entries.async_unload(entry.entry_id)
 
@@ -428,7 +428,7 @@ async def test_setup_asks_for_the_meters_and_bill_dates_and_keeps_them_as_option
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert _options(result["result"]) == {
+    assert options_of(result["result"]) == {
         "import_energy_entity": "sensor.grid_in",
         "bill_start_day": 16,
         "bill_months": 2,
@@ -496,7 +496,7 @@ async def test_a_country_with_regions_asks_for_one_and_lists_only_plans_sold_the
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"area": "urban"})
     result = await _skip_options(hass, result)
 
-    assert _sub(result["result"]).data["region"] == "IE-D"
+    assert subentry_of(result["result"]).data["region"] == "IE-D"
 
 
 async def test_a_country_without_regions_does_not_ask_for_one(

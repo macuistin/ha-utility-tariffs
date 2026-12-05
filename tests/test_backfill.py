@@ -29,7 +29,7 @@ from custom_components.utility_tariffs.const import (
     DOMAIN,
     METER_TARGETS,
 )
-from tests.test_sensor import NOON, _coordinator, _options, _setup
+from tests.support.fuel import NOON, coordinator_of, options_of, setup_fuel
 
 DUBLIN = ZoneInfo("Europe/Dublin")
 METER = "sensor.meter_in"
@@ -112,6 +112,37 @@ def test_a_new_meter_is_added_by_running_again() -> None:
     assert day.flows["import"][12] == pytest.approx(1.0)
 
 
+def test_a_meter_set_after_a_day_was_booked_live_is_filled_beside_it() -> None:
+    history = SlotHistory(DUBLIN)
+    for half in range(2):
+        start = FIRST + timedelta(minutes=30 * half)
+        history.record(SlotEnergy(flows={"import": 0.4}), start, start + timedelta(minutes=30))
+
+    _, slots = _fill(history, {CONF_IMPORT_ENERGY: _hours(2.0), CONF_EXPORT_ENERGY: _hours(1.0)})
+
+    day = history.get(DAY)
+    assert day is not None
+    assert slots == 2
+    assert day.flows["import"][12:14] == [0.4, 0.4]
+    assert day.flows["export"][12:14] == [0.5, 0.5]
+
+
+def test_a_meter_that_booked_live_that_day_is_not_added_to() -> None:
+    history = SlotHistory(DUBLIN)
+    history.record(
+        SlotEnergy(flows={"import": 0.4, "export": 0.9}), FIRST, FIRST + timedelta(minutes=30)
+    )
+    later = FIRST + timedelta(minutes=30)
+    history.record(SlotEnergy(flows={"import": 0.4}), later, later + timedelta(minutes=30))
+
+    _, slots = _fill(history, {CONF_IMPORT_ENERGY: _hours(2.0), CONF_EXPORT_ENERGY: _hours(1.0)})
+
+    day = history.get(DAY)
+    assert day is not None
+    assert slots == 0
+    assert day.flows["export"][12:14] == [0.9, 0.0]
+
+
 def test_an_hour_no_supply_could_deliver_is_left_unread() -> None:
     history = SlotHistory(DUBLIN)
     _, slots = _fill(history, {CONF_IMPORT_ENERGY: _hours(1.0, 500.0, -3.0)})
@@ -158,7 +189,7 @@ def _import_statistics(hass: HomeAssistant, entity_id: str, start: datetime, ris
 
 
 async def _history_of(hass: HomeAssistant, entry_id: str, day: date):  # type: ignore[no-untyped-def]
-    accountant = _coordinator(hass.config_entries.async_get_entry(entry_id)).accountant
+    accountant = coordinator_of(hass.config_entries.async_get_entry(entry_id)).accountant
     await hass.async_block_till_done()
     return accountant, accountant.store.history.get(day)
 
@@ -171,7 +202,7 @@ async def test_setup_fills_the_history_from_the_statistics(
     await async_wait_recording_done(hass)
     hass.states.async_set(METER, "102", {"unit_of_measurement": "kWh"})
 
-    entry = await _setup(hass, options={CONF_IMPORT_ENERGY: METER})
+    entry = await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
 
     accountant, day = await _history_of(hass, entry.entry_id, DAY)
     assert day is not None
@@ -187,7 +218,7 @@ async def test_the_start_of_history_in_the_options_limits_the_fill(
     await async_wait_recording_done(hass)
     hass.states.async_set(METER, "102", {"unit_of_measurement": "kWh"})
 
-    entry = await _setup(
+    entry = await setup_fuel(
         hass, options={CONF_IMPORT_ENERGY: METER, CONF_HISTORY_START: "2026-11-14"}
     )
 
@@ -200,7 +231,7 @@ async def test_the_action_fills_again_and_answers_with_what_it_did(
 ) -> None:
     freezer.move_to(NOON)
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
-    entry = await _setup(hass, options={CONF_IMPORT_ENERGY: METER})
+    entry = await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
     _import_statistics(hass, METER, FIRST, [2.0])
     await async_wait_recording_done(hass)
 
@@ -222,7 +253,7 @@ async def test_configure_fills_the_history_when_saved(
 
     freezer.move_to(NOON)
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
-    entry = await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HISTORY_START: "2026-11-13"})
+    entry = await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HISTORY_START: "2026-11-13"})
     _import_statistics(hass, METER, FIRST, [2.0])
     await async_wait_recording_done(hass)
     accountant, day = await _history_of(hass, entry.entry_id, DAY)
@@ -234,8 +265,8 @@ async def test_configure_fills_the_history_when_saved(
         meters={CONF_IMPORT_ENERGY: METER, CONF_HISTORY_START: "2026-11-13", "backfill_now": True},
     )
 
-    assert _options(entry)[CONF_IMPORT_ENERGY] == METER
-    assert "backfill_now" not in _options(entry)
+    assert options_of(entry)[CONF_IMPORT_ENERGY] == METER
+    assert "backfill_now" not in options_of(entry)
     await hass.async_block_till_done()
     _, day = await _history_of(hass, entry.entry_id, DAY)
     assert day is not None
@@ -246,7 +277,7 @@ async def test_configure_does_not_fill_without_the_import_meter(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
     flow = hass.config_entries.options
     menu = await flow.async_init(entry.entry_id)
     await flow.async_configure(menu["flow_id"], {"next_step_id": "meters"})
@@ -264,7 +295,7 @@ async def test_the_action_needs_a_meter(
     from homeassistant.exceptions import ServiceValidationError
 
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
     with pytest.raises(ServiceValidationError):
         await hass.services.async_call(
@@ -280,7 +311,7 @@ async def test_what_was_filled_is_kept_across_a_restart(
     _import_statistics(hass, METER, FIRST, [2.0])
     await async_wait_recording_done(hass)
     hass.states.async_set(METER, "102", {"unit_of_measurement": "kWh"})
-    entry = await _setup(hass, options={CONF_IMPORT_ENERGY: METER})
+    entry = await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
     accountant, _ = await _history_of(hass, entry.entry_id, DAY)
     await accountant.store.async_save()
 

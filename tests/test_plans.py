@@ -21,11 +21,12 @@ from custom_components.utility_tariffs import coordinator as coordinator_module
 from custom_components.utility_tariffs import plan_steps
 from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY, DOMAIN
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
+from custom_components.utility_tariffs.labels import Labels
 from custom_components.utility_tariffs.plan_search import attributes
 from tests.helpers import ROOT, async_reader
 from tests.support.building import build_store
 from tests.support.fixtures import country, flat, tariff, write_store
-from tests.test_sensor import DATA, NOON, _coordinator, _setup, _state
+from tests.support.fuel import DATA, NOON, coordinator_of, setup_fuel, state_of
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
 METER = "sensor.meter_in"
@@ -46,14 +47,14 @@ def _fill_october(coordinator, kwh_per_slot: float = 0.5) -> None:
 async def _entry(hass: HomeAssistant, freezer: FrozenDateTimeFactory):
     freezer.move_to(NOON)
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
-    return await _setup(hass, options={CONF_IMPORT_ENERGY: METER})
+    return await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
 
 
 async def test_no_ranking_sensors_without_a_meter(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     assert hass.states.get("sensor.electricity_tariff_plan_rank") is None
 
@@ -64,21 +65,21 @@ async def test_no_rank_until_a_bill_is_recorded(
     await _entry(hass, freezer)
     await hass.async_block_till_done()
 
-    assert _state(hass, "plan_rank") == "unknown"
+    assert state_of(hass, "plan_rank") == "unknown"
 
 
 async def test_a_cheaper_plan_is_ranked_first_and_suggested(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     entry = await _entry(hass, freezer)
-    coordinator = _coordinator(entry)
+    coordinator = coordinator_of(entry)
     _fill_october(coordinator)
 
     await coordinator.ranker.async_refresh(TODAY)
     coordinator.async_update_listeners()
 
-    assert _state(hass, "plan_rank") == "2"
-    assert float(_state(hass, "cheapest_plan_saving")) > 0
+    assert state_of(hass, "plan_rank") == "2"
+    assert float(state_of(hass, "cheapest_plan_saving")) > 0
     attributes = hass.states.get("sensor.electricity_tariff_plan_rank").attributes
     assert attributes["plans_compared"] == 2
     assert attributes["standing"] == "2 of 2"
@@ -112,7 +113,7 @@ async def test_the_cheapest_plan_raises_no_suggestion(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     entry = await _entry(hass, freezer)
-    coordinator = _coordinator(entry)
+    coordinator = coordinator_of(entry)
     _fill_october(coordinator)
     await coordinator.ranker.async_refresh(TODAY)
     assert ir.async_get(hass).async_get_issue(DOMAIN, "cheaper_plan") is not None
@@ -124,7 +125,7 @@ async def test_the_cheapest_plan_raises_no_suggestion(
     )
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
-    coordinator = _coordinator(entry)
+    coordinator = coordinator_of(entry)
     _fill_october(coordinator)
     await coordinator.ranker.async_refresh(TODAY)
 
@@ -140,7 +141,7 @@ async def test_a_store_that_cannot_be_read_keeps_the_last_ranking(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     entry = await _entry(hass, freezer)
-    coordinator = _coordinator(entry)
+    coordinator = coordinator_of(entry)
     _fill_october(coordinator)
     kept = await coordinator.ranker.async_refresh(TODAY)
 
@@ -168,7 +169,7 @@ async def test_a_network_only_plan_is_not_ranked_against_a_whole_bill(
     monkeypatch.setattr(plan_steps, "store_access", lambda _hass, _service="electricity": access)
     monkeypatch.setattr(coordinator_module, "store_access", lambda _hass, _service="electricity": access)
     entry = await _entry(hass, freezer)
-    coordinator = _coordinator(entry)
+    coordinator = coordinator_of(entry)
     _fill_october(coordinator)
 
     await coordinator.ranker.async_refresh(TODAY)
@@ -177,7 +178,7 @@ async def test_a_network_only_plan_is_not_ranked_against_a_whole_bill(
     assert ranking.compared == 1
     assert ranking.saving == 0
     assert ranking.other_kind == 1
-    assert attributes(ranking)["plans_of_another_kind_left_out"] == 1
+    assert attributes(ranking, Labels())["plans_of_another_kind_left_out"] == 1
 
 
 async def test_a_plan_not_sold_in_the_households_region_is_not_ranked(
@@ -195,10 +196,10 @@ async def test_a_plan_not_sold_in_the_households_region_is_not_ranked(
     monkeypatch.setattr(coordinator_module, "store_access", lambda _hass, _service="electricity": access)
     freezer.move_to(NOON)
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
-    entry = await _setup(
+    entry = await setup_fuel(
         hass, {**DATA, "region": "IE-D"}, options={CONF_IMPORT_ENERGY: METER}
     )
-    coordinator = _coordinator(entry)
+    coordinator = coordinator_of(entry)
     _fill_october(coordinator)
 
     await coordinator.ranker.async_refresh(TODAY)

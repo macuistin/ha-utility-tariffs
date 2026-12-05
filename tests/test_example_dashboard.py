@@ -23,11 +23,16 @@ from custom_components.utility_tariffs.const import (
     CONF_IMPORT_ENERGY,
 )
 from tests.helpers import ROOT
-from tests.test_bill import METER, _minute, _set
-from tests.test_cheap_share import _book, _meter_setup
-from tests.test_insights import _book as _book_energy
-from tests.test_insights import _metered
-from tests.test_sensor import NOON, _coordinator, _setup
+from tests.support.fuel import NOON, coordinator_of, setup_fuel
+from tests.support.meters import (
+    METER,
+    book_energy,
+    book_import,
+    house_meter_setup,
+    import_meter_setup,
+    pass_minute,
+    set_meter,
+)
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
 HOUSE = "sensor.house_energy"
@@ -58,11 +63,11 @@ async def test_every_entity_exists_and_every_card_renders(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    _set(hass, EXPORT, 10.0)
-    _set(hass, DISCHARGE, 5.0)
-    _set(hass, CHARGE, 8.0)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    set_meter(hass, EXPORT, 10.0)
+    set_meter(hass, DISCHARGE, 5.0)
+    set_meter(hass, CHARGE, 8.0)
     options = {
         CONF_IMPORT_ENERGY: METER,
         CONF_HOUSE_ENERGY: HOUSE,
@@ -70,10 +75,10 @@ async def test_every_entity_exists_and_every_card_renders(
         CONF_BATTERY_DISCHARGE_ENERGY: DISCHARGE,
         CONF_BATTERY_CHARGE_ENERGY: CHARGE,
     }
-    await _setup(hass, options=options)
-    _set(hass, METER, 100.5)
-    _set(hass, HOUSE, 51.0)
-    await _minute(hass, freezer)
+    await setup_fuel(hass, options=options)
+    set_meter(hass, METER, 100.5)
+    set_meter(hass, HOUSE, 51.0)
+    await pass_minute(hass, freezer)
     hass.states.async_set(
         "sensor.electricity_tariff_plan_rank",
         "1",
@@ -138,11 +143,11 @@ async def test_the_comparison_with_the_last_bill_renders_when_there_is_one(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     """Home Assistant's templates refuse `dict.update`, which once left this card blank."""
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
     accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
-    _book(accountant, 9.0, 10, day=5)
-    _coordinator(entry).async_update_listeners()
+    book_import(accountant, 9.0, 10, day=5)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
     card = next(c for c in _cards() if c["type"] == "markdown" and "So far" in c["content"])
 
@@ -156,13 +161,13 @@ async def test_the_comparison_with_the_last_bill_renders_when_there_is_one(
 async def test_the_days_of_this_bill_and_the_last_are_drawn(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
     accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
     for day in (12, 13):
-        _book(accountant, 5.0, 10, day=day)
-    _book(accountant, 2.0, 10, day=14)
-    _coordinator(entry).async_update_listeners()
+        book_import(accountant, 5.0, 10, day=day)
+    book_import(accountant, 2.0, 10, day=14)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
     card = next(c for c in _cards() if c["type"] == "markdown" and "days to come" in c["content"])
 
@@ -177,11 +182,11 @@ async def test_the_days_of_this_bill_and_the_last_are_drawn(
 async def test_each_line_shows_what_it_is_heading_for_once_a_whole_day_is_recorded(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     for day in (12, 13):
-        _book(accountant, 5.0, 10, day=day)
-    _book(accountant, 2.0, 10, day=14)
-    _coordinator(entry).async_update_listeners()
+        book_import(accountant, 5.0, 10, day=day)
+    book_import(accountant, 2.0, 10, day=14)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
     card = next(c for c in _cards() if c["type"] == "markdown" and "So far" in c["content"])
 
@@ -193,11 +198,11 @@ async def test_each_line_shows_what_it_is_heading_for_once_a_whole_day_is_record
 async def test_each_earlier_bill_is_a_row_once_two_have_closed(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     for month in (9, 10):
         start = datetime(2026, month, 20, 10, tzinfo=timezone.utc)
         accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
-    _coordinator(entry).async_update_listeners()
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
     card = next(c for c in _cards() if c["type"] == "markdown" and "'bills'" in c["content"])
 
@@ -212,7 +217,7 @@ async def test_each_earlier_bill_is_a_row_once_two_have_closed(
 async def test_the_cheapest_hours_are_clock_times(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    await _meter_setup(hass, freezer)
+    await import_meter_setup(hass, freezer)
     card = next(
         c for c in _cards() if c["type"] == "markdown" and "cheapest_window_start" in c["content"]
     )
@@ -225,10 +230,10 @@ async def test_the_cheapest_hours_are_clock_times(
 async def test_the_spend_by_hour_names_its_worst_hour_and_has_a_key(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _metered(hass, freezer)
+    entry, accountant = await house_meter_setup(hass, freezer)
     for day in range(4, 14):
-        _book_energy(accountant, day, 10, flows={"import": 2.0}, loads={"house": 4.0})
-    _coordinator(entry).async_update_listeners()
+        book_energy(accountant, day, 10, flows={"import": 2.0}, loads={"house": 4.0})
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
     card = next(c for c in _cards() if c["type"] == "markdown" and "'dear_week'" in c["content"])
 
@@ -238,3 +243,19 @@ async def test_the_spend_by_hour_names_its_worst_hour_and_has_a_key(
     assert "from 10:00</tspan>" in drawn
     assert ">nothing</text>" in drawn
     assert ">up to " in drawn
+
+
+async def test_the_saving_is_drawn_line_by_line_with_its_total(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await house_meter_setup(hass, freezer)
+    book_energy(accountant, 14, 10, flows={"import": 2.0}, loads={"house": 4.0})
+    coordinator_of(entry).async_update_listeners()
+    await hass.async_block_till_done()
+    card = next(c for c in _cards() if c["type"] == "markdown" and "'rows'" in c["content"])
+
+    drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
+
+    assert ">You paid</text>" in drawn
+    assert "font-weight='700' fill='#8b8f98'>Total</text>" in drawn
+    assert drawn.count("fill='#4caf50'>") >= 2  # noqa: PLR2004  a line saved, and the total

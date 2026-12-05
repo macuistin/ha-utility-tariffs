@@ -1034,6 +1034,17 @@
         "smart_meter": "Jeg har en smart måler",
         "solar": "Jeg har solceller"
       }
+    },
+    "label": {
+      "options": {
+        "total": "I alt",
+        "energy_held": "Energi lagret i batteriet",
+        "battery_wear": "Batterislid",
+        "cheapest_of": "Billigst af {count}",
+        "rank_of": "{rank} af {count}",
+        "on_record": "{count} registreret",
+        "none_on_record": "Ingen registreret"
+      }
     }
   },
   "exceptions": {

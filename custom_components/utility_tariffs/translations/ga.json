@@ -1034,6 +1034,17 @@
         "smart_meter": "Tá méadar cliste agam",
         "solar": "Tá painéil ghréine agam"
       }
+    },
+    "label": {
+      "options": {
+        "total": "Iomlán",
+        "energy_held": "Fuinneamh sa cheallra",
+        "battery_wear": "Caitheamh an cheallra",
+        "cheapest_of": "An ceann is saoire as {count}",
+        "rank_of": "{rank} as {count}",
+        "on_record": "{count} ar taifead",
+        "none_on_record": "Dada ar taifead"
+      }
     }
   },
   "exceptions": {

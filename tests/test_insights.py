@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
-from utility_tariffs_lib.tariff import SlotDay, SlotEnergy
+from utility_tariffs_lib.tariff import SlotDay
 
-from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY
 from custom_components.utility_tariffs.insights import (
     Rates,
     Slot,
@@ -22,12 +21,12 @@ from custom_components.utility_tariffs.insights import (
     recorded_days,
     savings_of,
     slots_of,
+    solar_limit,
     sources_of,
     week_costs,
 )
-from tests.test_bill import METER, _set
-from tests.test_savings import HOUSE
-from tests.test_sensor import NOON, _coordinator, _setup
+from tests.support.fuel import NOON, coordinator_of, setup_fuel
+from tests.support.meters import book_energy, house_meter_setup
 
 UTC = timezone.utc
 SAVING = "sensor.electricity_tariff_possible_saving_a_month"
@@ -86,7 +85,7 @@ def test_house_use_is_split_between_the_battery_the_grid_and_the_rest() -> None:
         **{"import": {3: 1.0, 12: 0.5, 19: 0.4}},
     )
 
-    sources = sources_of(slots_of(day, RATES))
+    sources = sources_of([slots_of(day, RATES)], [solar_limit(day)])
 
     assert sources.grid_cheap == pytest.approx(1.0)  # the night hour
     assert sources.grid_dear == pytest.approx(0.9)  # 0.5 at noon and 0.4 in the evening
@@ -95,6 +94,39 @@ def test_house_use_is_split_between_the_battery_the_grid_and_the_rest() -> None:
     assert sources.shares() == {
         "grid_cheap": 25.0, "grid_dear": 22.5, "battery": 15.0, "solar": 37.5,
     }
+
+
+def test_a_step_of_use_supplied_in_the_next_half_hour_is_not_solar() -> None:
+    # The house meter steps at 10:00 and the grid meter an hour later: no sun in it.
+    day = _day(2, house={10: 0.5, 11: 0.5}, **{"import": {11: 1.0}})
+
+    sources = sources_of([slots_of(day, RATES)], [solar_limit(day)])
+
+    assert sources.solar == 0.0
+    assert sources.grid_dear == pytest.approx(1.0)
+
+
+def test_solar_is_held_to_what_the_day_s_meters_leave() -> None:
+    day = _day(
+        2,
+        house={10: 1.0, 12: 1.0},
+        battery_charge={3: 1.0},
+        battery_discharge={12: 0.5},
+        **{"import": {3: 1.0, 11: 0.5}},
+    )
+
+    sources = sources_of([slots_of(day, RATES)], [solar_limit(day)])
+
+    assert solar_limit(day) == pytest.approx(1.0)  # 2 used and 1 stored, less 1.5 and 0.5 given
+    assert sources.solar == pytest.approx(1.0)
+    assert sources.battery == pytest.approx(1.0)  # its 0.5 and the 0.5 that was not solar
+    assert sources.total == pytest.approx(2.0)
+
+
+def test_a_battery_with_no_charge_recorded_sets_no_limit() -> None:
+    day = _day(2, house={20: 1.0}, battery_discharge={15: 0.5})
+
+    assert solar_limit(day) is None
 
 
 def test_the_week_shows_what_the_grid_cost_in_each_hour_of_each_weekday() -> None:
@@ -198,28 +230,13 @@ def test_trimming_the_always_on_load_is_priced_at_the_average_price() -> None:
     assert always.amount == pytest.approx(36 * 0.225)
 
 
-def _book(accountant, day: int, hour: int, **energy: dict[str, float]) -> None:  # type: ignore[no-untyped-def]
-    start = datetime(2026, 11, day, hour, tzinfo=UTC)
-    accountant.store.record(SlotEnergy(**energy), start, start + timedelta(minutes=30))
-
-
-async def _metered(hass: HomeAssistant, freezer: FrozenDateTimeFactory):  # type: ignore[no-untyped-def]
-    freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    entry = await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
-    accountant = _coordinator(entry).accountant
-    assert accountant is not None
-    return entry, accountant
-
-
 async def test_the_sensors_are_unknown_until_a_week_is_recorded(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _metered(hass, freezer)
+    entry, accountant = await house_meter_setup(hass, freezer)
     for day in range(10, 14):
-        _book(accountant, day, 10, flows={"import": 2.0}, loads={"house": 2.0})
-    _coordinator(entry).async_update_listeners()
+        book_energy(accountant, day, 10, flows={"import": 2.0}, loads={"house": 2.0})
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     saving, unit = hass.states.get(SAVING), hass.states.get(UNIT)
@@ -234,10 +251,10 @@ async def test_the_sensors_are_unknown_until_a_week_is_recorded(
 async def test_a_week_of_dear_use_shows_as_a_saving_and_a_cost_per_unit(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _metered(hass, freezer)
+    entry, accountant = await house_meter_setup(hass, freezer)
     for day in range(4, 14):  # ten days before today, the 14th
-        _book(accountant, day, 10, flows={"import": 2.0}, loads={"house": 4.0})  # day, 0.30
-    _coordinator(entry).async_update_listeners()
+        book_energy(accountant, day, 10, flows={"import": 2.0}, loads={"house": 4.0})  # day, 0.30
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     saving, unit = hass.states.get(SAVING), hass.states.get(UNIT)
@@ -263,7 +280,7 @@ async def test_there_are_no_usage_sensors_without_a_meter(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     assert hass.states.get(SAVING) is None
     assert hass.states.get(UNIT) is None
@@ -273,7 +290,7 @@ async def test_the_tariff_history_lists_each_set_of_prices_and_what_moved(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     state = hass.states.get(HISTORY)
 

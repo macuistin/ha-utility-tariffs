@@ -1034,6 +1034,17 @@
         "smart_meter": "J'ai un compteur intelligent",
         "solar": "J'ai des panneaux solaires"
       }
+    },
+    "label": {
+      "options": {
+        "total": "Total",
+        "energy_held": "Énergie stockée dans la batterie",
+        "battery_wear": "Usure de la batterie",
+        "cheapest_of": "Le moins cher sur {count}",
+        "rank_of": "{rank} sur {count}",
+        "on_record": "{count} enregistrés",
+        "none_on_record": "Aucun enregistré"
+      }
     }
   },
   "exceptions": {

@@ -9,7 +9,7 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 
 from custom_components.utility_tariffs.diagnostics import async_get_config_entry_diagnostics
-from tests.test_sensor import DATA, NOON, _setup
+from tests.support.fuel import DATA, NOON, setup_fuel
 
 METER = "sensor.grid_import_total"
 
@@ -18,7 +18,7 @@ async def test_the_report_holds_the_held_prices_and_hides_the_household(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, DATA, {"import_energy_entity": METER})
+    entry = await setup_fuel(hass, DATA, {"import_energy_entity": METER})
 
     report = await async_get_config_entry_diagnostics(hass, entry)
 

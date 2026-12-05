@@ -24,10 +24,9 @@ from custom_components.utility_tariffs.const import (
 )
 from custom_components.utility_tariffs.savings import battery_of, opening_charge
 from tests.options_support import configure
-from tests.test_bill import METER, _minute, _set
-from tests.test_sensor import NOON, _coordinator, _options, _setup, _state
+from tests.support.fuel import NOON, coordinator_of, options_of, setup_fuel, state_of
+from tests.support.meters import HOUSE, METER, pass_minute, set_meter
 
-HOUSE = "sensor.house_energy"
 SOC = "sensor.battery_charge"
 DISCHARGE = "sensor.battery_out"
 CHARGE = "sensor.battery_in"
@@ -40,7 +39,7 @@ async def test_no_savings_sensor_without_a_house_meter(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER})
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
 
     assert hass.states.get(SAVING) is None
 
@@ -49,14 +48,14 @@ async def test_the_saving_is_the_grid_energy_the_system_avoided(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
     assert hass.states.get(SAVING).state == "unknown"  # nothing recorded yet
 
-    _set(hass, METER, 100.5)  # half a kWh from the grid ...
-    _set(hass, HOUSE, 51.0)  # ... of one used, so half came from solar or the battery
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 100.5)  # half a kWh from the grid ...
+    set_meter(hass, HOUSE, 51.0)  # ... of one used, so half came from solar or the battery
+    await pass_minute(hass, freezer)
 
     state = hass.states.get(SAVING)
     assert state is not None
@@ -69,12 +68,12 @@ async def test_the_share_is_the_saving_over_the_bill_without_it(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
-    _set(hass, METER, 100.5)
-    _set(hass, HOUSE, 51.0)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    set_meter(hass, METER, 100.5)
+    set_meter(hass, HOUSE, 51.0)
+    await pass_minute(hass, freezer)
 
     saving = hass.states.get(SAVING)
     share = hass.states.get(SHARE)
@@ -92,9 +91,9 @@ async def test_the_share_is_unknown_before_anything_is_recorded(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
 
     assert hass.states.get(SHARE).state == "unknown"  # type: ignore[union-attr]
 
@@ -103,8 +102,8 @@ async def test_a_battery_that_lost_charge_takes_its_value_off(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to("2026-11-14 12:29:30+00:00")
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
     hass.states.async_set(SOC, "60", {"unit_of_measurement": "%"})
     options = {
         CONF_IMPORT_ENERGY: METER,
@@ -113,44 +112,46 @@ async def test_a_battery_that_lost_charge_takes_its_value_off(
         CONF_BATTERY_CAPACITY: 10.0,
         CONF_BATTERY_WEAR: 0.0,
     }
-    await _setup(hass, options=options)
+    await setup_fuel(hass, options=options)
 
-    _set(hass, METER, 100.1)
-    _set(hass, HOUSE, 50.1)
+    set_meter(hass, METER, 100.1)
+    set_meter(hass, HOUSE, 50.1)
     hass.states.async_set(SOC, "50", {"unit_of_measurement": "%"})
-    await _minute(hass, freezer)
-    await _minute(hass, freezer)
+    await pass_minute(hass, freezer)
+    await pass_minute(hass, freezer)
 
     attributes = hass.states.get(SAVING).attributes
     # Ten percent of 10 kWh is gone, valued at the night price, the cheapest band.
     assert attributes["stored_energy_value"] == pytest.approx(-0.15)
-    assert float(_state(hass, "savings_this_bill_period")) == pytest.approx(-0.15)
+    held = [row for row in attributes["rows"] if row["line"] == "Energy held in the battery"]
+    assert [(row["paid"], row["saved"]) for row in held] == [(None, pytest.approx(-0.15))]
+    assert float(state_of(hass, "savings_this_bill_period")) == pytest.approx(-0.15)
 
 
 async def test_the_saving_is_split_between_solar_and_the_battery(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    _set(hass, DISCHARGE, 10.0)
-    _set(hass, CHARGE, 20.0)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    set_meter(hass, DISCHARGE, 10.0)
+    set_meter(hass, CHARGE, 20.0)
     options = {
         CONF_IMPORT_ENERGY: METER,
         CONF_HOUSE_ENERGY: HOUSE,
         CONF_BATTERY_DISCHARGE_ENERGY: DISCHARGE,
         CONF_BATTERY_CHARGE_ENERGY: CHARGE,
     }
-    await _setup(hass, options=options)
+    await setup_fuel(hass, options=options)
 
-    _set(hass, METER, 100.5)  # half a kWh from the grid
-    _set(hass, HOUSE, 51.0)  # of one used
-    _set(hass, DISCHARGE, 10.2)  # and the battery gave 0.2 kWh of the rest
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 100.5)  # half a kWh from the grid
+    set_meter(hass, HOUSE, 51.0)  # of one used
+    set_meter(hass, DISCHARGE, 10.2)  # and the battery gave 0.2 kWh of the rest
+    await pass_minute(hass, freezer)
 
     total = float(hass.states.get(SAVING).state)  # type: ignore[union-attr]
-    battery = float(_state(hass, "battery_savings_this_bill_period"))
-    solar = float(_state(hass, "solar_savings_this_bill_period"))
+    battery = float(state_of(hass, "battery_savings_this_bill_period"))
+    solar = float(state_of(hass, "solar_savings_this_bill_period"))
     assert battery == pytest.approx(0.06)  # 0.2 kWh at the day price
     assert solar == pytest.approx(0.09)
     assert solar + battery == pytest.approx(total)
@@ -160,25 +161,25 @@ async def test_grid_energy_that_charged_the_battery_is_taken_off_its_saving(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    _set(hass, DISCHARGE, 10.0)
-    _set(hass, CHARGE, 20.0)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    set_meter(hass, DISCHARGE, 10.0)
+    set_meter(hass, CHARGE, 20.0)
     options = {
         CONF_IMPORT_ENERGY: METER,
         CONF_HOUSE_ENERGY: HOUSE,
         CONF_BATTERY_DISCHARGE_ENERGY: DISCHARGE,
         CONF_BATTERY_CHARGE_ENERGY: CHARGE,
     }
-    await _setup(hass, options=options)
+    await setup_fuel(hass, options=options)
 
-    _set(hass, METER, 101.5)  # 1.5 kWh from the grid
-    _set(hass, HOUSE, 50.5)  # half a kWh used
-    _set(hass, DISCHARGE, 10.2)  # 0.2 kWh given back
-    _set(hass, CHARGE, 21.0)  # and 1 kWh put in
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 101.5)  # 1.5 kWh from the grid
+    set_meter(hass, HOUSE, 50.5)  # half a kWh used
+    set_meter(hass, DISCHARGE, 10.2)  # 0.2 kWh given back
+    set_meter(hass, CHARGE, 21.0)  # and 1 kWh put in
+    await pass_minute(hass, freezer)
 
-    battery = float(_state(hass, "battery_savings_this_bill_period"))
+    battery = float(state_of(hass, "battery_savings_this_bill_period"))
     # Without the battery 0.3 kWh would be imported, not 1.5, so it cost the home money.
     assert battery < 0
 
@@ -187,15 +188,15 @@ async def test_no_split_without_a_battery_charge_meter(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    _set(hass, DISCHARGE, 10.0)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    set_meter(hass, DISCHARGE, 10.0)
     options = {
         CONF_IMPORT_ENERGY: METER,
         CONF_HOUSE_ENERGY: HOUSE,
         CONF_BATTERY_DISCHARGE_ENERGY: DISCHARGE,
     }
-    await _setup(hass, options=options)
+    await setup_fuel(hass, options=options)
 
     assert hass.states.get("sensor.electricity_tariff_battery_savings_this_bill_period") is None
     assert hass.states.get("sensor.electricity_tariff_solar_savings_this_bill_period") is None
@@ -235,7 +236,7 @@ async def test_the_options_flow_keeps_the_battery_settings(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
     await configure(
         hass,
@@ -245,7 +246,7 @@ async def test_the_options_flow_keeps_the_battery_settings(
     )
 
     await hass.async_block_till_done()  # the reload the save schedules
-    assert _options(entry) == {
+    assert options_of(entry) == {
         CONF_IMPORT_ENERGY: METER,
         CONF_HOUSE_ENERGY: HOUSE,
         CONF_BATTERY_SOC: SOC,
@@ -259,12 +260,12 @@ async def test_the_lines_compare_what_was_paid_with_what_the_grid_would_have_cha
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
-    _set(hass, METER, 100.5)
-    _set(hass, HOUSE, 51.0)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    set_meter(hass, METER, 100.5)
+    set_meter(hass, HOUSE, 51.0)
+    await pass_minute(hass, freezer)
 
     attributes = hass.states.get(SAVING).attributes  # type: ignore[union-attr]
     lines = attributes["lines"]
@@ -280,16 +281,39 @@ async def test_the_lines_compare_what_was_paid_with_what_the_grid_would_have_cha
     )
 
 
+async def test_the_rows_add_up_to_the_saving(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    set_meter(hass, METER, 100.5)
+    set_meter(hass, HOUSE, 51.0)
+    await pass_minute(hass, freezer)
+
+    state = hass.states.get(SAVING)
+    assert state is not None
+    *rows, total = state.attributes["rows"]
+
+    assert total["line"] == "Total"
+    assert total["total"] is True
+    assert total["saved"] == pytest.approx(float(state.state))
+    assert total["paid"] == pytest.approx(state.attributes["bill_so_far"])
+    assert sum(row["saved"] for row in rows) == pytest.approx(total["saved"])
+    assert sum(row["paid"] for row in rows) == pytest.approx(total["paid"])
+
+
 async def test_the_daily_series_prices_each_day_on_its_own(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
-    _set(hass, METER, 100.5)
-    _set(hass, HOUSE, 51.0)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    set_meter(hass, METER, 100.5)
+    set_meter(hass, HOUSE, 51.0)
+    await pass_minute(hass, freezer)
 
     attributes = hass.states.get(SAVING).attributes  # type: ignore[union-attr]
     (today,) = attributes["daily"]
@@ -304,19 +328,19 @@ async def test_the_lines_and_days_are_not_kept_in_the_history(
 ) -> None:
     from custom_components.utility_tariffs.savings_sensor import SavingsSensor
 
-    assert {"lines", "daily"} <= SavingsSensor._unrecorded_attributes
+    assert {"lines", "rows", "daily"} <= SavingsSensor._unrecorded_attributes
 
 
 async def test_savings_split_entities_left_over_without_the_meters_are_removed(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
     options = {CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE}
-    entry = await _setup(hass, options=options)
+    entry = await setup_fuel(hass, options=options)
     registry = er.async_get(hass)
-    key = _coordinator(entry).fuel.key
+    key = coordinator_of(entry).fuel.key
     for name in ("solar_savings_this_period", "battery_savings_this_period"):
         registry.async_get_or_create("sensor", "utility_tariffs", f"{key}_{name}", config_entry=entry)
 

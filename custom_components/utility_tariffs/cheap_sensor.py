@@ -18,11 +18,11 @@ from homeassistant.components.sensor import (
 from homeassistant.const import PERCENTAGE
 from homeassistant.util import dt as dt_util
 
-from .bill import bill_so_far
 from .cheap_share import RATINGS, CheapShare, cheap_bands, cheap_share, share_rating
 from .const import CHEAP_BAND, CHEAP_BELOW_AVERAGE, CONF_CHEAP_RULE
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
+from .priced import bill_now
 
 LAST_DAYS = 30
 
@@ -43,15 +43,7 @@ def _last_days(_coordinator: TariffCoordinator, today: date) -> date:
 
 
 def _bill_period(coordinator: TariffCoordinator, today: date) -> date | None:
-    accountant = coordinator.accountant
-    if accountant is None:
-        return None
-    bill = bill_so_far(
-        accountant.store.history,
-        coordinator.data,
-        coordinator.fuel.options,
-        dt_util.now(),
-    )
+    bill = bill_now(coordinator)
     return None if bill is None else bill.first_day
 
 
