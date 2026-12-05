@@ -63,6 +63,9 @@ def _held(coordinator: TariffCoordinator) -> dict[str, Any]:
         "meter_readings_left_out": (
             coordinator.accountant.excluded() if coordinator.accountant else []
         ),
+        "energy_without_price_kwh": (
+            round(coordinator.cost_stats.unpriced_kwh, 3) if coordinator.cost_stats else 0.0
+        ),
         "energy_by_day": (
             coordinator.accountant.store.history.summary(DAYS_OF_ENERGY)
             if coordinator.accountant

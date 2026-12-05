@@ -12,6 +12,7 @@ Each release has a section here. The release workflow publishes the section for 
 **Fixes**
 
 - **Costs in the Energy dashboard are repriced when a late price arrives.** On a plan that follows a price feed, a day whose prices were not yet published was written with no energy cost and never revisited until a reload. The next refresh now starts again from the first day, up to a week back, whose prices were missing, so the day is repriced as soon as they arrive. The energy still without a price is logged as a warning.
+- **Diagnostics show the energy with no price.** `energy_without_price_kwh` is what the last cost statistics write found with no price held. The docs no longer say such an hour is counted as free or left out: it costs only the standing charge until the price arrives.
 
 ## 1.8.0
 
