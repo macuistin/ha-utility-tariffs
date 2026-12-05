@@ -1,5 +1,7 @@
 # Utility Tariffs
 
+**English** · [Deutsch](README.de.md) · [Español](README.es.md)
+
 ![Utility Tariffs logo](custom_components/utility_tariffs/brand/logo.png)
 
 [![Marketplace][hacs-badge]](https://github.com/hacs/integration)
