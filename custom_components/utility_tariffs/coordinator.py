@@ -56,6 +56,7 @@ from .const import (
 from .discounts import DiscountEnd, discount_end, with_discounts
 from .freshness import STATUS_CURRENT, plan_status
 from .fuel import Fuel
+from .labels import Labels, async_labels
 from .manual import definition_from, uses_holidays
 from .plan_memory import PastPlan
 from .plan_reader import FEED_PAST_DAYS, STORE_ERRORS, PlanReader
@@ -185,6 +186,8 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self._gone: str | None = None
         self.rebuilder = PriceRebuilder(hass, self)
         self.repairs = PlanRepairs(hass, self.fuel)
+        # The words sensors put in attributes. English until the fuel starts, then the home's.
+        self.labels = Labels()
         self.reader = PlanReader(self.fuel, self._access, self._prices)
         # What was worked out since the listeners were last told to update, by name.
         self._once: dict[str, Any] = {}
@@ -242,6 +245,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
 
     async def _async_setup(self) -> None:
         """Read again every night, and wake the sensors at every half hour."""
+        self.labels = await async_labels(self.hass)
 
         @callback
         def tick(_now: datetime) -> None:

@@ -1034,6 +1034,17 @@
         "e_billing": "I take my bill by email",
         "online_account": "I use an online account"
       }
+    },
+    "label": {
+      "options": {
+        "total": "Total",
+        "energy_held": "Energy held in the battery",
+        "battery_wear": "Battery wear",
+        "cheapest_of": "Cheapest of {count}",
+        "rank_of": "{rank} of {count}",
+        "on_record": "{count} on record",
+        "none_on_record": "None on record"
+      }
     }
   },
   "exceptions": {

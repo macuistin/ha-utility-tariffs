@@ -94,6 +94,9 @@ beyond reading them. **Bill so far** has `lines`, a list of `line`, `paid` and `
 the energy held in the battery and one for its wear when there is any, then a row with `total`
 true whose `saved` is the sensor's value) and
 `daily` (each recent day, up to 62, with `date`, `paid`, `would_have_paid` and `saved`).
+The words the integration writes into an attribute (the total row, the battery rows, the plan's
+rank) are in the language Home Assistant is set to, where the integration has that language, and
+in English otherwise. The lines of a bill keep the names the supplier's tariff gives them.
 
 - A line with `included: true` is a tax already in the prices. It is part of the other lines, so
   leave it out when you add them up.

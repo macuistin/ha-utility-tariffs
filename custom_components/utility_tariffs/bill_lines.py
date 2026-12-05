@@ -21,6 +21,7 @@ from utility_tariffs_lib.tariff import (
 from .bill_period import period_rules
 from .bill_summary import statement
 from .coordinator import TariffData
+from .labels import Labels
 from .plan_memory import definition_on
 
 PROJECTION_DAYS = 7  # the recent whole days whose average sets the pace of the projection
@@ -82,7 +83,7 @@ def compared_lines(saving: DefinitionSavings) -> list[dict[str, Any]]:
     ]
 
 
-def saving_rows(saving: DefinitionSavings) -> list[dict[str, Any]]:
+def saving_rows(saving: DefinitionSavings, labels: Labels) -> list[dict[str, Any]]:
     """The saving as a table that adds up: each line, the battery's rows, then the total.
 
     A line that is part of other lines is left out. `paid` and `would_have_paid` are None on a
@@ -94,8 +95,8 @@ def saving_rows(saving: DefinitionSavings) -> list[dict[str, Any]]:
         if not line["included"]
     ]
     extras = (
-        ("Energy held in the battery", saving.stored_energy_value),
-        ("Battery wear", -saving.battery_wear),
+        (labels.text("energy_held"), saving.stored_energy_value),
+        (labels.text("battery_wear"), -saving.battery_wear),
     )
     rows += [
         {
@@ -106,7 +107,7 @@ def saving_rows(saving: DefinitionSavings) -> list[dict[str, Any]]:
         if value
     ]
     rows.append({
-        "line": "Total",
+        "line": labels.text("total"),
         "paid": float(saving.actual.priced.total),
         "would_have_paid": float(saving.without_system.priced.total),
         "saved": float(saving.total),

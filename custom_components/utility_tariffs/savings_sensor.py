@@ -51,7 +51,7 @@ class SavingsSensor(_SavingsEntity):
             "battery_wear": float(saving.battery_wear),
             "coverage": round(saving.coverage, 3),
             "lines": compared_lines(saving),
-            "rows": saving_rows(saving),
+            "rows": saving_rows(saving, self.coordinator.labels),
             "daily": self._daily(saving),
         }
 

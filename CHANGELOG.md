@@ -9,6 +9,8 @@ Each release has a section here. The release workflow publishes the section for 
 
 - **Savings this bill period** has a `rows` attribute: the saving line by line as a table that adds up, with the battery's rows and a total row. A card or a template can show it as it is. **Line by line** on the Savings page of the bill dashboard reads it and looks the same. It is not kept in the history. If you pasted the example dashboard, paste the new one from `docs/examples/bill-dashboard.yaml`.
 
+- The words the integration writes into attributes are in the language Home Assistant is set to: the total and battery rows of `rows` on **Savings this bill period**, and the rank and count words on the plan and tariff history sensors. They were always English. The sentences on the plan sensors and the text of the bill dashboard are still English.
+
 **Fixes**
 
 - A meter that reports only now and then had its energy thrown away. Its step was judged against the minute since it was last read, so a step over about 1.7 kWh looked like more than any supply could deliver and was left out of the bill. A step is now judged over the time since the meter's value last changed, up to an hour.

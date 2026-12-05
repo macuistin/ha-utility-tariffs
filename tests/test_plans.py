@@ -21,6 +21,7 @@ from custom_components.utility_tariffs import coordinator as coordinator_module
 from custom_components.utility_tariffs import plan_steps
 from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY, DOMAIN
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
+from custom_components.utility_tariffs.labels import Labels
 from custom_components.utility_tariffs.plan_search import attributes
 from tests.helpers import ROOT, async_reader
 from tests.support.building import build_store
@@ -177,7 +178,7 @@ async def test_a_network_only_plan_is_not_ranked_against_a_whole_bill(
     assert ranking.compared == 1
     assert ranking.saving == 0
     assert ranking.other_kind == 1
-    assert attributes(ranking)["plans_of_another_kind_left_out"] == 1
+    assert attributes(ranking, Labels())["plans_of_another_kind_left_out"] == 1
 
 
 async def test_a_plan_not_sold_in_the_households_region_is_not_ranked(

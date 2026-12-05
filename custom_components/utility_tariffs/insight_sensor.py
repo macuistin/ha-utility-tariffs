@@ -206,10 +206,13 @@ class TariffHistorySensor(TariffEntity, SensorEntity):
         if not rows:
             return None
         count = len(rows) - 1
+        labels = self.coordinator.labels
         return {
             "revisions": rows,
             "changes": _changes(rows),
-            "standing": f"{count} on record" if count else "None on record",
+            "standing": (
+                labels.text("on_record", count=count) if count else labels.text("none_on_record")
+            ),
         }
 
 

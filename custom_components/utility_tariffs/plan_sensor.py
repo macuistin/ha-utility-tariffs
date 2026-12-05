@@ -36,7 +36,8 @@ class PlanRankSensor(TariffEntity, SensorEntity):
         if ranking is None:
             return None
         ranker = self.coordinator.ranker
-        return {**attributes(ranking), "plan_lines": ranker.lines if ranker else {}}
+        found = attributes(ranking, self.coordinator.labels)
+        return {**found, "plan_lines": ranker.lines if ranker else {}}
 
 
 class CheapestPlanSavingSensor(TariffEntity, SensorEntity):
