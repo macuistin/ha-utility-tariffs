@@ -14,6 +14,7 @@ from custom_components.utility_tariffs.cost_hours import (
     export_credit,
     hourly_costs,
     running_sum,
+    unpriced_kwh,
 )
 
 UTC = timezone.utc
@@ -126,3 +127,22 @@ def test_a_clock_change_day_has_its_own_number_of_half_hours() -> None:
 
     assert len(rows) == 25
     assert sum(row.amount for row in rows) == pytest.approx(1.0)
+
+
+def test_energy_with_no_price_held_is_counted_and_costs_nothing() -> None:
+    prices = _prices((0, 6, "0.30", "0.05"))  # no price from 06:00
+    day = _day({2: 1.0, 14: 2.0, 15: 0.5})  # 01:00, then 07:00 and 07:30
+    basis = CostBasis(prices, Decimal(0), LATER)
+
+    rows = hourly_costs([day], "import", basis)
+
+    assert {row.start.hour: row.amount for row in rows}[7] == 0
+    assert unpriced_kwh([day], "import", basis) == pytest.approx(2.5)
+    assert unpriced_kwh([day], "export", basis) == 0
+
+
+def test_a_half_hour_that_is_not_finished_is_not_counted_as_unpriced() -> None:
+    day = _day({2: 1.0})
+    basis = CostBasis([], Decimal(0), MIDNIGHT + timedelta(hours=1))  # stops at 01:00
+
+    assert unpriced_kwh([day], "import", basis) == 0
