@@ -227,8 +227,9 @@ plan, so look for "import cost" and "export compensation" in the picker.
 When a plan starts, and each time Home Assistant starts, the history is filled from your meters'
 hourly long-term statistics, so a new plan does not begin with an empty bill. Each hour is spread
 evenly over its two half hours. The result is exact only for a price that does not change within
-the hour. A half hour that was counted live is never changed. An hour the statistics have no
-figure for, or a rise no supply could deliver, is left empty and not counted as zero.
+the hour. What a meter counted live is never changed. A meter set in the options after a day was
+counted live has nothing for that day, so its half hours are filled beside the others. An hour the
+statistics have no figure for, or a rise no supply could deliver, is left empty and not counted as zero.
 
 The `utility_tariffs.backfill` action runs the fill again. Use it after you add or change a meter.
 Give `start` to fill from a later day than the one in the options. It replaces what an earlier fill

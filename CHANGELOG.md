@@ -3,6 +3,12 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## Unreleased
+
+**Fixes**
+
+- A meter set in the options after the others had no energy for the days already counted live, because the fill from the statistics left those days alone. A battery charge meter added later left the battery charged for free on those days, so **Battery savings this bill period** was too high. Those days are now filled for that meter the next time Home Assistant starts, or when you run the fill again.
+
 ## 1.8.0b10
 
 **Changed**
