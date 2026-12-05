@@ -71,7 +71,7 @@ On a phone each page stacks into one column:
 </p>
 
 Its words follow the language Home Assistant is set to: Danish, Dutch, English, French, German,
-Irish, Italian, Portuguese or Spanish. Dates, the lines of a bill and plan names stay as they are.
+Irish, Italian, Polish, Portuguese or Spanish. Dates, the lines of a bill and plan names stay as they are.
 The translations were not written by native speakers, so tell us about a wrong or clumsy one.
 
 The pictures use sample meter readings priced on a published plan.

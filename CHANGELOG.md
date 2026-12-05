@@ -5,8 +5,18 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
-- The bundled dashboard has a tab for each tariff added, electricity and gas. A home with gas alone now gets a dashboard.
+**Added**
+
+- **A dashboard tab for each tariff.** The bundled dashboard shows electricity and gas on tabs of their own, and a home with gas alone now gets a dashboard.
+- Polish joins the other languages. The setup, options, entity names, service actions and repairs, the words in the attributes and the bill dashboard follow the language Home Assistant is set to. The translation was not written by a native speaker, so tell us about a wrong or clumsy phrase.
+
+**Changed**
+
 - Typed rates are always in the currency Home Assistant is set to, and the currency field is gone from the setup pages. If you typed rates in another currency, they are now read in Home Assistant's currency, without conversion.
+
+**Fixes**
+
+- **Costs in the Energy dashboard are repriced when a late price arrives.** On a plan that follows a price feed, a day whose prices were not yet published was written with no energy cost and never revisited until a reload. The next refresh now starts again from the first day, up to a week back, whose prices were missing, so the day is repriced as soon as they arrive. The energy still without a price is logged as a warning.
 
 ## 1.8.0
 
