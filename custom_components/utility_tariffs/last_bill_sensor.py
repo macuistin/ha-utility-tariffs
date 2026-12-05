@@ -9,12 +9,13 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import RevisedBill
 
-from .bill import earlier_bills, last_bill
+from .bill import earlier_bills
 from .bill_days import DayRows
 from .bill_lines import revised_lines
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .plan_memory import name_on
+from .priced import last_bill_now
 
 
 class LastBillSensor(TariffEntity, SensorEntity):
@@ -33,15 +34,7 @@ class LastBillSensor(TariffEntity, SensorEntity):
         self._earlier: tuple[tuple[Any, ...], list[dict[str, Any]]] = ((), [])
 
     def _bill(self) -> RevisedBill | None:
-        accountant = self.coordinator.accountant
-        if accountant is None:
-            return None
-        return last_bill(
-            accountant.store.history,
-            self.coordinator.data,
-            self.coordinator.fuel.options,
-            dt_util.now(),
-        )
+        return last_bill_now(self.coordinator)
 
     @property
     def native_value(self) -> float | None:

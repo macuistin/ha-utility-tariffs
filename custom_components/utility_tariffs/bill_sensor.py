@@ -19,13 +19,14 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import RevisedBill
 
-from .bill import revised_bill_so_far, switch_saving
+from .bill import switch_saving
 from .bill_days import DayRows, with_projection
 from .bill_lines import projected_total, revised_lines
 from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .plan_memory import name_on
+from .priced import revised_bill_now
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -83,15 +84,7 @@ class BillSensor(TariffEntity, SensorEntity):
             self._attr_native_unit_of_measurement = coordinator.data.definition.currency
 
     def _bill(self) -> RevisedBill | None:
-        accountant = self.coordinator.accountant
-        if accountant is None:
-            return None
-        return revised_bill_so_far(
-            accountant.store.history,
-            self.coordinator.data,
-            self.coordinator.fuel.options,
-            dt_util.now(),
-        )
+        return revised_bill_now(self.coordinator)
 
     @property
     def native_value(self) -> float | None:

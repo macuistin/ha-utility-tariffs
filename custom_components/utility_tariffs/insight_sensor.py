@@ -12,11 +12,9 @@ from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.const import UnitOfEnergy
-from homeassistant.core import callback
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import band_at, standing_charge_per_day
 
-from .bill import bill_so_far
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .forecast import band_prices
@@ -37,6 +35,7 @@ from .insights import (
     sources_of,
     week_costs,
 )
+from .priced import bill_now
 
 WINDOW_DAYS = 28  # whole weeks, so every weekday counts the same
 RECENT_DAYS = 14  # the days of use listed for a chart
@@ -83,19 +82,9 @@ class _InsightSensor(TariffEntity, SensorEntity):
     def __init__(self, coordinator: TariffCoordinator, key: str) -> None:
         super().__init__(coordinator, key)
         self._attr_translation_key = key
-        self._recent: Recent | None = None
-        self._fresh = False
 
     def _read(self) -> Recent | None:
-        if not self._fresh:
-            self._recent = recent(self.coordinator)
-            self._fresh = True
-        return self._recent
-
-    @callback
-    def _handle_coordinator_update(self) -> None:
-        self._fresh = False
-        super()._handle_coordinator_update()
+        return self.coordinator.once("recent", lambda: recent(self.coordinator))
 
 
 class PossibleSavingSensor(_InsightSensor):
@@ -148,8 +137,7 @@ class UnitCostSensor(_InsightSensor):
         if accountant is None:
             return None
         history = accountant.store.history
-        bill = bill_so_far(history, self.coordinator.data, self.coordinator.fuel.options,
-                           dt_util.now())
+        bill = bill_now(self.coordinator)
         if bill is None:
             return None
         first = bill.priced_from or bill.first_day

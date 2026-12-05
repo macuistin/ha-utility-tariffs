@@ -6,29 +6,19 @@ from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.const import PERCENTAGE
-from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import DefinitionSavings
 
 from .bill_lines import compared_lines, daily_series, saving_rows
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
-from .savings import battery_saving, saving_so_far
+from .priced import battery_saving_now, saving_now
 
 
 class _SavingsEntity(TariffEntity, SensorEntity):
     """A figure worked out from the saving this bill period."""
 
     def _saving(self) -> DefinitionSavings | None:
-        accountant = self.coordinator.accountant
-        if accountant is None:
-            return None
-        return saving_so_far(
-            accountant.store.history,
-            self.coordinator.data,
-            self.coordinator.fuel.options,
-            dt_util.now(),
-        )
-
+        return saving_now(self.coordinator)
 
 
 class SavingsSensor(_SavingsEntity):
@@ -69,8 +59,10 @@ class SavingsSensor(_SavingsEntity):
         accountant = self.coordinator.accountant
         if accountant is None:
             return []
-        return daily_series(
-            accountant.store.history, self.coordinator.data, self.coordinator.fuel.options, saving
+        history, data = accountant.store.history, self.coordinator.data
+        options = self.coordinator.fuel.options
+        return self.coordinator.once(
+            "saving_daily", lambda: daily_series(history, data, options, saving)
         )
 
 
@@ -116,12 +108,9 @@ class _SavingsPartSensor(_SavingsEntity):
         self._attr_translation_key = key
         self._attr_native_unit_of_measurement = coordinator.data.definition.currency
 
-    def _battery(self, saving: DefinitionSavings) -> float:
-        accountant = self.coordinator.accountant
-        if accountant is None:
-            return 0.0
-        history, data = accountant.store.history, self.coordinator.data
-        return round(float(battery_saving(history, data, self.coordinator.fuel.options, saving)), 2)
+    def _battery(self) -> float:
+        battery = battery_saving_now(self.coordinator)
+        return 0.0 if battery is None else round(float(battery), 2)
 
 
 class BatterySavingsSensor(_SavingsPartSensor):
@@ -133,7 +122,7 @@ class BatterySavingsSensor(_SavingsPartSensor):
     @property
     def native_value(self) -> float | None:
         saving = self._saving()
-        return None if saving is None else self._battery(saving)
+        return None if saving is None else self._battery()
 
 
 class SolarSavingsSensor(_SavingsPartSensor):
@@ -145,4 +134,4 @@ class SolarSavingsSensor(_SavingsPartSensor):
     @property
     def native_value(self) -> float | None:
         saving = self._saving()
-        return None if saving is None else round(float(saving.total) - self._battery(saving), 2)
+        return None if saving is None else round(float(saving.total) - self._battery(), 2)

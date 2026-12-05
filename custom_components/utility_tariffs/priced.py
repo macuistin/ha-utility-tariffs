@@ -1,0 +1,78 @@
+"""The bills and the saving every sensor reads, priced once for each refresh.
+
+Pricing a bill period walks every half hour in it. Each sensor asked for its own, once for its
+value and once for its attributes, so one refresh priced the same period many times. The
+coordinator keeps what is asked for here until its listeners are next told to update, which is
+whenever energy is booked, the plan is read again or a minute passes.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from homeassistant.util import dt as dt_util
+
+from .bill import bill_so_far, last_bill, revised_bill_so_far
+from .savings import battery_saving, saving_so_far
+
+if TYPE_CHECKING:
+    from utility_tariffs_lib.tariff import DefinitionSavings, PeriodBill, RevisedBill
+
+    from .coordinator import TariffCoordinator
+
+
+def bill_now(coordinator: TariffCoordinator) -> PeriodBill | None:
+    """The bill so far under the plan followed now, or None with no meter or nothing to price."""
+    accountant = coordinator.accountant
+    if accountant is None:
+        return None
+    history, options = accountant.store.history, coordinator.fuel.options
+    return coordinator.once(
+        "bill", lambda: bill_so_far(history, coordinator.data, options, dt_util.now())
+    )
+
+
+def revised_bill_now(coordinator: TariffCoordinator) -> RevisedBill | None:
+    """The bill so far in the pieces it was billed in, or None."""
+    accountant = coordinator.accountant
+    if accountant is None:
+        return None
+    history, options = accountant.store.history, coordinator.fuel.options
+    return coordinator.once(
+        "revised_bill",
+        lambda: revised_bill_so_far(history, coordinator.data, options, dt_util.now()),
+    )
+
+
+def last_bill_now(coordinator: TariffCoordinator) -> RevisedBill | None:
+    """The bill of the period before this one, or None."""
+    accountant = coordinator.accountant
+    if accountant is None:
+        return None
+    history, options = accountant.store.history, coordinator.fuel.options
+    return coordinator.once(
+        "last_bill", lambda: last_bill(history, coordinator.data, options, dt_util.now())
+    )
+
+
+def saving_now(coordinator: TariffCoordinator) -> DefinitionSavings | None:
+    """The saving this bill period, or None without a house meter."""
+    accountant = coordinator.accountant
+    if accountant is None:
+        return None
+    history, options = accountant.store.history, coordinator.fuel.options
+    return coordinator.once(
+        "saving", lambda: saving_so_far(history, coordinator.data, options, dt_util.now())
+    )
+
+
+def battery_saving_now(coordinator: TariffCoordinator) -> Decimal | None:
+    """The battery's part of the saving this bill period, or None with no saving."""
+    accountant, saving = coordinator.accountant, saving_now(coordinator)
+    if accountant is None or saving is None:
+        return None
+    history, options = accountant.store.history, coordinator.fuel.options
+    return coordinator.once(
+        "battery_saving", lambda: battery_saving(history, coordinator.data, options, saving)
+    )

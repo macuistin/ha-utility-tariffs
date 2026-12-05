@@ -199,6 +199,21 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         # "ended" or "withdrawn" while the store can no longer give this plan's prices.
         self._gone: str | None = None
         self.rebuilder = PriceRebuilder(hass, self)
+        # What was worked out since the listeners were last told to update, by name.
+        self._once: dict[str, Any] = {}
+
+    def once[T](self, name: str, work: Callable[[], T]) -> T:
+        """What *work* gives, worked out once until the listeners are next told to update."""
+        if name not in self._once:
+            self._once[name] = work()
+        found: T = self._once[name]
+        return found
+
+    @callback
+    def async_update_listeners(self) -> None:
+        """Forget what was worked out for the last update, then tell every listener."""
+        self._once.clear()
+        super().async_update_listeners()
 
     @property
     def service(self) -> str:
