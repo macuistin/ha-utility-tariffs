@@ -9,6 +9,8 @@ from html import escape
 from utility_tariffs_lib.tariff import PeriodBill, TariffDefinition
 from utility_tariffs_lib.tariff.engine import Line
 
+from .units import shown_unit
+
 _STYLE = """
 :root{color-scheme:light dark;--fg:#1c1c1e;--bg:#fff;--line:#d8d8dc;--muted:#6b6b72}
 @media(prefers-color-scheme:dark){:root{--fg:#f2f2f4;--bg:#1c1c1e;--line:#3a3a3f;--muted:#a0a0a8}}
@@ -58,10 +60,10 @@ def _rows(lines: list[tuple[str, Decimal, bool]], currency: str) -> list[str]:
     ]
 
 
-def _usage_rows(bill: PeriodBill) -> list[str]:
+def _usage_rows(bill: PeriodBill, unit: str) -> list[str]:
     return [
-        f'<tr><td>{escape(band)}</td><td class="n">{kwh:,.1f} kWh</td></tr>'
-        for band, kwh in bill.import_kwh_by_band.items()
+        f'<tr><td>{escape(band)}</td><td class="n">{used:,.1f} {escape(unit)}</td></tr>'
+        for band, used in bill.import_kwh_by_band.items()
     ]
 
 
@@ -74,14 +76,15 @@ def render_bill_html(bill: PeriodBill, definition: TariffDefinition, title: str)
     currency = definition.currency
     through = bill.through
     lines = statement("bill", bill.priced.root)
+    heading = "Imported" if definition.service == "electricity" else "Used"
     parts = [
         f"<h1>{escape(title)}</h1>",
         f"<p>Bill period {_when(bill.first_day)} to {_when(bill.next_first_day)}. "
         f"Priced to {_when(through)}, {bill.days} of {bill.period_days} days.</p>",
         f"<p>Based on {bill.coverage * 100:.0f}% of the time recorded by your meters.</p>",
         "<table><caption hidden>Energy used</caption><thead><tr><th>Band</th>"
-        '<th class="n">Imported</th></tr></thead><tbody>',
-        *_usage_rows(bill),
+        f'<th class="n">{heading}</th></tr></thead><tbody>',
+        *_usage_rows(bill, shown_unit(definition.unit)),
         "</tbody></table>",
         "<table><caption hidden>Bill</caption><thead><tr><th>Line</th>"
         '<th class="n">Amount</th></tr></thead><tbody>',

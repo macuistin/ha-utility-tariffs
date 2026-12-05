@@ -23,6 +23,8 @@ from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from utility_tariffs_lib.tariff.slots import SlotDay, local_midnight
 from utility_tariffs_lib.timeutil import elapsed_seconds
 
+from .units import STATISTIC_UNITS
+
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from typing import Any
@@ -195,9 +197,9 @@ class Filler:
 
 
 async def async_read_hours(
-    hass: HomeAssistant, entities: Mapping[str, str], start: datetime, end: datetime
+    hass: HomeAssistant, entities: Mapping[str, str], span: tuple[datetime, datetime], unit: str
 ) -> dict[str, list[Hour]]:
-    """The hourly change of each meter from the long-term statistics, in kWh.
+    """The hourly change of each meter from the long-term statistics, in the tariff's *unit*.
 
     *entities* maps a series key to the meter's entity id. An hour the recorder has no figure for
     is left out, so it leaves its half hours unread rather than counting them as zero.
@@ -206,7 +208,7 @@ async def async_read_hours(
         return {}
     ids = set(entities.values())
     rows = await get_instance(hass).async_add_executor_job(
-        statistics_during_period, hass, start, end, ids, "hour", {"energy": "kWh"}, {"change"}
+        statistics_during_period, hass, *span, ids, "hour", STATISTIC_UNITS[unit], {"change"}
     )
     return {key: _hours(rows.get(entity_id, [])) for key, entity_id in entities.items()}
 

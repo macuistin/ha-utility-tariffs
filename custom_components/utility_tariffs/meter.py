@@ -16,6 +16,8 @@ from datetime import datetime, timedelta
 from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT
 from homeassistant.core import State
 
+from .units import meter_factor
+
 KWH_PER_UNIT = {"kWh": 1.0, "Wh": 0.001, "MWh": 1000.0}
 # A rise that no home supply could deliver in the time that passed is a jump in the meter, not use.
 MAX_POWER_KW = 100.0
@@ -46,11 +48,11 @@ class Rise:
     end: datetime
 
 
-def kwh_of(state: State | None) -> float | None:
-    """The meter's value in kWh, or None when it cannot be read as an energy."""
+def quantity_of(state: State | None, unit: str = "kWh") -> float | None:
+    """The meter's value in the tariff's *unit*, or None when it cannot be read as that."""
     if state is None or state.state in UNUSABLE_STATES:
         return None
-    factor = KWH_PER_UNIT.get(str(state.attributes.get(ATTR_UNIT_OF_MEASUREMENT)))
+    factor = meter_factor(unit, state.attributes.get(ATTR_UNIT_OF_MEASUREMENT))
     if factor is None:
         return None
     try:
@@ -58,6 +60,11 @@ def kwh_of(state: State | None) -> float | None:
     except ValueError:
         return None
     return value * factor if value == value and abs(value) != float("inf") else None
+
+
+def kwh_of(state: State | None) -> float | None:
+    """The meter's value in kWh, or None when it cannot be read as an energy."""
+    return quantity_of(state)
 
 
 @dataclass(frozen=True)

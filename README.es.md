@@ -56,8 +56,10 @@ de esta página usan lecturas de contador de ejemplo con tarifas publicadas.
 ## El panel de la factura
 
 Añade un panel, elige **Utility Tariffs** en Paneles de la comunidad y ya está. No hay que pegar
-nada ni instalar ninguna tarjeta. La primera página muestra la factura hasta ahora y hacia dónde
-va, el precio ahora mismo y un mosaico para cada página que hay detrás.
+nada ni instalar ninguna tarjeta. Hay una pestaña para cada tarifa que añadas, electricidad o gas.
+Una pestaña muestra la factura hasta ahora y hacia dónde va, el precio ahora mismo y un mosaico para
+cada página que hay detrás. Las páginas de abajo son las de electricidad; la pestaña de gas tiene las
+que se aplican al gas.
 
 | Página | Qué responde |
 | --- | --- |

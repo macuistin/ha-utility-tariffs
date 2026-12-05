@@ -56,8 +56,10 @@ auf dieser Seite zeigen Beispiel-Zählerstände, bewertet mit veröffentlichten 
 ## Das Rechnungs-Dashboard
 
 Füge ein Dashboard hinzu, wähle unter Community-Dashboards **Utility Tariffs**, und es ist da. Es
-wird nichts eingefügt und keine Karte muss installiert werden. Die erste Seite zeigt die Rechnung
-bisher und wohin sie läuft, den aktuellen Preis und eine Kachel für jede Seite dahinter.
+wird nichts eingefügt und keine Karte muss installiert werden. Jeder hinzugefügte Tarif, Strom oder
+Gas, hat einen eigenen Tab. Ein Tab zeigt die Rechnung bisher und wohin sie läuft, den aktuellen
+Preis und eine Kachel für jede Seite dahinter. Die Seiten unten sind die für Strom; der Gas-Tab hat
+die, die für Gas gelten.
 
 | Seite | Was sie beantwortet |
 | --- | --- |

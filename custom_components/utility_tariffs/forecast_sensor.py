@@ -27,6 +27,7 @@ from .forecast import (
     slot_rows,
     window_points,
 )
+from .units import price_unit
 
 LEVELS = ["low", "mid", "high"]
 
@@ -80,7 +81,7 @@ class PriceForecastSensor(PercentSensor):
         known = data.known_until(now)
         history = history_points(data, now, percents)
         return {
-            "unit": f"{data.definition.currency}/kWh",
+            "unit": price_unit(data.definition),
             "prices_fixed": not data.on_a_feed,
             "complete": known is not None and known >= (data.horizon_end or known),
             "slots": slot_rows(data, now),
