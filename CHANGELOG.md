@@ -5,6 +5,62 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.8.0
+
+This is the biggest release so far. It introduces a full bill dashboard, built to make use of everything the integration records about your energy and your tariff, and it overhauls how the bill is calculated to feed it.
+
+**Highlights**
+
+- **A full dashboard, with no setup.** A front page with seven pages behind it: the bill line by line, day by day and bill by bill, ways to pay less, what solar and a battery saved, the best time to use electricity, your tariff's history, how the home uses energy, and where your plan stands. Standard cards only, light and dark, phone and wide screen.
+- **The bill calculation, overhauled.** Each day is priced on its own, under the plan and the prices in force that day. Every line of the bill is projected to the end of the period and set against the same line of the last bill. The last bill and up to twelve before it are priced from the history. A change of plan or supplier is remembered, and a discount ends on its day.
+- **It tells you what to do.** A new sensor puts a monthly figure on each way to pay less that the last four weeks show.
+- **Costs in the Energy dashboard**, with the standing charge in them.
+- **Nine languages**, on the dashboard as well as in the settings.
+
+Twelve betas went into it. Tell us if a price, a bill, a saving or a translation looks wrong.
+
+**Added**
+
+- **Bill dashboard with no setup.** Add a dashboard and choose **Utility Tariffs** under Community dashboards, or use `strategy: type: custom:utility-tariffs`. The front page shows the bill so far with where it is heading, what the home costs at this moment, and a tile for each page behind it: **This bill**, **Save money**, **Savings**, **Best time**, **Tariff history**, **Efficiency** and **Plan**. It is built from the entities your install has, uses only standard cards, follows a light or a dark theme and leaves out what needs a meter you have not set. The pasteable example is `docs/examples/bill-dashboard.yaml`.
+- **This bill** shows the bill line by line with what each line is heading for and the same line of the last bill, every day of the period as a bar split by rate, and each earlier bill the history holds, named by the day it closed, with the running bill last.
+- **Last bill**: what the bill period before this one cost, with its dates, lines and days, and up to twelve earlier bills in `bills`.
+- **Cost rate**: what the home costs right now, in the plan's currency per hour. **Export credit this bill period**: what the energy you exported has earned.
+- **Solar savings this bill period** and **Battery savings this bill period** split the saving by source. They need the battery discharge and charge meters.
+- **Possible saving a month**: what the ways to pay less found in the last four weeks are worth. A battery that ran out before the dear rate ended, the load that is always on, and dear-rate use that could move to the cheapest rate.
+- **Cost per unit used this bill period**: the bill divided by the energy the home used, with where that energy came from, the always-on load hour by hour and the grid spend by day and hour.
+- **Tariff price changes**: how many times the store holds your plan's prices changing in the last three years, with each set of prices.
+- **A change of plan or supplier is remembered.** Reconfigure asks for the first day on the new plan. Days before it keep the plan and prices they were billed at, and the dashboard shows both plans with what the change has saved.
+- **Discounts that end.** Set **Signed up on** and **What you have or do** in the bill dates options, and a plan whose discount lasts a set number of months moves to the standard rate on the day it ends. A repair appears 14 days before, and the plan ranking prices the year ahead with each discount while it lasts.
+- **Cost statistics for the Energy dashboard.** With an import meter set, the cost of imported energy and the credit for exported energy are written as long-term statistics, `utility_tariffs:<plan>_import_cost` and `utility_tariffs:<plan>_export_compensation`.
+- **Price spike**, a binary sensor for a tariff on a half-hourly price feed, on while the price is at least twice the middle price for the time of day.
+- The **Import price** and **Export price** sensors have `raw_today`, `raw_tomorrow`, `tomorrow_valid` and `forecast`, so a cheapest-hours blueprint, chart or charger that reads a day's price list can read these sensors. The band sensors say when each band is in force and what makes up its price, and **Price level** has `low_at_or_below`, `high_at_or_above` and `periods`.
+- **Plan rank** says where your plan stands in words (`standing`, `summary`) and has the last whole bill line by line on each listed plan (`plan_lines`). The dashboard sets your last bill against the cheapest other plan.
+- German, Spanish, Italian and Dutch join French, Danish, Portuguese and Irish. The bill dashboard and the words in the attributes follow the language Home Assistant is set to. The translations were not written by native speakers, so tell us about a wrong or clumsy one.
+- The diagnostics download holds each recorded day's energy totals for the last 62 days.
+
+**Changed**
+
+- The tariff library is required as a range (`utility-tariffs-lib>=0.9.1,<1.0`) instead of one exact version, so two integrations that use it agree on one copy.
+- **Last bill** is priced under the plan followed in that period, where a change of plan is remembered.
+
+**Fixes**
+
+- A meter that reports only now and then had its energy thrown away when a step was over about 1.7 kWh. A step is now judged over the time since the meter's value last changed, up to an hour.
+- A meter set in the options after the others had no energy for the days already counted. Those days are filled the next time Home Assistant starts.
+- A day's solar share is held to what that day's meters leave over, so a meter that counts in steps of 0.1 kWh no longer shows solar on a day with none.
+- The solar and battery split counts the grid energy that charged the battery. The battery's part was too high without it.
+- **Export credit this bill period** and the cost statistics are no longer lost when the history reaches back before the plan's first revision in the store.
+- A tariff on a half-hourly price feed no longer has band price sensors that only read zero.
+- A rare failure to set up after a reload, when the saved copy of the tariff store was written twice at once, no longer happens.
+
+**Upgrading**
+
+- If the integration shows **Not loaded** after the update, update every integration that uses the tariff library to its latest version, then restart Home Assistant.
+- The solar and battery savings sensors appear only when both **Energy taken out of the battery** and **Energy put into the battery** are set in the Battery options. Leftover ones are removed.
+- The dashboard script is added to the dashboard resources on its own. A dashboard in YAML mode needs it added by hand, and the troubleshooting page says where.
+- If you pasted the example dashboard, paste the new one from `docs/examples/bill-dashboard.yaml`. It no longer needs `apexcharts-card`.
+- A plan changed before this release is not remembered: its earlier days are priced under the plan followed now, as before.
+
 ## 1.8.0b12
 
 **Changed**
