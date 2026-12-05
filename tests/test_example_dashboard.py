@@ -25,6 +25,8 @@ from custom_components.utility_tariffs.const import (
 from tests.helpers import ROOT
 from tests.test_bill import METER, _minute, _set
 from tests.test_cheap_share import _book, _meter_setup
+from tests.test_insights import _book as _book_energy
+from tests.test_insights import _metered
 from tests.test_sensor import NOON, _coordinator, _setup
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
@@ -104,7 +106,7 @@ async def test_every_entity_exists_and_every_card_renders(
     everything = "\n".join(rendered)
     assert "so far" in everything  # the bill card
     assert "heading for" not in everything  # no whole day is recorded yet, so no projection
-    assert "<td>Standing</td>" in everything  # the line table, with paid, without and saved
+    assert ">Without them</text>" in unquote(everything)  # the line table of the saving
     assert "14%20Nov" in everything  # the chart of each day's saving, with today on it
     assert "<img width=\"100%\"" in everything  # the pictures
     drawn = unquote(everything)
@@ -218,3 +220,21 @@ async def test_the_cheapest_hours_are_clock_times(
     drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
 
     assert re.search(r">\d\d:\d\d to \d\d:\d\d</text>", drawn)
+
+
+async def test_the_spend_by_hour_names_its_worst_hour_and_has_a_key(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _metered(hass, freezer)
+    for day in range(4, 14):
+        _book_energy(accountant, day, 10, flows={"import": 2.0}, loads={"house": 4.0})
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+    card = next(c for c in _cards() if c["type"] == "markdown" and "'dear_week'" in c["content"])
+
+    drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
+
+    assert ">BOUGHT AT THE DEAR RATE</text>" in drawn
+    assert "from 10:00</tspan>" in drawn
+    assert ">nothing</text>" in drawn
+    assert ">up to " in drawn

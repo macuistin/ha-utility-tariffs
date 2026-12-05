@@ -13,6 +13,9 @@ if TYPE_CHECKING:
 
     from .coordinator import TariffConfigEntry, TariffCoordinator
 
+# Enough days to hold the bill period and the four weeks the insights read.
+DAYS_OF_ENERGY = 62
+
 # The area is a coarse place, and the energy sensors are named by the household.
 TO_REDACT = {CONF_AREA, CONF_BATTERY_SOC, *METER_TARGETS}
 
@@ -59,5 +62,10 @@ def _held(coordinator: TariffCoordinator) -> dict[str, Any]:
         ),
         "meter_readings_left_out": (
             coordinator.accountant.excluded() if coordinator.accountant else []
+        ),
+        "energy_by_day": (
+            coordinator.accountant.store.history.summary(DAYS_OF_ENERGY)
+            if coordinator.accountant
+            else []
         ),
     }

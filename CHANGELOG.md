@@ -3,6 +3,15 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## Unreleased
+
+**Changed**
+
+- **Line by line** on the Savings page is drawn in the same style as the bill's lines, and now adds up to **Saved this bill**: the value of the energy held in the battery and the battery's wear have rows of their own. The table's total and the figure above it could differ.
+- **Always on, hour by hour** no longer paints the highest hour red. A planned night charge is not waste.
+- The diagnostics download holds each recorded day's energy totals for the last 62 days, by series, so a figure that looks wrong can be checked.
+- **Grid spend by day and hour** on the Efficiency page of the bill dashboard replaces **When the grid costs it most**. It now says what was bought at the dear rate in total, names the weekday and hour that cost most, and has a key for the colours.
+
 ## 1.8.0b9
 
 **Changed**
