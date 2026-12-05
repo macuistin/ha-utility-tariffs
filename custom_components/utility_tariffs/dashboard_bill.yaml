@@ -873,27 +873,16 @@ views:
               {% if not has_value(now_id) %}
               <ha-alert alert-type="info" title="No bill yet">Choose your import meter in the options.</ha-alert>
               {% else %}
-              {% set mine = (state_attr(now_id, 'lines') or []) | rejectattr('included') | list %}
-              {% set old = ((state_attr(last_id, 'lines') or []) | rejectattr('included') | list) if has_value(last_id) else [] %}
-              {% set ns = namespace(rows=[], top=0.0001, far=0, heading=0, known=true) %}
-              {% for l in mine %}
-              {% set was = old | selectattr('line', 'eq', l.line) | map(attribute='paid') | first | default(0) %}
-              {% set ns.known = ns.known and l.projected is not none %}
-              {% set to = l.projected if l.projected is not none else l.paid %}
-              {% set ns.rows = ns.rows + [{'line': l.line, 'paid': l.paid, 'to': to, 'was': was, 'move': to - was}] %}
-              {% endfor %}
-              {% for l in old if l.line not in (mine | map(attribute='line') | list) %}
-              {% set ns.rows = ns.rows + [{'line': l.line, 'paid': 0, 'to': 0, 'was': l.paid, 'move': 0 - l.paid}] %}
-              {% endfor %}
-              {% set compare = old | count > 0 and ns.known %}
-              {% for r in ns.rows %}
-              {% set ns.top = [ns.top, r.move | abs] | max %}
-              {% set ns.far = ns.far + r.paid %}
-              {% set ns.heading = ns.heading + r.to %}
-              {% endfor %}
-              {% set big = namespace(rows=[]) %}
-              {% for r in ns.rows if r.move | abs >= 0.005 %}
-              {% set big.rows = big.rows + [{'line': r.line, 'move': r.move, 'size': r.move | abs}] %}
+              {% set table = state_attr(now_id, 'rows') or [] %}
+              {% set rows = table | rejectattr('total') | list %}
+              {% set tot = table | selectattr('total') | first | default({'paid': 0, 'projected': none, 'last': none, 'change': none}) %}
+              {% set known = tot.projected is not none %}
+              {% set old = tot.last is not none %}
+              {% set compare = tot.change is not none %}
+              {% set big = namespace(rows=[], top=0.0001) %}
+              {% for r in rows if compare and r.change | abs >= 0.005 %}
+              {% set big.rows = big.rows + [{'line': r.line, 'move': r.change, 'size': r.change | abs}] %}
+              {% set big.top = [big.top, r.change | abs] | max %}
               {% endfor %}
               {% set ups = big.rows | sort(attribute='size', reverse=true) | list %}
               {% set plans = state_attr(now_id, 'plans') or [] %}
@@ -903,7 +892,7 @@ views:
               {% set then = state_attr(last_id, 'plan') if old else none %}
               {% set moved = then is not none and plans | count > 0 and then != (plans | last).plan %}
               {% set y0 = off + (58 if compare and ups else 22) %}
-              {% set h = y0 + 22 * (ns.rows | count) + 34 + (16 if moved else 0) %}
+              {% set h = y0 + 22 * (rows | count) + 34 + (16 if moved else 0) %}
               {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ h }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
               {% if split %}
               {% set shades = ['#8e6bd8', '#26a69a', '#42a5f5'] %}
@@ -945,37 +934,36 @@ views:
               </g>
               <g font-size='10' fill='#8b8f98' fill-opacity='0.7' text-anchor='end'>
               <text x='176' y='{{ y0 }}'>So far</text>
-              <text x='240' y='{{ y0 }}'>{{ 'Heading for' if ns.known else '' }}</text>
+              <text x='240' y='{{ y0 }}'>{{ 'Heading for' if known else '' }}</text>
               <text x='298' y='{{ y0 }}'>{{ 'Last bill' if old else '' }}</text>
               <text x='356' y='{{ y0 }}'>{{ 'Change' if compare else '' }}</text>
               </g>
-              {% for r in ns.rows %}
+              {% for r in rows %}
               {% set y = y0 + 22 * loop.index %}
               <line x1='4' x2='396' y1='{{ y - 15 }}' y2='{{ y - 15 }}' stroke='#8b8f98' stroke-opacity='0.16'/>
               <text x='4' y='{{ y }}' font-size='11.5' fill='#8b8f98'>{{ r.line | e }}</text>
               <g font-size='11' text-anchor='end'>
               <text x='176' y='{{ y }}' fill='#8b8f98' fill-opacity='0.7'>{{ m(r.paid) }}</text>
-              {% if ns.known %}<text x='240' y='{{ y }}' fill='#8b8f98'>{{ m(r.to) }}</text>{% endif %}
-              {% if old %}<text x='298' y='{{ y }}' fill='#8b8f98' fill-opacity='0.7'>{{ m(r.was) }}</text>{% endif %}
-              {% if compare and r.move | abs >= 0.005 %}
-              {% set hue = '#ef5350' if r.move > 0 else '#4caf50' %}
-              <text x='356' y='{{ y }}' font-weight='600' fill='{{ hue }}'>{{ '+' if r.move > 0 else '−' }}{{ sym }}{{ '%.2f' | format(r.move | abs) }}</text>
-              {% set w = 17 * (r.move | abs) / ns.top %}
-              <rect x='{{ (378 if r.move > 0 else 378 - w) | round(1) }}' y='{{ y - 8 }}' width='{{ w | round(1) }}' height='8' rx='1.5' fill='{{ hue }}'/>
+              {% if known %}<text x='240' y='{{ y }}' fill='#8b8f98'>{{ m(r.projected) }}</text>{% endif %}
+              {% if old %}<text x='298' y='{{ y }}' fill='#8b8f98' fill-opacity='0.7'>{{ m(r.last) }}</text>{% endif %}
+              {% if compare and r.change | abs >= 0.005 %}
+              {% set hue = '#ef5350' if r.change > 0 else '#4caf50' %}
+              <text x='356' y='{{ y }}' font-weight='600' fill='{{ hue }}'>{{ '+' if r.change > 0 else '−' }}{{ sym }}{{ '%.2f' | format(r.change | abs) }}</text>
+              {% set w = 17 * (r.change | abs) / big.top %}
+              <rect x='{{ (378 if r.change > 0 else 378 - w) | round(1) }}' y='{{ y - 8 }}' width='{{ w | round(1) }}' height='8' rx='1.5' fill='{{ hue }}'/>
               {% endif %}
               </g>
               {% endfor %}
-              {% if compare %}<line x1='378' x2='378' y1='{{ y0 + 8 }}' y2='{{ y0 + 22 * (ns.rows | count) + 4 }}' stroke='#8b8f98' stroke-opacity='0.4'/>{% endif %}
-              {% set y = y0 + 22 * (ns.rows | count) + 26 %}
-              {% set was = states(last_id) | float(0) %}
+              {% if compare %}<line x1='378' x2='378' y1='{{ y0 + 8 }}' y2='{{ y0 + 22 * (rows | count) + 4 }}' stroke='#8b8f98' stroke-opacity='0.4'/>{% endif %}
+              {% set y = y0 + 22 * (rows | count) + 26 %}
               <line x1='4' x2='396' y1='{{ y - 17 }}' y2='{{ y - 17 }}' stroke='#8b8f98' stroke-opacity='0.6' stroke-width='1.5'/>
-              <text x='4' y='{{ y }}' font-size='11.5' font-weight='700' fill='#8b8f98'>Total</text>
+              <text x='4' y='{{ y }}' font-size='11.5' font-weight='700' fill='#8b8f98'>{{ tot.line | default('Total') | e }}</text>
               <g font-size='11' font-weight='700' text-anchor='end'>
-              <text x='176' y='{{ y }}' fill='#8b8f98'>{{ m(ns.far) }}</text>
-              {% if ns.known %}<text x='240' y='{{ y }}' fill='#8b8f98'>{{ m(ns.heading) }}</text>{% endif %}
-              {% if old %}<text x='298' y='{{ y }}' fill='#8b8f98'>{{ m(was) }}</text>{% endif %}
+              <text x='176' y='{{ y }}' fill='#8b8f98'>{{ m(tot.paid) }}</text>
+              {% if known %}<text x='240' y='{{ y }}' fill='#8b8f98'>{{ m(tot.projected) }}</text>{% endif %}
+              {% if old %}<text x='298' y='{{ y }}' fill='#8b8f98'>{{ m(tot.last) }}</text>{% endif %}
               {% if compare %}
-              {% set move = ns.heading - was %}
+              {% set move = tot.change %}
               <text x='356' y='{{ y }}' fill='{{ '#ef5350' if move > 0 else '#4caf50' }}'>{{ '+' if move > 0 else '−' }}{{ sym }}{{ '%.2f' | format(move | abs) }}</text>
               {% endif %}
               </g>
@@ -1114,32 +1102,27 @@ views:
               {% if bills | length < 2 %}
               <ha-alert alert-type="info" title="One bill so far">Each bill that closes adds a row here, up to twelve.</ha-alert>
               {% else %}
-              {% set ns = namespace(top=0.01, sum=0, days=0) %}
-              {% for b in bills %}
-              {% set ns.top = [ns.top, b.total] | max %}
-              {% if b.coverage >= 0.95 %}{% set ns.sum = ns.sum + b.total %}{% set ns.days = ns.days + b.days_priced %}{% endif %}
-              {% endfor %}
+              {% set top = [bills | map(attribute='total') | max, 0.01] | max %}
+              {% set avg = state_attr(e, 'bills_per_day') %}
               {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ 74 + 26 * bills | length }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
               <text x='4' y='16' font-size='11' letter-spacing='1' fill='#8b8f98' fill-opacity='0.7'>THE LAST {{ bills | length }} BILLS</text>
-              {% if ns.days %}
-              <text x='4' y='46' font-size='28' font-weight='700' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(ns.sum / ns.days) }}</text>
-              <text x='396' y='46' font-size='13' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>a day over {{ ns.days }} days, whole bills only</text>
+              {% if avg %}
+              <text x='4' y='46' font-size='28' font-weight='700' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(avg.cost) }}</text>
+              <text x='396' y='46' font-size='13' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>a day over {{ avg.days }} days, whole bills only</text>
               {% endif %}
               <text x='330' y='66' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>Bill</text>
               <text x='396' y='66' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>A day</text>
-              {% set seen = namespace(plan=bills[0].plan) %}
               {% for b in bills %}
               {% set y = 74 + 26 * loop.index0 %}
-              {% set part = b.coverage < 0.95 %}
+              {% set part = not b.whole %}
               {% set a = b.period_start | as_datetime %}
               <text x='4' y='{{ y + 14 }}' font-size='12' fill='#8b8f98'>{{ a.strftime('%-d %b %y') }}</text>
-              <rect x='78' y='{{ y + 3 }}' width='{{ ([190 * b.total / ns.top, 2] | max) | round(1) }}' height='14' rx='3' fill='#8e6bd8' fill-opacity='{{ 0.4 if part else 1 }}'/>
+              <rect x='78' y='{{ y + 3 }}' width='{{ ([190 * b.total / top, 2] | max) | round(1) }}' height='14' rx='3' fill='#8e6bd8' fill-opacity='{{ 0.4 if part else 1 }}'/>
               {% if part %}<text x='396' y='{{ y + 14 }}' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ b.days_recorded }} of {{ b.days_in_period }} days</text>
               {% endif %}
-              {% if b.plan != seen.plan %}<text x='{{ (84 + 190 * b.total / ns.top) | round(1) }}' y='{{ y + 14 }}' font-size='10' fill='#26a69a'>new plan</text>{% endif %}
-              {% set seen.plan = b.plan %}
+              {% if b.new_plan %}<text x='{{ (84 + 190 * b.total / top) | round(1) }}' y='{{ y + 14 }}' font-size='10' fill='#26a69a'>new plan</text>{% endif %}
               <text x='330' y='{{ y + 14 }}' font-size='12' font-weight='600' text-anchor='end' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(b.total) }}</text>
-              {% if not part %}<text x='396' y='{{ y + 14 }}' font-size='12' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ sym }}{{ '%.2f' | format(b.total / [b.days_priced, 1] | max) }}</text>{% endif %}
+              {% if not part %}<text x='396' y='{{ y + 14 }}' font-size='12' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ sym }}{{ '%.2f' | format(b.per_day) }}</text>{% endif %}
               {% endfor %}
               </svg>{% endset %}
               <img width="100%" alt="What each of the last {{ bills | length }} bills cost, and what that was a day" src="data:image/svg+xml,{{ svg | urlencode }}">
