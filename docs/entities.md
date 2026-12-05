@@ -76,6 +76,10 @@ install: the shape is the one evcc's custom tariff reads, so verify it there bef
 
 ## Units and state classes
 
+A utility of your own shows its own unit, such as `<currency>/L`. A gas or custom tariff with a
+typical use and no meter has an **Estimated bill** sensor, marked by its `estimate` attribute.
+The bill attributes named for kWh, such as `import_kwh`, count the tariff's unit.
+
 Every price sensor has the unit `<currency>/kWh`, which is what the Energy dashboard checks for
 a price entity. It needs a numeric state and a unit ending in a price per energy unit, and nothing
 else, so it does not ask for a device class or a state class.

@@ -50,6 +50,6 @@ is needed for the standing charge. It is already in the import cost.
 - Check that the plan in the name is the one you follow. After a plan change the whole history is
   priced again under the new plan.
 - Run `utility_tariffs.backfill` after you add or change a meter.
-- An hour with energy but no price held is not counted as free. The statistics stop at that hour for up to three days and carry on when the price arrives. After that the energy is counted as zero, and the diagnostics list it under `energy_without_price`.
+- An hour with energy but no price held is left out, not counted as free.
 
 See [Features](features.md#energy-dashboard) for how the statistics are written.

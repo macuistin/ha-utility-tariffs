@@ -31,10 +31,12 @@ from .const import (
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
     DOMAIN,
-    SERVICE_GAS,
+    SERVICE_CUSTOM,
+    SERVICE_ELECTRICITY,
 )
 from .coordinator import TariffConfigEntry, TariffCoordinator, TariffData
 from .entity import AddEntities, TariffEntity, per_fuel
+from .estimate_sensor import estimate_sensors
 from .forecast import band_prices
 from .forecast_sensor import (
     NextPeriodSensor,
@@ -54,6 +56,7 @@ from .savings_sensor import (
     SavingsShareSensor,
     SolarSavingsSensor,
 )
+from .units import price_unit
 from .windows import current_window
 
 if TYPE_CHECKING:
@@ -313,10 +316,11 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     add(
         TariffSensor(coordinator, description)
         for description in SENSORS
-        if coordinator.service != SERVICE_GAS or not _is_export(description.key)
+        if coordinator.service == SERVICE_ELECTRICITY or not _is_export(description.key)
     )
     add(info_sensors(coordinator))
     async_setup_band_sensors(coordinator, add)
+    add(estimate_sensors(coordinator))
     add([
         PriceForecastSensor(coordinator),
         NextTariffChangeSensor(coordinator),
@@ -327,9 +331,12 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     if coordinator.data.on_a_feed:  # a fixed tariff has no price that is low or high by chance
         add([PriceLevelSensor(coordinator)])
     if coordinator.accountant is not None:
-        add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
         add(BillSensor(coordinator, description) for description in BILL_SENSORS)
-        add([LastBillSensor(coordinator), CostRateSensor(coordinator)])
+        add([LastBillSensor(coordinator)])
+        if coordinator.service == SERVICE_CUSTOM:
+            return  # the rest compares store plans, or reads the meter as power
+        add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
+        add([CostRateSensor(coordinator)])
         if coordinator.fuel.options.get(CONF_EXPORT_ENERGY):
             add([ExportCreditSensor(coordinator)])
         add(CheapShareSensor(coordinator, description) for description in CHEAP_SHARE_SENSORS)
@@ -370,9 +377,7 @@ class TariffSensor(TariffEntity, SensorEntity):
         super().__init__(coordinator, description.key)
         self.entity_description = description
         if description.per_kwh:
-            self._attr_native_unit_of_measurement = (
-                f"{coordinator.data.definition.currency}/kWh"
-            )
+            self._attr_native_unit_of_measurement = price_unit(coordinator.data.definition)
 
     @property
     def native_value(self) -> str | float | datetime | None:

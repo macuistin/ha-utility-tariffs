@@ -11,10 +11,10 @@ from utility_tariffs_lib.tariff import PriceSlot, SlotDay
 
 from custom_components.utility_tariffs.cost_hours import (
     CostBasis,
-    costed,
     export_credit,
     hourly_costs,
     running_sum,
+    unpriced_kwh,
 )
 
 UTC = timezone.utc
@@ -129,6 +129,25 @@ def test_a_clock_change_day_has_its_own_number_of_half_hours() -> None:
     assert sum(row.amount for row in rows) == pytest.approx(1.0)
 
 
+def test_energy_with_no_price_held_is_counted_and_costs_nothing() -> None:
+    prices = _prices((0, 6, "0.30", "0.05"))  # no price from 06:00
+    day = _day({2: 1.0, 14: 2.0, 15: 0.5})  # 01:00, then 07:00 and 07:30
+    basis = CostBasis(prices, Decimal(0), LATER)
+
+    rows = hourly_costs([day], "import", basis)
+
+    assert {row.start.hour: row.amount for row in rows}[7] == 0
+    assert unpriced_kwh([day], "import", basis) == pytest.approx(2.5)
+    assert unpriced_kwh([day], "export", basis) == 0
+
+
+def test_a_half_hour_that_is_not_finished_is_not_counted_as_unpriced() -> None:
+    day = _day({2: 1.0})
+    basis = CostBasis([], Decimal(0), MIDNIGHT + timedelta(hours=1))  # stops at 01:00
+
+    assert unpriced_kwh([day], "import", basis) == 0
+
+
 DUBLIN = ZoneInfo("Europe/Dublin")
 
 
@@ -174,40 +193,3 @@ def test_energy_on_a_fall_back_day_lands_in_the_hour_it_was_used() -> None:
     assert paid == {
         first + timedelta(hours=hours): pytest.approx(0.30) for hours in (1, 2, 4)
     }
-
-
-def _with_a_gap() -> list[PriceSlot]:
-    """A price for the first ten hours of the day and for none of the rest."""
-    return _prices((0, 10, "0.30", "0.05"))
-
-
-def test_energy_with_no_price_is_counted_and_never_silently_free() -> None:
-    day = _day({4: 1.0, 30: 5.0, 31: 1.0})  # 02:00, then 15:00 and 15:30
-
-    result = costed([day], "import", CostBasis(_with_a_gap(), Decimal(0), LATER))
-
-    assert result.unpriced.kwh == pytest.approx(6.0)
-    assert result.unpriced.half_hours == 2
-    assert result.unpriced.first == MIDNIGHT + timedelta(hours=15)
-    assert result.held_from is None  # nothing says to wait, so the old behaviour holds
-
-
-def test_a_run_stops_at_the_first_hour_with_unpriced_energy_once_it_is_time_to_wait() -> None:
-    day = _day({4: 1.0, 30: 5.0, 40: 2.0})  # 02:00, 15:00 and 20:00
-    basis = CostBasis(_with_a_gap(), Decimal(0), LATER, wait_from=MIDNIGHT)
-
-    result = costed([day], "import", basis)
-
-    assert result.held_from == MIDNIGHT + timedelta(hours=15)
-    assert result.rows[-1].start == MIDNIGHT + timedelta(hours=14)
-    assert sum(row.amount for row in result.rows) == pytest.approx(0.30)
-
-
-def test_unpriced_energy_before_the_wait_limit_is_booked_at_zero_and_does_not_stop_the_run() -> None:
-    day = _day({30: 5.0, 40: 2.0})
-    basis = CostBasis(_with_a_gap(), Decimal(0), LATER, wait_from=MIDNIGHT + timedelta(hours=18))
-
-    result = costed([day], "import", basis)
-
-    assert result.held_from == MIDNIGHT + timedelta(hours=20)  # only the later hour is held
-    assert result.unpriced.kwh == pytest.approx(7.0)

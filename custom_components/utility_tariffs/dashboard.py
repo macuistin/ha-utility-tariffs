@@ -1,9 +1,10 @@
 """The bill dashboard, built for this install so it needs no setup.
 
-The dashboard is the example in `docs/examples/bill-dashboard.yaml`, which `dashboard_bill.yaml`
-copies because Home Assistant ships only this folder. The example names the entities a new
-tariff gets. This module swaps each for the id the entity registry holds, so a renamed device or
-entity still works.
+It has one tab for each tariff added. Each kind of tariff has its own example in
+`docs/examples`, which a `dashboard_*.yaml` here copies because Home Assistant ships only this
+folder. An example names the entities a new tariff gets. This module swaps each for the id the
+entity registry holds for that tariff, so a renamed device or entity still works. A tab never
+names another tariff's entity.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from .const import (
     CONF_EXPORT_ENERGY,
     CONF_HOUSE_ENERGY,
     DOMAIN,
+    SERVICE_ELECTRICITY,
     SERVICE_GAS,
 )
 from .dashboard_text import read_phrases, translated
@@ -30,7 +32,11 @@ from .meter_candidates import candidates
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
+    from .coordinator import TariffConfigEntry, TariffCoordinator
+
 TEMPLATE = Path(__file__).parent / "dashboard_bill.yaml"
+GAS_TEMPLATE = Path(__file__).parent / "dashboard_gas.yaml"
+NOTES = Path(__file__).parent / "dashboard_notes.yaml"
 # The example's entity ids end in the entity's name. The registry knows an entity by its key.
 EXAMPLE_ENTITIES = {
     "battery_savings_this_bill_period": "battery_savings_this_period",
@@ -56,35 +62,67 @@ EXAMPLE_ENTITIES = {
     "solar_savings_this_bill_period": "solar_savings_this_period",
     "tariff_price_changes": "tariff_history",
 }
-# Sensors that exist only when an option is set. A card for one the install lacks is left out.
+GAS_ENTITIES = {
+    "bill_so_far": "bill_so_far",
+    "cheap_gas_used_this_bill_period": "cheap_share_period",
+    "cheapest_plan_saving": "cheapest_plan_saving",
+    "gas_price": "import_price",
+    "gas_rate_band": "import_band",
+    "gas_used_this_bill_period": "period_import",
+    "last_bill": "last_bill",
+    "next_gas_price": "next_import_price",
+    "next_price_change": "next_price_change",
+    "next_tariff_change": "next_tariff_change",
+    "plan_rank": "plan_rank",
+    "possible_saving_a_month": "possible_saving",
+    "tariff_price_changes": "tariff_history",
+}
+# The sensors the folded note explains how to turn on.
 EXPORT_SUFFIX = "export_credit_this_bill_period"
 SPLIT_SUFFIXES = ("solar_savings_this_bill_period", "battery_savings_this_bill_period")
-OPTIONAL_ENTITIES = frozenset(
-    {
-        "export_credit_this_bill_period",
-        "solar_savings_this_bill_period",
-        "battery_savings_this_bill_period",
-        "savings_this_bill_period",
-        "savings_share_this_bill_period",
-        "cost_per_unit_used_this_bill_period",
-    }
+
+
+@dataclass(frozen=True)
+class TabKind:
+    """A kind of tariff: its example, the device name in the example's ids, and its first view."""
+
+    service: str
+    template: Path
+    device: str
+    entities: dict[str, str]  # example suffix -> entity key
+    title: str
+    path: str
+    icon: str
+
+
+ELECTRICITY_TAB = TabKind(
+    SERVICE_ELECTRICITY, TEMPLATE, "electricity_tariff", EXAMPLE_ENTITIES,
+    "Electricity", "bill", "mdi:lightning-bolt",
 )
+GAS_TAB = TabKind(
+    SERVICE_GAS, GAS_TEMPLATE, "gas_tariff", GAS_ENTITIES, "Gas", "gas", "mdi:fire"
+)
+TABS = (ELECTRICITY_TAB, GAS_TAB)  # in the order the tabs show
+# Stands in for a sensor the tariff does not have. No entity has such an id.
+_MISSING = "sensor.utility_tariffs_not_set_up_"
 # The pictures are images, which cannot read the theme. Their text is drawn in this grey, which
 # reads on a light and a dark page, and the built dashboard swaps it for the colour of the theme.
 EXAMPLE_INK = "#8b8f98"
 DARK_INK = "#e6e7ec"
 LIGHT_INK = "#1c1e26"
-_EXAMPLE_ID = re.compile(r"sensor\.electricity_tariff_(\w+)")
+_EXAMPLE_ID = re.compile(r"sensor\.(?:electricity|gas)_tariff_\w+")
 
 
-def entity_ids(hass: HomeAssistant, fuel_key: str) -> dict[str, str]:
-    """The entity id of each example entity this install has, by the id the example uses."""
+def entity_ids(
+    hass: HomeAssistant, fuel_key: str, kind: TabKind = ELECTRICITY_TAB
+) -> dict[str, str]:
+    """The entity id of each example entity this tariff has, by the id the example uses."""
     registry = er.async_get(hass)
     found: dict[str, str] = {}
-    for suffix, key in EXAMPLE_ENTITIES.items():
+    for suffix, key in kind.entities.items():
         entity_id = registry.async_get_entity_id("sensor", DOMAIN, f"{fuel_key}_{key}")
         if entity_id is not None:
-            found[f"sensor.electricity_tariff_{suffix}"] = entity_id
+            found[f"sensor.{kind.device}_{suffix}"] = entity_id
     return found
 
 
@@ -185,6 +223,15 @@ def _hint_parts(missing: set[str], details: HintDetails | None) -> list[str]:
     return parts
 
 
+def _full_width(card: dict[str, Any]) -> dict[str, Any]:
+    """A section holding one card across the page."""
+    return {
+        "type": "grid",
+        "column_span": 2,
+        "cards": [{**card, "grid_options": {"columns": 24}}],
+    }
+
+
 def _hint_section(missing: set[str], details: HintDetails | None = None) -> dict[str, Any] | None:
     """A folded note on the parts left out: what each shows and what to choose, or None."""
     parts = _hint_parts(missing, details)
@@ -196,11 +243,7 @@ def _hint_section(missing: set[str], details: HintDetails | None = None) -> dict
         + f"\n\nTo choose a sensor, open {_LINK} and press **Configure**."
         + "\n\n</details>"
     )
-    return {
-        "type": "grid",
-        "column_span": 2,
-        "cards": [{"type": "markdown", "grid_options": {"columns": 24}, "content": body}],
-    }
+    return _full_width({"type": "markdown", "content": body})
 
 
 def with_ink(text: str, *, dark: bool) -> str:
@@ -211,47 +254,93 @@ def with_ink(text: str, *, dark: bool) -> str:
 def dashboard_from(
     text: str, ids: dict[str, str], details: HintDetails | None = None
 ) -> dict[str, Any]:
-    """The example as a dashboard, each entity id replaced by the one in *ids* when it has one.
+    """An example as a dashboard, each entity id replaced by the one in *ids*.
 
-    A card for a sensor that exists only with an option set, and that *ids* lacks, is left out.
+    An id that *ids* lacks is a sensor the tariff does not have. Its cards are left out, and a
+    picture that reads it finds nothing.
     """
-    missing = {
-        f"sensor.electricity_tariff_{suffix}" for suffix in OPTIONAL_ENTITIES
-    } - set(ids)
-    swapped = _EXAMPLE_ID.sub(lambda match: ids.get(match.group(0), match.group(0)), text)
-    loaded = yaml.safe_load(swapped)
-    _without_missing(loaded["views"], missing)
+    missing: set[str] = set()
+
+    def swap(match: re.Match[str]) -> str:
+        example = match.group(0)
+        if example in ids:
+            return ids[example]
+        missing.add(example)
+        return _MISSING + example.removeprefix("sensor.")
+
+    loaded = yaml.safe_load(_EXAMPLE_ID.sub(swap, text))
+    _without_missing(loaded["views"], {_MISSING + m.removeprefix("sensor.") for m in missing})
     hint = _hint_section(missing, details)
     if hint is not None and loaded["views"] and "sections" in loaded["views"][0]:
         loaded["views"][0]["sections"].append(hint)
     return {"views": loaded["views"]}
 
 
-def _text_in(language: str) -> str:
-    """The example with its own words in *language*, where the dashboard is written in it."""
-    return translated(TEMPLATE.read_text("utf-8"), read_phrases(language))
+def _texts_in(language: str) -> dict[Path, str]:
+    """Each example and the notes, with their own words in *language* where it is written."""
+    phrases = read_phrases(language)
+    paths = (*(kind.template for kind in TABS), NOTES)
+    return {path: translated(path.read_text("utf-8"), phrases) for path in paths}
 
 
 async def build_dashboard(
     hass: HomeAssistant, *, dark: bool | None = None
 ) -> dict[str, Any] | None:
-    """The dashboard for the first loaded electricity tariff, or None when none is loaded.
+    """A tab for each tariff added, or None when there is none to show.
 
     *dark* is the theme of the page that asked. Without it the pictures keep the example's grey.
     """
-    for entry in hass.config_entries.async_loaded_entries(DOMAIN):
-        for coordinator in entry.runtime_data.values():
-            if coordinator.service != SERVICE_GAS:
-                text = await hass.async_add_executor_job(_text_in, hass.config.language)
-                ids = entity_ids(hass, coordinator.fuel.key)
-                if dark is not None:
-                    text = with_ink(text, dark=dark)
-                return dashboard_from(text, ids, _hint_details(hass, coordinator))
-    return None
+    texts = await hass.async_add_executor_job(_texts_in, hass.config.language)
+    if dark is not None:
+        texts = {path: with_ink(text, dark=dark) for path, text in texts.items()}
+    entries = hass.config_entries.async_loaded_entries(DOMAIN)
+    views = [v for kind in TABS for entry in entries for v in _views(hass, entry, kind, texts)]
+    return {"views": views} if views else None
 
 
-def _hint_details(hass: HomeAssistant, coordinator: Any) -> HintDetails:
-    """The currency, and for each meter not set the sensors that may fit it."""
+def _views(
+    hass: HomeAssistant, entry: TariffConfigEntry, kind: TabKind, texts: dict[Path, str]
+) -> list[dict[str, Any]]:
+    """The tab of one kind of tariff with the pages behind it, or nothing when it is not added."""
+    for coordinator in entry.runtime_data.values():
+        if coordinator.service == kind.service:
+            return _tab(hass, coordinator, kind, texts)
+    ended = (entry.subentries.get(i) for i in entry.runtime_data.ended)
+    if any(sub is not None and sub.subentry_type == kind.service for sub in ended):
+        return [_gone_view(kind, texts)]
+    return []
+
+
+def _tab(
+    hass: HomeAssistant, coordinator: TariffCoordinator, kind: TabKind, texts: dict[Path, str]
+) -> list[dict[str, Any]]:
+    ids = entity_ids(hass, coordinator.fuel.key, kind)
+    details = _hint_details(hass, coordinator)
+    views: list[dict[str, Any]] = dashboard_from(texts[kind.template], ids, details)["views"]
+    currency = coordinator.data.definition.currency
+    if currency != hass.config.currency:
+        note = yaml.safe_load(texts[NOTES])["currency"]
+        note["content"] = (
+            note["content"]
+            .replace("TARIFF_CURRENCY", currency)
+            .replace("HOME_CURRENCY", hass.config.currency)
+        )
+        views[0]["sections"].insert(0, _full_width(note))
+    return views
+
+
+def _gone_view(kind: TabKind, texts: dict[Path, str]) -> dict[str, Any]:
+    """The tab of a tariff whose plan the store no longer offers: its name and what to do."""
+    front = yaml.safe_load(texts[kind.template])["views"][0]
+    note = yaml.safe_load(texts[NOTES])["gone"]
+    return {
+        **{key: front[key] for key in ("title", "path", "icon", "type", "max_columns")},
+        "sections": [_full_width(note)],
+    }
+
+
+def _hint_details(hass: HomeAssistant, coordinator: TariffCoordinator) -> HintDetails:
+    """The home's currency, and for each meter not set the sensors that may fit it."""
     options = coordinator.fuel.options
     chosen = {value for key, value in options.items() if key.endswith("_energy_entity")}
     unset = {
@@ -259,4 +348,4 @@ def _hint_details(hass: HomeAssistant, coordinator: Any) -> HintDetails:
         for option in _METERS
         if not options.get(option)
     }
-    return HintDetails(coordinator.data.definition.currency, unset)
+    return HintDetails(hass.config.currency, unset)

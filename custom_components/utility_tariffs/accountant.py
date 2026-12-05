@@ -28,7 +28,7 @@ from .const import (
     METER_TARGETS,
 )
 from .energy_store import EnergyStore
-from .meter import Exclusion, RiseTracker, kwh_of
+from .meter import Exclusion, RiseTracker, quantity_of
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -48,6 +48,7 @@ class MeterSetup:
     entities: dict[str, str]
     max_kw: float = DEFAULT_MAX_METER_KW
     history_start: date | None = None  # the first day to fill from statistics
+    unit: str = "kWh"  # what the tariff counts in, so what the meters are read as
 
 
 _REASONS = {
@@ -75,6 +76,7 @@ class EnergyAccountant:
         self._on_booked = on_booked
         self._max_kw = meters.max_kw
         self._history_start = meters.history_start
+        self._unit = meters.unit
         self.last_backfill = BackfillResult()
 
     async def async_start(self) -> Callable[[], None]:
@@ -101,7 +103,7 @@ class EnergyAccountant:
         end = dt_util.utcnow().replace(minute=0, second=0, microsecond=0)
         if start >= end:
             return BackfillResult()
-        hours = await async_read_hours(self._hass, self._meters, start, end)
+        hours = await async_read_hours(self._hass, self._meters, (start, end), self._unit)
         totals = slot_totals(hours, tz, self._max_kw)
         history = self.store.history
         filler = Filler(history, self.store.backfilled, METER_TARGETS, CONF_IMPORT_ENERGY)
@@ -116,7 +118,8 @@ class EnergyAccountant:
         """Read every meter once and book what each counted since its last reading."""
         booked = False
         for key, entity_id in self._meters.items():
-            rise = self._trackers[key].update(kwh_of(self._hass.states.get(entity_id)), now)
+            reading = quantity_of(self._hass.states.get(entity_id), self._unit)
+            rise = self._trackers[key].update(reading, now)
             if rise is not None:
                 group, name = METER_TARGETS[key]
                 energy = SlotEnergy(**{group: {name: rise.kwh}})

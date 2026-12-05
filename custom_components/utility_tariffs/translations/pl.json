@@ -1,0 +1,1389 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wybierz usługę",
+        "description": "Krok 1. Wybierz pierwszą usługę do śledzenia. Drugą możesz dodać później w opcji Konfiguruj.",
+        "data": {
+          "service": "Usługa"
+        },
+        "data_description": {
+          "service": "Rodzaj taryfy do śledzenia."
+        }
+      },
+      "country": {
+        "title": "Wybierz kraj",
+        "description": "Krok {step}. Wymienione są tylko kraje, których taryfy znajdują się w magazynie taryf.",
+        "data": {
+          "country": "Kraj"
+        },
+        "data_description": {
+          "country": "Kraj, którego dostawców chcesz wybierać."
+        }
+      },
+      "plan": {
+        "title": "Wybierz dostawcę i plan",
+        "description": "Krok {step}. Plany z cenami obowiązującymi dzisiaj. Trzeci krok pojawi się tylko wtedy, gdy ceny planu różnią się w zależności od obszaru. {country_note}",
+        "data": {
+          "tariff": "Dostawca i plan"
+        },
+        "data_description": {
+          "tariff": "Twój dostawca energii elektrycznej i plan, z którego korzystasz. Wymienione są tylko plany z cenami obowiązującymi dzisiaj. Wybierz dostawcę i plan albo wybierz Wpisz własne stawki na początku listy. Wpisz tekst, aby przeszukać listę."
+        }
+      },
+      "region": {
+        "title": "Wybierz swój region",
+        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim.",
+        "data": {
+          "region": "Region"
+        },
+        "data_description": {
+          "region": "Kod regionu Twojego zasilania, na przykład AU-NSW. Znajdziesz go na rachunku lub na stronie dostawcy."
+        }
+      },
+      "area": {
+        "title": "Wybierz obszar",
+        "description": "Krok {step}. Plan {plan} ma różne ceny w różnych obszarach.",
+        "data": {
+          "area": "Obszar"
+        },
+        "data_description": {
+          "area": "Wybierz obszar swojego zasilania. Zwykle jest on w nazwie operatora sieci dystrybucyjnej lub na rachunku."
+        }
+      },
+      "manual_template": {
+        "title": "Własne stawki: zacznij od wzoru",
+        "description": "Wybierz wzór najbliższy Twojej taryfie. Uzupełni on nazwy stawek i godziny na następnej stronie, a Ty wpiszesz ceny. Wybierz ostatnią opcję, aby zacząć od zera.",
+        "data": {
+          "template": "Wzór taryfy"
+        },
+        "data_description": {
+          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe."
+        }
+      },
+      "manual": {
+        "title": "Własne stawki",
+        "description": "Ceny tak, jak są podane na rachunku. Stawki czasowe, na przykład nocną, dodasz w następnym kroku.",
+        "data": {
+          "name": "Nazwa",
+          "country": "Kraj",
+          "base_rate_name": "Nazwa stawki głównej",
+          "base_rate": "Stawka główna",
+          "export_rate": "Stawka za eksport",
+          "standing_charge": "Opłata stała",
+          "levy": "Opłata miesięczna",
+          "discount_rate": "Rabat na energię",
+          "discount_months": "Liczba miesięcy obowiązywania rabatu",
+          "vat_rate": "VAT",
+          "vat_included": "Ceny zawierają już VAT",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "timed_rate": "Cena stawki czasowej"
+        },
+        "data_description": {
+          "name": "Nazwa taryfy, wyświetlana jako tytuł integracji.",
+          "country": "Kraj, w którym jest zasilanie.",
+          "base_rate_name": "Nazwa stawki, która obowiązuje, gdy nie obowiązuje żadna stawka czasowa.",
+          "base_rate": "Cena jednej kWh w stawce głównej, tak jak jest podana na rachunku. Na przykład 0.30.",
+          "export_rate": "Kwota, jaką otrzymujesz za jedną kWh oddaną do sieci. Zostaw 0, jeśli nic nie otrzymujesz.",
+          "standing_charge": "Stała opłata za każdy dzień, bez VAT, chyba że zaznaczysz, że ceny go zawierają.",
+          "levy": "Stała opłata za każdy miesiąc, na przykład opłata na cele publiczne. Zostaw 0, jeśli jej nie ma.",
+          "discount_rate": "Procent odliczany od opłaty za energię, na przykład rabat za terminową płatność.",
+          "discount_months": "Przez ile miesięcy obowiązuje rabat, licząc od dnia podpisania umowy, który ustawiasz na stronie dat rachunku. 0 oznacza, że rabat nigdy się nie kończy.",
+          "vat_rate": "Stawka VAT w procentach. Domyślnie jest to stawka obowiązująca obecnie w kraju, pobrana z magazynu taryf, i możesz ją zmienić. Włącz opcję „Ceny zawierają już VAT”, gdy powyższe ceny już go zawierają.",
+          "vat_included": "Włącz, gdy powyższe stawki są cenami, które płacisz, razem z VAT.",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się okres rozliczeniowy u dostawcy, od 1 do 28.",
+          "timed_rate": "Cena jednej kWh w stawce czasowej wybranego wzoru, tak jak jest podana na rachunku. Na przykład 0.15."
+        }
+      },
+      "manual_more": {
+        "title": "Stawki czasowe",
+        "description": "Dodaj stawkę obowiązującą w określonych godzinach, na przykład nocną. Gdy stawki się nakładają, obowiązuje najtańsza.",
+        "menu_options": {
+          "manual_period": "Dodaj stawkę czasową",
+          "manual_done": "Zakończ"
+        }
+      },
+      "manual_period": {
+        "title": "Dodaj stawkę czasową",
+        "data": {
+          "name": "Nazwa",
+          "rate": "Stawka",
+          "start": "Od",
+          "end": "Do",
+          "days": "Dni",
+          "holidays": "Dni ustawowo wolne od pracy"
+        },
+        "data_description": {
+          "name": "Nazwa tej stawki czasowej, na przykład Noc.",
+          "rate": "Cena jednej kWh, gdy obowiązuje ta stawka.",
+          "start": "Godzina, o której ta stawka zaczyna obowiązywać każdego dnia.",
+          "end": "Godzina, o której ta stawka przestaje obowiązywać. Może być wcześniejsza niż początek, w przypadku stawki obejmującej noc.",
+          "days": "Dni, w których obowiązuje ta stawka. Zostaw puste dla wszystkich dni.",
+          "holidays": "Sposób rozliczania dnia ustawowo wolnego od pracy. Może być liczony jako dzień weekendu lub jako niedziela. Dni wolne pochodzą z kalendarza magazynu dla Twojego kraju."
+        }
+      },
+      "options": {
+        "title": "Twoje liczniki i rachunek",
+        "description": "Oba pola są opcjonalne i można je zmienić później w opcjach. Licznik to czujnik w kWh, którego wartość tylko rośnie, na przykład sumy z inteligentnego licznika. Podpowiadane są liczniki z panelu Energia. Bez licznika poboru zobaczysz tylko ceny.",
+        "data": {
+          "import_energy_entity": "Energia pobrana z sieci",
+          "export_energy_entity": "Energia oddana do sieci",
+          "house_energy_entity": "Energia zużyta przez cały dom",
+          "battery_discharge_energy_entity": "Energia pobrana z akumulatora",
+          "battery_charge_energy_entity": "Energia oddana do akumulatora",
+          "battery_soc_entity": "Poziom naładowania akumulatora (procent)",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "signed_up_on": "Data podpisania umowy",
+          "conditions": "Co masz lub robisz",
+          "bill_months": "Liczba miesięcy w jednym rachunku",
+          "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "history_start": "Początek historii"
+        },
+        "data_description": {
+          "import_energy_entity": "Potrzebne do rachunku. Odczyt co minutę.",
+          "export_energy_entity": "Opcjonalnie. Zalicza to, co oddajesz do sieci.",
+          "house_energy_entity": "Potrzebne do oszczędności. Licznik całej energii zużytej w domu, z sieci, słońca i akumulatora.",
+          "battery_discharge_energy_entity": "Opcjonalnie. Odlicza zużycie akumulatora od oszczędności.",
+          "battery_charge_energy_entity": "Opcjonalnie. Razem z licznikiem rozładowania dzieli oszczędność między słońce i akumulator.",
+          "battery_soc_entity": "Opcjonalnie. Razem z pojemnością akumulatora wycenia energię w nim zgromadzoną.",
+          "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
+          "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
+          "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
+          "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok."
+        }
+      },
+      "options_gas": {
+        "title": "Twój licznik gazu i rachunek",
+        "description": "Oba pola są opcjonalne i można je zmienić później w opcjach. Licznik to czujnik w kWh, którego wartość tylko rośnie, na przykład suma zużycia gazu z inteligentnego licznika. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh. Bez licznika zobaczysz tylko ceny.",
+        "data": {
+          "import_energy_entity": "Zużyty gaz",
+          "history_start": "Początek historii",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "signed_up_on": "Data podpisania umowy",
+          "conditions": "Co masz lub robisz",
+          "bill_months": "Liczba miesięcy w jednym rachunku",
+          "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh, którego wartość tylko rośnie. Odczyt co minutę.",
+          "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
+          "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
+          "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
+          "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
+          "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "reconfigure": {
+        "title": "Wybierz taryfę",
+        "description": "Która taryfa ma przejść na inny plan?",
+        "data": {
+          "service": "Usługa"
+        },
+        "data_description": {
+          "service": "Taryfa do zmiany."
+        }
+      },
+      "switch_day": {
+        "title": "Kiedy zaczął się nowy plan?",
+        "description": "Dni wcześniejsze zachowują plan i ceny, według których zostały rozliczone.",
+        "data": {
+          "switch_day": "Pierwszy dzień na nowym planie"
+        },
+        "data_description": {
+          "switch_day": "Data, od której przejął nowy plan lub dostawca. Domyślnie dzisiaj."
+        }
+      },
+      "utility": {
+        "title": "Your own utility",
+        "description": "For a utility the store does not hold, such as LPG, heating oil or water. Prices stay in Home Assistant.",
+        "data": {
+          "name": "Name",
+          "unit": "Counted in",
+          "icon": "Icon"
+        },
+        "data_description": {
+          "name": "Shown as the device name. Each utility needs its own.",
+          "unit": "What one price is for. It cannot be changed later.",
+          "icon": "Optional. Leave empty for the icon of the unit."
+        }
+      },
+      "utility_rates": {
+        "title": "Prices",
+        "description": "Prices are in the currency Home Assistant is set to.",
+        "data": {
+          "base_rate_name": "Name of the rate",
+          "base_rate": "Price for one unit",
+          "standing_charge": "Standing charge",
+          "levy": "Monthly charge",
+          "vat_rate": "VAT or sales tax, percent",
+          "vat_included": "The prices already include the tax",
+          "bill_start_day": "Day of the month a bill starts"
+        }
+      },
+      "utility_more": {
+        "title": "Timed rates",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "menu_options": {
+          "utility_period": "Add a timed rate",
+          "utility_clear": "Remove the timed rates",
+          "utility_usage": "Continue"
+        }
+      },
+      "utility_period": {
+        "title": "Timed rate",
+        "data": {
+          "name": "Name",
+          "rate": "Price for one unit",
+          "start": "Starts",
+          "end": "Ends"
+        }
+      },
+      "utility_usage": {
+        "title": "How much is used",
+        "description": "Give a usage sensor, a typical use, or both. With no sensor, the bill is an estimate from the typical use.",
+        "data": {
+          "import_energy_entity": "Usage sensor",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "A sensor that only rises as the utility is used, measured in what the price is for. The bill is read from it.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",
+      "no_tariffs": "Ten dostawca nie ma planu z cenami obowiązującymi dzisiaj.",
+      "single_instance_allowed": "Utility Tariffs jest już skonfigurowane. Otwórz Konfiguruj, aby dodać gaz lub energię elektryczną albo zmienić plan.",
+      "already_configured": "Ten plan jest już skonfigurowany.",
+      "reconfigure_successful": "Plan został zmieniony. Czujniki zachowują nazwy i historię.",
+      "no_tariff": "Żadna taryfa nie jest jeszcze śledzona.",
+      "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}"
+    },
+    "error": {
+      "invalid_tariff": "Tych stawek nie można użyć. Sprawdź wartości.",
+      "empty_period": "Stawka musi zaczynać się i kończyć o różnych godzinach.",
+      "unknown_plan": "Wybierz plan z listy.",
+      "name_used": "Give a name that no other utility of yours has.",
+      "usage_needed": "Give a usage sensor or a typical use.",
+      "wrong_unit": "This sensor does not measure the unit of the price."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "valid_from": {
+        "name": "Ceny obowiązują od"
+      },
+      "valid_to": {
+        "name": "Ceny obowiązują do"
+      },
+      "prices_last_read": {
+        "name": "Ceny ostatnio odczytano"
+      },
+      "tariff_summary": {
+        "name": "Podsumowanie taryfy"
+      },
+      "import_price": {
+        "name": "Cena importu"
+      },
+      "export_price": {
+        "name": "Cena eksportu"
+      },
+      "import_band": {
+        "name": "Przedział stawki importu"
+      },
+      "next_import_price": {
+        "name": "Następna cena importu"
+      },
+      "previous_import_price": {
+        "name": "Poprzednia cena importu"
+      },
+      "import_price_rating": {
+        "name": "Ocena ceny importu",
+        "state": {
+          "very_low": "Bardzo niska",
+          "low": "Niska",
+          "normal": "Normalna",
+          "high": "Wysoka",
+          "very_high": "Bardzo wysoka"
+        }
+      },
+      "lowest_import_price_today": {
+        "name": "Najniższa cena importu dzisiaj"
+      },
+      "highest_import_price_today": {
+        "name": "Najwyższa cena importu dzisiaj"
+      },
+      "average_import_price_today": {
+        "name": "Średnia cena importu dzisiaj"
+      },
+      "lowest_export_price_today": {
+        "name": "Najniższa cena eksportu dzisiaj"
+      },
+      "highest_export_price_today": {
+        "name": "Najwyższa cena eksportu dzisiaj"
+      },
+      "average_export_price_today": {
+        "name": "Średnia cena eksportu dzisiaj"
+      },
+      "next_price_change": {
+        "name": "Następna zmiana ceny"
+      },
+      "cheapest_window_start": {
+        "name": "Początek najtańszego okna"
+      },
+      "cheapest_window_end": {
+        "name": "Koniec najtańszego okna"
+      },
+      "dearest_window_start": {
+        "name": "Początek najdroższego okna"
+      },
+      "dearest_window_end": {
+        "name": "Koniec najdroższego okna"
+      },
+      "bill_so_far": {
+        "name": "Rachunek do tej pory"
+      },
+      "last_bill": {
+        "name": "Ostatni rachunek"
+      },
+      "cost_rate": {
+        "name": "Wskaźnik kosztu"
+      },
+      "export_credit": {
+        "name": "Kredyt za eksport w tym okresie rozliczeniowym"
+      },
+      "period_import": {
+        "name": "Import w tym okresie rozliczeniowym"
+      },
+      "bill_coverage": {
+        "name": "Pokrycie danych rachunku"
+      },
+      "solar_savings_this_period": {
+        "name": "Oszczędności ze słońca w tym okresie rozliczeniowym"
+      },
+      "battery_savings_this_period": {
+        "name": "Oszczędności z akumulatora w tym okresie rozliczeniowym"
+      },
+      "savings_this_period": {
+        "name": "Oszczędności w tym okresie rozliczeniowym"
+      },
+      "plan_rank": {
+        "name": "Ranking planów"
+      },
+      "cheapest_plan_saving": {
+        "name": "Oszczędność przy najtańszym planie"
+      },
+      "price_forecast": {
+        "name": "Prognoza cen"
+      },
+      "next_tariff_change": {
+        "name": "Następna zmiana taryfy"
+      },
+      "next_low_price": {
+        "name": "Następna niska cena"
+      },
+      "next_high_price": {
+        "name": "Następna wysoka cena"
+      },
+      "price_level": {
+        "name": "Poziom ceny",
+        "state": {
+          "low": "Niski",
+          "mid": "Średni",
+          "high": "Wysoki"
+        }
+      },
+      "import_band_price": {
+        "name": "Cena importu: {band}"
+      },
+      "export_band_price": {
+        "name": "Cena eksportu: {band}"
+      },
+      "lowest_import_price_tomorrow": {
+        "name": "Najniższa cena importu jutro"
+      },
+      "highest_import_price_tomorrow": {
+        "name": "Najwyższa cena importu jutro"
+      },
+      "average_import_price_tomorrow": {
+        "name": "Średnia cena importu jutro"
+      },
+      "lowest_export_price_tomorrow": {
+        "name": "Najniższa cena eksportu jutro"
+      },
+      "highest_export_price_tomorrow": {
+        "name": "Najwyższa cena eksportu jutro"
+      },
+      "average_export_price_tomorrow": {
+        "name": "Średnia cena eksportu jutro"
+      },
+      "cheap_share_today": {
+        "name": "Tania energia zużyta dzisiaj"
+      },
+      "cheap_share_period": {
+        "name": "Tania energia zużyta w tym okresie rozliczeniowym"
+      },
+      "cheap_share_30_days": {
+        "name": "Tania energia zużyta w ostatnich 30 dniach"
+      },
+      "cheap_use_rating": {
+        "name": "Ocena taniej energii dzisiaj",
+        "state": {
+          "very_good": "Bardzo dobra",
+          "good": "Dobra",
+          "average": "Przeciętna",
+          "poor": "Słaba"
+        }
+      },
+      "savings_share_this_period": {
+        "name": "Udział oszczędności w tym okresie rozliczeniowym"
+      },
+      "lowest_price_time_today": {
+        "name": "Godzina najniższej ceny importu dzisiaj"
+      },
+      "lowest_price_time_tomorrow": {
+        "name": "Godzina najniższej ceny importu jutro"
+      },
+      "highest_price_time_today": {
+        "name": "Godzina najwyższej ceny importu dzisiaj"
+      },
+      "highest_price_time_tomorrow": {
+        "name": "Godzina najwyższej ceny importu jutro"
+      },
+      "import_price_percent_of_highest": {
+        "name": "Cena importu jako udział dzisiejszej najwyższej"
+      },
+      "cheaper_periods_today": {
+        "name": "Tańsze okresy dzisiaj"
+      },
+      "tariff_status": {
+        "name": "Stan taryfy",
+        "state": {
+          "current": "Bieżąca",
+          "ending": "Wkrótce wygasa",
+          "ended": "Już niedostępna",
+          "withdrawn": "Wycofana"
+        }
+      },
+      "gas_import_price": {
+        "name": "Cena gazu"
+      },
+      "gas_import_band": {
+        "name": "Przedział stawki gazu"
+      },
+      "gas_next_import_price": {
+        "name": "Następna cena gazu"
+      },
+      "gas_previous_import_price": {
+        "name": "Poprzednia cena gazu"
+      },
+      "gas_import_price_rating": {
+        "name": "Ocena ceny gazu"
+      },
+      "gas_lowest_import_price_today": {
+        "name": "Najniższa cena gazu dzisiaj"
+      },
+      "gas_highest_import_price_today": {
+        "name": "Najwyższa cena gazu dzisiaj"
+      },
+      "gas_average_import_price_today": {
+        "name": "Średnia cena gazu dzisiaj"
+      },
+      "gas_period_import": {
+        "name": "Gaz zużyty w tym okresie rozliczeniowym"
+      },
+      "gas_import_band_price": {
+        "name": "Cena gazu: {band}"
+      },
+      "gas_lowest_import_price_tomorrow": {
+        "name": "Najniższa cena gazu jutro"
+      },
+      "gas_highest_import_price_tomorrow": {
+        "name": "Najwyższa cena gazu jutro"
+      },
+      "gas_average_import_price_tomorrow": {
+        "name": "Średnia cena gazu jutro"
+      },
+      "gas_cheap_share_today": {
+        "name": "Tani gaz zużyty dzisiaj"
+      },
+      "gas_cheap_share_period": {
+        "name": "Tani gaz zużyty w tym okresie rozliczeniowym"
+      },
+      "gas_cheap_share_30_days": {
+        "name": "Tani gaz zużyty w ostatnich 30 dniach"
+      },
+      "gas_cheap_use_rating": {
+        "name": "Ocena taniego gazu dzisiaj"
+      },
+      "gas_lowest_price_time_today": {
+        "name": "Godzina najniższej ceny gazu dzisiaj"
+      },
+      "gas_lowest_price_time_tomorrow": {
+        "name": "Godzina najniższej ceny gazu jutro"
+      },
+      "gas_highest_price_time_today": {
+        "name": "Godzina najwyższej ceny gazu dzisiaj"
+      },
+      "gas_highest_price_time_tomorrow": {
+        "name": "Godzina najwyższej ceny gazu jutro"
+      },
+      "gas_import_price_percent_of_highest": {
+        "name": "Cena gazu jako udział dzisiejszej najwyższej"
+      },
+      "possible_saving": {
+        "name": "Możliwa oszczędność miesięcznie"
+      },
+      "unit_cost": {
+        "name": "Koszt jednostki zużytej w tym okresie rozliczeniowym"
+      },
+      "tariff_history": {
+        "name": "Zmiany cen taryfy"
+      },
+      "custom_import_price": {
+        "name": "Price"
+      },
+      "custom_import_band": {
+        "name": "Rate band"
+      },
+      "custom_next_import_price": {
+        "name": "Next price"
+      },
+      "custom_previous_import_price": {
+        "name": "Previous price"
+      },
+      "custom_import_price_rating": {
+        "name": "Price rating"
+      },
+      "custom_lowest_import_price_today": {
+        "name": "Lowest price today"
+      },
+      "custom_highest_import_price_today": {
+        "name": "Highest price today"
+      },
+      "custom_average_import_price_today": {
+        "name": "Average price today"
+      },
+      "custom_period_import": {
+        "name": "Used this bill period"
+      },
+      "custom_import_band_price": {
+        "name": "Price: {band}"
+      },
+      "custom_lowest_import_price_tomorrow": {
+        "name": "Lowest price tomorrow"
+      },
+      "custom_highest_import_price_tomorrow": {
+        "name": "Highest price tomorrow"
+      },
+      "custom_average_import_price_tomorrow": {
+        "name": "Average price tomorrow"
+      },
+      "custom_cheap_share_today": {
+        "name": "Cheap use today"
+      },
+      "custom_cheap_share_period": {
+        "name": "Cheap use this bill period"
+      },
+      "custom_cheap_share_30_days": {
+        "name": "Cheap use, last 30 days"
+      },
+      "custom_cheap_use_rating": {
+        "name": "Cheap use rating today"
+      },
+      "custom_lowest_price_time_today": {
+        "name": "Lowest price time today"
+      },
+      "custom_lowest_price_time_tomorrow": {
+        "name": "Lowest price time tomorrow"
+      },
+      "custom_highest_price_time_today": {
+        "name": "Highest price time today"
+      },
+      "custom_highest_price_time_tomorrow": {
+        "name": "Highest price time tomorrow"
+      },
+      "custom_import_price_percent_of_highest": {
+        "name": "Price as a share of today's highest"
+      },
+      "estimated_bill": {
+        "name": "Estimated bill"
+      }
+    },
+    "binary_sensor": {
+      "tomorrow_prices_available": {
+        "name": "Ceny na jutro dostępne"
+      },
+      "store_offline": {
+        "name": "Magazyn taryf offline"
+      },
+      "cheapest_window_active": {
+        "name": "Najtańsze okno aktywne"
+      },
+      "dearest_window_active": {
+        "name": "Najdroższe okno aktywne"
+      },
+      "off_peak": {
+        "name": "Poza szczytem"
+      },
+      "negative_price": {
+        "name": "Cena ujemna"
+      },
+      "price_spike": {
+        "name": "Skok ceny"
+      }
+    },
+    "number": {
+      "low_percentile": {
+        "name": "Percentyl niskiej ceny"
+      },
+      "high_percentile": {
+        "name": "Percentyl wysokiej ceny"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfiguruj",
+        "description": "{saved}Wybierz stronę do zmiany. Każda zmiana jest zapisywana po powrocie na ten ekran. Gdy skończysz, wybierz **Gotowe**.",
+        "menu_options": {
+          "tariff_electricity": "Taryfa energii elektrycznej",
+          "tariff_gas": "Taryfa gazowa",
+          "meters": "Liczniki energii",
+          "meters_gas": "Licznik gazu",
+          "battery": "Akumulator",
+          "store": "Magazyn taryf",
+          "done": "Gotowe"
+        },
+        "menu_option_descriptions": {
+          "tariff_electricity": "{electricity_summary}",
+          "tariff_gas": "{gas_summary}",
+          "meters": "{meters_summary}",
+          "meters_gas": "{meters_gas_summary}",
+          "battery": "{battery_summary}",
+          "store": "{store_summary}",
+          "done": "Zamknij Konfiguruj. Wszystko, co tu widać, jest już zapisane."
+        }
+      },
+      "tariff": {
+        "title": "Taryfa",
+        "description": "Aktualnie śledzone: {tariff_summary}. Rachunki: {bills_summary}. Okna: {windows_summary}. Wybór innego planu zachowuje Twoje czujniki, ich nazwy i historię.",
+        "menu_options": {
+          "country": "Wybierz inny plan",
+          "bills": "Rachunki",
+          "windows": "Tanie i drogie okna",
+          "init": "Wstecz"
+        }
+      },
+      "meters": {
+        "title": "Liczniki energii",
+        "description": "Licznik to czujnik w kWh, którego wartość tylko rośnie, na przykład sumy z inteligentnego licznika. Zostaw puste, aby zobaczyć tylko ceny. Oszczędności wymagają zużycia całego domu.",
+        "data": {
+          "import_energy_entity": "Energia pobrana z sieci",
+          "export_energy_entity": "Energia oddana do sieci",
+          "house_energy_entity": "Energia zużyta przez cały dom",
+          "history_start": "Początek historii",
+          "max_meter_kw": "Największy wzrost, jaki może pokazać licznik (kW)",
+          "backfill_now": "Uzupełnij historię teraz"
+        },
+        "data_description": {
+          "import_energy_entity": "Potrzebne do rachunku. Odczyt co minutę.",
+          "export_energy_entity": "Opcjonalnie. Zalicza to, co oddajesz do sieci.",
+          "house_energy_entity": "Potrzebne do oszczędności. Licznik całej energii zużytej w domu, z sieci, słońca i akumulatora.",
+          "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
+          "max_meter_kw": "Opcjonalnie. Największa moc, jaką dom może pobierać. Odczyt licznika rosnący szybciej jest pomijany w rachunku. Zostaw puste, aby przyjąć 100 kW.",
+          "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru."
+        }
+      },
+      "meters_gas": {
+        "title": "Licznik gazu",
+        "description": "Licznik to czujnik w kWh, którego wartość tylko rośnie, na przykład suma zużycia gazu z inteligentnego licznika. Zostaw puste, aby zobaczyć tylko ceny.",
+        "data": {
+          "import_energy_entity": "Zużyty gaz",
+          "history_start": "Początek historii",
+          "backfill_now": "Uzupełnij historię teraz",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh, którego wartość tylko rośnie. Odczyt co minutę.",
+          "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
+          "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "battery": {
+        "title": "Akumulator",
+        "description": "Opcjonalnie. Dzięki poziomowi naładowania i pojemności akumulatora oszczędności uwzględniają wartość zgromadzonej w nim energii, a jego licznik rozładowania odlicza zużycie od oszczędności.",
+        "data": {
+          "battery_discharge_energy_entity": "Energia pobrana z akumulatora",
+          "battery_charge_energy_entity": "Energia oddana do akumulatora",
+          "battery_soc_entity": "Poziom naładowania akumulatora (procent)",
+          "battery_capacity_kwh": "Pojemność akumulatora (kWh)",
+          "battery_wear_per_kwh": "Zużycie akumulatora na kWh"
+        },
+        "data_description": {
+          "battery_discharge_energy_entity": "Opcjonalnie. Odlicza zużycie akumulatora od oszczędności.",
+          "battery_charge_energy_entity": "Opcjonalnie. Razem z licznikiem rozładowania dzieli oszczędność między słońce i akumulator.",
+          "battery_soc_entity": "Opcjonalnie. Razem z pojemnością akumulatora wycenia energię w nim zgromadzoną.",
+          "battery_capacity_kwh": "Opcjonalnie. Użyteczna pojemność akumulatora.",
+          "battery_wear_per_kwh": "Opcjonalnie. Koszt zużycia akumulatora na każdą kWh z niego pobraną, w walucie taryfy."
+        }
+      },
+      "bills": {
+        "title": "Rachunki",
+        "description": "Kiedy zaczyna się rachunek i jak długo trwa. Gdy puste, obowiązują daty z taryfy.",
+        "data": {
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "signed_up_on": "Data podpisania umowy",
+          "conditions": "Co masz lub robisz",
+          "bill_months": "Liczba miesięcy w jednym rachunku",
+          "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "connected_load_kw": "Moc przyłączeniowa (kW)"
+        },
+        "data_description": {
+          "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
+          "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
+          "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
+          "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej). Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
+        }
+      },
+      "windows": {
+        "title": "Tanie i drogie okna",
+        "description": "Jak długie są najtańsze i najdroższe okna oraz które półgodziny uznawać za tanie.",
+        "data": {
+          "window_minutes": "Długość okna (minuty)",
+          "cheap_rule": "Które półgodziny uznawać za tanie"
+        },
+        "data_description": {}
+      },
+      "store": {
+        "title": "Magazyn taryf",
+        "description": "Ponowny odczyt i usuwanie następują po wybraniu Zapisz zmiany. Ostatnie ustawienie dotyczy każdej śledzonej taryfy.",
+        "data": {
+          "refresh_now": "Odczytaj magazyn taryf ponownie teraz",
+          "clear_cache": "Najpierw usuń zapisane pliki taryf",
+          "corrections": "Gdy magazyn poprawia taryfę"
+        },
+        "data_description": {
+          "refresh_now": "Po zapisaniu odczytuje indeks magazynu i Twój plan ponownie, zamiast czekać do nocy. Użyj po opublikowaniu zmiany w magazynie.",
+          "clear_cache": "Usuwa zapisane kopie taryfy i jej cen, a następnie odczytuje je ponownie z magazynu. Użyj, jeśli ceny wyglądają źle. Wymaga dostępu do magazynu.",
+          "corrections": "Poprawka zastępuje wersję opublikowaną przez magazyn błędnie. Automatycznie zapisuje ceny, które powinny mieć Twoje czujniki cen od tamtej pory, nad ich zapisaną historią, aby wykresy i panel Energia je odzwierciedlały. Zapytaj mnie najpierw zgłasza naprawę i czeka, aż uruchomisz Odbuduj ceny. Zostaw zapisane ceny bez zmian nie rusza zapisanej historii."
+        }
+      },
+      "country": {
+        "title": "Wybierz kraj",
+        "description": "Wymienione są tylko kraje, których taryfy znajdują się w magazynie taryf.",
+        "data": {
+          "country": "Kraj"
+        },
+        "data_description": {
+          "country": "Kraj, którego dostawców chcesz wybierać."
+        }
+      },
+      "plan": {
+        "title": "Wybierz dostawcę i plan",
+        "description": "Plany z cenami obowiązującymi dzisiaj. Strona obszaru pojawi się tylko wtedy, gdy ceny planu różnią się w zależności od obszaru. {country_note}",
+        "data": {
+          "tariff": "Dostawca i plan"
+        },
+        "data_description": {
+          "tariff": "Twój dostawca energii elektrycznej i plan, z którego korzystasz. Wymienione są tylko plany z cenami obowiązującymi dzisiaj. Wybierz dostawcę i plan albo wybierz Wpisz własne stawki na początku listy. Wpisz tekst, aby przeszukać listę."
+        }
+      },
+      "region": {
+        "title": "Wybierz swój region",
+        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim.",
+        "data": {
+          "region": "Region"
+        },
+        "data_description": {
+          "region": "Kod regionu Twojego zasilania, na przykład AU-NSW. Znajdziesz go na rachunku lub na stronie dostawcy."
+        }
+      },
+      "area": {
+        "title": "Wybierz obszar",
+        "description": "Plan {plan} ma różne ceny w różnych obszarach.",
+        "data": {
+          "area": "Obszar"
+        },
+        "data_description": {
+          "area": "Wybierz obszar swojego zasilania. Zwykle jest on w nazwie operatora sieci dystrybucyjnej lub na rachunku."
+        }
+      },
+      "manual_template": {
+        "title": "Własne stawki: zacznij od wzoru",
+        "description": "Wybierz wzór najbliższy Twojej taryfie. Uzupełni on nazwy stawek i godziny na następnej stronie, a Ty wpiszesz ceny. Wybierz ostatnią opcję, aby zacząć od zera.",
+        "data": {
+          "template": "Wzór taryfy"
+        },
+        "data_description": {
+          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe."
+        }
+      },
+      "manual": {
+        "title": "Własne stawki",
+        "description": "Ceny tak, jak są podane na rachunku. Stawki czasowe, na przykład nocną, dodasz w następnym kroku.",
+        "data": {
+          "name": "Nazwa",
+          "country": "Kraj",
+          "base_rate_name": "Nazwa stawki głównej",
+          "base_rate": "Stawka główna",
+          "export_rate": "Stawka za eksport",
+          "standing_charge": "Opłata stała",
+          "levy": "Opłata miesięczna",
+          "discount_rate": "Rabat na energię",
+          "discount_months": "Liczba miesięcy obowiązywania rabatu",
+          "vat_rate": "VAT",
+          "vat_included": "Ceny zawierają już VAT",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "timed_rate": "Cena stawki czasowej"
+        },
+        "data_description": {
+          "name": "Nazwa taryfy, wyświetlana jako tytuł integracji.",
+          "country": "Kraj, w którym jest zasilanie.",
+          "base_rate_name": "Nazwa stawki, która obowiązuje, gdy nie obowiązuje żadna stawka czasowa.",
+          "base_rate": "Cena jednej kWh w stawce głównej, tak jak jest podana na rachunku. Na przykład 0.30.",
+          "export_rate": "Kwota, jaką otrzymujesz za jedną kWh oddaną do sieci. Zostaw 0, jeśli nic nie otrzymujesz.",
+          "standing_charge": "Stała opłata za każdy dzień, bez VAT, chyba że zaznaczysz, że ceny go zawierają.",
+          "levy": "Stała opłata za każdy miesiąc, na przykład opłata na cele publiczne. Zostaw 0, jeśli jej nie ma.",
+          "discount_rate": "Procent odliczany od opłaty za energię, na przykład rabat za terminową płatność.",
+          "discount_months": "Przez ile miesięcy obowiązuje rabat, licząc od dnia podpisania umowy, który ustawiasz na stronie dat rachunku. 0 oznacza, że rabat nigdy się nie kończy.",
+          "vat_rate": "Stawka VAT w procentach. Domyślnie jest to stawka obowiązująca obecnie w kraju, pobrana z magazynu taryf, i możesz ją zmienić. Włącz opcję „Ceny zawierają już VAT”, gdy powyższe ceny już go zawierają.",
+          "vat_included": "Włącz, gdy powyższe stawki są cenami, które płacisz, razem z VAT.",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się okres rozliczeniowy u dostawcy, od 1 do 28.",
+          "timed_rate": "Cena jednej kWh w stawce czasowej wybranego wzoru, tak jak jest podana na rachunku. Na przykład 0.15."
+        }
+      },
+      "manual_more": {
+        "title": "Stawki czasowe",
+        "description": "Dodaj stawkę obowiązującą w określonych godzinach, na przykład nocną. Gdy stawki się nakładają, obowiązuje najtańsza.",
+        "menu_options": {
+          "manual_period": "Dodaj stawkę czasową",
+          "manual_done": "Zakończ"
+        }
+      },
+      "manual_period": {
+        "title": "Dodaj stawkę czasową",
+        "data": {
+          "name": "Nazwa",
+          "rate": "Stawka",
+          "start": "Od",
+          "end": "Do",
+          "days": "Dni",
+          "holidays": "Dni ustawowo wolne od pracy"
+        },
+        "data_description": {
+          "name": "Nazwa tej stawki czasowej, na przykład Noc.",
+          "rate": "Cena jednej kWh, gdy obowiązuje ta stawka.",
+          "start": "Godzina, o której ta stawka zaczyna obowiązywać każdego dnia.",
+          "end": "Godzina, o której ta stawka przestaje obowiązywać. Może być wcześniejsza niż początek, w przypadku stawki obejmującej noc.",
+          "days": "Dni, w których obowiązuje ta stawka. Zostaw puste dla wszystkich dni.",
+          "holidays": "Sposób rozliczania dnia ustawowo wolnego od pracy. Może być liczony jako dzień weekendu lub jako niedziela. Dni wolne pochodzą z kalendarza magazynu dla Twojego kraju."
+        }
+      },
+      "new_options": {
+        "title": "Liczniki i rachunek dla nowej taryfy",
+        "description": "Oba pola są opcjonalne i można je zmienić później. Podpowiadane są liczniki z panelu Energia.",
+        "data": {
+          "import_energy_entity": "Energia pobrana z sieci",
+          "export_energy_entity": "Energia oddana do sieci",
+          "house_energy_entity": "Energia zużyta przez cały dom",
+          "battery_discharge_energy_entity": "Energia pobrana z akumulatora",
+          "battery_charge_energy_entity": "Energia oddana do akumulatora",
+          "battery_soc_entity": "Poziom naładowania akumulatora (procent)",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "signed_up_on": "Data podpisania umowy",
+          "conditions": "Co masz lub robisz",
+          "bill_months": "Liczba miesięcy w jednym rachunku",
+          "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "history_start": "Początek historii"
+        },
+        "data_description": {
+          "import_energy_entity": "Potrzebne do rachunku. Odczyt co minutę.",
+          "export_energy_entity": "Opcjonalnie. Zalicza to, co oddajesz do sieci.",
+          "house_energy_entity": "Potrzebne do oszczędności. Licznik całej energii zużytej w domu, z sieci, słońca i akumulatora.",
+          "battery_discharge_energy_entity": "Opcjonalnie. Odlicza zużycie akumulatora od oszczędności.",
+          "battery_charge_energy_entity": "Opcjonalnie. Razem z licznikiem rozładowania dzieli oszczędność między słońce i akumulator.",
+          "battery_soc_entity": "Opcjonalnie. Razem z pojemnością akumulatora wycenia energię w nim zgromadzoną.",
+          "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
+          "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
+          "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
+          "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok."
+        }
+      },
+      "new_options_gas": {
+        "title": "Licznik gazu i rachunek dla nowej taryfy",
+        "description": "Oba pola są opcjonalne i można je zmienić później. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh.",
+        "data": {
+          "import_energy_entity": "Zużyty gaz",
+          "history_start": "Początek historii",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "signed_up_on": "Data podpisania umowy",
+          "conditions": "Co masz lub robisz",
+          "bill_months": "Liczba miesięcy w jednym rachunku",
+          "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh, którego wartość tylko rośnie. Odczyt co minutę.",
+          "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
+          "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
+          "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
+          "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
+          "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "plan_bills": {
+        "title": "Rachunki dla tej taryfy",
+        "description": "Kiedy zaczyna się rachunek i jak długo trwa, dla właśnie wybranego planu. Te informacje są na rachunku od dostawcy. Gdy puste, obowiązują daty z taryfy.",
+        "data": {
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "signed_up_on": "Data podpisania umowy",
+          "conditions": "Co masz lub robisz",
+          "bill_months": "Liczba miesięcy w jednym rachunku",
+          "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "connected_load_kw": "Moc przyłączeniowa (kW)"
+        },
+        "data_description": {
+          "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
+          "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
+          "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
+          "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej). Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
+        }
+      }
+    },
+    "error": {
+      "clear_while_offline": "Nie można połączyć się z magazynem, więc usunięcie zapisanych plików pozostawiłoby bez cen. Spróbuj ponownie, gdy będzie dostępny.",
+      "invalid_tariff": "Tych stawek nie można użyć. Sprawdź wartości.",
+      "empty_period": "Stawka musi zaczynać się i kończyć o różnych godzinach.",
+      "unknown_plan": "Wybierz plan z listy.",
+      "backfill_needs_meter": "Najpierw wybierz licznik poboru. Uzupełnianie odczytuje jego statystyki."
+    },
+    "abort": {
+      "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",
+      "no_tariffs": "Ten dostawca nie ma planu z cenami obowiązującymi dzisiaj.",
+      "already_configured": "Ten plan jest już skonfigurowany."
+    }
+  },
+  "services": {
+    "find_window": {
+      "name": "Znajdź okno",
+      "description": "Znajduje najtańszy lub najdroższy odcinek o podanej długości w cenach na najbliższe dwa dni i jego koszt dla odbiornika o podanej mocy.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Jak długo pracuje odbiornik."
+        },
+        "flow": {
+          "name": "Kierunek",
+          "description": "Import to to, co płacisz, eksport to to, co otrzymujesz."
+        },
+        "highest": {
+          "name": "Najdroższe",
+          "description": "Znajdź najdroższe okno zamiast najtańszego."
+        },
+        "power_kw": {
+          "name": "Moc",
+          "description": "Moc odbiornika w kilowatach. Koszt dotyczy odbiornika o tej mocy."
+        },
+        "earliest_start": {
+          "name": "Najwcześniejszy początek",
+          "description": "Okno nie może zacząć się wcześniej. Domyślnie teraz."
+        },
+        "latest_end": {
+          "name": "Najpóźniejszy koniec",
+          "description": "Okno musi skończyć się do tej godziny."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "get_prices": {
+      "name": "Pobierz ceny",
+      "description": "Zwraca cenę importu i eksportu każdego odcinka czasu w zakresie, we wszystkich wersjach, jakie zawiera magazyn. Dla taryfy opartej na kanale cen kończy się tam, gdzie ceny są publikowane, i informuje o tym.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do odczytu."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "start": {
+          "name": "Początek",
+          "description": "Pierwszy żądany moment. Domyślnie teraz."
+        },
+        "end": {
+          "name": "Koniec",
+          "description": "Koniec zakresu. Domyślnie 24 godziny po początku."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "bill_summary": {
+      "name": "Podsumowanie rachunku",
+      "description": "Zwraca dotychczasowy rachunek jako stronę HTML, z sumą i okresem. Wymaga licznika importu energii w opcjach. Użyj w wiadomości e-mail, powiadomieniu lub karcie.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa, której rachunek pokazać."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "backfill": {
+      "name": "Uzupełnij historię",
+      "description": "Uzupełnia półgodziny, dla których nic nie zaksięgowano, na podstawie godzinowych statystyk liczników. Półgodziny zaksięgowane na bieżąco są zachowywane. Uruchom ponownie po zmianie licznika.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa, której historię uzupełnić."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "start": {
+          "name": "Pierwszy dzień",
+          "description": "Opcjonalnie. Pierwszy dzień do uzupełnienia. Zostaw puste, aby użyć początku historii z opcji."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "rebuild_prices": {
+      "name": "Odbuduj ceny",
+      "description": "Zapisuje ceny, jakie powinna mieć każda godzina, według wersji taryfy obowiązującej wtedy, nad zapisaną historią czujników Cena importu i Cena eksportu od wybranego dnia. Taryfa wyceniana z kanału cen jest pomijana, ponieważ jej ceny pochodzą z kanału.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa, której zapisane ceny odbudować."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "start": {
+          "name": "Pierwszy dzień",
+          "description": "Pierwszy dzień odbudowy."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    }
+  },
+  "selector": {
+    "flow": {
+      "options": {
+        "import": "Import",
+        "export": "Eksport"
+      }
+    },
+    "plan_choice": {
+      "options": {
+        "own_rates": "Wpisz własne stawki"
+      }
+    },
+    "manual_template": {
+      "options": {
+        "flat": "Stawka stała, jedna cena przez całą dobę",
+        "day_night": "Dzień i noc (noc od 23:00 do 08:00)",
+        "peak_offpeak": "Szczyt i poza szczytem (szczyt od 17:00 do 19:00)",
+        "cheap_midday": "Tanie południe (od 11:00 do 15:00)",
+        "cheap_overnight": "Tania noc (od 02:00 do 06:00)",
+        "blank": "Zacznij od zera"
+      }
+    },
+    "cheap_rule": {
+      "options": {
+        "cheapest_band": "Tylko najtańszy przedział",
+        "at_or_below_average": "Każdy przedział w cenie dzisiejszej średniej lub niższej"
+      }
+    },
+    "service": {
+      "options": {
+        "electricity": "Energia elektryczna",
+        "gas": "Gaz",
+        "custom": "Your own utility"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Poniedziałek",
+        "tue": "Wtorek",
+        "wed": "Środa",
+        "thu": "Czwartek",
+        "fri": "Piątek",
+        "sat": "Sobota",
+        "sun": "Niedziela"
+      }
+    },
+    "holiday_rule": {
+      "options": {
+        "normal": "Tak samo jak w każdy inny dzień",
+        "weekend": "Jak dzień weekendu",
+        "sunday": "Jak niedziela"
+      }
+    },
+    "corrections": {
+      "options": {
+        "auto": "Odbudowuj zapisane ceny automatycznie",
+        "ask": "Zapytaj mnie najpierw",
+        "never": "Zostaw zapisane ceny bez zmian"
+      }
+    },
+    "condition": {
+      "options": {
+        "smart_meter": "Mam inteligentny licznik",
+        "non_smart_meter": "Nie mam inteligentnego licznika",
+        "day_night_meter": "Mam licznik dzień i noc",
+        "prepayment_meter": "Płacę przez licznik przedpłatowy",
+        "second_meter": "Mam drugi licznik",
+        "electric_vehicle": "Mam samochód elektryczny",
+        "heat_pump": "Mam pompę ciepła",
+        "solar": "Mam panele fotowoltaiczne",
+        "battery": "Mam domowy akumulator",
+        "direct_debit": "Płacę poleceniem zapłaty",
+        "e_billing": "Rachunek otrzymuję e-mailem",
+        "online_account": "Korzystam z konta online"
+      }
+    },
+    "label": {
+      "options": {
+        "total": "Razem",
+        "energy_held": "Energia zgromadzona w akumulatorze",
+        "battery_wear": "Zużycie akumulatora",
+        "cheapest_of": "Najtańszy z {count}",
+        "rank_of": "{rank} z {count}",
+        "on_record": "Zapisane: {count}",
+        "none_on_record": "Brak zapisów",
+        "summary_cheapest": "Twój plan jest najtańszy spośród porównywanych: {count}.",
+        "summary_top": "Twój plan jest na miejscu {rank} z {count} porównywanych, w czołówce: {top}.",
+        "summary_above": "Twój plan jest na miejscu {rank} z {count} porównywanych, o {gap} droższy niż najtańszy.",
+        "summary_last_bill": "Ostatni rachunek byłby najniższy w planie {plan}, o {saving} niższy.",
+        "year_yours": "W ciągu najbliższych dwunastu miesięcy, łącznie z rabatami, Twój plan jest najtańszy.",
+        "year_other": "W ciągu najbliższych dwunastu miesięcy, łącznie z rabatami, typowy rachunek byłby najniższy w planie {plan}, o {saving} niższy.",
+        "after_yours": "Gdy rabaty się skończą, Twój plan będzie najtańszy.",
+        "after_other": "Gdy rabaty się skończą, najtańszy będzie plan {plan}."
+      }
+    },
+    "unit": {
+      "options": {
+        "kwh": "Energy in kWh",
+        "m3": "Cubic metres",
+        "l": "Litres",
+        "kg": "Kilograms",
+        "unit": "Items counted"
+      }
+    },
+    "typical_per": {
+      "options": {
+        "day": "Day",
+        "month": "Month",
+        "year": "Year"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_entry": {
+      "message": "Brak wpisu Utility Tariffs {entry}."
+    },
+    "not_loaded": {
+      "message": "Ta taryfa nie jest załadowana."
+    },
+    "end_before_start": {
+      "message": "Koniec musi być po początku."
+    },
+    "no_load": {
+      "message": "Ta taryfa nalicza opłatę za kW mocy przyłączeniowej. Najpierw ustaw moc przyłączeniową w opcjach."
+    },
+    "no_meter": {
+      "message": "Najpierw ustaw licznik importu energii w opcjach. Rachunek jest z niego obliczany."
+    },
+    "store_unreadable": {
+      "message": "Nie udało się odczytać magazynu taryf: {error}"
+    },
+    "no_meter_history": {
+      "message": "Najpierw ustaw licznik importu energii w opcjach. Historia jest z niego uzupełniana."
+    },
+    "plan_ended": {
+      "message": "Magazyn nie wycenia już taryfy {tariff}. Użyj Zmień konfigurację, aby śledzić plan, który jest w ofercie."
+    },
+    "plan_withdrawn": {
+      "message": "Magazyn nie wymienia już taryfy {tariff}. Użyj Zmień konfigurację, aby śledzić plan, który jest w ofercie."
+    },
+    "fuel_not_followed": {
+      "message": "Nie śledzisz żadnej taryfy: {service}."
+    },
+    "utility_not_named": {
+      "message": "More than one tariff is of the service {service}. Give the utility's name."
+    }
+  },
+  "issues": {
+    "plan_ending": {
+      "title": "Ceny Twojego planu wygasają",
+      "description": "Magazyn podaje, że ceny taryfy {tariff} wygasają {date}, i nie ma dla niej późniejszych cen. Sprawdź aktualne warunki planu u dostawcy. Jeśli plan się zmienił, użyj Zmień konfigurację, aby śledzić nowy."
+    },
+    "discount_ending": {
+      "title": "Rabat wkrótce się kończy",
+      "description": "Rabat na taryfie {tariff} kończy się {date}. Cena wyniesie wtedy {price}. Sprawdź, czy inny plan nie byłby tańszy."
+    },
+    "store_unreached": {
+      "title": "Z magazynem taryf nie połączono się od {days} dni",
+      "description": "Taryfa {tariff} działa na cenach zapisanych w tej instalacji. Mogą być nieaktualne. Sprawdź połączenie lub odczytaj magazyn ponownie w opcjach integracji."
+    },
+    "cheaper_plan": {
+      "title": "Dostępny jest tańszy plan",
+      "description": "Wyceniony na podstawie Twojego ostatniego pełnego rachunku ({first} do {last}, dni zapisanego zużycia: {days}), plan {plan} kosztowałby o {saving} mniej niż Twój plan. To porównanie przeszłego zużycia, a nie prognoza. Przed zmianą sprawdź u dostawcy aktualne warunki planu, a następnie użyj Zmień konfigurację, aby go śledzić."
+    },
+    "prices_not_published": {
+      "title": "Ceny na jutro nie są jeszcze opublikowane",
+      "description": "Taryfa {tariff} odczytuje ceny półgodzinowe, a ceny na jutro wciąż nie są dostępne późnym wieczorem. Posiadane już ceny nadal działają. Następny odczyt jest dziś wieczorem w połowie każdej godziny lub po północy. Jeśli to się powtarza, kanał cen może nie działać."
+    },
+    "meter_readings_left_out": {
+      "title": "Odczyty licznika pominięto w rachunku",
+      "description": "{meter} podał odczyt, którego nie można było zliczyć ({reason}, o {when}). Pominięto go w rachunku, aby nie naliczać zużycia, którego nie pobrano. Sprawdź czujnik licznika. Jeśli odczyt był prawdziwy, zwiększ największy wzrost w opcjach."
+    },
+    "plan_ended": {
+      "title": "Twój plan nie jest już oferowany",
+      "description": "Magazyn nie ma dziś obowiązujących cen dla taryfy {tariff}: jej ostatnie ceny wygasły. Ceny już zapisane w tej instalacji są nadal używane i mogą być nieaktualne. Sprawdź plan u dostawcy, a następnie użyj Zmień konfigurację, aby śledzić plan, który jest w ofercie."
+    },
+    "plan_withdrawn": {
+      "title": "Twój plan został wycofany",
+      "description": "Magazyn nie wymienia już taryfy {tariff}. Ceny już zapisane w tej instalacji są nadal używane i mogą być nieaktualne. Sprawdź plan u dostawcy, a następnie użyj Zmień konfigurację, aby śledzić plan, który jest w ofercie."
+    },
+    "tariff_corrected": {
+      "title": "Magazyn poprawił ceny taryfy {tariff}",
+      "description": "Zapisane ceny taryfy {tariff} od {date} pochodziły z wersji, którą magazyn od tego czasu zastąpił. Uruchom akcję Odbuduj ceny od {date}, aby zapisać właściwe ceny nad zapisaną historią, lub zmień to, co się dzieje, w opcjach w sekcji Magazyn taryf."
+    }
+  },
+  "config_subentries": {
+    "custom": {
+      "entry_type": "Custom utility",
+      "initiate_flow": {
+        "user": "Add a custom utility",
+        "reconfigure": "Change this utility"
+      },
+      "step": {
+        "utility": {
+          "title": "Your own utility",
+          "description": "For a utility the store does not hold, such as LPG, heating oil or water. Prices stay in Home Assistant.",
+          "data": {
+            "name": "Name",
+            "unit": "Counted in",
+            "icon": "Icon"
+          },
+          "data_description": {
+            "name": "Shown as the device name. Each utility needs its own.",
+            "unit": "What one price is for. It cannot be changed later.",
+            "icon": "Optional. Leave empty for the icon of the unit."
+          }
+        },
+        "utility_rates": {
+          "title": "Prices",
+          "description": "Prices are in the currency Home Assistant is set to.",
+          "data": {
+            "base_rate_name": "Name of the rate",
+            "base_rate": "Price for one unit",
+            "standing_charge": "Standing charge",
+            "levy": "Monthly charge",
+            "vat_rate": "VAT or sales tax, percent",
+            "vat_included": "The prices already include the tax",
+            "bill_start_day": "Day of the month a bill starts"
+          }
+        },
+        "utility_more": {
+          "title": "Timed rates",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "menu_options": {
+            "utility_period": "Add a timed rate",
+            "utility_clear": "Remove the timed rates",
+            "utility_usage": "Continue"
+          }
+        },
+        "utility_period": {
+          "title": "Timed rate",
+          "data": {
+            "name": "Name",
+            "rate": "Price for one unit",
+            "start": "Starts",
+            "end": "Ends"
+          }
+        },
+        "utility_usage": {
+          "title": "How much is used",
+          "description": "Give a usage sensor, a typical use, or both. With no sensor, the bill is an estimate from the typical use.",
+          "data": {
+            "import_energy_entity": "Usage sensor",
+            "typical_amount": "Typical use",
+            "typical_per": "Typical use is for each"
+          },
+          "data_description": {
+            "import_energy_entity": "A sensor that only rises as the utility is used, measured in what the price is for. The bill is read from it.",
+            "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+            "typical_per": "The span the typical use is for."
+          }
+        }
+      },
+      "error": {
+        "invalid_tariff": "These rates cannot be used. Check the values.",
+        "empty_period": "The rate must start and end at different times.",
+        "name_used": "Give a name that no other utility of yours has.",
+        "usage_needed": "Give a usage sensor or a typical use.",
+        "wrong_unit": "This sensor does not measure the unit of the price."
+      },
+      "abort": {
+        "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
+        "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+      }
+    }
+  }
+}

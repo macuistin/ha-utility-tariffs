@@ -22,8 +22,11 @@ from utility_tariffs_lib.tariffstore import StoreError
 
 from custom_components.utility_tariffs import cost_statistics
 from custom_components.utility_tariffs.const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
-from custom_components.utility_tariffs.cost_statistics import statistic_id
-from custom_components.utility_tariffs.diagnostics import async_get_config_entry_diagnostics
+from custom_components.utility_tariffs.cost_statistics import (
+    MAX_HOLD_DAYS,
+    _checkpoint_day,
+    statistic_id,
+)
 from tests.support.fuel import DATA, NOON, coordinator_of, setup_fuel
 from tests.support.meters import METER, at_hour, book_import, import_meter_setup
 
@@ -221,62 +224,57 @@ async def test_reloading_the_entry_writes_the_history_again(
     assert after == pytest.approx(before)
 
 
-def _without_prices_on(coordinator: object, day: date, absent: list[bool]) -> None:
-    """Make the price timeline lack *day* while `absent[0]` is true."""
-    stats = coordinator.cost_stats  # type: ignore[attr-defined]
+TODAY = date(2026, 11, 13)
+
+
+def test_the_checkpoint_is_yesterday_when_no_price_is_missing() -> None:
+    assert _checkpoint_day(TODAY, [], {date(2026, 11, 12)}) == date(2026, 11, 12)
+
+
+def test_the_checkpoint_waits_at_the_first_recent_day_with_energy_and_no_price() -> None:
+    missing = [date(2026, 11, 9), date(2026, 11, 11)]
+    recorded = {date(2026, 11, 9), date(2026, 11, 10), date(2026, 11, 11)}
+
+    assert _checkpoint_day(TODAY, missing, recorded) == date(2026, 11, 9)
+
+
+def test_a_day_with_no_recorded_energy_does_not_hold_the_checkpoint() -> None:
+    assert _checkpoint_day(TODAY, [date(2026, 11, 10)], {date(2026, 11, 11)}) == date(2026, 11, 12)
+
+
+def test_a_day_that_never_gets_a_price_stops_holding_the_checkpoint() -> None:
+    old = TODAY - timedelta(days=MAX_HOLD_DAYS + 1)
+
+    assert _checkpoint_day(TODAY, [old], {old}) == date(2026, 11, 12)
+
+
+def test_today_missing_its_prices_does_not_move_the_checkpoint() -> None:
+    assert _checkpoint_day(TODAY, [TODAY], {TODAY}) == date(2026, 11, 12)
+
+
+async def test_a_refresh_after_a_late_price_day_reprices_it(
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    use_store: Callable[..., Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 3.0, 10, day=13)
+    stats = coordinator_of(entry).cost_stats
+    freezer.move_to(datetime(2026, 11, 15, 12, tzinfo=timezone.utc))
     real = stats._price_slots
-    start = datetime(day.year, day.month, day.day, tzinfo=timezone.utc)
+    late = [date(2026, 11, 13)]
 
-    async def timeline(first: date, today: date) -> object:
-        prices = await real(first, today)
-        if prices is None or not absent[0]:
-            return prices
-        return tuple(p for p in prices if p.end <= start or p.start >= start + timedelta(days=1))
+    async def without_prices(first: date, today: date) -> tuple[tuple[object, ...], list[date]]:
+        prices, _missing = await real(first, today)  # type: ignore[misc]
+        return (), late
 
-    stats._price_slots = timeline
+    monkeypatch.setattr(stats, "_price_slots", without_prices)
+    written = await stats.async_rebuild()
+    assert written.unpriced_kwh == pytest.approx(3.0)
 
-
-async def test_a_late_price_is_waited_for_and_the_total_then_matches_a_full_run(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
-) -> None:
-    entry, accountant = await import_meter_setup(hass, freezer)
-    book_import(accountant, 3.0, 10, day=12)
-    book_import(accountant, 1.0, 10, day=13)
-    coordinator = coordinator_of(entry)
-    absent = [True]
-    _without_prices_on(coordinator, date(2026, 11, 12), absent)
-    stats = coordinator.cost_stats
-
-    await stats.async_rebuild()
-
-    assert not await _rows(hass, entry, "import")  # nothing past the 12th is written yet
-    assert stats.unpriced["import"].kwh == pytest.approx(3.0)
-    assert (await stats._store.async_load())["day"] == "2026-11-12"  # the checkpoint waits too
-
-    absent[0] = False
+    monkeypatch.undo()
     await stats.async_refresh()
-    refreshed = await _rows(hass, entry, "import")
-    await stats.async_rebuild()
+    repriced = await _rows(hass, entry, "import")
 
-    assert refreshed
-    assert refreshed == pytest.approx(await _rows(hass, entry, "import"))
-    assert refreshed[23] >= 3 * 0.30 + 1 * 0.30  # the 12th's energy is in it
-    assert not stats.unpriced["import"].half_hours
-
-
-async def test_a_day_that_never_gets_a_price_is_counted_and_later_days_still_run(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
-) -> None:
-    entry, accountant = await import_meter_setup(hass, freezer)
-    book_import(accountant, 3.0, 10, day=9)  # older than the wait, never priced
-    book_import(accountant, 1.0, 10, day=13)
-    coordinator = coordinator_of(entry)
-    _without_prices_on(coordinator, date(2026, 11, 9), [True])
-
-    await coordinator.cost_stats.async_rebuild()
-
-    assert (await _rows(hass, entry, "import"))[23] >= 0.30
-    report = await async_get_config_entry_diagnostics(hass, entry)
-    unpriced = report["fuels"]["electricity"]["coordinator"]["energy_without_price"]
-    assert unpriced["import"]["kwh"] == pytest.approx(3.0)
-    assert unpriced["import"]["half_hours"] == 1
+    assert repriced[10] > 0

@@ -67,7 +67,6 @@
         "data": {
           "name": "Navn",
           "country": "Land",
-          "currency": "Valutakode",
           "base_rate_name": "Navn på hovedprisen",
           "base_rate": "Hovedpris",
           "export_rate": "Eksportpris",
@@ -83,7 +82,6 @@
         "data_description": {
           "name": "Et navn til tariffen, som vises som integrationens titel.",
           "country": "Forsyningens land.",
-          "currency": "Den tre bogstaver lange valutakode, fx EUR eller GBP.",
           "base_rate_name": "Det navn, der vises for den pris, der gælder, når ingen tidsstyret pris gælder.",
           "base_rate": "Prisen for én kWh til hovedprisen, som den står på din regning. Fx 0,30.",
           "export_rate": "Hvad du får for én eksporteret kWh. Lad den stå på 0, hvis du ikke får noget.",
@@ -166,7 +164,9 @@
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder pr. regning",
-          "bill_start_month": "En måned, hvor en regning starter"
+          "bill_start_month": "En måned, hvor en regning starter",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
@@ -175,7 +175,9 @@
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
-          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar."
+          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       },
       "reconfigure": {
@@ -197,6 +199,65 @@
         "data_description": {
           "switch_day": "Datoen hvor den nye aftale eller leverandør tog over. I dag, hvis du ikke ændrer den."
         }
+      },
+      "utility": {
+        "title": "Your own utility",
+        "description": "For a utility the store does not hold, such as LPG, heating oil or water. Prices stay in Home Assistant.",
+        "data": {
+          "name": "Name",
+          "unit": "Counted in",
+          "icon": "Icon"
+        },
+        "data_description": {
+          "name": "Shown as the device name. Each utility needs its own.",
+          "unit": "What one price is for. It cannot be changed later.",
+          "icon": "Optional. Leave empty for the icon of the unit."
+        }
+      },
+      "utility_rates": {
+        "title": "Prices",
+        "description": "Prices are in the currency Home Assistant is set to.",
+        "data": {
+          "base_rate_name": "Name of the rate",
+          "base_rate": "Price for one unit",
+          "standing_charge": "Standing charge",
+          "levy": "Monthly charge",
+          "vat_rate": "VAT or sales tax, percent",
+          "vat_included": "The prices already include the tax",
+          "bill_start_day": "Day of the month a bill starts"
+        }
+      },
+      "utility_more": {
+        "title": "Timed rates",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "menu_options": {
+          "utility_period": "Add a timed rate",
+          "utility_clear": "Remove the timed rates",
+          "utility_usage": "Continue"
+        }
+      },
+      "utility_period": {
+        "title": "Timed rate",
+        "data": {
+          "name": "Name",
+          "rate": "Price for one unit",
+          "start": "Starts",
+          "end": "Ends"
+        }
+      },
+      "utility_usage": {
+        "title": "How much is used",
+        "description": "Give a usage sensor, a typical use, or both. With no sensor, the bill is an estimate from the typical use.",
+        "data": {
+          "import_energy_entity": "Usage sensor",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "A sensor that only rises as the utility is used, measured in what the price is for. The bill is read from it.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
       }
     },
     "abort": {
@@ -205,12 +266,16 @@
       "single_instance_allowed": "Kun én tarif kan følges. Brug Omkonfigurer for at skifte plan.",
       "already_configured": "Denne plan er allerede sat op.",
       "reconfigure_successful": "Planen er ændret. Sensorerne beholder deres navne og historik.",
-      "no_tariff": "Der følges endnu ingen tarif."
+      "no_tariff": "Der følges endnu ingen tarif.",
+      "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}"
     },
     "error": {
-      "invalid_tariff": "Disse priser kan ikke bruges. Tjek valutakoden og værdierne.",
+      "invalid_tariff": "Disse priser kan ikke bruges. Tjek værdierne.",
       "empty_period": "Prisen skal starte og slutte på forskellige tidspunkter.",
-      "unknown_plan": "Vælg en plan fra listen."
+      "unknown_plan": "Vælg en plan fra listen.",
+      "name_used": "Give a name that no other utility of yours has.",
+      "usage_needed": "Give a usage sensor or a typical use.",
+      "wrong_unit": "This sensor does not measure the unit of the price."
     }
   },
   "entity": {
@@ -484,6 +549,75 @@
       },
       "tariff_history": {
         "name": "Prisændringer i tariffen"
+      },
+      "custom_import_price": {
+        "name": "Price"
+      },
+      "custom_import_band": {
+        "name": "Rate band"
+      },
+      "custom_next_import_price": {
+        "name": "Next price"
+      },
+      "custom_previous_import_price": {
+        "name": "Previous price"
+      },
+      "custom_import_price_rating": {
+        "name": "Price rating"
+      },
+      "custom_lowest_import_price_today": {
+        "name": "Lowest price today"
+      },
+      "custom_highest_import_price_today": {
+        "name": "Highest price today"
+      },
+      "custom_average_import_price_today": {
+        "name": "Average price today"
+      },
+      "custom_period_import": {
+        "name": "Used this bill period"
+      },
+      "custom_import_band_price": {
+        "name": "Price: {band}"
+      },
+      "custom_lowest_import_price_tomorrow": {
+        "name": "Lowest price tomorrow"
+      },
+      "custom_highest_import_price_tomorrow": {
+        "name": "Highest price tomorrow"
+      },
+      "custom_average_import_price_tomorrow": {
+        "name": "Average price tomorrow"
+      },
+      "custom_cheap_share_today": {
+        "name": "Cheap use today"
+      },
+      "custom_cheap_share_period": {
+        "name": "Cheap use this bill period"
+      },
+      "custom_cheap_share_30_days": {
+        "name": "Cheap use, last 30 days"
+      },
+      "custom_cheap_use_rating": {
+        "name": "Cheap use rating today"
+      },
+      "custom_lowest_price_time_today": {
+        "name": "Lowest price time today"
+      },
+      "custom_lowest_price_time_tomorrow": {
+        "name": "Lowest price time tomorrow"
+      },
+      "custom_highest_price_time_today": {
+        "name": "Highest price time today"
+      },
+      "custom_highest_price_time_tomorrow": {
+        "name": "Highest price time tomorrow"
+      },
+      "custom_import_price_percent_of_highest": {
+        "name": "Price as a share of today's highest"
+      },
+      "estimated_bill": {
+        "name": "Estimated bill"
       }
     },
     "binary_sensor": {
@@ -578,12 +712,16 @@
         "data": {
           "import_energy_entity": "Brugt gas",
           "history_start": "Start på historikken",
-          "backfill_now": "Udfyld historik nu"
+          "backfill_now": "Udfyld historik nu",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
-          "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren."
+          "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       },
       "battery": {
@@ -703,7 +841,6 @@
         "data": {
           "name": "Navn",
           "country": "Land",
-          "currency": "Valutakode",
           "base_rate_name": "Navn på hovedprisen",
           "base_rate": "Hovedpris",
           "export_rate": "Eksportpris",
@@ -719,7 +856,6 @@
         "data_description": {
           "name": "Et navn til tariffen, som vises som integrationens titel.",
           "country": "Forsyningens land.",
-          "currency": "Den tre bogstaver lange valutakode, fx EUR eller GBP.",
           "base_rate_name": "Det navn, der vises for den pris, der gælder, når ingen tidsstyret pris gælder.",
           "base_rate": "Prisen for én kWh til hovedprisen, som den står på din regning. Fx 0,30.",
           "export_rate": "Hvad du får for én eksporteret kWh. Lad den stå på 0, hvis du ikke får noget.",
@@ -802,7 +938,9 @@
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder pr. regning",
-          "bill_start_month": "En måned, hvor en regning starter"
+          "bill_start_month": "En måned, hvor en regning starter",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
@@ -811,7 +949,9 @@
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
-          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar."
+          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       },
       "plan_bills": {
@@ -837,7 +977,7 @@
     },
     "error": {
       "clear_while_offline": "Tarifdatabasen kan ikke nås, så sletning af de gemte filer ville ikke efterlade nogen priser. Prøv igen, når den kan nås.",
-      "invalid_tariff": "Disse takster kan ikke bruges. Tjek valutakoden og værdierne.",
+      "invalid_tariff": "Disse priser kan ikke bruges. Tjek værdierne.",
       "empty_period": "Taksten skal starte og slutte på forskellige tidspunkter.",
       "unknown_plan": "Vælg en plan fra listen.",
       "backfill_needs_meter": "Vælg først importmåleren. Opfyldningen læser dens statistik."
@@ -884,6 +1024,10 @@
         "latest_end": {
           "name": "Seneste slut",
           "description": "Tidsrummet skal slutte inden dette tidspunkt."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     },
@@ -906,6 +1050,10 @@
         "end": {
           "name": "Slut",
           "description": "Intervallets slutning. Standard er 24 timer efter starten."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     },
@@ -920,6 +1068,10 @@
         "service": {
           "name": "Tjeneste",
           "description": "Hvilken tarif der skal bruges: el eller gas. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     },
@@ -938,6 +1090,10 @@
         "start": {
           "name": "Første dag",
           "description": "Valgfrit. Den første dag der udfyldes fra. Lad feltet stå tomt for at bruge starten på historikken fra indstillingerne."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     },
@@ -956,6 +1112,10 @@
         "start": {
           "name": "Første dag",
           "description": "Den første dag, der genopbygges fra."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
     }
@@ -991,7 +1151,8 @@
     "service": {
       "options": {
         "electricity": "Strøm",
-        "gas": "Gas"
+        "gas": "Gas",
+        "custom": "Your own utility"
       }
     },
     "weekday": {
@@ -1053,6 +1214,22 @@
         "after_yours": "Når rabatterne ophører, er din aftale den billigste.",
         "after_other": "Når rabatterne ophører, er {plan} den billigste."
       }
+    },
+    "unit": {
+      "options": {
+        "kwh": "Energy in kWh",
+        "m3": "Cubic metres",
+        "l": "Litres",
+        "kg": "Kilograms",
+        "unit": "Items counted"
+      }
+    },
+    "typical_per": {
+      "options": {
+        "day": "Day",
+        "month": "Month",
+        "year": "Year"
+      }
     }
   },
   "exceptions": {
@@ -1085,6 +1262,9 @@
     },
     "fuel_not_followed": {
       "message": "Der følges ingen {service}-tarif."
+    },
+    "utility_not_named": {
+      "message": "More than one tariff is of the service {service}. Give the utility's name."
     }
   },
   "issues": {
@@ -1123,6 +1303,87 @@
     "tariff_corrected": {
       "title": "Tarifdatabasen har rettet priserne for {tariff}",
       "description": "De gemte priser for {tariff} fra {date} stammer fra en revision, som tarifdatabasen siden har erstattet. Kør handlingen Genopbyg priser fra {date} for at skrive de rigtige priser over din gemte historik, eller ændr, hvad der sker, i indstillingerne under Tarifdatabase."
+    }
+  },
+  "config_subentries": {
+    "custom": {
+      "entry_type": "Custom utility",
+      "initiate_flow": {
+        "user": "Add a custom utility",
+        "reconfigure": "Change this utility"
+      },
+      "step": {
+        "utility": {
+          "title": "Your own utility",
+          "description": "For a utility the store does not hold, such as LPG, heating oil or water. Prices stay in Home Assistant.",
+          "data": {
+            "name": "Name",
+            "unit": "Counted in",
+            "icon": "Icon"
+          },
+          "data_description": {
+            "name": "Shown as the device name. Each utility needs its own.",
+            "unit": "What one price is for. It cannot be changed later.",
+            "icon": "Optional. Leave empty for the icon of the unit."
+          }
+        },
+        "utility_rates": {
+          "title": "Prices",
+          "description": "Prices are in the currency Home Assistant is set to.",
+          "data": {
+            "base_rate_name": "Name of the rate",
+            "base_rate": "Price for one unit",
+            "standing_charge": "Standing charge",
+            "levy": "Monthly charge",
+            "vat_rate": "VAT or sales tax, percent",
+            "vat_included": "The prices already include the tax",
+            "bill_start_day": "Day of the month a bill starts"
+          }
+        },
+        "utility_more": {
+          "title": "Timed rates",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "menu_options": {
+            "utility_period": "Add a timed rate",
+            "utility_clear": "Remove the timed rates",
+            "utility_usage": "Continue"
+          }
+        },
+        "utility_period": {
+          "title": "Timed rate",
+          "data": {
+            "name": "Name",
+            "rate": "Price for one unit",
+            "start": "Starts",
+            "end": "Ends"
+          }
+        },
+        "utility_usage": {
+          "title": "How much is used",
+          "description": "Give a usage sensor, a typical use, or both. With no sensor, the bill is an estimate from the typical use.",
+          "data": {
+            "import_energy_entity": "Usage sensor",
+            "typical_amount": "Typical use",
+            "typical_per": "Typical use is for each"
+          },
+          "data_description": {
+            "import_energy_entity": "A sensor that only rises as the utility is used, measured in what the price is for. The bill is read from it.",
+            "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+            "typical_per": "The span the typical use is for."
+          }
+        }
+      },
+      "error": {
+        "invalid_tariff": "These rates cannot be used. Check the values.",
+        "empty_period": "The rate must start and end at different times.",
+        "name_used": "Give a name that no other utility of yours has.",
+        "usage_needed": "Give a usage sensor or a typical use.",
+        "wrong_unit": "This sensor does not measure the unit of the price."
+      },
+      "abort": {
+        "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
+        "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+      }
     }
   }
 }

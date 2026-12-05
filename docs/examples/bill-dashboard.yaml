@@ -18,7 +18,7 @@
 views:
   - title: Electricity
     path: bill
-    icon: mdi:receipt-text
+    icon: mdi:lightning-bolt
     type: sections
     max_columns: 2
     sections:

@@ -1,0 +1,9 @@
+# Cards the built dashboard adds to a tab. The words in capitals are filled in when it is built.
+gone:
+  type: markdown
+  content: |-
+    <ha-alert alert-type="warning" title="Plan no longer offered">The tariff store no longer offers this plan. Open Settings, then Repairs, to choose another.</ha-alert>
+currency:
+  type: markdown
+  content: |-
+    <ha-alert alert-type="warning" title="Another currency">These prices are published in TARIFF_CURRENCY and Home Assistant is set to HOME_CURRENCY. Amounts are not converted.</ha-alert>
