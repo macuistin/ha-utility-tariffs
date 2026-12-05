@@ -26,10 +26,13 @@ whether another plan would have been cheaper for the energy you used.
 [add-button]: https://my.home-assistant.io/badges/config_flow_start.svg
 [add-link]: https://my.home-assistant.io/redirect/config_flow_start/?domain=utility_tariffs
 
-![The example bill dashboard: the bill so far, the price right now and a tile for each page](docs/images/bill-dashboard.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/bill-dashboard-light.png">
+  <img src="docs/images/bill-dashboard.png" alt="The bill dashboard: the bill so far, the price right now and a tile for each page">
+</picture>
 
-The dashboard above is the [example dashboard](docs/examples/README.md), which you can paste in.
-The pictures on this page show sample meter readings priced on published tariffs.
+This is the [bill dashboard](#the-bill-dashboard) that comes with the integration. The pictures on
+this page show sample meter readings priced on published tariffs.
 
 ## Why use it
 
@@ -42,6 +45,35 @@ The pictures on this page show sample meter readings priced on published tariffs
 - **It needs no particular hardware.** Prices work on their own. For the bill, give it any energy
   sensor in kWh that only ever rises.
 - **Electricity and gas**, one plan of each, side by side.
+
+## The bill dashboard
+
+Add a dashboard, choose **Utility Tariffs** under Community dashboards, and it is there. Nothing is
+pasted and no card needs installing. The front page shows the bill so far with where it is
+heading, the price right now, and a tile for each page behind it.
+
+| Page | What it answers |
+| --- | --- |
+| This bill | What has each line of the bill cost, where is it heading, and how does it compare with the last bill, day by day and bill by bill? |
+| Save money | What could I do to pay less, and what is each change worth a month? |
+| Savings | What did solar and the battery take off the bill? |
+| Best time | When is electricity cheapest today, and what does a wash or a charge cost now and then? |
+| Tariff history | How have my rates changed, and when is the next change? |
+| Efficiency | What does a unit really cost me, where did the energy come from, and what is always on? |
+| Plan | Where does my plan stand, and what would my last bill have been on the next one? |
+
+![The Save money, Savings, Best time, Tariff history and Efficiency pages](docs/images/bill-dashboard-pages.png)
+
+<p align="center">
+  <img src="docs/images/bill-dashboard-this-bill.png" alt="The This bill page, line by line, day by day and bill by bill, and the Plan page" width="640">
+</p>
+
+It follows a light or a dark theme, stacks into one column on a phone, and shows its words in
+Danish, Dutch, English, French, German, Irish, Italian, Portuguese or Spanish, whichever Home
+Assistant is set to. A page that needs a meter you have not set, or more history, says so. The
+[dashboard page](docs/examples/README.md) has the detail and a copy you can paste and change.
+
+![The same pages in a light theme](docs/images/bill-dashboard-pages-light.png)
 
 ## Are you on the right plan?
 

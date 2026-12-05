@@ -25,9 +25,10 @@ Every feature below that uses energy needs an import meter set in the
 
 ## Bill so far
 
-![The example dashboard: the bill so far, the price right now and a tile for each page](images/bill-dashboard.png)
+![The bill dashboard: the bill so far, the price right now and a tile for each page](images/bill-dashboard.png)
 
-The picture is the [example dashboard](examples/README.md), with sample meter readings.
+The picture is the [bill dashboard](examples/README.md) that comes with the integration, with
+sample meter readings.
 
 In the integration's options, choose the sensors that count the energy you import and export, such
 as your smart meter's totals (kWh, Wh or MWh, only ever rising). Every minute the rise since the
