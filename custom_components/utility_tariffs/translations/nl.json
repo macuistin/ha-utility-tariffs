@@ -1043,7 +1043,15 @@
         "cheapest_of": "Goedkoopste van {count}",
         "rank_of": "{rank} van {count}",
         "on_record": "{count} geregistreerd",
-        "none_on_record": "Geen geregistreerd"
+        "none_on_record": "Geen geregistreerd",
+        "summary_cheapest": "Uw contract is het goedkoopste van de {count} vergeleken.",
+        "summary_top": "Uw contract is nummer {rank} van de {count} vergeleken, in de top {top}.",
+        "summary_above": "Uw contract is nummer {rank} van de {count} vergeleken, {gap} boven het goedkoopste.",
+        "summary_last_bill": "De vorige rekening zou het goedkoopst zijn geweest op {plan}, {saving} minder.",
+        "year_yours": "Over de komende twaalf maanden, kortingen inbegrepen, is uw contract het goedkoopste.",
+        "year_other": "Over de komende twaalf maanden, kortingen inbegrepen, zou een gemiddelde rekening het goedkoopst zijn op {plan}, {saving} minder.",
+        "after_yours": "Zodra de kortingen aflopen, is uw contract het goedkoopste.",
+        "after_other": "Zodra de kortingen aflopen, is {plan} het goedkoopste."
       }
     }
   },

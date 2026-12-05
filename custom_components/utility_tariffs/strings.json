@@ -1043,7 +1043,15 @@
         "cheapest_of": "Cheapest of {count}",
         "rank_of": "{rank} of {count}",
         "on_record": "{count} on record",
-        "none_on_record": "None on record"
+        "none_on_record": "None on record",
+        "summary_cheapest": "Your plan is the cheapest of the {count} compared.",
+        "summary_top": "Your plan is number {rank} of the {count} compared, in the top {top}.",
+        "summary_above": "Your plan is number {rank} of the {count} compared, {gap} above the cheapest.",
+        "summary_last_bill": "The last bill would have been cheapest on {plan}, {saving} less.",
+        "year_yours": "Over the next twelve months, discounts included, your plan is the cheapest.",
+        "year_other": "Over the next twelve months, discounts included, a typical bill would be cheapest on {plan}, {saving} less.",
+        "after_yours": "Once the discounts end, your plan is the cheapest.",
+        "after_other": "Once the discounts end, {plan} is the cheapest."
       }
     }
   },

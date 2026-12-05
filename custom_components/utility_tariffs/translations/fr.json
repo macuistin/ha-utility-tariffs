@@ -1043,7 +1043,15 @@
         "cheapest_of": "Le moins cher sur {count}",
         "rank_of": "{rank} sur {count}",
         "on_record": "{count} enregistrés",
-        "none_on_record": "Aucun enregistré"
+        "none_on_record": "Aucun enregistré",
+        "summary_cheapest": "Votre offre est la moins chère des {count} comparées.",
+        "summary_top": "Votre offre est numéro {rank} des {count} comparées, dans les {top} premières.",
+        "summary_above": "Votre offre est numéro {rank} des {count} comparées, {gap} au-dessus de la moins chère.",
+        "summary_last_bill": "La dernière facture aurait été la moins chère avec {plan}, {saving} de moins.",
+        "year_yours": "Sur les douze prochains mois, remises comprises, votre offre est la moins chère.",
+        "year_other": "Sur les douze prochains mois, remises comprises, une facture type serait la moins chère avec {plan}, {saving} de moins.",
+        "after_yours": "Une fois les remises terminées, votre offre est la moins chère.",
+        "after_other": "Une fois les remises terminées, {plan} est la moins chère."
       }
     }
   },

@@ -1043,7 +1043,15 @@
         "cheapest_of": "Il più economico su {count}",
         "rank_of": "{rank} su {count}",
         "on_record": "{count} registrati",
-        "none_on_record": "Nessuno registrato"
+        "none_on_record": "Nessuno registrato",
+        "summary_cheapest": "La tua offerta è la più economica delle {count} confrontate.",
+        "summary_top": "La tua offerta è la numero {rank} delle {count} confrontate, tra le prime {top}.",
+        "summary_above": "La tua offerta è la numero {rank} delle {count} confrontate, {gap} sopra la più economica.",
+        "summary_last_bill": "L'ultima bolletta sarebbe stata più economica con {plan}, {saving} in meno.",
+        "year_yours": "Nei prossimi dodici mesi, sconti inclusi, la tua offerta è la più economica.",
+        "year_other": "Nei prossimi dodici mesi, sconti inclusi, una bolletta tipica sarebbe più economica con {plan}, {saving} in meno.",
+        "after_yours": "Quando gli sconti finiscono, la tua offerta è la più economica.",
+        "after_other": "Quando gli sconti finiscono, {plan} è la più economica."
       }
     }
   },

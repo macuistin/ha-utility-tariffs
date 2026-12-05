@@ -96,7 +96,14 @@ true whose `saved` is the sensor's value) and
 `daily` (each recent day, up to 62, with `date`, `paid`, `would_have_paid` and `saved`).
 The words the integration writes into an attribute (the total row, the battery rows, the plan's
 rank) are in the language Home Assistant is set to, where the integration has that language, and
-in English otherwise. The lines of a bill keep the names the supplier's tariff gives them.
+in English otherwise. The `summary` sentence of **Plan rank** follows it too. The lines of a bill keep
+the names the supplier's tariff gives them.
+
+The bundled bill dashboard shows its own words in that language as well: headings, tiles, the
+text in the pictures and the messages. The translations are in `dashboard_text/`, one file a
+language, each English phrase beside its translation, and a phrase a language lacks stays
+English. Dates, the lines of a bill, plan names and the note about meters to choose stay as they
+are. The translations were not written by native speakers, so a correction is welcome.
 
 - A line with `included: true` is a tax already in the prices. It is part of the other lines, so
   leave it out when you add them up.

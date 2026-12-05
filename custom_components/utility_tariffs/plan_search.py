@@ -16,11 +16,9 @@ from utility_tariffs_lib.tariff import DefinitionError, TariffDefinition
 from utility_tariffs_lib.tariffranking import (
     TOP,
     Candidate,
-    Ranked,
     SearchResult,
     Unit,
     Window,
-    rank_sentence,
 )
 from utility_tariffs_lib.tariffstore import StoreError
 
@@ -32,6 +30,7 @@ ALL_AREAS = "all"
 COMPONENTS = ("network", "supply")
 READ_ERRORS = (StoreError, DefinitionError, OSError, ValueError, KeyError, TypeError)
 CURRENT = "current"
+YOURS = "Your plan"  # the name the current plan goes by in a ranking
 LISTED = 5  # plans named in the ranking, as well as the current one
 WINDOW = Window(Unit.BILLS, 1)  # the last whole bill
 MIN_SAVING_SHARE = 0.05  # a cheaper plan is suggested when it would have saved this share
@@ -172,47 +171,18 @@ class PlanRanking:
     cheapest: str  # the name of the cheapest plan, "" when the current plan is it
     saving: float  # the current bill less the cheapest plan's, never negative
     current_bill: float
-    sentence: str
     first_day: date
     last_day: date
     days_recorded: int
     left_out: int  # plans that could not be priced
     other_kind: int = 0  # network-only or supply-only plans left out, as they price part of a bill
     twelve_months: bool = False  # priced over the year ahead, as a discount ends inside it
+    after: str | None = None  # the cheapest plan once the discounts end, when priced over a year
 
     @property
     def worth_suggesting(self) -> bool:
         """True when a cheaper plan would have saved a real share of the bill."""
         return self.saving > 0 and self.saving >= self.current_bill * MIN_SAVING_SHARE
-
-
-def _sentence(
-    result: SearchResult, cheapest: Ranked, saving: float, after: str | None
-) -> str:
-    standing = rank_sentence(result)
-    if after is not None:
-        return _year_sentence(standing, cheapest, saving, after)
-    if cheapest.key == CURRENT:
-        return standing
-    return (
-        f"{standing} The last bill would have been cheapest on {cheapest.label}, {saving:.2f} less."
-    )
-
-
-def _year_sentence(standing: str, cheapest: Ranked, saving: float, after: str) -> str:
-    """The sentence for a ranking over the next twelve months, and what changes after discounts."""
-    text = f"{standing} Over the next twelve months, discounts included,"
-    if cheapest.key == CURRENT:
-        text += " your plan is the cheapest."
-    else:
-        text += f" a typical bill would be cheapest on {cheapest.label}, {saving:.2f} less."
-    if after and after != cheapest.label:
-        text += (
-            " Once the discounts end, your plan is the cheapest."
-            if after == "Your plan"
-            else f" Once the discounts end, {after} is the cheapest."
-        )
-    return text
 
 
 def summarise(
@@ -228,20 +198,20 @@ def summarise(
         compared=result.compared,
         plans=tuple(
             RankedPlan(
-                r.rank, "Your plan" if r.key == CURRENT else r.label, r.total, r.key == CURRENT
+                r.rank, YOURS if r.key == CURRENT else r.label, r.total, r.key == CURRENT
             )
             for r in chosen
         ),
         cheapest="" if cheapest.key == CURRENT else cheapest.label,
         saving=saving,
         current_bill=yours.total,
-        sentence=_sentence(result, cheapest, saving, after),
         first_day=result.first_day,
         last_day=result.last_day,
         days_recorded=result.days_recorded,
         left_out=left_out + result.skipped,
         other_kind=other_kind,
         twelve_months=after is not None,
+        after=after,
     )
 
 
@@ -252,12 +222,48 @@ def _standing(ranking: PlanRanking, labels: Labels) -> str:
     return labels.text("rank_of", rank=ranking.current_rank, count=ranking.compared)
 
 
+def _year_summary(ranking: PlanRanking, labels: Labels) -> list[str]:
+    """What the ranking over the next twelve months says, and what changes after discounts."""
+    saving = f"{ranking.saving:.2f}"
+    parts = [
+        labels.text("year_other", plan=ranking.cheapest, saving=saving)
+        if ranking.cheapest
+        else labels.text("year_yours")
+    ]
+    after = ranking.after
+    if after and after != (ranking.cheapest or YOURS):
+        parts.append(
+            labels.text("after_yours")
+            if after == YOURS
+            else labels.text("after_other", plan=after)
+        )
+    return parts
+
+
+def summary(ranking: PlanRanking, labels: Labels) -> str:
+    """Where the plan stands, as a sentence in the language of the home."""
+    rank, count = ranking.current_rank, ranking.compared
+    if rank == 1:
+        parts = [labels.text("summary_cheapest", count=count)]
+    elif rank <= TOP:
+        parts = [labels.text("summary_top", rank=rank, count=count, top=TOP)]
+    else:
+        gap = f"{ranking.saving:.2f}"
+        parts = [labels.text("summary_above", rank=rank, count=count, gap=gap)]
+    if ranking.twelve_months:
+        parts += _year_summary(ranking, labels)
+    elif ranking.cheapest:
+        saving = f"{ranking.saving:.2f}"
+        parts.append(labels.text("summary_last_bill", plan=ranking.cheapest, saving=saving))
+    return " ".join(parts)
+
+
 def attributes(ranking: PlanRanking, labels: Labels) -> dict[str, Any]:
     """The state attributes of the rank sensor."""
     year = {"priced_over": "the next twelve months"} if ranking.twelve_months else {}
     return {
         **year,
-        "summary": ranking.sentence,
+        "summary": summary(ranking, labels),
         "standing": _standing(ranking, labels),
         "plans_compared": ranking.compared,
         "period_start": ranking.first_day.isoformat(),

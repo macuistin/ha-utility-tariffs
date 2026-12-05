@@ -7,6 +7,8 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- The bill dashboard shows its own words in the language Home Assistant is set to: Danish, German, Spanish, French, Irish, Italian, Dutch and Portuguese as well as English. Headings, tiles, the text in the pictures and the messages are translated. Dates, the lines of a bill and plan names stay as they are. The `summary` sentence of **Plan rank** follows the language too. The translations were not written by native speakers, so tell us about a wrong or clumsy one.
+
 - **Bill so far** has a `rows` attribute: the bill line by line as a table that adds up, with what each line is heading for, the same line on the last bill, the change and a total row. **Last bill** says for each earlier bill whether it is `whole`, its `per_day` cost and whether it is on a `new_plan`, and has `bills_per_day`, the cost a day over the whole bills. **Line by line** and **Bill by bill** on the This bill page of the bill dashboard read them and look the same. None is kept in the history. If you pasted the example dashboard, paste the new one from `docs/examples/bill-dashboard.yaml`.
 
 - **Cost per unit used** has a `spend` attribute: what the grid spend by day and hour adds up to and its worst hour of the week. **Grid spend by day and hour** on the Efficiency page reads it and looks the same.
