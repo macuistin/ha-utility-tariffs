@@ -16,7 +16,7 @@ from custom_components.utility_tariffs.helper.store_access import TariffStoreAcc
 from tests.helpers import async_reader
 from tests.support.building import build_store
 from tests.support.fixtures import flat, tariff, write_store
-from tests.test_sensor import DATA, NOON, _setup
+from tests.support.fuel import DATA, NOON, setup_fuel
 
 THREE = [{"name": "Day"}, {"name": "Night", "hours": "23:00-08:00"},
          {"name": "Peak", "hours": "17:00-19:00"}]
@@ -56,7 +56,7 @@ async def test_a_two_band_tariff_shows_both_prices_at_any_time_of_day(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
 ) -> None:
     freezer.move_to(NOON)  # the day band is in force, and the night price is still shown
-    await _setup(hass, _data("grow"))
+    await setup_fuel(hass, _data("grow"))
 
     day = hass.states.get("sensor.electricity_tariff_import_price_day")
     night = hass.states.get("sensor.electricity_tariff_import_price_night")
@@ -70,7 +70,7 @@ async def test_a_three_band_tariff_shows_every_band(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, _data("three"))
+    await setup_fuel(hass, _data("three"))
 
     for band, price in {"day": "0.3", "night": "0.1", "peak": "0.4"}.items():
         state = hass.states.get(f"sensor.electricity_tariff_import_price_{band}")
@@ -83,7 +83,7 @@ async def test_a_flat_tariff_has_one_band_price(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, _data("flat"))
+    await setup_fuel(hass, _data("flat"))
 
     state = hass.states.get("sensor.electricity_tariff_import_price_all_day")
     assert state is not None
@@ -94,7 +94,7 @@ async def test_more_than_three_bands_start_disabled(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, _data("four"))
+    entry = await setup_fuel(hass, _data("four"))
 
     registry = er.async_get(hass)
     band_entries = [
@@ -110,7 +110,7 @@ async def test_a_revision_that_adds_a_band_adds_its_sensor_without_a_reload(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
 ) -> None:
     freezer.move_to("2026-11-19 23:59:00+00:00")
-    await _setup(hass, _data("grow"))
+    await setup_fuel(hass, _data("grow"))
     assert hass.states.get("sensor.electricity_tariff_import_price_peak") is None
 
     freezer.move_to("2026-11-20 00:06:00+00:00")  # after the nightly read
@@ -126,7 +126,7 @@ async def test_a_revision_that_drops_a_band_removes_its_sensor(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
 ) -> None:
     freezer.move_to("2026-11-19 23:59:00+00:00")
-    entry = await _setup(hass, _data("shrink"))
+    entry = await setup_fuel(hass, _data("shrink"))
     assert hass.states.get("sensor.electricity_tariff_import_price_peak") is not None
 
     freezer.move_to("2026-11-20 00:06:00+00:00")
@@ -146,7 +146,7 @@ async def test_a_band_sensor_says_when_the_band_applies_and_when_it_next_starts(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
 ) -> None:
     freezer.move_to(NOON)  # the day band is in force
-    await _setup(hass, _data("three"))
+    await setup_fuel(hass, _data("three"))
 
     night = hass.states.get("sensor.electricity_tariff_import_price_night")
     day = hass.states.get("sensor.electricity_tariff_import_price_day")
@@ -169,7 +169,7 @@ async def test_a_band_sensor_splits_its_price_into_parts(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, _data("three"))
+    await setup_fuel(hass, _data("three"))
 
     state = hass.states.get("sensor.electricity_tariff_import_price_peak")
 

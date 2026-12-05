@@ -23,7 +23,7 @@ from tests.helpers import async_reader
 from tests.options_support import configure
 from tests.support.building import build_store
 from tests.support.fixtures import flat, write_store
-from tests.test_sensor import NOON, _options, _setup, _state
+from tests.support.fuel import NOON, options_of, setup_fuel, state_of
 
 METER = "sensor.meter_in"
 DATA = {
@@ -78,9 +78,9 @@ async def test_the_bill_charges_per_kw_of_the_load_set(
     freezer.move_to(NOON)
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
 
-    await _setup(hass, data=DATA, options={CONF_IMPORT_ENERGY: METER, CONF_CONNECTED_LOAD: 5})
+    await setup_fuel(hass, data=DATA, options={CONF_IMPORT_ENERGY: METER, CONF_CONNECTED_LOAD: 5})
 
-    assert float(_state(hass, "bill_so_far")) == 50.0  # 5 kW x 10 for the month
+    assert float(state_of(hass, "bill_so_far")) == 50.0  # 5 kW x 10 for the month
 
 
 async def test_there_is_no_bill_until_the_load_is_set(
@@ -89,21 +89,21 @@ async def test_there_is_no_bill_until_the_load_is_set(
     freezer.move_to(NOON)
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
 
-    await _setup(hass, data=DATA, options={CONF_IMPORT_ENERGY: METER})
+    await setup_fuel(hass, data=DATA, options={CONF_IMPORT_ENERGY: METER})
 
-    assert _state(hass, "bill_so_far") == "unknown"
+    assert state_of(hass, "bill_so_far") == "unknown"
 
 
 async def test_the_options_keep_the_connected_load(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, load_store: Path
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, data=DATA)
+    entry = await setup_fuel(hass, data=DATA)
 
     flow = await configure(hass, entry.entry_id, bills={CONF_CONNECTED_LOAD: 4.5})
 
     assert flow["type"] is FlowResultType.CREATE_ENTRY
-    assert _options(entry)[CONF_CONNECTED_LOAD] == 4.5
+    assert options_of(entry)[CONF_CONNECTED_LOAD] == 4.5
     await hass.async_block_till_done()
     await hass.config_entries.async_unload(entry.entry_id)
 

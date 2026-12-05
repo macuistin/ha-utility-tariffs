@@ -36,9 +36,8 @@ from custom_components.utility_tariffs.strategy import (
     async_sync_resource,
 )
 from tests.helpers import ROOT
-from tests.test_bill import METER, _set
-from tests.test_savings import HOUSE
-from tests.test_sensor import NOON, _setup
+from tests.support.fuel import NOON, setup_fuel
+from tests.support.meters import HOUSE, METER, set_meter
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
 IDS = re.compile(r"sensor\.electricity_tariff_(\w+)")
@@ -148,9 +147,9 @@ async def test_a_renamed_entity_is_found_by_its_key(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
     registry = er.async_get(hass)
     old = "sensor.electricity_tariff_bill_so_far"
     registry.async_update_entity(old, new_entity_id="sensor.home_bill")
@@ -175,8 +174,8 @@ async def test_the_websocket_command_returns_the_dashboard(
 ) -> None:
     client = await hass_ws_client(hass)  # type: ignore[misc, operator]  # before time is frozen
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER})
+    set_meter(hass, METER, 100.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
 
     await client.send_json({"id": 1, "type": f"{DOMAIN}/dashboard"})
     reply = await client.receive_json()

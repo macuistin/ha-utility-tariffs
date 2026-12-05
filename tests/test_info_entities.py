@@ -12,16 +12,15 @@ from utility_tariffs_lib.tariffstore import folder_reader
 
 from custom_components.utility_tariffs.const import DOMAIN
 from tests.support.building import build_store
-from tests.support.fixtures import tariff, write_store
-from tests.test_cache_options import CountingReader
-from tests.test_sensor import NOON, _coordinator, _setup, _sub_id
+from tests.support.fixtures import CountingReader, tariff, write_store
+from tests.support.fuel import NOON, coordinator_of, setup_fuel, subentry_id
 
 
 async def test_the_dates_the_prices_apply_are_shown(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     assert hass.states.get("sensor.electricity_tariff_prices_valid_from").state == "2026-11-01"
     assert hass.states.get("sensor.electricity_tariff_prices_valid_to").state == "unknown"
@@ -31,7 +30,7 @@ async def test_the_time_of_the_last_read_is_shown(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     assert hass.states.get("sensor.electricity_tariff_prices_last_read").state == (
         "2026-11-14T12:00:00+00:00"
@@ -42,7 +41,7 @@ async def test_the_summary_names_the_plan_and_describes_it(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     state = hass.states.get("sensor.electricity_tariff_tariff_summary")
     assert state is not None
@@ -63,7 +62,7 @@ async def test_the_store_is_not_offline_when_it_can_be_read(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     assert hass.states.get("binary_sensor.electricity_tariff_tariff_store_offline").state == "off"
     assert hass.states.get("binary_sensor.electricity_tariff_tomorrow_s_prices_available") is None
@@ -77,9 +76,9 @@ async def test_a_plan_that_is_ending_with_nothing_after_it_raises_a_repair(
     build_store(ending)
     use_store(folder_reader(ending))
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
-    issue = ir.async_get(hass).async_get_issue(DOMAIN, f"plan_ending_{_sub_id(entry)}")
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, f"plan_ending_{subentry_id(entry)}")
     assert issue is not None
     assert issue.translation_placeholders is not None
     assert issue.translation_placeholders["date"] == "2026-11-20"
@@ -90,9 +89,9 @@ async def test_no_plan_ending_repair_for_an_open_ended_plan(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
-    assert ir.async_get(hass).async_get_issue(DOMAIN, f"plan_ending_{_sub_id(entry)}") is None
+    assert ir.async_get(hass).async_get_issue(DOMAIN, f"plan_ending_{subentry_id(entry)}") is None
     await hass.config_entries.async_unload(entry.entry_id)
 
 
@@ -102,10 +101,10 @@ async def test_days_without_reaching_the_store_raise_a_repair_that_clears_when_i
     reader = CountingReader(use_store())
     use_store(reader)
     freezer.move_to(NOON)
-    entry = await _setup(hass)
-    coordinator = _coordinator(entry)
+    entry = await setup_fuel(hass)
+    coordinator = coordinator_of(entry)
     issues = ir.async_get(hass)
-    issue_id = f"store_unreached_{_sub_id(entry)}"
+    issue_id = f"store_unreached_{subentry_id(entry)}"
 
     reader.down = True
     freezer.move_to("2026-11-17 12:00:00+00:00")

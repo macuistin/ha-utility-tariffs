@@ -3,32 +3,26 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
-from utility_tariffs_lib.tariff import SlotEnergy
 
 from custom_components.utility_tariffs.cheap_share import CheapShare, cheap_bands, share_rating
 from custom_components.utility_tariffs.const import (
     CHEAP_BELOW_AVERAGE,
     CONF_CHEAP_RULE,
-    CONF_IMPORT_ENERGY,
 )
 from tests.options_support import configure
-from tests.test_sensor import DATA, NOON, _coordinator, _options, _setup
+from tests.support.fuel import NOON, coordinator_of, options_of, setup_fuel
+from tests.support.meters import book_import, import_meter_setup
 
-METER = "sensor.meter_in"
 DAY = "sensor.electricity_tariff_cheap_electricity_used_today"
 PERIOD = "sensor.electricity_tariff_cheap_electricity_used_this_bill_period"
 THIRTY = "sensor.electricity_tariff_cheap_electricity_used_last_30_days"
 
-
-def _at(hour: int, day: int = 14) -> datetime:
-    return datetime(2026, 11, day, hour, tzinfo=timezone.utc)
 
 
 def test_the_cheap_bands_are_the_lowest_priced() -> None:
@@ -65,30 +59,13 @@ def test_the_rating_steps(percent: float, label: str) -> None:
     assert share_rating(percent) == label
 
 
-async def _meter_setup(hass: HomeAssistant, freezer: FrozenDateTimeFactory, plan: str = "plan"):
-    freezer.move_to(NOON)
-    hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
-    data = DATA if plan == "plan" else {**DATA, "tariff": "flat", "area": "all"}
-    entry = await _setup(hass, data, options={CONF_IMPORT_ENERGY: METER})
-    accountant = _coordinator(entry).accountant
-    assert accountant is not None
-    return entry, accountant
-
-
-def _book(accountant, kwh: float, hour: int, day: int = 14) -> None:  # type: ignore[no-untyped-def]
-    start = _at(hour, day)
-    accountant.store.record(
-        SlotEnergy(flows={"import": kwh}), start, start.replace(minute=30)
-    )
-
-
 async def test_the_share_is_the_energy_in_the_cheapest_band(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 1.0, 2)  # night, 0.15
-    _book(accountant, 3.0, 10)  # day, 0.30
-    _coordinator(entry).async_update_listeners()
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 1.0, 2)  # night, 0.15
+    book_import(accountant, 3.0, 10)  # day, 0.30
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get(DAY)
@@ -103,10 +80,10 @@ async def test_the_share_is_the_energy_in_the_cheapest_band(
 async def test_the_bill_period_counts_earlier_days_and_today_does_not(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 2.0, 10)  # today, day rate
-    _book(accountant, 2.0, 2, day=12)  # two days back, night rate
-    _coordinator(entry).async_update_listeners()
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 2.0, 10)  # today, day rate
+    book_import(accountant, 2.0, 2, day=12)  # two days back, night rate
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     assert float(hass.states.get(DAY).state) == 0.0  # type: ignore[union-attr]
@@ -116,9 +93,9 @@ async def test_the_bill_period_counts_earlier_days_and_today_does_not(
 async def test_a_flat_tariff_shows_zero_and_is_not_unavailable(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer, plan="flat")
-    _book(accountant, 2.0, 10)
-    _coordinator(entry).async_update_listeners()
+    entry, accountant = await import_meter_setup(hass, freezer, plan="flat")
+    book_import(accountant, 2.0, 10)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get(DAY)
@@ -130,7 +107,7 @@ async def test_a_flat_tariff_shows_zero_and_is_not_unavailable(
 async def test_the_thirty_day_sensor_is_off_until_enabled(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    await _meter_setup(hass, freezer)
+    await import_meter_setup(hass, freezer)
 
     assert hass.states.get(THIRTY) is None
 
@@ -139,7 +116,7 @@ async def test_there_are_no_cheap_sensors_without_a_meter(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     assert hass.states.get(DAY) is None
 
@@ -148,9 +125,9 @@ async def test_there_are_no_cheap_sensors_without_a_meter(
 async def test_the_band_edges_follow_the_tariff(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path], hour: int
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 1.0, hour, day=13 if hour == 23 else 14)
-    _coordinator(entry).async_update_listeners()
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 1.0, hour, day=13 if hour == 23 else 14)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get(PERIOD)
@@ -165,13 +142,13 @@ RATING = "sensor.electricity_tariff_cheap_electricity_rating_today"
 async def test_the_rating_labels_todays_share_and_is_unknown_on_an_empty_day(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     state = hass.states.get(RATING)
     assert state is not None and state.state == "unknown"
 
-    _book(accountant, 1.0, 2)  # night
-    _book(accountant, 3.0, 10)  # day: a quarter was cheap
-    _coordinator(entry).async_update_listeners()
+    book_import(accountant, 1.0, 2)  # night
+    book_import(accountant, 3.0, 10)  # day: a quarter was cheap
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get(RATING)
@@ -183,9 +160,9 @@ async def test_the_rating_labels_todays_share_and_is_unknown_on_an_empty_day(
 async def test_a_flat_tariff_has_the_lowest_rating(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer, plan="flat")
-    _book(accountant, 2.0, 10)
-    _coordinator(entry).async_update_listeners()
+    entry, accountant = await import_meter_setup(hass, freezer, plan="flat")
+    book_import(accountant, 2.0, 10)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get(RATING)
@@ -195,7 +172,7 @@ async def test_a_flat_tariff_has_the_lowest_rating(
 async def test_the_options_flow_saves_the_cheap_rule_only_when_changed(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, _ = await _meter_setup(hass, freezer)
+    entry, _ = await import_meter_setup(hass, freezer)
     result = await configure(
         hass,
         entry.entry_id,
@@ -205,4 +182,4 @@ async def test_the_options_flow_saves_the_cheap_rule_only_when_changed(
     await hass.async_block_till_done()
 
     assert result["type"] == "create_entry"
-    assert _options(entry)[CONF_CHEAP_RULE] == CHEAP_BELOW_AVERAGE
+    assert options_of(entry)[CONF_CHEAP_RULE] == CHEAP_BELOW_AVERAGE

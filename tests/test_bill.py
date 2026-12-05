@@ -23,38 +23,27 @@ from custom_components.utility_tariffs.const import (
 from custom_components.utility_tariffs.diagnostics import async_get_config_entry_diagnostics
 from custom_components.utility_tariffs.energy_store import storage_key
 from tests.options_support import configure
-from tests.test_cheap_share import _book, _coordinator, _meter_setup
-from tests.test_sensor import NOON, _options, _setup, _state, _sub_id
+from tests.support.fuel import NOON, coordinator_of, options_of, setup_fuel, state_of, subentry_id
+from tests.support.meters import METER, book_import, import_meter_setup, pass_minute, set_meter
 
-METER = "sensor.meter_in"
 EXPORT_METER = "sensor.meter_out"
-
-
-def _set(hass: HomeAssistant, entity_id: str, value: float, unit: str = "kWh") -> None:
-    hass.states.async_set(entity_id, str(value), {"unit_of_measurement": unit})
-
-
-async def _minute(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
-    freezer.tick(timedelta(minutes=1))
-    async_fire_time_changed(hass)
-    await hass.async_block_till_done()
 
 
 async def _setup_with_meters(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, EXPORT_METER, 20.0)
-    entry = await _setup(
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, EXPORT_METER, 20.0)
+    entry = await setup_fuel(
         hass, options={CONF_IMPORT_ENERGY: METER, CONF_EXPORT_ENERGY: EXPORT_METER}
     )
-    assert _options(entry)[CONF_IMPORT_ENERGY] == METER
+    assert options_of(entry)[CONF_IMPORT_ENERGY] == METER
 
 
 async def test_no_bill_sensors_without_a_meter(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     assert hass.states.get("sensor.electricity_tariff_bill_so_far") is None
 
@@ -63,49 +52,49 @@ async def test_the_import_the_meter_counts_is_priced_into_the_bill(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     await _setup_with_meters(hass, freezer)
-    before = float(_state(hass, "bill_so_far"))
+    before = float(state_of(hass, "bill_so_far"))
 
-    _set(hass, METER, 101.0)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 101.0)
+    await pass_minute(hass, freezer)
 
-    assert float(_state(hass, "import_this_bill_period")) == 1.0
-    assert float(_state(hass, "bill_so_far")) > before
+    assert float(state_of(hass, "import_this_bill_period")) == 1.0
+    assert float(state_of(hass, "bill_so_far")) > before
 
 
 async def test_a_meter_in_watt_hours_is_converted(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100000.0, "Wh")
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER})
+    set_meter(hass, METER, 100000.0, "Wh")
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
 
-    _set(hass, METER, 100500.0, "Wh")
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 100500.0, "Wh")
+    await pass_minute(hass, freezer)
 
-    assert float(_state(hass, "import_this_bill_period")) == 0.5
+    assert float(state_of(hass, "import_this_bill_period")) == 0.5
 
 
 async def test_export_is_credited(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     await _setup_with_meters(hass, freezer)
-    before = float(_state(hass, "bill_so_far"))
+    before = float(state_of(hass, "bill_so_far"))
 
-    _set(hass, EXPORT_METER, 22.0)
-    await _minute(hass, freezer)
+    set_meter(hass, EXPORT_METER, 22.0)
+    await pass_minute(hass, freezer)
 
-    assert float(_state(hass, "bill_so_far")) <= before
+    assert float(state_of(hass, "bill_so_far")) <= before
 
 
 async def test_the_cost_rate_is_the_power_at_the_price_in_force(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     await _setup_with_meters(hass, freezer)
-    assert _state(hass, "cost_rate") == "unknown"  # one reading is not a power
+    assert state_of(hass, "cost_rate") == "unknown"  # one reading is not a power
 
     for step in range(1, 5):
-        _set(hass, METER, 100.0 + 0.05 * step)  # 3 kW
-        await _minute(hass, freezer)
+        set_meter(hass, METER, 100.0 + 0.05 * step)  # 3 kW
+        await pass_minute(hass, freezer)
 
     state = hass.states.get("sensor.electricity_tariff_cost_rate")
     assert state is not None
@@ -131,16 +120,16 @@ async def test_the_options_flow_saves_and_clears_the_meters(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
 
     await configure(
         hass, entry.entry_id, meters={CONF_IMPORT_ENERGY: METER, CONF_EXPORT_ENERGY: EXPORT_METER}
     )
     await hass.async_block_till_done()  # the reload the save schedules
-    assert _options(entry) == {CONF_IMPORT_ENERGY: METER, CONF_EXPORT_ENERGY: EXPORT_METER}
+    assert options_of(entry) == {CONF_IMPORT_ENERGY: METER, CONF_EXPORT_ENERGY: EXPORT_METER}
 
     await configure(hass, entry.entry_id, meters={})
-    assert _options(entry) == {}
+    assert options_of(entry) == {}
     await hass.async_block_till_done()
     assert await hass.config_entries.async_unload(entry.entry_id)
 
@@ -153,15 +142,15 @@ async def test_the_history_survives_a_restart_and_goes_with_the_plan(
 ) -> None:
     await _setup_with_meters(hass, freezer)
     entry = hass.config_entries.async_entries(DOMAIN)[0]
-    _set(hass, METER, 101.0)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 101.0)
+    await pass_minute(hass, freezer)
     assert await hass.config_entries.async_unload(entry.entry_id)
-    key = storage_key(_sub_id(entry))
+    key = storage_key(subentry_id(entry))
     assert hass_storage[key]["data"]["days"]
 
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
-    assert float(_state(hass, "import_this_bill_period")) == 1.0
+    assert float(state_of(hass, "import_this_bill_period")) == 1.0
 
     await hass.config_entries.async_remove(entry.entry_id)
     assert key not in hass_storage
@@ -181,18 +170,18 @@ async def test_an_unreadable_saved_history_starts_fresh(
         "key": storage_key("fixed"),
         "data": {"days": days},
     }
-    _set(hass, METER, 1.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER}, entry_id="fixed")
+    set_meter(hass, METER, 1.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER}, entry_id="fixed")
 
-    assert float(_state(hass, "import_this_bill_period")) == 0.0
+    assert float(state_of(hass, "import_this_bill_period")) == 0.0
 
 
 async def test_the_bill_dates_the_user_sets_replace_the_tariffs(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)  # 14 November
-    _set(hass, METER, 100.0)
-    await _setup(
+    set_meter(hass, METER, 100.0)
+    await setup_fuel(
         hass,
         options={
             CONF_IMPORT_ENERGY: METER,
@@ -212,8 +201,8 @@ async def test_without_set_dates_the_tariffs_own_apply(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER})
+    set_meter(hass, METER, 100.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
 
     attributes = hass.states.get("sensor.electricity_tariff_bill_so_far").attributes
     assert attributes["period_start"] == "2026-11-01"
@@ -224,13 +213,13 @@ async def test_a_jump_no_supply_could_deliver_is_not_billed_and_is_reported(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     await _setup_with_meters(hass, freezer)
-    before = float(_state(hass, "bill_so_far"))
+    before = float(state_of(hass, "bill_so_far"))
 
-    _set(hass, METER, 5000.0)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 5000.0)
+    await pass_minute(hass, freezer)
 
-    assert float(_state(hass, "import_this_bill_period")) == 0.0
-    assert float(_state(hass, "bill_so_far")) == before
+    assert float(state_of(hass, "import_this_bill_period")) == 0.0
+    assert float(state_of(hass, "bill_so_far")) == before
     issue = ir.async_get(hass).async_get_issue(DOMAIN, "meter_readings_left_out")
     assert issue is not None
     assert issue.translation_placeholders is not None
@@ -241,8 +230,8 @@ async def test_the_repair_clears_a_day_after_the_last_bad_reading(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     await _setup_with_meters(hass, freezer)
-    _set(hass, METER, 5000.0)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 5000.0)
+    await pass_minute(hass, freezer)
     assert ir.async_get(hass).async_get_issue(DOMAIN, "meter_readings_left_out") is not None
 
     freezer.tick(timedelta(hours=25))
@@ -257,12 +246,12 @@ async def test_a_negative_reading_is_not_booked_as_use(
 ) -> None:
     await _setup_with_meters(hass, freezer)
 
-    _set(hass, METER, -3.0)
-    await _minute(hass, freezer)
-    _set(hass, METER, 100.4)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, -3.0)
+    await pass_minute(hass, freezer)
+    set_meter(hass, METER, 100.4)
+    await pass_minute(hass, freezer)
 
-    assert float(_state(hass, "import_this_bill_period")) == 0.0
+    assert float(state_of(hass, "import_this_bill_period")) == 0.0
 
 
 async def test_a_reset_is_not_booked_and_raises_no_repair(
@@ -270,12 +259,12 @@ async def test_a_reset_is_not_booked_and_raises_no_repair(
 ) -> None:
     await _setup_with_meters(hass, freezer)
 
-    _set(hass, METER, 2.0)
-    await _minute(hass, freezer)
-    _set(hass, METER, 2.5)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 2.0)
+    await pass_minute(hass, freezer)
+    set_meter(hass, METER, 2.5)
+    await pass_minute(hass, freezer)
 
-    assert float(_state(hass, "import_this_bill_period")) == 0.5
+    assert float(state_of(hass, "import_this_bill_period")) == 0.5
     assert ir.async_get(hass).async_get_issue(DOMAIN, "meter_readings_left_out") is None
 
 
@@ -283,21 +272,21 @@ async def test_the_limit_in_the_options_decides_what_is_too_large(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_MAX_METER_KW: 6.0})
+    set_meter(hass, METER, 100.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER, CONF_MAX_METER_KW: 6.0})
 
-    _set(hass, METER, 100.2)  # 12 kW for the minute
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 100.2)  # 12 kW for the minute
+    await pass_minute(hass, freezer)
 
-    assert float(_state(hass, "import_this_bill_period")) == 0.0
+    assert float(state_of(hass, "import_this_bill_period")) == 0.0
 
 
 async def test_diagnostics_list_what_was_left_out(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     await _setup_with_meters(hass, freezer)
-    _set(hass, METER, 5000.0)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 5000.0)
+    await pass_minute(hass, freezer)
     [entry] = hass.config_entries.async_entries(DOMAIN)
 
     report = await async_get_config_entry_diagnostics(hass, entry)
@@ -311,10 +300,10 @@ async def test_the_bill_lists_each_line_it_paid(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    await _setup(hass, options={CONF_IMPORT_ENERGY: METER})
-    _set(hass, METER, 112.0)
-    await _minute(hass, freezer)
+    set_meter(hass, METER, 100.0)
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
+    set_meter(hass, METER, 112.0)
+    await pass_minute(hass, freezer)
 
     state = hass.states.get("sensor.electricity_tariff_bill_so_far")
 
@@ -327,11 +316,11 @@ async def test_the_bill_lists_each_line_it_paid(
 async def test_the_projection_is_the_bill_so_far_plus_the_recent_pace_for_the_days_left(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     for day in (12, 13):
-        _book(accountant, 5.0, 10, day=day)  # two whole days at the same pace
-    _book(accountant, 2.0, 10, day=14)  # today, not yet whole
-    _coordinator(entry).async_update_listeners()
+        book_import(accountant, 5.0, 10, day=day)  # two whole days at the same pace
+    book_import(accountant, 2.0, 10, day=14)  # today, not yet whole
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get("sensor.electricity_tariff_bill_so_far")
@@ -339,7 +328,7 @@ async def test_the_projection_is_the_bill_so_far_plus_the_recent_pace_for_the_da
     assert state is not None
     assert state.attributes["days_left"] == 16
     history = accountant.store.history
-    definition = _coordinator(entry).data.definition
+    definition = coordinator_of(entry).data.definition
     one_day = price_period(history, definition, date(2026, 11, 12), PeriodRules(since=date(2026, 11, 12)))
     expected = float(state.state) + 16 * float(one_day.priced.total)
     assert state.attributes["projected_bill"] == pytest.approx(expected, abs=0.01)
@@ -348,9 +337,9 @@ async def test_the_projection_is_the_bill_so_far_plus_the_recent_pace_for_the_da
 async def test_there_is_no_projection_before_a_whole_day_is_recorded(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 2.0, 10, day=14)  # only today
-    _coordinator(entry).async_update_listeners()
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 2.0, 10, day=14)  # only today
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get("sensor.electricity_tariff_bill_so_far")
@@ -368,9 +357,9 @@ async def test_a_period_split_in_two_pieces_adds_up_to_the_same_bill(
 
     await _setup_with_meters(hass, freezer)
     entry = hass.config_entries.async_entries(DOMAIN)[0]
-    coordinator = _coordinator(entry)
-    _set(hass, METER, 103.0)
-    await _minute(hass, freezer)
+    coordinator = coordinator_of(entry)
+    set_meter(hass, METER, 103.0)
+    await pass_minute(hass, freezer)
     whole = hass.states.get("sensor.electricity_tariff_bill_so_far")
     assert whole is not None
     data = coordinator.data
@@ -383,7 +372,7 @@ async def test_a_period_split_in_two_pieces_adds_up_to_the_same_bill(
         ),
     )
 
-    await _minute(hass, freezer)
+    await pass_minute(hass, freezer)
 
     split = hass.states.get("sensor.electricity_tariff_bill_so_far")
     assert split is not None
@@ -396,11 +385,11 @@ async def test_a_period_split_in_two_pieces_adds_up_to_the_same_bill(
 async def test_each_line_is_heading_for_what_the_projected_bill_adds_up_to(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     for day in (12, 13):
-        _book(accountant, 5.0, 10, day=day)
-    _book(accountant, 2.0, 10, day=14)
-    _coordinator(entry).async_update_listeners()
+        book_import(accountant, 5.0, 10, day=day)
+    book_import(accountant, 2.0, 10, day=14)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get("sensor.electricity_tariff_bill_so_far")
@@ -415,9 +404,9 @@ async def test_each_line_is_heading_for_what_the_projected_bill_adds_up_to(
 async def test_no_line_is_projected_before_a_whole_day_is_recorded(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 2.0, 10, day=14)
-    _coordinator(entry).async_update_listeners()
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 2.0, 10, day=14)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get("sensor.electricity_tariff_bill_so_far")
@@ -431,10 +420,10 @@ async def test_no_line_is_projected_before_a_whole_day_is_recorded(
 async def test_the_bill_lists_each_recorded_day_with_its_lines(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 5.0, 10, day=12)
-    _book(accountant, 2.0, 10, day=14)  # the 13th holds nothing
-    _coordinator(entry).async_update_listeners()
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 5.0, 10, day=12)
+    book_import(accountant, 2.0, 10, day=14)  # the 13th holds nothing
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get("sensor.electricity_tariff_bill_so_far")
@@ -449,16 +438,16 @@ async def test_the_bill_lists_each_recorded_day_with_its_lines(
 async def test_a_day_is_priced_again_when_more_energy_is_booked_on_it(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
-    _book(accountant, 2.0, 10, day=14)
-    _coordinator(entry).async_update_listeners()
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 2.0, 10, day=14)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
     state = hass.states.get("sensor.electricity_tariff_bill_so_far")
     assert state is not None
     before = state.attributes["days"][-1]["total"]
 
-    _book(accountant, 3.0, 11, day=14)
-    _coordinator(entry).async_update_listeners()
+    book_import(accountant, 3.0, 11, day=14)
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get("sensor.electricity_tariff_bill_so_far")

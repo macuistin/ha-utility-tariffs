@@ -28,7 +28,7 @@ from custom_components.utility_tariffs.helper.store_access import PriceStoreAcce
 from tests.helpers import async_reader
 from tests.support.building import build_store
 from tests.support.fixtures import flat, write_store
-from tests.test_sensor import DATA, NOON, _options, _setup, _state, _sub_id
+from tests.support.fuel import DATA, NOON, options_of, setup_fuel, state_of, subentry_id
 
 AGILE_BILL = {"total": {
     "kind": "tax", "name": "VAT", "mode": "included", "percent": "$country.vat_percent",
@@ -105,11 +105,11 @@ async def test_a_fixed_tariff_is_forecast_over_a_revision_the_store_already_hold
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, FLAT)
+    await setup_fuel(hass, FLAT)
 
-    assert _state(hass, "price_forecast") == "2026-11-20T00:00:00+00:00"  # prices hold until then
+    assert state_of(hass, "price_forecast") == "2026-11-20T00:00:00+00:00"  # prices hold until then
     assert attributes(hass, "price_forecast")["prices_fixed"] is True
-    assert _state(hass, "next_tariff_change") == "2026-11-20T00:00:00+00:00"
+    assert state_of(hass, "next_tariff_change") == "2026-11-20T00:00:00+00:00"
     change = attributes(hass, "next_tariff_change")
     assert change["import_prices_before"] == {"All day": 0.25}
     assert change["import_prices_after"] == {"All day": 0.3}
@@ -126,15 +126,15 @@ async def test_the_price_now_follows_the_revision_when_it_starts(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
 ) -> None:
     freezer.move_to("2026-11-19 23:59:00+00:00")
-    await _setup(hass, FLAT)
-    assert _state(hass, "import_price") == "0.25"
+    await setup_fuel(hass, FLAT)
+    assert state_of(hass, "import_price") == "0.25"
 
     freezer.move_to("2026-11-20 00:00:30+00:00")
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
-    assert _state(hass, "import_price") == "0.3"
-    assert _state(hass, "next_tariff_change") == "unknown"
-    assert _state(hass, "price_forecast") == "unknown"  # nothing later: fixed until further notice
+    assert state_of(hass, "import_price") == "0.3"
+    assert state_of(hass, "next_tariff_change") == "unknown"
+    assert state_of(hass, "price_forecast") == "unknown"  # nothing later: fixed until further notice
 
 
 async def test_a_feed_tariff_shows_the_published_prices_and_where_they_stop(
@@ -142,10 +142,10 @@ async def test_a_feed_tariff_shows_the_published_prices_and_where_they_stop(
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 14))  # tomorrow is not published yet
     freezer.move_to(NOON)
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
-    assert _state(hass, "import_price") == "0.25"
-    assert _state(hass, "price_forecast") == "2026-11-15T00:00:00+00:00"
+    assert state_of(hass, "import_price") == "0.25"
+    assert state_of(hass, "price_forecast") == "2026-11-15T00:00:00+00:00"
     forecast = attributes(hass, "price_forecast")
     assert forecast["complete"] is False  # the second day is missing
     assert {row["source"] for row in forecast["slots"]} == {"published"}
@@ -157,15 +157,15 @@ async def test_tomorrows_prices_are_read_again_through_the_afternoon(
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 14))
     freezer.move_to("2026-11-14 15:50:00+00:00")
-    await _setup(hass, FEED)
-    assert _state(hass, "price_forecast") == "2026-11-15T00:00:00+00:00"
+    await setup_fuel(hass, FEED)
+    assert state_of(hass, "price_forecast") == "2026-11-15T00:00:00+00:00"
 
     feed.publish(date(2026, 11, 15), date(2026, 11, 15))
     freezer.move_to("2026-11-14 16:02:30+00:00")
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
-    assert _state(hass, "price_forecast") == "2026-11-16T00:00:00+00:00"
+    assert state_of(hass, "price_forecast") == "2026-11-16T00:00:00+00:00"
     assert attributes(hass, "price_forecast")["complete"] is True
 
 
@@ -174,18 +174,18 @@ async def test_the_level_and_the_next_low_and_high_price_follow_the_percentiles(
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 15))
     freezer.move_to(EVENING)  # 17:30, in the dear stretch
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
-    assert _state(hass, "import_price") == "0.4"
-    assert _state(hass, "price_level") == "high"
+    assert state_of(hass, "import_price") == "0.4"
+    assert state_of(hass, "price_level") == "high"
     assert attributes(hass, "price_level")["basis"] == "history"
     history = attributes(hass, "price_forecast")["history_percentiles"]
     assert history == {"p10": 0.25, "p50": 0.4, "p90": 0.4, "days": 28}
-    assert _state(hass, "next_low_price") == "2026-11-15T00:00:00+00:00"
+    assert state_of(hass, "next_low_price") == "2026-11-15T00:00:00+00:00"
     low = attributes(hass, "next_low_price")
     assert (low["ends"], low["price"], low["threshold"], low["percentile"]) == (
         "2026-11-15T06:00:00+00:00", 0.1, 0.1, 10)
-    assert _state(hass, "next_high_price") == "2026-11-14T17:30:00+00:00"  # it is high now
+    assert state_of(hass, "next_high_price") == "2026-11-14T17:30:00+00:00"  # it is high now
 
 
 async def test_the_level_uses_the_forecast_until_there_is_a_week_of_history(
@@ -193,11 +193,11 @@ async def test_the_level_uses_the_forecast_until_there_is_a_week_of_history(
 ) -> None:
     feed.publish(date(2026, 11, 13), date(2026, 11, 15))
     freezer.move_to(EVENING)
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
     assert attributes(hass, "price_forecast")["history_percentiles"] is None
     assert attributes(hass, "price_level")["basis"] == "forecast"
-    assert _state(hass, "price_level") == "high"
+    assert state_of(hass, "price_level") == "high"
 
 
 async def test_changing_a_percentile_moves_what_counts_as_low_with_no_reload(
@@ -205,7 +205,7 @@ async def test_changing_a_percentile_moves_what_counts_as_low_with_no_reload(
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 15))
     freezer.move_to(EVENING)
-    entry = await _setup(hass, FEED)
+    entry = await setup_fuel(hass, FEED)
     assert attributes(hass, "next_low_price")["threshold"] == 0.1
 
     await hass.services.async_call(
@@ -214,10 +214,10 @@ async def test_changing_a_percentile_moves_what_counts_as_low_with_no_reload(
     )
     await hass.async_block_till_done()
 
-    assert _options(entry)["low_percentile"] == 40
+    assert options_of(entry)["low_percentile"] == 40
     low = attributes(hass, "next_low_price")
     assert (low["threshold"], low["percentile"]) == (0.25, 40)  # the 40th price known is 0.25
-    assert _state(hass, "next_low_price") == "2026-11-14T19:00:00+00:00"  # 0.25 is low enough now
+    assert state_of(hass, "next_low_price") == "2026-11-14T19:00:00+00:00"  # 0.25 is low enough now
     assert float(hass.states.get("number.electricity_tariff_high_price_percentile").state) == 90
 
 
@@ -227,9 +227,9 @@ async def test_a_repair_is_raised_when_tomorrow_is_still_missing_late_in_the_eve
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 15) if published else date(2026, 11, 14))
     freezer.move_to("2026-11-14 22:30:00+00:00")
-    entry = await _setup(hass, FEED)
+    entry = await setup_fuel(hass, FEED)
 
-    issue = ir.async_get(hass).async_get_issue(DOMAIN, f"prices_not_published_{_sub_id(entry)}")
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, f"prices_not_published_{subentry_id(entry)}")
     assert (issue is not None) is (not published)
 
 
@@ -238,7 +238,7 @@ async def test_get_prices_names_the_source_of_each_price_and_how_far_they_are_kn
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 14))
     freezer.move_to(NOON)
-    entry = await _setup(hass, FEED)
+    entry = await setup_fuel(hass, FEED)
 
     reply = await hass.services.async_call(
         DOMAIN, "get_prices", {"config_entry_id": entry.entry_id, "end": "2026-11-16 00:00:00"},
@@ -256,9 +256,9 @@ async def test_the_windows_are_still_searched_over_today_and_tomorrow_only(
 ) -> None:
     """The dearer revision from the 20th is held, but a window is for the next day or so."""
     freezer.move_to(NOON)
-    entry = await _setup(hass, FLAT)
+    entry = await setup_fuel(hass, FLAT)
 
-    assert _state(hass, "dearest_window_start") < "2026-11-16"
+    assert state_of(hass, "dearest_window_start") < "2026-11-16"
     reply = await hass.services.async_call(
         DOMAIN, "find_window",
         {"config_entry_id": entry.entry_id, "duration": "01:00:00", "highest": True},
@@ -273,7 +273,7 @@ async def test_tomorrow_available_follows_what_the_feed_has_published(
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 15) if published else date(2026, 11, 14))
     freezer.move_to(EVENING)
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
     state = hass.states.get("binary_sensor.electricity_tariff_tomorrow_s_prices_available")
     assert state is not None
@@ -284,7 +284,7 @@ async def test_a_two_band_tariff_gives_a_handful_of_rate_rows_in_the_evcc_shape(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: object
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     rows = attributes(hass, "price_forecast")["import_rates"]
 
@@ -301,7 +301,7 @@ async def test_the_export_rates_follow_the_export_price(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, FLAT)
+    await setup_fuel(hass, FLAT)
 
     [row] = attributes(hass, "price_forecast")["export_rates"]
 
@@ -314,7 +314,7 @@ async def test_a_feed_tariff_stays_far_below_the_recorder_limit(
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 15))
     freezer.move_to(EVENING)
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
     forecast = attributes(hass, "price_forecast")
 
@@ -328,19 +328,19 @@ async def test_tomorrows_figures_are_unknown_until_tomorrow_is_priced(
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 14))  # tomorrow is not published yet
     freezer.move_to(EVENING)
-    entry = await _setup(hass, FEED)
+    entry = await setup_fuel(hass, FEED)
     registry = er.async_get(hass)
     registry.async_update_entity("sensor.electricity_tariff_lowest_import_price_tomorrow", disabled_by=None)
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
-    assert _state(hass, "lowest_import_price_tomorrow") == "unknown"
+    assert state_of(hass, "lowest_import_price_tomorrow") == "unknown"
 
     feed.publish(date(2026, 11, 15), date(2026, 11, 15))
     freezer.move_to("2026-11-14 18:02:30+00:00")
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
-    assert _state(hass, "lowest_import_price_tomorrow") == "0.1"
+    assert state_of(hass, "lowest_import_price_tomorrow") == "0.1"
 
 
 def _publish_with_negative_evening(feed: Feed) -> None:
@@ -360,9 +360,9 @@ async def test_the_negative_price_sensor_is_on_while_the_price_is_below_zero(
 ) -> None:
     _publish_with_negative_evening(feed)
     freezer.move_to(EVENING)
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
-    assert float(_state(hass, "import_price")) < 0
+    assert float(state_of(hass, "import_price")) < 0
     state = hass.states.get("binary_sensor.electricity_tariff_negative_price")
     assert state is not None
     assert state.state == "on"
@@ -380,7 +380,7 @@ async def test_a_fixed_tariff_has_no_negative_price_sensor(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, FLAT)
+    await setup_fuel(hass, FLAT)
 
     assert hass.states.get("binary_sensor.electricity_tariff_negative_price") is None
 
@@ -390,7 +390,7 @@ async def test_a_feed_tariff_has_no_band_price_sensor(
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 15))
     freezer.move_to(NOON)
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
     assert hass.states.get("sensor.electricity_tariff_import_price_all_day") is None
 
@@ -400,7 +400,7 @@ async def test_the_price_level_sensor_names_its_thresholds_and_the_runs_of_each_
 ) -> None:
     feed.publish(FIRST_DAY, date(2026, 11, 15))
     freezer.move_to(NOON)
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
     level = attributes(hass, "price_level")
 
@@ -423,9 +423,9 @@ async def test_a_price_four_times_the_middle_is_a_spike_and_a_normal_peak_is_not
     feed.publish(FIRST_DAY, date(2026, 11, 15))
     freezer.move_to(EVENING)  # 17:30: the 0.40 peak, against a middle price of 0.25
 
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
-    assert _state(hass, "import_price") == "0.4"
+    assert state_of(hass, "import_price") == "0.4"
     assert hass.states.get("binary_sensor.electricity_tariff_price_spike").state == "off"  # type: ignore[union-attr]
 
 
@@ -442,9 +442,9 @@ async def test_a_price_at_least_twice_the_usual_for_the_hour_is_a_spike(
     feed.publish(FIRST_DAY, date(2026, 11, 15))
     freezer.move_to(EVENING)  # 17:30, slot 35: usually 0.40, today 0.90
 
-    await _setup(hass, FEED)
+    await setup_fuel(hass, FEED)
 
-    assert _state(hass, "import_price") == "0.9"
+    assert state_of(hass, "import_price") == "0.9"
     assert hass.states.get("binary_sensor.electricity_tariff_price_spike").state == "on"  # type: ignore[union-attr]
 
 
@@ -452,7 +452,7 @@ async def test_a_fixed_tariff_has_no_price_spike_sensor(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass, FLAT)
+    await setup_fuel(hass, FLAT)
 
     assert hass.states.get("binary_sensor.electricity_tariff_price_spike") is None
 
@@ -460,7 +460,7 @@ async def test_a_price_the_store_changed_is_listed_with_its_day(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
 ) -> None:
     freezer.move_to("2026-11-25 12:00:00+00:00")
-    await _setup(hass, FLAT)
+    await setup_fuel(hass, FLAT)
 
     state = hass.states.get("sensor.electricity_tariff_tariff_price_changes")
 

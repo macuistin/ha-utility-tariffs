@@ -15,8 +15,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.utility_tariffs.const import DOMAIN, hub_identifier
 from custom_components.utility_tariffs.energy_store import storage_key
-from tests.test_gas import GAS, stores  # noqa: F401  the electricity and gas stores
-from tests.test_sensor import DATA, NOON, _coordinator
+from tests.support.fuel import DATA, GAS, NOON, coordinator_of
 
 POWER = {**DATA, "tariff": "flat", "area": "all", "name": "Elec Flat"}
 METER = "sensor.grid_in"
@@ -81,7 +80,7 @@ async def test_two_entries_become_one_with_a_subentry_each(
         )
     # the saved history of the moved gas entry is not deleted with its old entry
     assert hass_storage[storage_key("gas-id")]["data"]["days"]
-    assert _coordinator(entry, "gas").fuel.store_key == "gas-id"
+    assert coordinator_of(entry, "gas").fuel.store_key == "gas-id"
     assert hass.states.get("sensor.gas_tariff_gas_price").state == "0.07"
     assert hass.states.get("sensor.utility_tariff_import_price").state == "0.25"
 

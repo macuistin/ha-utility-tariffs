@@ -10,8 +10,8 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from utility_tariffs_lib.tariff import SlotEnergy
 
-from tests.test_cheap_share import _book, _meter_setup
-from tests.test_sensor import _coordinator
+from tests.support.fuel import coordinator_of
+from tests.support.meters import book_import, import_meter_setup
 
 LAST_BILL = "sensor.electricity_tariff_last_bill"
 
@@ -19,7 +19,7 @@ LAST_BILL = "sensor.electricity_tariff_last_bill"
 async def test_the_last_bill_is_unknown_until_the_history_holds_a_day_of_it(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    await _meter_setup(hass, freezer)
+    await import_meter_setup(hass, freezer)
 
     state = hass.states.get(LAST_BILL)
 
@@ -30,11 +30,11 @@ async def test_the_last_bill_is_unknown_until_the_history_holds_a_day_of_it(
 async def test_the_last_bill_prices_the_whole_period_before_this_one(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)  # 14 November
+    entry, accountant = await import_meter_setup(hass, freezer)  # 14 November
     start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
     accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
-    _book(accountant, 9.0, 10, day=5)  # this period, so not in the last bill
-    _coordinator(entry).async_update_listeners()
+    book_import(accountant, 9.0, 10, day=5)  # this period, so not in the last bill
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get(LAST_BILL)
@@ -51,10 +51,10 @@ async def test_the_last_bill_prices_the_whole_period_before_this_one(
 async def test_the_last_bill_lists_each_recorded_day(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     start = datetime(2026, 10, 20, 10, tzinfo=timezone.utc)
     accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
-    _coordinator(entry).async_update_listeners()
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get(LAST_BILL)
@@ -69,11 +69,11 @@ async def test_the_last_bill_lists_each_recorded_day(
 async def test_the_last_bill_lists_each_earlier_bill_the_oldest_first(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)  # 14 November
+    entry, accountant = await import_meter_setup(hass, freezer)  # 14 November
     for month, kwh in ((8, 2.0), (9, 3.0), (10, 4.0)):
         start = datetime(2026, month, 20, 10, tzinfo=timezone.utc)
         accountant.store.record(SlotEnergy(flows={"import": kwh}), start, start.replace(minute=30))
-    _coordinator(entry).async_update_listeners()
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get(LAST_BILL)
@@ -88,11 +88,11 @@ async def test_the_last_bill_lists_each_earlier_bill_the_oldest_first(
 async def test_the_earlier_bills_stop_at_a_period_the_history_does_not_hold(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     for month in (8, 10):
         start = datetime(2026, month, 20, 10, tzinfo=timezone.utc)
         accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
-    _coordinator(entry).async_update_listeners()
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     state = hass.states.get(LAST_BILL)

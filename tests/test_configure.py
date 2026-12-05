@@ -17,8 +17,7 @@ from homeassistant.helpers import entity_registry as er
 from custom_components.utility_tariffs.const import DOMAIN
 from tests.helpers import PKG, without_bands
 from tests.options_support import configure, fill_windows, open_menu
-from tests.test_gas import stores  # noqa: F401  the electricity and gas stores
-from tests.test_sensor import DATA, NOON, _options, _setup, _sub
+from tests.support.fuel import DATA, NOON, options_of, setup_fuel, subentry_of
 
 FLAT = "P Energy – Flat"
 FLAT_DATA = {**DATA, "tariff": "flat", "area": "all", "name": "P Energy Flat"}
@@ -39,7 +38,7 @@ async def test_the_menu_says_what_each_page_holds_now(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, options={"import_energy_entity": "sensor.grid_in"})
+    entry = await setup_fuel(hass, options={"import_energy_entity": "sensor.grid_in"})
 
     menu = await open_menu(hass, entry.entry_id)
 
@@ -60,12 +59,12 @@ async def test_changes_are_saved_when_the_menu_opens_again(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
     menu = await open_menu(hass, entry.entry_id)
 
     menu = await fill_windows(hass, menu["flow_id"], "electricity", {"window_minutes": 240})
 
-    assert _options(entry) == {"window_minutes": 240}
+    assert options_of(entry) == {"window_minutes": 240}
     assert "done" in menu["menu_options"]
     assert menu["description_placeholders"]["saved"].startswith("Your changes are saved")
     result = await hass.config_entries.options.async_configure(
@@ -73,7 +72,7 @@ async def test_changes_are_saved_when_the_menu_opens_again(
     )
     await hass.async_block_till_done()
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert _options(entry) == {"window_minutes": 240}
+    assert options_of(entry) == {"window_minutes": 240}
     await hass.config_entries.async_unload(entry.entry_id)
 
 
@@ -81,12 +80,12 @@ async def test_a_field_emptied_on_its_page_is_removed(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, options={"import_energy_entity": "sensor.grid_in"})
+    entry = await setup_fuel(hass, options={"import_energy_entity": "sensor.grid_in"})
 
     await configure(hass, entry.entry_id, meters={})
     await hass.async_block_till_done()
 
-    assert _options(entry) == {}
+    assert options_of(entry) == {}
     await hass.config_entries.async_unload(entry.entry_id)
 
 
@@ -94,7 +93,7 @@ async def test_the_tariff_changes_in_configure_and_keeps_the_entities(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
     registry = er.async_get(hass)
     before = {
         e.unique_id: e.entity_id
@@ -114,17 +113,17 @@ async def test_the_tariff_changes_in_configure_and_keeps_the_entities(
     assert menu["description_placeholders"]["electricity_summary"] == (
         "P Energy Flat (IE), bill starts on day 16, 2 months a bill"
     )
-    assert _sub(entry).data["tariff"] == "flat"  # saved on return to the menu
+    assert subentry_of(entry).data["tariff"] == "flat"  # saved on return to the menu
     result = await hass.config_entries.options.async_configure(
         menu["flow_id"], {"next_step_id": "done"}
     )
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert _sub(entry).data["tariff"] == "flat"
-    assert _options(entry) == {"bill_start_day": 16, "bill_months": 2}
-    assert _sub(entry).data["name"] == "P Energy Flat"
-    assert _sub(entry).unique_id == "IE/p/flat/all"
+    assert subentry_of(entry).data["tariff"] == "flat"
+    assert options_of(entry) == {"bill_start_day": 16, "bill_months": 2}
+    assert subentry_of(entry).data["name"] == "P Energy Flat"
+    assert subentry_of(entry).unique_id == "IE/p/flat/all"
     after = {
         e.unique_id: e.entity_id
         for e in er.async_entries_for_config_entry(registry, entry.entry_id)
@@ -137,7 +136,7 @@ async def test_the_own_rates_pages_work_from_configure(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
     menu = await open_menu(hass, entry.entry_id)
     flow, flow_id = hass.config_entries.options, menu["flow_id"]
 
@@ -161,9 +160,9 @@ async def test_the_own_rates_pages_work_from_configure(
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert _sub(entry).data["manual"]["base_rate"] == 0.3
-    assert _sub(entry).data["name"] == "Mine"
-    assert _sub(entry).data["entity_key"] == "IE/p/plan/urban"
+    assert subentry_of(entry).data["manual"]["base_rate"] == 0.3
+    assert subentry_of(entry).data["name"] == "Mine"
+    assert subentry_of(entry).data["entity_key"] == "IE/p/plan/urban"
     await hass.config_entries.async_unload(entry.entry_id)
 
 
@@ -171,7 +170,7 @@ async def test_a_plan_the_entry_already_follows_is_refused(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass)
+    entry = await setup_fuel(hass)
     entry_flat = hass.config_entries
     entry_flat.async_add_subentry(entry, ConfigSubentry(
         data=MappingProxyType({}), subentry_type="electricity", title="Other",
@@ -191,7 +190,7 @@ async def test_gas_is_added_from_configure_and_made_when_saved(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]  # noqa: F811
 ) -> None:
     freezer.move_to(NOON)
-    entry = await _setup(hass, FLAT_DATA)
+    entry = await setup_fuel(hass, FLAT_DATA)
     menu = await open_menu(hass, entry.entry_id)
     flow, flow_id = hass.config_entries.options, menu["flow_id"]
 
@@ -210,7 +209,7 @@ async def test_gas_is_added_from_configure_and_made_when_saved(
     await hass.async_block_till_done()
 
     assert len(hass.config_entries.async_entries(DOMAIN)) == 1  # the same entry holds both
-    assert _options(entry, "gas") == {"import_energy_entity": "sensor.gas_kwh"}
+    assert options_of(entry, "gas") == {"import_energy_entity": "sensor.gas_kwh"}
     assert hass.states.get("sensor.gas_tariff_gas_price") is not None
     await hass.config_entries.async_unload(entry.entry_id)
 
@@ -221,9 +220,9 @@ async def test_the_other_fuel_is_changed_from_the_same_menu_with_its_bill_dates(
     from tests.test_gas import GAS
 
     freezer.move_to(NOON)
-    power = await _setup(hass, FLAT_DATA)
-    await _setup(hass, GAS)
-    old = _sub(power, "gas")  # a gas plan followed under the electricity-style id of its first release
+    power = await setup_fuel(hass, FLAT_DATA)
+    await setup_fuel(hass, GAS)
+    old = subentry_of(power, "gas")  # a gas plan followed under the electricity-style id of its first release
     hass.config_entries.async_update_subentry(power, old, unique_id="gas-first-release")
     menu = await open_menu(hass, power.entry_id)
     assert menu["description_placeholders"]["gas_summary"] == "Gas Flat (IE)"
@@ -236,15 +235,15 @@ async def test_the_other_fuel_is_changed_from_the_same_menu_with_its_bill_dates(
     )
 
     await hass.async_block_till_done()
-    assert _options(power) == {} and _options(power, "gas") == {"bill_start_day": 5}
+    assert options_of(power) == {} and options_of(power, "gas") == {"bill_start_day": 5}
     await hass.config_entries.options.async_configure(
         menu["flow_id"], {"next_step_id": "done"}
     )
     await hass.async_block_till_done()
-    assert _sub(power, "gas").unique_id == "gas/IE/p/flat/all"  # the store's own gas plan id
-    assert _sub(power, "gas").data["service"] == "gas"
-    assert _options(power, "gas") == {"bill_start_day": 5}
-    assert _options(power) == {}
+    assert subentry_of(power, "gas").unique_id == "gas/IE/p/flat/all"  # the store's own gas plan id
+    assert subentry_of(power, "gas").data["service"] == "gas"
+    assert options_of(power, "gas") == {"bill_start_day": 5}
+    assert options_of(power) == {}
     await hass.config_entries.async_unload(power.entry_id)
 
 
@@ -254,8 +253,8 @@ async def test_the_window_settings_are_on_the_tariff_page_of_each_fuel(
     from tests.test_gas import GAS
 
     freezer.move_to(NOON)
-    power = await _setup(hass, FLAT_DATA)
-    await _setup(hass, GAS)
+    power = await setup_fuel(hass, FLAT_DATA)
+    await setup_fuel(hass, GAS)
     menu = await open_menu(hass, power.entry_id)
     flow = hass.config_entries.options
     page = await flow.async_configure(menu["flow_id"], {"next_step_id": "tariff_gas"})
@@ -267,8 +266,8 @@ async def test_the_window_settings_are_on_the_tariff_page_of_each_fuel(
     await flow.async_configure(menu["flow_id"], {"next_step_id": "done"})
     await hass.async_block_till_done()
 
-    assert _options(power, "gas") == {"window_minutes": 60}
-    assert _options(power) == {}
+    assert options_of(power, "gas") == {"window_minutes": 60}
+    assert options_of(power) == {}
     await hass.config_entries.async_unload(power.entry_id)
 
 
@@ -284,7 +283,7 @@ async def test_every_menu_supplies_every_placeholder_its_text_uses(
 ) -> None:
     """A missing one shows the raw string, with an error, in the Configure dialog."""
     freezer.move_to(NOON)
-    entry = await _setup(hass, options={"import_energy_entity": "sensor.grid_in"})
+    entry = await setup_fuel(hass, options={"import_energy_entity": "sensor.grid_in"})
     menu = await open_menu(hass, entry.entry_id)
     flow = hass.config_entries.options
 

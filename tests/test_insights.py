@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
-from utility_tariffs_lib.tariff import SlotDay, SlotEnergy
+from utility_tariffs_lib.tariff import SlotDay
 
-from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY
 from custom_components.utility_tariffs.insights import (
     Rates,
     Slot,
@@ -26,9 +25,8 @@ from custom_components.utility_tariffs.insights import (
     sources_of,
     week_costs,
 )
-from tests.test_bill import METER, _set
-from tests.test_savings import HOUSE
-from tests.test_sensor import NOON, _coordinator, _setup
+from tests.support.fuel import NOON, coordinator_of, setup_fuel
+from tests.support.meters import book_energy, house_meter_setup
 
 UTC = timezone.utc
 SAVING = "sensor.electricity_tariff_possible_saving_a_month"
@@ -232,28 +230,13 @@ def test_trimming_the_always_on_load_is_priced_at_the_average_price() -> None:
     assert always.amount == pytest.approx(36 * 0.225)
 
 
-def _book(accountant, day: int, hour: int, **energy: dict[str, float]) -> None:  # type: ignore[no-untyped-def]
-    start = datetime(2026, 11, day, hour, tzinfo=UTC)
-    accountant.store.record(SlotEnergy(**energy), start, start + timedelta(minutes=30))
-
-
-async def _metered(hass: HomeAssistant, freezer: FrozenDateTimeFactory):  # type: ignore[no-untyped-def]
-    freezer.move_to(NOON)
-    _set(hass, METER, 100.0)
-    _set(hass, HOUSE, 50.0)
-    entry = await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
-    accountant = _coordinator(entry).accountant
-    assert accountant is not None
-    return entry, accountant
-
-
 async def test_the_sensors_are_unknown_until_a_week_is_recorded(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _metered(hass, freezer)
+    entry, accountant = await house_meter_setup(hass, freezer)
     for day in range(10, 14):
-        _book(accountant, day, 10, flows={"import": 2.0}, loads={"house": 2.0})
-    _coordinator(entry).async_update_listeners()
+        book_energy(accountant, day, 10, flows={"import": 2.0}, loads={"house": 2.0})
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     saving, unit = hass.states.get(SAVING), hass.states.get(UNIT)
@@ -268,10 +251,10 @@ async def test_the_sensors_are_unknown_until_a_week_is_recorded(
 async def test_a_week_of_dear_use_shows_as_a_saving_and_a_cost_per_unit(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    entry, accountant = await _metered(hass, freezer)
+    entry, accountant = await house_meter_setup(hass, freezer)
     for day in range(4, 14):  # ten days before today, the 14th
-        _book(accountant, day, 10, flows={"import": 2.0}, loads={"house": 4.0})  # day, 0.30
-    _coordinator(entry).async_update_listeners()
+        book_energy(accountant, day, 10, flows={"import": 2.0}, loads={"house": 4.0})  # day, 0.30
+    coordinator_of(entry).async_update_listeners()
     await hass.async_block_till_done()
 
     saving, unit = hass.states.get(SAVING), hass.states.get(UNIT)
@@ -297,7 +280,7 @@ async def test_there_are_no_usage_sensors_without_a_meter(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     assert hass.states.get(SAVING) is None
     assert hass.states.get(UNIT) is None
@@ -307,7 +290,7 @@ async def test_the_tariff_history_lists_each_set_of_prices_and_what_moved(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     state = hass.states.get(HISTORY)
 

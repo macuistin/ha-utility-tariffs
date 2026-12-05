@@ -12,7 +12,7 @@ from homeassistant.core import HomeAssistant
 from utility_tariffs_lib.tariff import PriceSlot
 
 from custom_components.utility_tariffs.off_peak import Stretch, around, off_peak_stretches
-from tests.test_sensor import DATA, NOON, _setup
+from tests.support.fuel import DATA, NOON, setup_fuel
 
 DAY = datetime(2026, 11, 14, tzinfo=UTC)
 
@@ -71,7 +71,7 @@ async def test_the_sensor_is_off_by_day_with_the_next_night_as_attributes(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
-    await _setup(hass)
+    await setup_fuel(hass)
 
     state = hass.states.get("binary_sensor.electricity_tariff_off_peak")
 
@@ -86,7 +86,7 @@ async def test_the_sensor_is_on_at_night_with_the_current_stretch(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to("2026-11-14 23:30:00+00:00")
-    await _setup(hass)
+    await setup_fuel(hass)
 
     state = hass.states.get("binary_sensor.electricity_tariff_off_peak")
 
@@ -101,7 +101,7 @@ async def test_a_flat_tariff_is_unavailable_not_off(
 ) -> None:
     freezer.move_to(NOON)
     flat = {**DATA, "tariff": "flat", "area": "all", "name": "Flat"}
-    await _setup(hass, flat)
+    await setup_fuel(hass, flat)
 
     state = hass.states.get("binary_sensor.electricity_tariff_off_peak")
 

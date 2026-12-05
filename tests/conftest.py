@@ -7,7 +7,12 @@ from pathlib import Path
 
 import pytest
 from homeassistant.core import HomeAssistant
-from utility_tariffs_lib.tariffstore import AsyncFolderCache, AsyncStore, folder_reader
+from utility_tariffs_lib.tariffstore import (
+    AsyncFolderCache,
+    AsyncMemoryCache,
+    AsyncStore,
+    folder_reader,
+)
 
 from custom_components.utility_tariffs import coordinator, plan_steps
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
@@ -40,3 +45,25 @@ def use_store(
 
     use()
     return use
+
+
+@pytest.fixture
+def stores(hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[str]:
+    """An electricity store and a gas store at different prices. Lists the services asked for."""
+    asked: list[str] = []
+    accesses = {}
+    for service, price in (("electricity", "0.25"), ("gas", "0.07")):
+        # A gas tariff file says so, and the library only accepts that from the release that added gas.
+        extra = {"service": "gas"} if service == "gas" else {}
+        folder = write_store(tmp_path / service, {"p/flat/1.json": flat(price, **extra)})
+        build_store(folder)
+        store = AsyncStore(async_reader(folder_reader(folder)), AsyncMemoryCache())
+        accesses[service] = TariffStoreAccess(hass, store)
+
+    def access(_hass: HomeAssistant, service: str = "electricity") -> TariffStoreAccess:
+        asked.append(service)
+        return accesses[service]
+
+    monkeypatch.setattr(plan_steps, "store_access", access)
+    monkeypatch.setattr(coordinator, "store_access", access)
+    return asked
