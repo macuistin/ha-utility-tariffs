@@ -17,6 +17,31 @@ from .entity import TariffEntity
 from .plan_memory import name_on
 from .priced import last_bill_now
 
+WHOLE_BILL = 0.95  # the share of a period's half hours a bill needs to count as a whole bill
+
+
+def with_days(bills: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Each bill with whether it is whole, its cost a day and whether its plan is a new one."""
+    rows: list[dict[str, Any]] = []
+    for bill in bills:
+        whole = bill["coverage"] >= WHOLE_BILL
+        rows.append({
+            **bill,
+            "whole": whole,
+            "per_day": round(bill["total"] / max(bill["days_priced"], 1), 2) if whole else None,
+            "new_plan": bool(rows) and rows[-1]["plan"] != bill["plan"],
+        })
+    return rows
+
+
+def per_day_of(bills: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """What a day cost over the whole bills listed. None when no bill is whole."""
+    whole = [bill for bill in bills if bill["whole"]]
+    days = sum(bill["days_priced"] for bill in whole)
+    if not days:
+        return None
+    return {"cost": round(sum(bill["total"] for bill in whole) / days, 2), "days": days}
+
 
 class LastBillSensor(TariffEntity, SensorEntity):
     """What the last whole bill period cost, priced under the plan followed then."""
@@ -25,7 +50,7 @@ class LastBillSensor(TariffEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.MONETARY
     _attr_suggested_display_precision = 2
     # The lines are big and only change when a period ends.
-    _unrecorded_attributes = frozenset({"lines", "days", "bills"})
+    _unrecorded_attributes = frozenset({"lines", "days", "bills", "bills_per_day"})
 
     def __init__(self, coordinator: TariffCoordinator) -> None:
         super().__init__(coordinator, "last_bill")
@@ -48,6 +73,7 @@ class LastBillSensor(TariffEntity, SensorEntity):
             return None
         first, latest = bill.pieces[0][1], bill.latest
         pieces = [piece for _, piece in bill.pieces]
+        bills = self._bills(bill)
         return {
             "period_start": first.first_day.isoformat(),
             "period_end": (latest.next_first_day - timedelta(days=1)).isoformat(),
@@ -60,7 +86,8 @@ class LastBillSensor(TariffEntity, SensorEntity):
             ),
             "lines": revised_lines(pieces),
             "days": self._rows(bill),
-            "bills": self._bills(bill),
+            "bills": bills,
+            "bills_per_day": per_day_of(bills),
         }
 
     def _bills(self, last: RevisedBill) -> list[dict[str, Any]]:
@@ -74,7 +101,7 @@ class LastBillSensor(TariffEntity, SensorEntity):
             bills = earlier_bills(
                 accountant.store.history, data, self.coordinator.fuel.options, dt_util.now()
             )
-            self._earlier = (key, [self._summary(bill) for bill in reversed(bills)])
+            self._earlier = (key, with_days([self._summary(bill) for bill in reversed(bills)]))
         return self._earlier[1]
 
     def _summary(self, bill: RevisedBill) -> dict[str, Any]:

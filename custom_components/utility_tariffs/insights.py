@@ -15,6 +15,7 @@ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from statistics import fmean, median
+from typing import Any
 
 from utility_tariffs_lib.tariff import SlotDay
 from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
@@ -221,6 +222,24 @@ def dearest_hour(week: Sequence[Sequence[float]]) -> int | None:
     """The hour of the day that cost the most over the week, or None when nothing was bought."""
     by_hour = [sum(row[hour] for row in week) for hour in range(24)]
     return by_hour.index(max(by_hour)) if any(by_hour) else None
+
+
+def spend_summary(
+    week: Sequence[Sequence[float]], dear: Sequence[Sequence[float]]
+) -> dict[str, Any] | None:
+    """What the grid spend by day and hour adds up to, and its worst hour of the week.
+
+    The spend at the dear rate is summed when there was any, and all of the grid spend
+    otherwise: `by_rate` says which. `day` counts from Monday as 0. None when nothing was bought.
+    """
+    by_rate = any(value > 0 for row in dear for value in row)
+    grid = dear if by_rate else week
+    cells = [(value, day, hour) for day, row in enumerate(grid) for hour, value in enumerate(row)]
+    top, day, hour = max(cells, key=lambda cell: cell[0], default=(0.0, 0, 0))
+    if top <= 0:
+        return None
+    total = round(sum(value for value, _day, _hour in cells), 2)
+    return {"by_rate": by_rate, "total": total, "day": day, "hour": hour, "top": round(top, 4)}
 
 
 def _after_battery_stopped(day: Sequence[Slot]) -> Iterator[Slot]:

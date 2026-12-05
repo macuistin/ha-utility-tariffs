@@ -23,6 +23,7 @@ from custom_components.utility_tariffs.insights import (
     slots_of,
     solar_limit,
     sources_of,
+    spend_summary,
     week_costs,
 )
 from tests.support.fuel import NOON, coordinator_of, setup_fuel
@@ -205,6 +206,28 @@ def test_the_dear_week_counts_only_what_was_bought_at_dear_rates() -> None:
     assert dearest_hour(week) == 3  # the night charge is the biggest spend  # noqa: PLR2004
     assert dear[0][3] == 0.0
     assert dearest_hour(dear) == 19  # the spend worth moving  # noqa: PLR2004
+
+
+def test_the_spend_summary_adds_up_the_dear_rate_and_names_its_worst_hour() -> None:
+    week = [[0.0] * 24 for _ in range(7)]
+    dear = [[0.0] * 24 for _ in range(7)]
+    week[0][3], week[2][19] = 3.0, 1.5
+    dear[2][19], dear[4][18] = 1.5, 0.25
+
+    assert spend_summary(week, dear) == {
+        "by_rate": True, "total": 1.75, "day": 2, "hour": 19, "top": 1.5,
+    }
+
+
+def test_the_spend_summary_is_all_of_the_grid_spend_when_no_rate_is_dear() -> None:
+    week = [[0.0] * 24 for _ in range(7)]
+    nothing = [[0.0] * 24 for _ in range(7)]
+    week[0][3] = 3.0
+
+    assert spend_summary(week, nothing) == {
+        "by_rate": False, "total": 3.0, "day": 0, "hour": 3, "top": 3.0,
+    }
+    assert spend_summary(nothing, nothing) is None
 
 
 def test_the_always_on_load_is_given_for_each_hour_of_the_day() -> None:

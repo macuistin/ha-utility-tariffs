@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import Any
@@ -114,6 +114,68 @@ def saving_rows(saving: DefinitionSavings, labels: Labels) -> list[dict[str, Any
         "total": True,
     })
     return rows
+
+
+@dataclass(frozen=True)
+class LastBill:
+    """The bill before this one, as the bill so far is compared with it."""
+
+    lines: Sequence[Mapping[str, Any]] = ()
+    total: float | None = None
+
+
+def _bill_row(line: Mapping[str, Any], was: float | None) -> dict[str, Any]:
+    return {
+        "line": line["line"], "paid": line["paid"], "projected": line.get("projected"),
+        "last": was, "change": None, "total": False,
+    }
+
+
+def _with_changes(rows: list[dict[str, Any]], last: LastBill) -> list[dict[str, Any]]:
+    """The rows with their change on the last bill, and the total row after them.
+
+    A change is given only when every line has a projection and there is a last bill, so a
+    column never mixes lines that are compared with lines that are not.
+    """
+    known = all(row["projected"] is not None for row in rows)
+    compared = known and last.total is not None
+    if compared:
+        for row in rows:
+            row["change"] = row["projected"] - (row["last"] or 0.0)
+    heading = sum(row["projected"] for row in rows) if known else None
+    change = heading - (last.total or 0.0) if compared and heading is not None else None
+    return [*rows, {
+        "paid": sum(row["paid"] for row in rows),
+        "projected": heading,
+        "last": last.total,
+        "change": change,
+        "total": True,
+    }]
+
+
+def bill_rows(
+    lines: Sequence[Mapping[str, Any]], last: LastBill, labels: Labels
+) -> list[dict[str, Any]]:
+    """The bill so far as a table that adds up, beside the last bill.
+
+    Each row has `paid`, `projected` (None while no whole day is recorded), `last` (the same
+    line on the last bill, None without one) and `change` (projected less last). A line that
+    is part of other lines is left out. A line only the last bill had follows with nothing
+    paid. The last row has `total` true.
+    """
+    before = {line["line"]: line["paid"] for line in last.lines if not line["included"]}
+    mine = [line for line in lines if not line["included"]]
+    seen = last.total is not None
+    rows = [_bill_row(line, before.get(line["line"], 0.0) if seen else None) for line in mine]
+    names = {line["line"] for line in mine}
+    rows += [
+        _bill_row({"line": label, "paid": 0.0, "projected": 0.0}, paid)
+        for label, paid in before.items()
+        if label not in names
+    ]
+    table = _with_changes(rows, last)
+    table[-1] = {"line": labels.text("total"), **table[-1]}
+    return table
 
 
 def _day_saving(

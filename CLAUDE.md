@@ -53,7 +53,8 @@ bandit -q -r custom_components/utility_tariffs -c .bandit.yaml
 python -m pytest tests -q
 ```
 
-Run the first four before pushing. Say plainly which checks you ran.
+Run the first four before pushing. Say plainly which checks you ran. CI also fails under 95% coverage
+(`fail_under` in `pyproject.toml`): `python -m pytest tests -q --cov` measures it.
 
 ## Working agreements
 

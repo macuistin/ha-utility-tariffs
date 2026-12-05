@@ -24,6 +24,7 @@ from .const import (
     DOMAIN,
     SERVICE_GAS,
 )
+from .dashboard_text import read_phrases, translated
 from .meter_candidates import candidates
 
 if TYPE_CHECKING:
@@ -226,6 +227,11 @@ def dashboard_from(
     return {"views": loaded["views"]}
 
 
+def _text_in(language: str) -> str:
+    """The example with its own words in *language*, where the dashboard is written in it."""
+    return translated(TEMPLATE.read_text("utf-8"), read_phrases(language))
+
+
 async def build_dashboard(
     hass: HomeAssistant, *, dark: bool | None = None
 ) -> dict[str, Any] | None:
@@ -236,7 +242,7 @@ async def build_dashboard(
     for entry in hass.config_entries.async_loaded_entries(DOMAIN):
         for coordinator in entry.runtime_data.values():
             if coordinator.service != SERVICE_GAS:
-                text = await hass.async_add_executor_job(TEMPLATE.read_text, "utf-8")
+                text = await hass.async_add_executor_job(_text_in, hass.config.language)
                 ids = entity_ids(hass, coordinator.fuel.key)
                 if dark is not None:
                     text = with_ink(text, dark=dark)

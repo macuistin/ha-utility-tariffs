@@ -40,7 +40,7 @@ prices in force on it.
 
 ### The last bill
 
-**Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you followed then, where the change of plan is remembered (see below), and otherwise under the plan you follow now. Its `plan` attribute names it. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh`, `lines` (each with `line`, `paid` and `included`) and `days` (each recorded day with its `date`, `total` and `lines`) as attributes. Its `bills` attribute lists up to twelve earlier bills, the oldest first, each with `period_start`, `period_end`, `days_priced`, `days_in_period`, `days_recorded`, `coverage`, `total`, `import_kwh` and `plan`. Each is priced at the prices of the plan followed then as they stand today, so two bills differ by what was used and by a change of plan, not by a price the same plan changed since. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
+**Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you followed then, where the change of plan is remembered (see below), and otherwise under the plan you follow now. Its `plan` attribute names it. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh`, `lines` (each with `line`, `paid` and `included`) and `days` (each recorded day with its `date`, `total` and `lines`) as attributes. Its `bills` attribute lists up to twelve earlier bills, the oldest first, each with `period_start`, `period_end`, `days_priced`, `days_in_period`, `days_recorded`, `coverage`, `total`, `import_kwh` and `plan`. Each also says whether it is `whole` (95% of its half hours are held), its `per_day` cost when it is, and `new_plan` when its plan differs from the bill before. `bills_per_day` gives the `cost` a day over the whole bills and the `days` they cover. Each is priced at the prices of the plan followed then as they stand today, so two bills differ by what was used and by a change of plan, not by a price the same plan changed since. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
 
 **Cost rate** is what the home is costing right now, in the plan's currency per hour: the power your import meter shows, averaged over the last five minutes, at the import price in force, less the export power at the export price. A negative figure means you are earning. It needs no power sensor, because the power comes from the energy meters you already chose. The standing charge is not in it. Attributes: `import_power_kw`, `export_power_kw` and `import_price`. A meter that updates only every few minutes shows a steadier figure than a fast one, and the sensor is unknown until two readings are held.
 
@@ -88,7 +88,7 @@ without the saving is zero.
 ### The bill line by line, and day by day
 
 The bill and savings sensors hold the detail as attributes, so a card needs no template engine
-beyond reading them. **Bill so far** has `lines`, a list of `line`, `paid` and `included`.
+beyond reading them. **Bill so far** has `lines`, a list of `line`, `paid` and `included`. It also has `rows`, the same bill as a table that adds up beside the last bill: each line that is not part of another with `paid`, `projected`, `last` (the line on the last bill) and `change` (projected less last), a line only the last bill had, then a row with `total` true. `last` is empty without a last bill, and `change` is empty until every line has a projection.
 **Savings this bill period** has `lines` (each with `paid`, `would_have_paid` and `saved`),
 `rows` (the same lines as a table that adds up: the lines that are not part of another, a row for
 the energy held in the battery and one for its wear when there is any, then a row with `total`
@@ -96,7 +96,14 @@ true whose `saved` is the sensor's value) and
 `daily` (each recent day, up to 62, with `date`, `paid`, `would_have_paid` and `saved`).
 The words the integration writes into an attribute (the total row, the battery rows, the plan's
 rank) are in the language Home Assistant is set to, where the integration has that language, and
-in English otherwise. The lines of a bill keep the names the supplier's tariff gives them.
+in English otherwise. The `summary` sentence of **Plan rank** follows it too. The lines of a bill keep
+the names the supplier's tariff gives them.
+
+The bundled bill dashboard shows its own words in that language as well: headings, tiles, the
+text in the pictures and the messages. The translations are in `dashboard_text/`, one file a
+language, each English phrase beside its translation, and a phrase a language lacks stays
+English. Dates, the lines of a bill, plan names and the note about meters to choose stay as they
+are. The translations were not written by native speakers, so a correction is welcome.
 
 - A line with `included: true` is a tax already in the prices. It is part of the other lines, so
   leave it out when you add them up.
@@ -194,6 +201,9 @@ the house meter. Its attributes describe the last four weeks, once a week is rec
   and what it costs a month if all of it comes from the grid.
 - `week` and `dearest_hour`: what the imported energy cost in each hour of each weekday, Monday
   first, and the hour that cost the most.
+- `spend`: what that grid adds up to (`total`), and its worst hour of the week (`day`, Monday
+  as 0, `hour` and what it cost, `top`). It sums the spend at the dear rate when there was any
+  (`by_rate` true) and all of the grid spend otherwise.
 
 ## Energy dashboard
 

@@ -1043,7 +1043,15 @@
         "cheapest_of": "An ceann is saoire as {count}",
         "rank_of": "{rank} as {count}",
         "on_record": "{count} ar taifead",
-        "none_on_record": "Dada ar taifead"
+        "none_on_record": "Dada ar taifead",
+        "summary_cheapest": "Is é do phlean an ceann is saoire den {count} a cuireadh i gcomparáid.",
+        "summary_top": "Tá do phlean ag uimhir {rank} den {count} a cuireadh i gcomparáid, sa {top} is fearr.",
+        "summary_above": "Tá do phlean ag uimhir {rank} den {count} a cuireadh i gcomparáid, {gap} os cionn an chinn is saoire.",
+        "summary_last_bill": "Bheadh an bille deireanach ba shaoire ar {plan}, {saving} níos lú.",
+        "year_yours": "Thar an dá mhí dhéag atá romhainn, lascainí san áireamh, is é do phlean an ceann is saoire.",
+        "year_other": "Thar an dá mhí dhéag atá romhainn, lascainí san áireamh, bheadh gnáthbhille ba shaoire ar {plan}, {saving} níos lú.",
+        "after_yours": "Nuair a thiocfaidh deireadh leis na lascainí, is é do phlean an ceann is saoire.",
+        "after_other": "Nuair a thiocfaidh deireadh leis na lascainí, is é {plan} an ceann is saoire."
       }
     }
   },

@@ -1043,7 +1043,15 @@
         "cheapest_of": "Günstigster von {count}",
         "rank_of": "{rank} von {count}",
         "on_record": "{count} erfasst",
-        "none_on_record": "Keine erfasst"
+        "none_on_record": "Keine erfasst",
+        "summary_cheapest": "Ihr Tarif ist der günstigste der {count} verglichenen.",
+        "summary_top": "Ihr Tarif ist Nummer {rank} der {count} verglichenen, unter den besten {top}.",
+        "summary_above": "Ihr Tarif ist Nummer {rank} der {count} verglichenen, {gap} über dem günstigsten.",
+        "summary_last_bill": "Die letzte Rechnung wäre mit {plan} am günstigsten gewesen, {saving} weniger.",
+        "year_yours": "Über die nächsten zwölf Monate, Rabatte eingerechnet, ist Ihr Tarif der günstigste.",
+        "year_other": "Über die nächsten zwölf Monate, Rabatte eingerechnet, wäre eine typische Rechnung mit {plan} am günstigsten, {saving} weniger.",
+        "after_yours": "Sobald die Rabatte enden, ist Ihr Tarif der günstigste.",
+        "after_other": "Sobald die Rabatte enden, ist {plan} der günstigste."
       }
     }
   },

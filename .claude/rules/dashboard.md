@@ -28,3 +28,10 @@ paths:
 - Every card is a standard one. Do not add a card that needs installing: draw it as a picture.
 - A table is a picture too. Keep a picture 400 units wide, so it reads on a phone, and work out
   its height from the rows it draws.
+- The dashboard is written in English. `dashboard_text/<language>.json` maps each English phrase of
+  the YAML to that language, and `dashboard_text.py` swaps them in when the dashboard is built. A
+  key is the exact text in the YAML, so changing a phrase means changing its key in every file
+  (`tests/test_dashboard_text.py` fails on a key the YAML lacks). A plain word under 12 characters
+  is swapped only as a whole text node, quoted string or title. A key may hold markup or a width
+  where a longer language needs room. Never translate a string the template looks up, such as
+  `'Your plan'` in `plan_lines`.
