@@ -69,7 +69,7 @@ heading, the price right now, and a tile for each page behind it.
 </p>
 
 It follows a light or a dark theme, stacks into one column on a phone, and shows its words in
-Danish, Dutch, English, French, German, Irish, Italian, Portuguese or Spanish, whichever Home
+Danish, Dutch, English, French, German, Irish, Italian, Polish, Portuguese or Spanish, whichever Home
 Assistant is set to. A page that needs a meter you have not set, or more history, says so. The
 [dashboard page](docs/examples/README.md) has the detail and a copy you can paste and change.
 
