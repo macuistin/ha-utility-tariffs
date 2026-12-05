@@ -28,7 +28,7 @@ async def add_first(
     flows = hass.config_entries.flow
     result = await flows.async_init(DOMAIN, context={"source": SOURCE_USER})
     result = await flows.async_configure(result["flow_id"], {"service": "custom"})
-    return await _pages(hass, flows, result, ({"name": name, "unit": unit}, usage), periods)
+    return await _pages(hass, flows, result, (_named(name, unit), usage), periods)
 
 
 async def add_another(
@@ -38,7 +38,12 @@ async def add_another(
     entry = hass.config_entries.async_entries(DOMAIN)[0]
     flows = hass.config_entries.subentries
     result = await flows.async_init((entry.entry_id, "custom"), context={"source": SOURCE_USER})
-    return await _pages(hass, flows, result, ({"name": name, "unit": unit}, usage), periods)
+    return await _pages(hass, flows, result, (_named(name, unit), usage), periods)
+
+
+def _named(name: str, unit: str) -> dict[str, str]:
+    """The first page: the form offers each unit by its name in lower case."""
+    return {"name": name, "unit": unit.lower()}
 
 
 async def _pages(

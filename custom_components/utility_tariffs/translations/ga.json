@@ -1217,7 +1217,7 @@
     },
     "unit": {
       "options": {
-        "kWh": "Energy in kWh",
+        "kwh": "Energy in kWh",
         "m3": "Cubic metres",
         "l": "Litres",
         "kg": "Kilograms",
