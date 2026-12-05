@@ -110,7 +110,7 @@ if (!window.customStrategies.some((entry) => entry.type === NAME)) {
     type: NAME,
     strategyType: "dashboard",
     name: "Utility Tariffs",
-    description: "The bill so far on one page, with a page behind each figure.",
+    description: "A tab for each tariff: the bill so far, with a page behind each figure.",
     documentationURL: `${DOCS}/examples/README.md`,
   });
 }

@@ -21,8 +21,9 @@ from custom_components.utility_tariffs.dashboard import (
     DARK_INK,
     EXAMPLE_ENTITIES,
     EXAMPLE_INK,
+    GAS_ENTITIES,
+    GAS_TEMPLATE,
     LIGHT_INK,
-    OPTIONAL_ENTITIES,
     TEMPLATE,
     build_dashboard,
     dashboard_from,
@@ -40,27 +41,39 @@ from tests.support.fuel import NOON, setup_fuel
 from tests.support.meters import HOUSE, METER, set_meter
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
+GAS_EXAMPLE = ROOT / "docs" / "examples" / "gas-dashboard.yaml"
 IDS = re.compile(r"sensor\.electricity_tariff_(\w+)")
+# Sensors that exist only when an option beyond the import meter is set.
+OPTIONAL = (
+    "export_credit_this_bill_period",
+    "solar_savings_this_bill_period",
+    "battery_savings_this_bill_period",
+    "savings_this_bill_period",
+    "savings_share_this_bill_period",
+    "cost_per_unit_used_this_bill_period",
+)
 
 
 def test_the_shipped_dashboard_is_the_documented_example() -> None:
     assert TEMPLATE.read_text(encoding="utf-8") == EXAMPLE.read_text(encoding="utf-8")
+    assert GAS_TEMPLATE.read_text(encoding="utf-8") == GAS_EXAMPLE.read_text(encoding="utf-8")
 
 
 def test_every_entity_the_example_uses_can_be_found_again() -> None:
     suffixes = set(IDS.findall(TEMPLATE.read_text(encoding="utf-8")))
 
     assert suffixes == set(EXAMPLE_ENTITIES)
+    gas = GAS_TEMPLATE.read_text(encoding="utf-8")
+    assert set(re.findall(r"sensor\.gas_tariff_(\w+)", gas)) == set(GAS_ENTITIES)
 
 
-def test_an_id_the_install_does_not_have_stays_as_the_example_names_it() -> None:
-    text = "entity: sensor.electricity_tariff_plan_rank\nviews: []\n"
+def test_an_id_the_tariff_does_not_have_names_no_entity() -> None:
+    text = "views:\n  - title: sensor.electricity_tariff_plan_rank\n"
 
-    assert dashboard_from(text, {})["views"] == []
-    swapped = dashboard_from(
-        "views:\n  - title: sensor.electricity_tariff_plan_rank\n",
-        {"sensor.electricity_tariff_plan_rank": "sensor.my_rank"},
-    )
+    unset = dashboard_from(text, {})["views"][0]["title"]
+    swapped = dashboard_from(text, {"sensor.electricity_tariff_plan_rank": "sensor.my_rank"})
+
+    assert unset == "sensor.utility_tariffs_not_set_up_electricity_tariff_plan_rank"
     assert swapped["views"][0]["title"] == "sensor.my_rank"
 
 
@@ -75,24 +88,19 @@ def _entities(dashboard: dict[str, Any]) -> set[str]:
     }
 
 
-def test_a_card_for_an_optional_sensor_the_install_lacks_is_left_out() -> None:
+def _ids(suffixes: tuple[str, ...] | list[str]) -> dict[str, str]:
+    return {f"sensor.electricity_tariff_{s}": f"sensor.mine_{s}" for s in suffixes}
+
+
+def test_a_card_for_a_sensor_the_tariff_lacks_is_left_out() -> None:
     text = TEMPLATE.read_text(encoding="utf-8")
 
     without = _entities(dashboard_from(text, {}))
-    with_all = _entities(
-        dashboard_from(
-            text,
-            {
-                f"sensor.electricity_tariff_{suffix}": f"sensor.mine_{suffix}"
-                for suffix in OPTIONAL_ENTITIES
-            },
-        )
-    )
+    with_all = _entities(dashboard_from(text, _ids(list(EXAMPLE_ENTITIES))))
 
-    for suffix in OPTIONAL_ENTITIES:
-        assert f"sensor.electricity_tariff_{suffix}" not in without
+    assert without == set()
+    for suffix in OPTIONAL:
         assert f"sensor.mine_{suffix}" in with_all
-    assert "sensor.electricity_tariff_bill_so_far" in without  # the bill always stays
 
 
 def _hint_text(ids: dict[str, str]) -> str:
@@ -105,13 +113,7 @@ def _hint_text(ids: dict[str, str]) -> str:
 
 def test_a_folded_note_says_how_to_turn_on_each_part_that_is_left_out() -> None:
     nothing = _hint_text({})
-    only_export = _hint_text(
-        {
-            f"sensor.electricity_tariff_{suffix}": f"sensor.mine_{suffix}"
-            for suffix in OPTIONAL_ENTITIES
-            if suffix != "export_credit_this_bill_period"
-        }
-    )
+    only_export = _hint_text(_ids([s for s in OPTIONAL if s != "export_credit_this_bill_period"]))
 
     assert "More you can turn on" in nothing
     assert "Export credit" in nothing
@@ -121,9 +123,7 @@ def test_a_folded_note_says_how_to_turn_on_each_part_that_is_left_out() -> None:
 
 
 def test_no_note_is_shown_when_every_part_is_there() -> None:
-    everything = {f"sensor.electricity_tariff_{s}": f"sensor.mine_{s}" for s in OPTIONAL_ENTITIES}
-
-    assert _hint_text(everything) == ""
+    assert _hint_text(_ids(OPTIONAL)) == ""
 
 
 def test_the_pictures_take_the_colour_of_the_theme() -> None:

@@ -5,6 +5,9 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+- The bundled dashboard has a tab for each tariff added, electricity and gas. A home with gas alone now gets a dashboard.
+- Typed rates are always in the currency Home Assistant is set to, and the currency field is gone from the setup pages. If you typed rates in another currency, they are now read in Home Assistant's currency, without conversion.
+
 ## 1.8.0
 
 This is the biggest release so far. It introduces a full bill dashboard, built to make use of everything the integration records about your energy and your tariff, and it overhauls how the bill is calculated to feed it.

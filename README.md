@@ -49,8 +49,9 @@ this page show sample meter readings priced on published tariffs.
 ## The bill dashboard
 
 Add a dashboard, choose **Utility Tariffs** under Community dashboards, and it is there. Nothing is
-pasted and no card needs installing. The front page shows the bill so far with where it is
-heading, the price right now, and a tile for each page behind it.
+pasted and no card needs installing. There is a tab for each tariff you add, electricity or gas.
+A tab shows the bill so far with where it is heading, the price right now, and a tile for each page
+behind it. The pages below are the electricity ones; the gas tab has those that apply to gas.
 
 | Page | What it answers |
 | --- | --- |
