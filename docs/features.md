@@ -232,7 +232,8 @@ cost that includes it.
 
 In the Energy dashboard, edit the grid connection and choose these under "Use an entity tracking
 the total costs" and "Use an entity tracking the total compensation". They are named after the
-plan, so look for "import cost" and "export compensation" in the picker.
+plan, so look for "import cost" and "export compensation" in the picker. The
+[Energy dashboard guide](energy-dashboard.md) has the full steps and the common mistakes.
 
 - Each hour is written a few minutes after it ends. The last two days are written again each hour.
 - The whole history is written again at every start, after a history fill and after the
