@@ -13,6 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 import voluptuous as vol
+from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowHandler
 from homeassistant.helpers.selector import (
@@ -48,7 +49,7 @@ from .const import (
 from .manual import definition_from, problem_with
 from .option_fields import saved_typical, typical_fields
 from .plan_steps import _schema
-from .units import shown_unit
+from .units import meter_factor, shown_unit
 
 _RATE_KEYS = (
     "base_rate_name", "base_rate", "standing_charge", "levy", "vat_rate", "vat_included",
@@ -212,6 +213,8 @@ class UtilitySteps(FlowHandler[Any, Any, Any]):
                 usage[CONF_IMPORT_ENERGY] = user_input[CONF_IMPORT_ENERGY]
             if not usage:
                 errors["base"] = "usage_needed"
+            elif self._wrong_unit(usage):
+                errors[CONF_IMPORT_ENERGY] = "wrong_unit"
             elif reason := self._refusal(usage):
                 return self.async_abort(
                     reason="cannot_estimate", description_placeholders={"reason": reason}
@@ -230,6 +233,14 @@ class UtilitySteps(FlowHandler[Any, Any, Any]):
         return self.async_show_form(
             step_id="utility_usage", data_schema=_schema(fields), errors=errors
         )
+
+    def _wrong_unit(self, usage: dict[str, Any]) -> bool:
+        """Whether the sensor chosen measures something else. One with no state yet is trusted."""
+        state = self.hass.states.get(usage.get(CONF_IMPORT_ENERGY, ""))
+        if state is None:
+            return False
+        measured = state.attributes.get(ATTR_UNIT_OF_MEASUREMENT)
+        return meter_factor(self._rates[CONF_UNIT], measured) is None
 
     def _refusal(self, usage: dict[str, Any]) -> str | None:
         """Why a bill cannot be estimated from a typical use alone, or None when it can."""

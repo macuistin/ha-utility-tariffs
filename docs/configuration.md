@@ -81,8 +81,10 @@ several, each with its own name.
 | How much is used | A usage sensor, a typical use for each day, month or year, or both. One of the two is needed |
 
 Change a utility with **Change this utility** on its row. Its entities and their IDs stay. The
-usage sensor is saved but no bill is read from it yet. With a typical use and no meter, the
-utility has an **Estimated bill** sensor. The `find_window`, `get_prices` and `bill_summary`
+usage sensor only rises as the utility is used, and measures what the price is for: for volume, a
+sensor in m³ or L, and for weight, g, kg or t. With it the utility has a bill so far, the amount
+used and the last bill. It has no plan ranking, cost rate or Energy dashboard cost statistics.
+With a typical use and no meter, the utility has an **Estimated bill** sensor instead. The `find_window`, `get_prices` and `bill_summary`
 actions take `service: custom`, with `utility` naming which one when you have several.
 
 ## A typical use for gas

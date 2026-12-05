@@ -254,7 +254,7 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "A sensor that only rises as the utility is used. It is saved now and not yet billed from.",
+          "import_energy_entity": "A sensor that only rises as the utility is used, measured in what the price is for. The bill is read from it.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
         }
@@ -274,7 +274,8 @@
       "empty_period": "Stawka musi zaczynać się i kończyć o różnych godzinach.",
       "unknown_plan": "Wybierz plan z listy.",
       "name_used": "Give a name that no other utility of yours has.",
-      "usage_needed": "Give a usage sensor or a typical use."
+      "usage_needed": "Give a usage sensor or a typical use.",
+      "wrong_unit": "This sensor does not measure the unit of the price."
     }
   },
   "entity": {
@@ -1366,7 +1367,7 @@
             "typical_per": "Typical use is for each"
           },
           "data_description": {
-            "import_energy_entity": "A sensor that only rises as the utility is used. It is saved now and not yet billed from.",
+            "import_energy_entity": "A sensor that only rises as the utility is used, measured in what the price is for. The bill is read from it.",
             "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
             "typical_per": "The span the typical use is for."
           }
@@ -1376,7 +1377,8 @@
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
         "name_used": "Give a name that no other utility of yours has.",
-        "usage_needed": "Give a usage sensor or a typical use."
+        "usage_needed": "Give a usage sensor or a typical use.",
+        "wrong_unit": "This sensor does not measure the unit of the price."
       },
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",

@@ -31,6 +31,7 @@ from .const import (
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
     DOMAIN,
+    SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
 )
 from .coordinator import TariffConfigEntry, TariffCoordinator, TariffData
@@ -330,9 +331,12 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     if coordinator.data.on_a_feed:  # a fixed tariff has no price that is low or high by chance
         add([PriceLevelSensor(coordinator)])
     if coordinator.accountant is not None:
-        add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
         add(BillSensor(coordinator, description) for description in BILL_SENSORS)
-        add([LastBillSensor(coordinator), CostRateSensor(coordinator)])
+        add([LastBillSensor(coordinator)])
+        if coordinator.service == SERVICE_CUSTOM:
+            return  # the rest compares store plans, or reads the meter as power
+        add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
+        add([CostRateSensor(coordinator)])
         if coordinator.fuel.options.get(CONF_EXPORT_ENERGY):
             add([ExportCreditSensor(coordinator)])
         add(CheapShareSensor(coordinator, description) for description in CHEAP_SHARE_SENSORS)
