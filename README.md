@@ -186,6 +186,9 @@ The store holds plans in more than 70 countries for electricity and about a doze
 is still growing. Coverage is uneven: some countries have every supplier, others one regulated
 tariff. Sync jobs keep the rates current, but suppliers change their pages and a source can break.
 
+To see what is available before you install, browse the plans for each country on
+[powercompare.org](https://powercompare.org).
+
 **Is your supplier missing, or does a rate look wrong?** Please
 [tell us](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
 That report is the most useful help the project can get. Until your plan is there, type in your
