@@ -8,6 +8,7 @@ The [project README](../README.md) is the short version. These pages hold the de
 | [Setup guide](setup-guide.md) | Step by step setup and reconfigure, with pictures |
 | [Configuration](configuration.md) | Every option, bill dates, your own rates, changing plan |
 | [Features](features.md) | Bill so far, savings, cheaper plans, Energy dashboard, bill summary, use cases |
+| [Energy dashboard](energy-dashboard.md) | Which cost and compensation statistics to pick, and common mistakes |
 | [Entities and actions](entities.md) | Every sensor, the price forecast and the actions |
 | [Example dashboard](examples/README.md) | A bill, savings and cheapest plans view to paste in |
 | [The tariff store](tariff-store.md) | Where prices come from, the file format and how tariffs are kept current |
