@@ -1095,9 +1095,12 @@ views:
               {% if bills | length < 2 %}
               <ha-alert alert-type="info" title="One bill so far">Each bill that closes adds a row here, up to twelve.</ha-alert>
               {% else %}
-              {% set top = [bills | map(attribute='total') | max, 0.01] | max %}
+              {% set now_id = 'sensor.electricity_tariff_bill_so_far' %}
+              {% set closes = state_attr(now_id, 'next_period_start') %}
+              {% set running = states(now_id) | float(0) if closes and has_value(now_id) else none %}
+              {% set top = [bills | map(attribute='total') | max, running or 0, 0.01] | max %}
               {% set avg = state_attr(e, 'bills_per_day') %}
-              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ 74 + 26 * bills | length }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 {{ 74 + 26 * (bills | length + (0 if running is none else 1)) }}' font-family='Roboto, Helvetica, Arial, sans-serif'>
               <text x='4' y='16' font-size='11' letter-spacing='1' fill='#8b8f98' fill-opacity='0.7'>THE LAST {{ bills | length }} BILLS</text>
               {% if avg %}
               <text x='4' y='46' font-size='28' font-weight='700' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(avg.cost) }}</text>
@@ -1108,7 +1111,7 @@ views:
               {% for b in bills %}
               {% set y = 74 + 26 * loop.index0 %}
               {% set part = not b.whole %}
-              {% set a = b.period_start | as_datetime %}
+              {% set a = (b.period_end | as_datetime) + timedelta(days=1) %}
               <text x='4' y='{{ y + 14 }}' font-size='12' fill='#8b8f98'>{{ a.strftime('%-d %b %y') }}</text>
               <rect x='78' y='{{ y + 3 }}' width='{{ ([190 * b.total / top, 2] | max) | round(1) }}' height='14' rx='3' fill='#8e6bd8' fill-opacity='{{ 0.4 if part else 1 }}'/>
               {% if part %}<text x='396' y='{{ y + 14 }}' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ b.days_recorded }} of {{ b.days_in_period }} days</text>
@@ -1117,6 +1120,16 @@ views:
               <text x='330' y='{{ y + 14 }}' font-size='12' font-weight='600' text-anchor='end' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(b.total) }}</text>
               {% if not part %}<text x='396' y='{{ y + 14 }}' font-size='12' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ sym }}{{ '%.2f' | format(b.per_day) }}</text>{% endif %}
               {% endfor %}
+              {% if running is not none %}
+              {% set y = 74 + 26 * bills | length %}
+              {% set b = {'days_recorded': state_attr(now_id, 'days_priced') | int(0), 'days_in_period': state_attr(now_id, 'days_in_period') | int(0)} %}
+              {% set wide = ([190 * running / top, 2] | max) | round(1) %}
+              <text x='4' y='{{ y + 14 }}' font-size='12' fill='#8b8f98'>{{ (closes | as_datetime).strftime('%-d %b %y') }}</text>
+              <rect x='78.5' y='{{ y + 3.5 }}' width='{{ wide }}' height='13' rx='3' fill='#8e6bd8' fill-opacity='0.15' stroke='#8e6bd8' stroke-dasharray='3 2'/>
+              {% if wide < 150 %}<text x='{{ 84 + wide }}' y='{{ y + 14 }}' font-size='10' fill='#8b8f98' fill-opacity='0.7'> so far</text>{% endif %}
+              <text x='330' y='{{ y + 14 }}' font-size='12' font-weight='600' text-anchor='end' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(running) }}</text>
+              <text x='396' y='{{ y + 14 }}' font-size='10' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ b.days_recorded }} of {{ b.days_in_period }} days</text>
+              {% endif %}
               </svg>{% endset %}
               <img width="100%" alt="What each of the last {{ bills | length }} bills cost, and what that was a day" src="data:image/svg+xml,{{ svg | urlencode }}">
               <font color="grey" size="2">At each plan's prices as they stand today.{% if not sym %} In {{ unit }}.{% endif %}</font>

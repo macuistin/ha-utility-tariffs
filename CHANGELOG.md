@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Changed**
+
+- **Bill by bill** on the This bill page of the bill dashboard names each bill by the day it closed, not the day it started, so a bill that ran from 16 October to 15 November is the 16 November bill. The list ends with the bill that is still running, under the day it will close: a dashed bar with the cost so far and how many of its days are priced. It is left out of the cost a day. If you pasted the example dashboard, paste the new one from `docs/examples/bill-dashboard.yaml`.
+
 ## 1.8.0b11
 
 **Added**

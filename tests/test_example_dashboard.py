@@ -209,9 +209,29 @@ async def test_each_earlier_bill_is_a_row_once_two_have_closed(
     drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
 
     assert ">THE LAST 2 BILLS</text>" in drawn
-    assert ">1 Sep 26</text>" in drawn
     assert ">1 Oct 26</text>" in drawn
+    assert ">1 Nov 26</text>" in drawn
     assert ">1 of 30 days</text>" in drawn
+
+
+async def test_the_running_bill_is_the_last_row_of_bill_by_bill(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await import_meter_setup(hass, freezer)
+    for month in (9, 10):
+        start = datetime(2026, month, 20, 10, tzinfo=timezone.utc)
+        accountant.store.record(SlotEnergy(flows={"import": 4.0}), start, start.replace(minute=30))
+    book_import(accountant, 5.0, 10, day=12)
+    coordinator_of(entry).async_update_listeners()
+    await hass.async_block_till_done()
+    card = next(c for c in _cards() if c["type"] == "markdown" and "'bills'" in c["content"])
+
+    drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
+
+    assert ">THE LAST 2 BILLS</text>" in drawn
+    assert drawn.index(">1 Nov 26</text>") < drawn.index(">1 Dec 26</text>")
+    assert "> so far</text>" in drawn
+    assert drawn.count("stroke-dasharray") == 1
 
 
 async def test_the_cheapest_hours_are_clock_times(
