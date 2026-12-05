@@ -19,9 +19,10 @@ from homeassistant.util import slugify
 from utility_tariffs_lib.tariff import price_parts
 
 from .band_properties import band_runs, band_windows
-from .const import DOMAIN, SERVICE_GAS
+from .const import DOMAIN, SERVICE_ELECTRICITY
 from .entity import AddEntities, TariffEntity
 from .fuel import Fuel
+from .units import price_unit
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -60,7 +61,7 @@ class BandPriceSensor(TariffEntity, SensorEntity):
         self._band = band
         self._attr_translation_key = f"{flow}_band_price"
         self._attr_translation_placeholders = {"band": band}
-        self._attr_native_unit_of_measurement = f"{coordinator.data.definition.currency}/kWh"
+        self._attr_native_unit_of_measurement = price_unit(coordinator.data.definition)
         self._attr_entity_registry_enabled_default = (
             len(band_names(coordinator.data, flow)) <= MAX_BANDS_ON_BY_DEFAULT
         )
@@ -117,7 +118,7 @@ def async_setup_band_sensors(
 
     @callback
     def sync() -> None:
-        flows = ("import",) if coordinator.service == SERVICE_GAS else FLOWS
+        flows = ("import",) if coordinator.service != SERVICE_ELECTRICITY else FLOWS
         wanted = {(flow, band) for flow in flows for band in band_names(coordinator.data, flow)}
         if coordinator.data.on_a_feed:
             wanted = set()  # a feed sets the price, so a band's price would only read zero

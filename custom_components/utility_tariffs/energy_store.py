@@ -1,8 +1,9 @@
 """The half-hourly energy history, saved in a Home Assistant store of its own for each plan.
 
 It has its own store because a year of slots is large. A write is queued when a new half hour
-starts, and Home Assistant also writes at shutdown. Nothing is written before the saved history
-has been read, so a start-up never replaces it with an empty one.
+starts. What is booked later in that half hour is written when the plan unloads or Home Assistant
+stops. Nothing is written before the saved history has been read, so a start-up never replaces it
+with an empty one.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ import logging
 from datetime import date, datetime, tzinfo
 from typing import TYPE_CHECKING, Any
 
+from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.helpers.storage import Store
 from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from utility_tariffs_lib.tariff.slot_history import SlotHistory
@@ -20,7 +22,7 @@ from utility_tariffs_lib.timeutil import elapsed_seconds
 from .const import DOMAIN
 
 if TYPE_CHECKING:
-    from homeassistant.core import HomeAssistant
+    from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant
 
 _LOGGER = logging.getLogger(__name__)
 _VERSION = 1
@@ -35,6 +37,7 @@ class EnergyStore:
     """The slot history of one plan and its storage."""
 
     def __init__(self, hass: HomeAssistant, entry_id: str, tz: tzinfo) -> None:
+        self._hass = hass
         self._store: Store[dict[str, Any]] = Store(hass, _VERSION, storage_key(entry_id))
         self._tz = tz
         self.history = SlotHistory(tz)
@@ -80,6 +83,15 @@ class EnergyStore:
     async def async_save(self) -> None:
         if self._loaded:
             await self._store.async_save(self._payload())
+
+    def save_on_stop(self) -> CALLBACK_TYPE:
+        """Write the history when Home Assistant stops, which unloads no plan. Returns what
+        ends the listening."""
+
+        async def save(_event: Event) -> None:
+            await self.async_save()
+
+        return self._hass.bus.async_listen(EVENT_HOMEASSISTANT_STOP, save)
 
     async def async_remove(self) -> None:
         await self._store.async_remove()

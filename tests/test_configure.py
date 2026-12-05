@@ -146,7 +146,7 @@ async def test_the_own_rates_pages_work_from_configure(
     result = await flow.async_configure(
         flow_id,
         {
-            "name": "Mine", "country": "IE", "currency": "EUR", "base_rate_name": "Day",
+            "name": "Mine", "country": "IE", "base_rate_name": "Day",
             "base_rate": 0.3, "export_rate": 0.1, "standing_charge": 0.5, "levy": 0,
             "discount_rate": 0, "vat_rate": 9, "vat_included": False, "bill_start_day": 1,
         },

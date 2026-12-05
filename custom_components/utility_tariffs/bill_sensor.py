@@ -27,6 +27,7 @@ from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .plan_memory import name_on
 from .priced import last_bill_now, revised_bill_now
+from .units import shown_unit
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -40,6 +41,13 @@ class BillSensorDescription(SensorEntityDescription):
 def _import_kwh(bill: RevisedBill) -> float:
     return float(sum(sum(piece.import_kwh_by_band.values()) for _, piece in bill.pieces))
 
+
+# What Home Assistant calls a quantity in each unit. A count has no class.
+_USAGE_CLASSES = {
+    "m3": SensorDeviceClass.VOLUME,
+    "l": SensorDeviceClass.VOLUME,
+    "kg": SensorDeviceClass.WEIGHT,
+}
 
 BILL_SENSORS = (
     BillSensorDescription(
@@ -82,6 +90,10 @@ class BillSensor(TariffEntity, SensorEntity):
         self.entity_description = description
         if description.money:
             self._attr_native_unit_of_measurement = coordinator.data.definition.currency
+        unit = coordinator.data.definition.unit
+        if description.key == "period_import" and unit != "kWh":
+            self._attr_device_class = _USAGE_CLASSES.get(unit)
+            self._attr_native_unit_of_measurement = shown_unit(unit)
 
     def _bill(self) -> RevisedBill | None:
         return revised_bill_now(self.coordinator)

@@ -1,5 +1,7 @@
 # Utility Tariffs
 
+**English** · [Deutsch](README.de.md) · [Español](README.es.md)
+
 ![Utility Tariffs logo](custom_components/utility_tariffs/brand/logo.png)
 
 [![Marketplace][hacs-badge]](https://github.com/hacs/integration)
@@ -49,8 +51,9 @@ this page show sample meter readings priced on published tariffs.
 ## The bill dashboard
 
 Add a dashboard, choose **Utility Tariffs** under Community dashboards, and it is there. Nothing is
-pasted and no card needs installing. The front page shows the bill so far with where it is
-heading, the price right now, and a tile for each page behind it.
+pasted and no card needs installing. There is a tab for each tariff you add, electricity or gas.
+A tab shows the bill so far with where it is heading, the price right now, and a tile for each page
+behind it. The pages below are the electricity ones; the gas tab has those that apply to gas.
 
 | Page | What it answers |
 | --- | --- |
@@ -69,7 +72,7 @@ heading, the price right now, and a tile for each page behind it.
 </p>
 
 It follows a light or a dark theme, stacks into one column on a phone, and shows its words in
-Danish, Dutch, English, French, German, Irish, Italian, Portuguese or Spanish, whichever Home
+Danish, Dutch, English, French, German, Irish, Italian, Polish, Portuguese or Spanish, whichever Home
 Assistant is set to. A page that needs a meter you have not set, or more history, says so. The
 [dashboard page](docs/examples/README.md) has the detail and a copy you can paste and change.
 
@@ -185,6 +188,10 @@ shows every step.
 The store holds plans in more than 70 countries for electricity and about a dozen for gas, and it
 is still growing. Coverage is uneven: some countries have every supplier, others one regulated
 tariff. Sync jobs keep the rates current, but suppliers change their pages and a source can break.
+
+To see what is available before you install, browse the plans for each country on
+[powercompare.org](https://powercompare.org), a sister site. It is a separate project, not where
+this integration gets its data.
 
 **Is your supplier missing, or does a rate look wrong?** Please
 [tell us](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
