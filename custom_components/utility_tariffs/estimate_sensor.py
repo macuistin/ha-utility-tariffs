@@ -9,6 +9,7 @@ from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import EstimateRefused, PeriodBill, TypicalUse, estimate_gaps
 
 from .bill_lines import revised_lines
+from .bill_period import period_rules
 from .const import SERVICE_ELECTRICITY
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
@@ -71,7 +72,10 @@ class EstimatedBillSensor(TariffEntity, SensorEntity):
         }
         bill = self._bill()
         if bill is None:
-            return said | {"cannot_estimate": [gap.reason for gap in estimate_gaps(definition)]}
+            options, data = self.coordinator.fuel.options, self.coordinator.data
+            rules = period_rules(options, data.is_holiday)
+            gaps = estimate_gaps(definition, rules.load_kw.keys())
+            return said | {"cannot_estimate": [gap.reason for gap in gaps]}
         return said | {
             "period_start": bill.first_day.isoformat(),
             "next_period_start": bill.next_first_day.isoformat(),
