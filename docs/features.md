@@ -194,6 +194,9 @@ the house meter. Its attributes describe the last four weeks, once a week is rec
   and what it costs a month if all of it comes from the grid.
 - `week` and `dearest_hour`: what the imported energy cost in each hour of each weekday, Monday
   first, and the hour that cost the most.
+- `spend`: what that grid adds up to (`total`), and its worst hour of the week (`day`, Monday
+  as 0, `hour` and what it cost, `top`). It sums the spend at the dear rate when there was any
+  (`by_rate` true) and all of the grid spend otherwise.
 
 ## Energy dashboard
 

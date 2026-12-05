@@ -33,6 +33,7 @@ from .insights import (
     slots_of,
     solar_limit,
     sources_of,
+    spend_summary,
     week_costs,
 )
 from .priced import bill_now
@@ -124,7 +125,9 @@ class UnitCostSensor(_InsightSensor):
 
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_suggested_display_precision = 3
-    _unrecorded_attributes = frozenset({"week", "dear_week", "always_on_hours", "daily_use"})
+    _unrecorded_attributes = frozenset(
+        {"week", "dear_week", "spend", "always_on_hours", "daily_use"}
+    )
 
     def __init__(self, coordinator: TariffCoordinator) -> None:
         super().__init__(coordinator, "unit_cost")
@@ -168,6 +171,7 @@ class UnitCostSensor(_InsightSensor):
             "dear_hour": dearest_hour(dear),
             "week": week,
             "dear_week": dear,
+            "spend": spend_summary(week, dear),
             "daily_use": daily[-RECENT_DAYS:],
         }
 
