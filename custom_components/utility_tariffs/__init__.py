@@ -133,6 +133,7 @@ async def _async_start_accounting(
     )
     entry.async_on_unload(await accountant.async_start())
     entry.async_on_unload(store.async_save)
+    entry.async_on_unload(store.save_on_stop())
     entry.async_on_unload(accountant.clear_issue)
     coordinator.accountant = accountant
     coordinator.ranker = PlanRanker(coordinator)

@@ -11,6 +11,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
+- **Meter use is kept when Home Assistant restarts.** The history was saved when a new half hour began, so a stop or a restart lost what the meters had counted since then, up to about half an hour. It is now saved when Home Assistant stops too. What a meter counts while Home Assistant is off is still not booked live.
 - **Costs in the Energy dashboard are repriced when a late price arrives.** On a plan that follows a price feed, a day whose prices were not yet published was written with no energy cost and never revisited until a reload. The next refresh now starts again from the first day, up to a week back, whose prices were missing, so the day is repriced as soon as they arrive. The energy still without a price is logged as a warning.
 
 ## 1.8.0
