@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.9.0b1
+
+This beta adds utilities of your own and bills for them. Tell us if a price, a bill or a translation looks wrong.
+
 **Added**
 
 - **Utilities of your own.** Describe a utility the store does not hold, such as LPG, heating oil or water, with its unit, prices and an optional icon. A home can have several.
