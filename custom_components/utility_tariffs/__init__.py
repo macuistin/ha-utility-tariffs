@@ -22,10 +22,10 @@ from .const import (
     CONF_IMPORT_ENERGY,
     CONF_MAX_METER_KW,
     CONF_MOVED_TO,
-    DEFAULT_MAX_METER_KW,
     DOMAIN,
     FUEL_TITLES,
     METER_TARGETS,
+    SERVICE_CUSTOM,
     hub_identifier,
 )
 from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
@@ -36,6 +36,7 @@ from .migrate import async_merge_entries
 from .plan_ranker import PlanRanker
 from .services import async_register_services
 from .strategy import async_register_strategy, async_remove_resource
+from .units import MAX_RISE_PER_HOUR
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -120,14 +121,16 @@ async def _async_start_accounting(
     }
     if CONF_IMPORT_ENERGY not in meters:
         return
+    unit = coordinator.data.definition.unit
     store = EnergyStore(hass, fuel.store_key, coordinator.data.definition.timezone)
     accountant = EnergyAccountant(
         hass,
         store,
         MeterSetup(
             meters,
-            float(fuel.options.get(CONF_MAX_METER_KW, DEFAULT_MAX_METER_KW)),
+            float(fuel.options.get(CONF_MAX_METER_KW, MAX_RISE_PER_HOUR[unit])),
             _history_start(fuel),
+            unit,
         ),
         coordinator.async_update_listeners,
     )
@@ -136,13 +139,21 @@ async def _async_start_accounting(
     entry.async_on_unload(store.save_on_stop())
     entry.async_on_unload(accountant.clear_issue)
     coordinator.accountant = accountant
+    if fuel.service != SERVICE_CUSTOM:  # no store plans to rank, and no Energy dashboard costs
+        _async_keep_comparisons(hass, entry, coordinator)
+    entry.async_create_background_task(
+        hass, _async_backfill(coordinator, accountant), "utility_tariffs backfill"
+    )
+
+
+def _async_keep_comparisons(
+    hass: HomeAssistant, entry: TariffConfigEntry, coordinator: TariffCoordinator
+) -> None:
+    """Rank the store's plans over the use, and write the Energy dashboard's costs."""
     coordinator.ranker = PlanRanker(coordinator)
     coordinator.ranker.async_start()
     coordinator.cost_stats = CostStatistics(hass, coordinator)
     entry.async_on_unload(_async_keep_cost_statistics(hass, coordinator.cost_stats))
-    entry.async_create_background_task(
-        hass, _async_backfill(coordinator, accountant), "utility_tariffs backfill"
-    )
 
 
 def _history_start(fuel: Fuel) -> date | None:

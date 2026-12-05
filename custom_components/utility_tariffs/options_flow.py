@@ -56,6 +56,8 @@ from .const import (
     CONF_MAX_METER_KW,
     CONF_REFRESH_NOW,
     CONF_SIGNED_UP_ON,
+    CONF_TYPICAL_AMOUNT,
+    CONF_TYPICAL_PER,
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
     FUEL_TITLES,
@@ -85,10 +87,15 @@ from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data
 
 _LOGGER = logging.getLogger(__name__)
 _INTS = (CONF_WINDOW_MINUTES, CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH)
-_FLOATS = (CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR, CONF_CONNECTED_LOAD, CONF_MAX_METER_KW)
+_FLOATS = (
+    CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR, CONF_CONNECTED_LOAD, CONF_MAX_METER_KW,
+    CONF_TYPICAL_AMOUNT,
+)
 
 _METER_KEYS = (CONF_IMPORT_ENERGY, CONF_EXPORT_ENERGY, CONF_HOUSE_ENERGY, CONF_HISTORY_START)
-_GAS_METER_KEYS = (CONF_IMPORT_ENERGY, CONF_HISTORY_START)
+_GAS_METER_KEYS = (
+    CONF_IMPORT_ENERGY, CONF_HISTORY_START, CONF_TYPICAL_AMOUNT, CONF_TYPICAL_PER
+)
 _BATTERY_KEYS = (
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_BATTERY_CHARGE_ENERGY,
@@ -397,6 +404,8 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
                 self._backfill.add(self._service)
             else:
                 self._backfill.discard(self._service)
+            if user_input.get(CONF_TYPICAL_AMOUNT) is None:  # a span alone says nothing
+                user_input = {k: v for k, v in user_input.items() if k != CONF_TYPICAL_PER}
         return await self._page(step_id, fields, keys, user_input)
 
     async def async_step_battery(

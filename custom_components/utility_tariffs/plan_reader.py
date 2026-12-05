@@ -49,21 +49,25 @@ class PlanReader:
         self._access = access
         self._prices = prices
 
-    async def past_plans(self) -> tuple[PastPlan, ...]:
+    async def past_plans(self, currency: str) -> tuple[PastPlan, ...]:
         """Each plan followed before, as it stood on its last day. One that cannot be read is
-        left out, and its days are then priced under the plan that followed."""
+        left out, and its days are then priced under the plan that followed. Typed prices of an
+        earlier plan are in *currency*, the home's."""
         found: list[PastPlan] = []
         for row in self._fuel.data.get(CONF_PAST_PLANS, ()):
             until = date.fromisoformat(row[CONF_SWITCH_DAY])
             try:
-                found.append(PastPlan(until, row[CONF_NAME], await self._plan_of(row, until)))
+                plan = await self._plan_of(row, until, currency)
+                found.append(PastPlan(until, row[CONF_NAME], plan))
             except STORE_ERRORS as err:
                 _LOGGER.warning("The plan followed until %s could not be read: %s", until, err)
         return tuple(sorted(found, key=lambda plan: plan.until))
 
-    async def _plan_of(self, row: Mapping[str, Any], until: date) -> TariffDefinition:
+    async def _plan_of(
+        self, row: Mapping[str, Any], until: date, currency: str
+    ) -> TariffDefinition:
         if CONF_MANUAL in row:
-            return definition_from(row[CONF_MANUAL], row[CONF_NAME])
+            return definition_from(row[CONF_MANUAL], row[CONF_NAME], currency)
         return await self._access.async_definition(
             row[CONF_COUNTRY], row[CONF_PROVIDER], row[CONF_TARIFF], until - timedelta(days=1),
             area=row[CONF_AREA],

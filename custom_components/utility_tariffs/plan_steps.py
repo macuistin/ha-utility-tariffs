@@ -323,17 +323,17 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         )
 
     async def _country_defaults(self) -> CountryDefaults:
-        """The chosen country with its currency and VAT from the store, or the home's own
-        settings when the store has nothing for it or cannot be reached."""
+        """The chosen country with its VAT from the store, and the currency of the home, which
+        typed prices are always in."""
         country = self._chosen.get(CONF_COUNTRY) or self.hass.config.country or "GB"
-        currency, vat = self.hass.config.currency, None
+        vat = None
         try:
-            currency, vat = await store_access(self.hass, self._service).async_country_values(
+            _, vat = await store_access(self.hass, self._service).async_country_values(
                 country, dt_util.now().date()
             )
         except STORE_ERRORS:
             pass  # the form still works from the home's settings
-        return CountryDefaults(country, currency, float(vat) if vat else 0.0)
+        return CountryDefaults(country, self.hass.config.currency, float(vat) if vat else 0.0)
 
     async def async_step_manual(
         self, user_input: dict[str, Any] | None = None
@@ -345,7 +345,7 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
             timed = typed.pop("timed_rate", None)
             periods = timed_periods(self._template, timed)
             rates = {**typed, "timezone": self.hass.config.time_zone, "periods": periods}
-            reason = problem_with(rates, user_input[CONF_NAME])
+            reason = problem_with(rates, user_input[CONF_NAME], self.hass.config.currency)
             if reason is None:
                 self._manual = rates
                 return await self.async_step_manual_more()
@@ -374,7 +374,7 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
             trial = {**self._manual, "periods": [*self._manual["periods"], period]}
             if user_input["start"] == user_input["end"]:
                 errors["base"] = "empty_period"
-            elif problem_with(trial, self._manual[CONF_NAME]) is not None:
+            elif problem_with(trial, self._manual[CONF_NAME], self.hass.config.currency):
                 errors["base"] = "invalid_tariff"
             else:
                 self._manual = trial
@@ -405,17 +405,16 @@ def _template_choice() -> Any:
 def _manual_schema(
     previous: dict[str, Any] | None, template: Template, defaults: CountryDefaults
 ) -> Any:
-    """The base rates. Country, currency and VAT start from the country's values in the store,
-    and each price says which currency it is in."""
+    """The base rates. Country and VAT start from the country's values in the store, and each
+    price says it is in the home's currency."""
     given = previous or {}
-    currency = given.get("currency", defaults.currency)
 
     def field(key: str, default: Any) -> Any:
         return vol.Required(key, default=given.get(key, default))
 
     def amount(unit: str | None = None, maximum: float | None = None) -> Any:
         if unit and not unit.startswith("%"):
-            unit = f"{currency}/{unit.removeprefix('per ')}"
+            unit = f"{defaults.currency}/{unit.removeprefix('per ')}"
         config = NumberSelectorConfig(min=0, step="any", mode=NumberSelectorMode.BOX)
         if unit:
             config["unit_of_measurement"] = unit
@@ -427,7 +426,6 @@ def _manual_schema(
         {
             field(CONF_NAME, "My tariff"): str,
             field("country", defaults.country): CountrySelector(),
-            field("currency", defaults.currency): str,
             field("base_rate_name", template.base_name): str,
             field("base_rate", 0.0): amount("per kWh"),
             **_timed_field(template, amount),

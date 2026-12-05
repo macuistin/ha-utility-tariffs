@@ -16,6 +16,7 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
     ConfigSubentry,
     ConfigSubentryData,
+    ConfigSubentryFlow,
 )
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
@@ -27,6 +28,7 @@ from homeassistant.helpers.selector import (
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    ALL_SERVICES,
     CONF_COUNTRY,
     CONF_ENTITY_KEY,
     CONF_NAME,
@@ -36,6 +38,7 @@ from .const import (
     DOMAIN,
     FUEL_TITLES,
     HUB_NAME,
+    SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
     SERVICE_GAS,
     SERVICES,
@@ -45,6 +48,8 @@ from .migrate import ENTRY_VERSION
 from .option_fields import _bill_fields, _gas_meter_fields, _meter_fields, _saved_setup
 from .options_flow import TariffOptionsFlow
 from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, service_data
+from .utility_flow import CustomUtilityFlow
+from .utility_steps import UtilitySteps
 
 
 def _plans_before(rows: Any, switch_day: date) -> list[dict[str, Any]]:
@@ -52,7 +57,7 @@ def _plans_before(rows: Any, switch_day: date) -> list[dict[str, Any]]:
     return [dict(row) for row in rows if row[CONF_SWITCH_DAY] < switch_day.isoformat()]
 
 
-class UtilityTariffsConfigFlow(PlanSteps, ConfigFlow, domain=DOMAIN):
+class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAIN):
     """Country, then supplier and plan together, then an area only where the plan has one."""
 
     VERSION = ENTRY_VERSION
@@ -61,6 +66,28 @@ class UtilityTariffsConfigFlow(PlanSteps, ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> TariffOptionsFlow:
         return TariffOptionsFlow()
+
+    @classmethod
+    @callback
+    def async_get_supported_subentry_types(
+        cls, config_entry: ConfigEntry
+    ) -> dict[str, type[ConfigSubentryFlow]]:
+        return {SERVICE_CUSTOM: CustomUtilityFlow}
+
+    async def _utility_ready(self, data: dict[str, Any]) -> ConfigFlowResult:
+        """The first tariff of the entry is a custom utility."""
+        return self.async_create_entry(
+            title=HUB_NAME,
+            data={},
+            subentries=[
+                ConfigSubentryData(
+                    data=data,
+                    subentry_type=SERVICE_CUSTOM,
+                    title=data[CONF_NAME],
+                    unique_id=f"{SERVICE_CUSTOM}/{data[CONF_ENTITY_KEY]}",
+                )
+            ],
+        )
 
     def __init__(self) -> None:
         super().__init__()
@@ -81,6 +108,10 @@ class UtilityTariffsConfigFlow(PlanSteps, ConfigFlow, domain=DOMAIN):
             return self.async_abort(reason="single_instance_allowed")
         if user_input is not None:
             self._service = user_input[CONF_SERVICE]
+            if self._service == SERVICE_CUSTOM:
+                self._start_utility()
+                result: ConfigFlowResult = await self.async_step_utility()
+                return result
             return await self.async_step_country()
         return self.async_show_form(
             step_id="user",
@@ -88,7 +119,7 @@ class UtilityTariffsConfigFlow(PlanSteps, ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_SERVICE, default=SERVICE_ELECTRICITY): SelectSelector(
                         SelectSelectorConfig(
-                            options=list(SERVICES),
+                            options=list(ALL_SERVICES),
                             translation_key="service",
                             mode=SelectSelectorMode.LIST,
                         )
@@ -103,7 +134,11 @@ class UtilityTariffsConfigFlow(PlanSteps, ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Follow a different plan for a fuel. The entities keep their ids and history."""
         entry = self._get_reconfigure_entry()
-        fuels = {sub.subentry_type: sub for sub in entry.subentries.values()}
+        fuels = {
+            sub.subentry_type: sub
+            for sub in entry.subentries.values()
+            if sub.subentry_type in SERVICES  # a custom utility is changed from its own row
+        }
         if user_input is None and len(fuels) > 1:
             return self.async_show_form(
                 step_id="reconfigure",

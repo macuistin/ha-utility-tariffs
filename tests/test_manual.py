@@ -57,11 +57,11 @@ async def test_the_timed_rate_applies_at_night(
     assert hass.states.get("sensor.electricity_tariff_import_rate_band").state == "Night"
 
 
-async def test_a_bad_currency_is_refused_with_the_form_kept(
+async def test_rates_that_cannot_be_written_down_keep_the_form(
     hass: HomeAssistant, use_store: Callable[..., Path]
 ) -> None:
     result = await to_base_form(hass)
-    result = await flow_step(hass, result, {**BASE, "currency": "euros"})
+    result = await flow_step(hass, result, {**BASE, "base_rate_name": ""})
 
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "invalid_tariff"}
@@ -170,7 +170,7 @@ async def test_each_template_fills_the_form_and_makes_a_valid_tariff(
     result = await flow_step(hass, result, {"next_step_id": "manual_done"})
     result = await flow_step(hass, result, {})
     saved = subentry_of(result["result"]).data["manual"]
-    assert problem_with(saved, "My plan") is None
+    assert problem_with(saved, "My plan", "EUR") is None
     expected = []
     if timed is not None:
         expected = [{"name": timed[0], "start": timed[1], "end": timed[2], "rate": 0.12}]
@@ -189,29 +189,29 @@ async def test_a_template_price_that_cannot_be_used_keeps_the_form(
     result = await flow_step(hass, result, {"tariff": "Type in my own rates"})
     result = await flow_step(hass, result, {"template": "day_night"})
 
-    result = await flow_step(hass, result, {**BASE, "currency": "??", "timed_rate": 0.1})
+    result = await flow_step(hass, result, {**BASE, "base_rate_name": "", "timed_rate": 0.1})
 
     assert result["step_id"] == "manual"
     assert result["errors"] == {"base": "invalid_tariff"}
 
 
-async def test_the_form_starts_from_the_countrys_currency_and_vat(
+async def test_the_form_takes_the_homes_currency_and_the_countrys_vat(
     hass: HomeAssistant, use_store: Callable[..., Path]
 ) -> None:
-    hass.config.currency = "GBP"  # the home's own setting differs from the store's
+    hass.config.currency = "GBP"  # the store lists the country in another currency
     result = await to_base_form(hass)
 
     assert result["step_id"] == "manual"
     defaults = {str(key): key.default() for key in result["data_schema"].schema}
     assert defaults["country"] == "IE"
-    assert defaults["currency"] == "EUR"
+    assert "currency" not in defaults
     assert defaults["vat_rate"] == 9.0
     unit = next(
         selector.config["unit_of_measurement"]
         for key, selector in result["data_schema"].schema.items()
         if str(key) == "base_rate"
     )
-    assert unit == "EUR/kWh"
+    assert unit == "GBP/kWh"
 
 
 async def _make_weekend(hass: HomeAssistant, holidays: str):
