@@ -11,7 +11,7 @@ import pytest
 from tests.helpers import PKG
 
 PLACEHOLDER = re.compile(r"\{\w+\}")
-LANGUAGES = ("fr", "da", "pt", "ga", "de", "es", "it", "nl")
+LANGUAGES = ("fr", "da", "pt", "ga", "de", "es", "it", "nl", "pl")
 
 
 def _flatten(node: Any, prefix: str = "") -> dict[str, str]:
