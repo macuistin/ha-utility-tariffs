@@ -124,6 +124,8 @@ async def test_a_battery_that_lost_charge_takes_its_value_off(
     attributes = hass.states.get(SAVING).attributes
     # Ten percent of 10 kWh is gone, valued at the night price, the cheapest band.
     assert attributes["stored_energy_value"] == pytest.approx(-0.15)
+    held = [row for row in attributes["rows"] if row["line"] == "Energy held in the battery"]
+    assert [(row["paid"], row["saved"]) for row in held] == [(None, pytest.approx(-0.15))]
     assert float(_state(hass, "savings_this_bill_period")) == pytest.approx(-0.15)
 
 
@@ -280,6 +282,29 @@ async def test_the_lines_compare_what_was_paid_with_what_the_grid_would_have_cha
     )
 
 
+async def test_the_rows_add_up_to_the_saving(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    _set(hass, METER, 100.0)
+    _set(hass, HOUSE, 50.0)
+    await _setup(hass, options={CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE})
+    _set(hass, METER, 100.5)
+    _set(hass, HOUSE, 51.0)
+    await _minute(hass, freezer)
+
+    state = hass.states.get(SAVING)
+    assert state is not None
+    *rows, total = state.attributes["rows"]
+
+    assert total["line"] == "Total"
+    assert total["total"] is True
+    assert total["saved"] == pytest.approx(float(state.state))
+    assert total["paid"] == pytest.approx(state.attributes["bill_so_far"])
+    assert sum(row["saved"] for row in rows) == pytest.approx(total["saved"])
+    assert sum(row["paid"] for row in rows) == pytest.approx(total["paid"])
+
+
 async def test_the_daily_series_prices_each_day_on_its_own(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
@@ -304,7 +329,7 @@ async def test_the_lines_and_days_are_not_kept_in_the_history(
 ) -> None:
     from custom_components.utility_tariffs.savings_sensor import SavingsSensor
 
-    assert {"lines", "daily"} <= SavingsSensor._unrecorded_attributes
+    assert {"lines", "rows", "daily"} <= SavingsSensor._unrecorded_attributes
 
 
 async def test_savings_split_entities_left_over_without_the_meters_are_removed(

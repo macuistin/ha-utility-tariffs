@@ -82,6 +82,39 @@ def compared_lines(saving: DefinitionSavings) -> list[dict[str, Any]]:
     ]
 
 
+def saving_rows(saving: DefinitionSavings) -> list[dict[str, Any]]:
+    """The saving as a table that adds up: each line, the battery's rows, then the total.
+
+    A line that is part of other lines is left out. `paid` and `would_have_paid` are None on a
+    row that is no bill line. The last row has `total` true and its `saved` is the whole saving.
+    """
+    rows: list[dict[str, Any]] = [
+        {**{key: line[key] for key in ("line", "paid", "would_have_paid", "saved")}, "total": False}
+        for line in compared_lines(saving)
+        if not line["included"]
+    ]
+    extras = (
+        ("Energy held in the battery", saving.stored_energy_value),
+        ("Battery wear", -saving.battery_wear),
+    )
+    rows += [
+        {
+            "line": label, "paid": None, "would_have_paid": None,
+            "saved": float(value), "total": False,
+        }
+        for label, value in extras
+        if value
+    ]
+    rows.append({
+        "line": "Total",
+        "paid": float(saving.actual.priced.total),
+        "would_have_paid": float(saving.without_system.priced.total),
+        "saved": float(saving.total),
+        "total": True,
+    })
+    return rows
+
+
 def _day_saving(
     history: SlotHistory, data: TariffData, options: Mapping[str, Any], day: date
 ) -> DefinitionSavings | None:

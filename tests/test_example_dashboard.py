@@ -238,3 +238,19 @@ async def test_the_spend_by_hour_names_its_worst_hour_and_has_a_key(
     assert "from 10:00</tspan>" in drawn
     assert ">nothing</text>" in drawn
     assert ">up to " in drawn
+
+
+async def test_the_saving_is_drawn_line_by_line_with_its_total(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await _metered(hass, freezer)
+    _book_energy(accountant, 14, 10, flows={"import": 2.0}, loads={"house": 4.0})
+    _coordinator(entry).async_update_listeners()
+    await hass.async_block_till_done()
+    card = next(c for c in _cards() if c["type"] == "markdown" and "'rows'" in c["content"])
+
+    drawn = unquote(Template(card["content"], hass).async_render(parse_result=False))
+
+    assert ">You paid</text>" in drawn
+    assert "font-weight='700' fill='#8b8f98'>Total</text>" in drawn
+    assert drawn.count("fill='#4caf50'>") >= 2  # noqa: PLR2004  a line saved, and the total

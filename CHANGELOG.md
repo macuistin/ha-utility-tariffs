@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Savings this bill period** has a `rows` attribute: the saving line by line as a table that adds up, with the battery's rows and a total row. A card or a template can show it as it is. **Line by line** on the Savings page of the bill dashboard reads it and looks the same. It is not kept in the history. If you pasted the example dashboard, paste the new one from `docs/examples/bill-dashboard.yaml`.
+
 **Fixes**
 
 - **Where the home's energy came from** on the Efficiency page of the bill dashboard showed solar on days with none. A meter that counts in steps of 0.1 kWh puts a step of use in one half hour and its supply in the next, and each such half hour counted as solar. A day's solar is now held to what that day's meters leave over, and the rest goes to the grid and the battery. The `sources` attribute of **Cost per unit used** changes with it.

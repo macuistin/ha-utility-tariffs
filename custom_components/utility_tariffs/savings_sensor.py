@@ -9,7 +9,7 @@ from homeassistant.const import PERCENTAGE
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import DefinitionSavings
 
-from .bill_lines import compared_lines, daily_series
+from .bill_lines import compared_lines, daily_series, saving_rows
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .savings import battery_saving, saving_so_far
@@ -37,7 +37,7 @@ class SavingsSensor(_SavingsEntity):
     _attr_translation_key = "savings_this_period"
     _attr_device_class = SensorDeviceClass.MONETARY
     _attr_suggested_display_precision = 2
-    _unrecorded_attributes = frozenset({"lines", "daily"})
+    _unrecorded_attributes = frozenset({"lines", "rows", "daily"})
 
     def __init__(self, coordinator: TariffCoordinator) -> None:
         super().__init__(coordinator, "savings_this_period")
@@ -61,6 +61,7 @@ class SavingsSensor(_SavingsEntity):
             "battery_wear": float(saving.battery_wear),
             "coverage": round(saving.coverage, 3),
             "lines": compared_lines(saving),
+            "rows": saving_rows(saving),
             "daily": self._daily(saving),
         }
 

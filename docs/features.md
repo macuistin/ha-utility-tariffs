@@ -89,7 +89,10 @@ without the saving is zero.
 
 The bill and savings sensors hold the detail as attributes, so a card needs no template engine
 beyond reading them. **Bill so far** has `lines`, a list of `line`, `paid` and `included`.
-**Savings this bill period** has `lines` (each with `paid`, `would_have_paid` and `saved`) and
+**Savings this bill period** has `lines` (each with `paid`, `would_have_paid` and `saved`),
+`rows` (the same lines as a table that adds up: the lines that are not part of another, a row for
+the energy held in the battery and one for its wear when there is any, then a row with `total`
+true whose `saved` is the sensor's value) and
 `daily` (each recent day, up to 62, with `date`, `paid`, `would_have_paid` and `saved`).
 
 - A line with `included: true` is a tax already in the prices. It is part of the other lines, so
