@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- Polish joins the other languages. The setup, options, entity names, service actions and repairs, the words in the attributes and the bill dashboard follow the language Home Assistant is set to. The translation was not written by a native speaker, so tell us about a wrong or clumsy phrase.
+
 **Fixes**
 
 - **Costs in the Energy dashboard are repriced when a late price arrives.** On a plan that follows a price feed, a day whose prices were not yet published was written with no energy cost and never revisited until a reload. The next refresh now starts again from the first day, up to a week back, whose prices were missing, so the day is repriced as soon as they arrive. The energy still without a price is logged as a warning.
