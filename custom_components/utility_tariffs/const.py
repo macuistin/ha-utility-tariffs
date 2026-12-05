@@ -15,7 +15,8 @@ ALL_SERVICES = (*SERVICES, SERVICE_CUSTOM)
 
 # The units a custom utility can count in, as the tariff library names them.
 CONF_UNIT = "unit"
-UNITS = ("kWh", "m3", "l", "kg", "unit")
+# By the key the form offers, which Home Assistant wants in lower case.
+UNITS = {"kwh": "kWh", "m3": "m3", "l": "l", "kg": "kg", "unit": "unit"}
 CONF_ICON = "icon"  # a custom utility's own icon, unset for the one its unit gives
 # What a home with no meter typically uses, for an estimated bill.
 CONF_TYPICAL_AMOUNT = "typical_amount"

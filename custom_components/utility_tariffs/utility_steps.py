@@ -98,7 +98,8 @@ class UtilitySteps(FlowHandler[Any, Any, Any]):
                 self._utility.pop(CONF_ICON, None)
                 if user_input.get(CONF_ICON):
                     self._utility[CONF_ICON] = user_input[CONF_ICON]
-                self._rates.setdefault(CONF_UNIT, user_input.get(CONF_UNIT))
+                if CONF_UNIT not in self._rates:
+                    self._rates[CONF_UNIT] = UNITS[user_input[CONF_UNIT]]
                 return await self.async_step_utility_rates()
         given = user_input or self._utility
         fields: dict[Any, Any] = {vol.Required(CONF_NAME, default=given.get(CONF_NAME, "")): str}
