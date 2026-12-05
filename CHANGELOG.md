@@ -7,6 +7,8 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
+- **Where the home's energy came from** on the Efficiency page of the bill dashboard showed solar on days with none. A meter that counts in steps of 0.1 kWh puts a step of use in one half hour and its supply in the next, and each such half hour counted as solar. A day's solar is now held to what that day's meters leave over, and the rest goes to the grid and the battery. The `sources` attribute of **Cost per unit used** changes with it.
+
 - A meter set in the options after the others had no energy for the days already counted live, because the fill from the statistics left those days alone. A battery charge meter added later left the battery charged for free on those days, so **Battery savings this bill period** was too high. Those days are now filled for that meter the next time Home Assistant starts, or when you run the fill again.
 
 ## 1.8.0b10

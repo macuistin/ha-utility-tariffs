@@ -179,7 +179,10 @@ so it shows what solar, the battery and cheap-rate use bring the price of a kWh 
 the house meter. Its attributes describe the last four weeks, once a week is recorded:
 
 - `sources`: the share of the home's use that came from the grid at cheaper rates, the grid at
-  dear rates, the battery and solar. Solar is the use that neither the grid nor the battery gave.
+  dear rates, the battery and solar. Solar is the use that neither the grid nor the battery gave
+  in each half hour, held to what the day's meters leave over (use, export and battery charge,
+  less import and battery discharge). Meters that count in steps would otherwise show solar on a
+  day with none.
 - `daily_kwh` and `daily_use`: the average use a day, and each of the last 14 days.
 - `always_on_w` and `always_on_cost`: the power the home stays above nine tenths of the time,
   and what it costs a month if all of it comes from the grid.

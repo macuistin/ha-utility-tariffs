@@ -140,8 +140,24 @@ class Sources:
                 for name, kwh in parts.items()}
 
 
-def sources_of(slots: Iterable[Slot]) -> Sources:
-    """Split each half hour's house use between the battery, the grid and the rest."""
+def solar_limit(day: SlotDay) -> float | None:
+    """The most solar the home can have used on *day*, in kWh, or None when it cannot be told.
+
+    What the house used and what left the home, less what the grid and the battery gave. A
+    battery that gave energy on a day with no charge recorded has no charge meter, or took in
+    energy this history does not hold, so there is no limit.
+    """
+    flows = day.flows
+    charged = sum(flows.get("battery_charge", ()))
+    if day.total("battery_discharge") > 0 and charged <= 0:
+        return None
+    left = sum(flows.get("export", ())) + charged
+    given = day.total("import") + day.total("battery_discharge")
+    return max(sum(day.loads.get("house", ())) + left - given, 0.0)
+
+
+def _day_sources(slots: Iterable[Slot], limit: float | None) -> Sources:
+    """One day's split. Solar over the day's limit is meter rounding, so the others share it."""
     cheap = dear = battery = solar = 0.0
     for slot in slots:
         from_battery = min(slot.discharged, slot.house)
@@ -152,7 +168,25 @@ def sources_of(slots: Iterable[Slot]) -> Sources:
             dear += from_grid
         else:
             cheap += from_grid
-    return Sources(cheap, dear, battery, solar)
+    other = cheap + dear + battery
+    if limit is None or solar <= limit or other <= 0:
+        return Sources(cheap, dear, battery, solar)
+    grow = 1 + (solar - limit) / other
+    return Sources(cheap * grow, dear * grow, battery * grow, limit)
+
+
+def sources_of(days: Iterable[Sequence[Slot]], limits: Iterable[float | None]) -> Sources:
+    """Split the house use of each day between the battery, the grid and solar.
+
+    Each half hour's use that neither the grid nor the battery gave counts as solar. Meters that
+    count in steps put a step of use in one half hour and its supply in the next, which would
+    count as solar every time, so a day's solar is held to *limits*, its `solar_limit`.
+    """
+    found = [_day_sources(day, limit) for day, limit in zip(days, limits, strict=True)]
+    return Sources(
+        sum(day.grid_cheap for day in found), sum(day.grid_dear for day in found),
+        sum(day.battery for day in found), sum(day.solar for day in found),
+    )
 
 
 def is_dear(slot: Slot) -> bool:

@@ -33,6 +33,7 @@ from .insights import (
     recorded_days,
     savings_of,
     slots_of,
+    solar_limit,
     sources_of,
     week_costs,
 )
@@ -47,6 +48,7 @@ class Recent:
 
     days: list[list[Slot]]
     rates: Rates
+    solar_limits: list[float | None]  # the most solar each day can have used, None unknown
 
     @property
     def slots(self) -> list[Slot]:
@@ -69,8 +71,10 @@ def recent(coordinator: TariffCoordinator) -> Recent | None:
     held = accountant.store.history.between(
         today - timedelta(days=WINDOW_DAYS), today - timedelta(days=1)
     )
-    days = [slots_of(day, rates) for day in recorded_days(held)]
-    return Recent(days, rates) if len(days) >= MIN_DAYS else None
+    kept = recorded_days(held)
+    days = [slots_of(day, rates) for day in kept]
+    limits = [solar_limit(day) for day in kept]
+    return Recent(days, rates, limits) if len(days) >= MIN_DAYS else None
 
 
 class _InsightSensor(TariffEntity, SensorEntity):
@@ -170,7 +174,7 @@ class UnitCostSensor(_InsightSensor):
             "always_on_w": round(base * 1000),
             "always_on_cost": round(base * 24 * MONTH_DAYS * average_price(slots), 2),
             "dearest_import_price": max(found.rates.prices.values()),
-            "sources": sources_of(slots).shares(),
+            "sources": sources_of(found.days, found.solar_limits).shares(),
             "always_on_hours": always_on_by_hour(slots),
             "dearest_hour": dearest_hour(week),
             "dear_hour": dearest_hour(dear),

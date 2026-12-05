@@ -22,6 +22,7 @@ from custom_components.utility_tariffs.insights import (
     recorded_days,
     savings_of,
     slots_of,
+    solar_limit,
     sources_of,
     week_costs,
 )
@@ -86,7 +87,7 @@ def test_house_use_is_split_between_the_battery_the_grid_and_the_rest() -> None:
         **{"import": {3: 1.0, 12: 0.5, 19: 0.4}},
     )
 
-    sources = sources_of(slots_of(day, RATES))
+    sources = sources_of([slots_of(day, RATES)], [solar_limit(day)])
 
     assert sources.grid_cheap == pytest.approx(1.0)  # the night hour
     assert sources.grid_dear == pytest.approx(0.9)  # 0.5 at noon and 0.4 in the evening
@@ -95,6 +96,39 @@ def test_house_use_is_split_between_the_battery_the_grid_and_the_rest() -> None:
     assert sources.shares() == {
         "grid_cheap": 25.0, "grid_dear": 22.5, "battery": 15.0, "solar": 37.5,
     }
+
+
+def test_a_step_of_use_supplied_in_the_next_half_hour_is_not_solar() -> None:
+    # The house meter steps at 10:00 and the grid meter an hour later: no sun in it.
+    day = _day(2, house={10: 0.5, 11: 0.5}, **{"import": {11: 1.0}})
+
+    sources = sources_of([slots_of(day, RATES)], [solar_limit(day)])
+
+    assert sources.solar == 0.0
+    assert sources.grid_dear == pytest.approx(1.0)
+
+
+def test_solar_is_held_to_what_the_day_s_meters_leave() -> None:
+    day = _day(
+        2,
+        house={10: 1.0, 12: 1.0},
+        battery_charge={3: 1.0},
+        battery_discharge={12: 0.5},
+        **{"import": {3: 1.0, 11: 0.5}},
+    )
+
+    sources = sources_of([slots_of(day, RATES)], [solar_limit(day)])
+
+    assert solar_limit(day) == pytest.approx(1.0)  # 2 used and 1 stored, less 1.5 and 0.5 given
+    assert sources.solar == pytest.approx(1.0)
+    assert sources.battery == pytest.approx(1.0)  # its 0.5 and the 0.5 that was not solar
+    assert sources.total == pytest.approx(2.0)
+
+
+def test_a_battery_with_no_charge_recorded_sets_no_limit() -> None:
+    day = _day(2, house={20: 1.0}, battery_discharge={15: 0.5})
+
+    assert solar_limit(day) is None
 
 
 def test_the_week_shows_what_the_grid_cost_in_each_hour_of_each_weekday() -> None:
