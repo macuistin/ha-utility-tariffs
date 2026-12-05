@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 
 from freezegun.api import FrozenDateTimeFactory
@@ -15,6 +16,7 @@ from custom_components.utility_tariffs.const import (
     DOMAIN,
 )
 from custom_components.utility_tariffs.labels import Labels
+from custom_components.utility_tariffs.plan_search import PlanRanking, summary
 from tests.support.fuel import NOON, setup_fuel
 from tests.support.meters import HOUSE, METER, pass_minute, set_meter
 
@@ -53,3 +55,23 @@ async def test_the_total_row_is_in_the_language_of_the_home(
 
     assert state is not None
     assert state.attributes["rows"][-1]["line"] == "Gesamt"
+
+
+def test_the_plan_summary_is_a_sentence_in_the_language_given() -> None:
+    ranking = PlanRanking(
+        current_rank=7, compared=20, plans=(), cheapest="Other plan", saving=12.5,
+        current_bill=100.0, first_day=date(2026, 10, 1), last_day=date(2026, 10, 31),
+        days_recorded=31, left_out=0,
+    )
+    german = Labels({
+        "summary_above": "Nummer {rank} der {count}, {gap} über dem günstigsten.",
+        "summary_last_bill": "Mit {plan} {saving} weniger.",
+    })
+
+    assert summary(ranking, Labels()) == (
+        "Your plan is number 7 of the 20 compared, 12.50 above the cheapest. "
+        "The last bill would have been cheapest on Other plan, 12.50 less."
+    )
+    assert summary(ranking, german) == (
+        "Nummer 7 der 20, 12.50 über dem günstigsten. Mit Other plan 12.50 weniger."
+    )

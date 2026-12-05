@@ -1043,7 +1043,15 @@
         "cheapest_of": "Billigst af {count}",
         "rank_of": "{rank} af {count}",
         "on_record": "{count} registreret",
-        "none_on_record": "Ingen registreret"
+        "none_on_record": "Ingen registreret",
+        "summary_cheapest": "Din aftale er den billigste af de {count} sammenlignede.",
+        "summary_top": "Din aftale er nummer {rank} af de {count} sammenlignede, i top {top}.",
+        "summary_above": "Din aftale er nummer {rank} af de {count} sammenlignede, {gap} over den billigste.",
+        "summary_last_bill": "Den sidste regning ville have været billigst på {plan}, {saving} mindre.",
+        "year_yours": "Over de næste tolv måneder, rabatter medregnet, er din aftale den billigste.",
+        "year_other": "Over de næste tolv måneder, rabatter medregnet, ville en typisk regning være billigst på {plan}, {saving} mindre.",
+        "after_yours": "Når rabatterne ophører, er din aftale den billigste.",
+        "after_other": "Når rabatterne ophører, er {plan} den billigste."
       }
     }
   },

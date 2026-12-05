@@ -7,7 +7,8 @@ from datetime import date
 from utility_tariffs_lib.tariff import Locale, TariffConfig, definition_from_config
 from utility_tariffs_lib.tariffranking import Candidate, Ranked, SearchResult
 
-from custom_components.utility_tariffs.plan_search import summarise
+from custom_components.utility_tariffs.labels import Labels
+from custom_components.utility_tariffs.plan_search import summarise, summary
 from custom_components.utility_tariffs.plan_terms import (
     blend,
     new_plan_stages,
@@ -73,9 +74,11 @@ def test_the_sentence_says_what_changes_once_discounts_end() -> None:
     after = _result({"current": 100.0, "promo": 130.0})
     ranking = summarise(blend([during, after], plans, "current"), 0,
                         after="Your plan")
-    assert "Over the next twelve months, discounts included," in ranking.sentence
-    assert "promo" in ranking.sentence
-    assert "Once the discounts end, your plan is the cheapest." in ranking.sentence
+    said = summary(ranking, Labels())
+
+    assert "Over the next twelve months, discounts included," in said
+    assert "promo" in said
+    assert "Once the discounts end, your plan is the cheapest." in said
 
 
 def test_stage_candidates_use_the_last_stage_when_a_plan_has_fewer() -> None:

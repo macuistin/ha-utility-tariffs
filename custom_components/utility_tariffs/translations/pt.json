@@ -1043,7 +1043,15 @@
         "cheapest_of": "O mais barato de {count}",
         "rank_of": "{rank} de {count}",
         "on_record": "{count} registados",
-        "none_on_record": "Nenhum registado"
+        "none_on_record": "Nenhum registado",
+        "summary_cheapest": "O seu tarifário é o mais barato dos {count} comparados.",
+        "summary_top": "O seu tarifário é o número {rank} dos {count} comparados, entre os {top} melhores.",
+        "summary_above": "O seu tarifário é o número {rank} dos {count} comparados, {gap} acima do mais barato.",
+        "summary_last_bill": "A última fatura teria sido mais barata com {plan}, {saving} a menos.",
+        "year_yours": "Nos próximos doze meses, com descontos incluídos, o seu tarifário é o mais barato.",
+        "year_other": "Nos próximos doze meses, com descontos incluídos, uma fatura típica seria mais barata com {plan}, {saving} a menos.",
+        "after_yours": "Quando os descontos terminarem, o seu tarifário é o mais barato.",
+        "after_other": "Quando os descontos terminarem, {plan} é o mais barato."
       }
     }
   },
