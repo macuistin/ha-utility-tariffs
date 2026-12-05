@@ -112,6 +112,37 @@ def test_a_new_meter_is_added_by_running_again() -> None:
     assert day.flows["import"][12] == pytest.approx(1.0)
 
 
+def test_a_meter_set_after_a_day_was_booked_live_is_filled_beside_it() -> None:
+    history = SlotHistory(DUBLIN)
+    for half in range(2):
+        start = FIRST + timedelta(minutes=30 * half)
+        history.record(SlotEnergy(flows={"import": 0.4}), start, start + timedelta(minutes=30))
+
+    _, slots = _fill(history, {CONF_IMPORT_ENERGY: _hours(2.0), CONF_EXPORT_ENERGY: _hours(1.0)})
+
+    day = history.get(DAY)
+    assert day is not None
+    assert slots == 2
+    assert day.flows["import"][12:14] == [0.4, 0.4]
+    assert day.flows["export"][12:14] == [0.5, 0.5]
+
+
+def test_a_meter_that_booked_live_that_day_is_not_added_to() -> None:
+    history = SlotHistory(DUBLIN)
+    history.record(
+        SlotEnergy(flows={"import": 0.4, "export": 0.9}), FIRST, FIRST + timedelta(minutes=30)
+    )
+    later = FIRST + timedelta(minutes=30)
+    history.record(SlotEnergy(flows={"import": 0.4}), later, later + timedelta(minutes=30))
+
+    _, slots = _fill(history, {CONF_IMPORT_ENERGY: _hours(2.0), CONF_EXPORT_ENERGY: _hours(1.0)})
+
+    day = history.get(DAY)
+    assert day is not None
+    assert slots == 0
+    assert day.flows["export"][12:14] == [0.9, 0.0]
+
+
 def test_an_hour_no_supply_could_deliver_is_left_unread() -> None:
     history = SlotHistory(DUBLIN)
     _, slots = _fill(history, {CONF_IMPORT_ENERGY: _hours(1.0, 500.0, -3.0)})
