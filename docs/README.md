@@ -10,5 +10,6 @@ The [project README](../README.md) is the short version. These pages hold the de
 | [Features](features.md) | Bill so far, savings, cheaper plans, Energy dashboard, bill summary, use cases |
 | [Entities and actions](entities.md) | Every sensor, the price forecast and the actions |
 | [Example dashboard](examples/README.md) | A bill, savings and cheapest plans view to paste in |
+| [Voice and AI assistants](voice.md) | Ask Assist about the bill, savings and cheapest plan, and where the data goes |
 | [The tariff store](tariff-store.md) | Where prices come from, the file format and how tariffs are kept current |
 | [Troubleshooting](troubleshooting.md) | Fix common problems, known limitations, report a bug |

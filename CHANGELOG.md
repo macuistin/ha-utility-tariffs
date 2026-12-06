@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Ask an AI assistant about your bill.** An AI conversation agent can now answer "what is my bill so far", "how much have I saved", "is my tariff the best one" and "when is electricity cheapest", from your own figures. It uses four read-only tools and works with Assist chosen in the agent's AI tools. Nothing is sent anywhere unless you pick a cloud assistant. See `docs/voice.md`.
+
 ## 1.8.0
 
 This is the biggest release so far. It introduces a full bill dashboard, built to make use of everything the integration records about your energy and your tariff, and it overhauls how the bill is calculated to feed it.
