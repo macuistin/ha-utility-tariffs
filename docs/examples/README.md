@@ -28,6 +28,7 @@ the cards, paste the YAML below instead.
 | Electricity | Electricity |
 | Gas | Gas |
 | Both | Electricity, then Gas |
+| A utility of your own | A tab for each one, after the others, named and iconed as you set it |
 
 A tab reads only its own tariff's sensors. A tariff whose plan the store no longer offers keeps its
 tab, with what to do. After adding or removing a tariff, reload a dashboard that is already open.
@@ -38,6 +39,12 @@ currency is shown in its own, not converted, and its tab says so.
 The **Gas** tab has the price, the bill, **Save money**, **Tariff history**, **This bill** and
 **Plan**. The bill and the plan pages need a gas meter in the options. It has no export, solar,
 battery, efficiency or best time page.
+
+The tab of a utility of your own (LPG, water, district heating) shows the bill so far, or the
+estimate for a typical use when no meter is set, the price now in the unit you chose, such as
+`SEK/L`, its rate band and the next change. It has no pages behind it, since it has no store plan to
+compare. The pasteable copy is [custom-dashboard.yaml](custom-dashboard.yaml): paste it again for
+each utility and give each copy its own `path`.
 
 ## The electricity pages
 

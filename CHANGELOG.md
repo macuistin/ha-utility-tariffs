@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **A dashboard tab for each utility of your own.** The bundled dashboard now shows a tab for every custom utility, named and iconed as you set it. It has the bill so far (or the estimate when no meter is set), the price in its own unit such as SEK/L, its rate band and the next change. There is a pasteable copy in `docs/examples/custom-dashboard.yaml`. Reload a dashboard that is already open.
+
 ## 1.9.0b1
 
 This beta adds utilities of your own and bills for them. Tell us if a price, a bill or a translation looks wrong.

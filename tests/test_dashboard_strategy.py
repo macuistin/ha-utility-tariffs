@@ -18,6 +18,8 @@ from homeassistant.helpers import entity_registry as er
 
 from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY, DOMAIN
 from custom_components.utility_tariffs.dashboard import (
+    CUSTOM_ENTITIES,
+    CUSTOM_TEMPLATE,
     DARK_INK,
     EXAMPLE_ENTITIES,
     EXAMPLE_INK,
@@ -39,9 +41,11 @@ from custom_components.utility_tariffs.strategy import (
 from tests.helpers import ROOT
 from tests.support.fuel import NOON, setup_fuel
 from tests.support.meters import HOUSE, METER, set_meter
+from tests.support.utility import add_another, add_first
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
 GAS_EXAMPLE = ROOT / "docs" / "examples" / "gas-dashboard.yaml"
+CUSTOM_EXAMPLE = ROOT / "docs" / "examples" / "custom-dashboard.yaml"
 IDS = re.compile(r"sensor\.electricity_tariff_(\w+)")
 # Sensors that exist only when an option beyond the import meter is set.
 OPTIONAL = (
@@ -57,6 +61,9 @@ OPTIONAL = (
 def test_the_shipped_dashboard_is_the_documented_example() -> None:
     assert TEMPLATE.read_text(encoding="utf-8") == EXAMPLE.read_text(encoding="utf-8")
     assert GAS_TEMPLATE.read_text(encoding="utf-8") == GAS_EXAMPLE.read_text(encoding="utf-8")
+    assert CUSTOM_TEMPLATE.read_text(encoding="utf-8") == CUSTOM_EXAMPLE.read_text(
+        encoding="utf-8"
+    )
 
 
 def test_every_entity_the_example_uses_can_be_found_again() -> None:
@@ -65,6 +72,8 @@ def test_every_entity_the_example_uses_can_be_found_again() -> None:
     assert suffixes == set(EXAMPLE_ENTITIES)
     gas = GAS_TEMPLATE.read_text(encoding="utf-8")
     assert set(re.findall(r"sensor\.gas_tariff_(\w+)", gas)) == set(GAS_ENTITIES)
+    custom = CUSTOM_TEMPLATE.read_text(encoding="utf-8")
+    assert set(re.findall(r"sensor\.custom_utility_(\w+)", custom)) == set(CUSTOM_ENTITIES)
 
 
 def test_an_id_the_tariff_does_not_have_names_no_entity() -> None:
@@ -350,3 +359,40 @@ async def test_removing_the_last_entry_takes_the_resource_out() -> None:
     await async_remove_resource(_hass_with(resources))
 
     assert [item["url"] for item in resources.items] == [other]
+
+
+async def test_each_custom_utility_gets_a_tab_with_its_own_name_unit_and_path(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    typical = {"typical_amount": 60.0, "typical_per": "month"}
+    await add_first(hass, "LPG tank", "l", typical)
+    await add_another(hass, "Water", "m3", typical)
+
+    config = await build_dashboard(hass)
+
+    assert config is not None
+    tabs = [(v["title"], v["path"], v["icon"]) for v in config["views"]]
+    assert [t[0] for t in tabs] == ["LPG tank", "Water"]
+    assert len({t[1] for t in tabs}) == 2
+    text = json.dumps(config)
+    assert "sensor.lpg_tank_price" in text
+    assert "sensor.water_price" in text
+    assert "sensor.lpg_tank_estimated_bill" in text
+    assert "not_set_up" in text  # no meter, so the bill sensor is not there
+    assert "electricity" not in text.lower()
+    assert "sensor.water_price" not in json.dumps(config["views"][0])
+
+
+async def test_a_custom_utility_tab_sits_after_the_electricity_and_gas_tabs(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    await setup_fuel(hass)
+    await add_another(hass, "Water", "m3", {"typical_amount": 60.0, "typical_per": "month"})
+
+    config = await build_dashboard(hass)
+
+    assert config is not None
+    assert [v["path"] for v in config["views"]][0] == "bill"
+    assert config["views"][-1]["title"] == "Water"

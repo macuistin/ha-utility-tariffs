@@ -22,12 +22,15 @@ from .const import (
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_EXPORT_ENERGY,
     CONF_HOUSE_ENERGY,
+    CONF_ICON,
     DOMAIN,
+    SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
     SERVICE_GAS,
 )
 from .dashboard_text import read_phrases, translated
 from .meter_candidates import candidates
+from .units import UNIT_ICONS
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -36,6 +39,7 @@ if TYPE_CHECKING:
 
 TEMPLATE = Path(__file__).parent / "dashboard_bill.yaml"
 GAS_TEMPLATE = Path(__file__).parent / "dashboard_gas.yaml"
+CUSTOM_TEMPLATE = Path(__file__).parent / "dashboard_custom.yaml"
 NOTES = Path(__file__).parent / "dashboard_notes.yaml"
 # The example's entity ids end in the entity's name. The registry knows an entity by its key.
 EXAMPLE_ENTITIES = {
@@ -77,6 +81,16 @@ GAS_ENTITIES = {
     "possible_saving_a_month": "possible_saving",
     "tariff_price_changes": "tariff_history",
 }
+CUSTOM_ENTITIES = {
+    "bill_so_far": "bill_so_far",
+    "estimated_bill": "estimated_bill",
+    "last_bill": "last_bill",
+    "next_price": "next_import_price",
+    "next_price_change": "next_price_change",
+    "price": "import_price",
+    "rate_band": "import_band",
+    "used_this_bill_period": "period_import",
+}
 # The sensors the folded note explains how to turn on.
 EXPORT_SUFFIX = "export_credit_this_bill_period"
 SPLIT_SUFFIXES = ("solar_savings_this_bill_period", "battery_savings_this_bill_period")
@@ -102,7 +116,11 @@ ELECTRICITY_TAB = TabKind(
 GAS_TAB = TabKind(
     SERVICE_GAS, GAS_TEMPLATE, "gas_tariff", GAS_ENTITIES, "Gas", "gas", "mdi:fire"
 )
-TABS = (ELECTRICITY_TAB, GAS_TAB)  # in the order the tabs show
+CUSTOM_TAB = TabKind(
+    SERVICE_CUSTOM, CUSTOM_TEMPLATE, "custom_utility", CUSTOM_ENTITIES,
+    "Utility", "custom", "mdi:counter",
+)
+TABS = (ELECTRICITY_TAB, GAS_TAB, CUSTOM_TAB)  # in the order the tabs show
 # Stands in for a sensor the tariff does not have. No entity has such an id.
 _MISSING = "sensor.utility_tariffs_not_set_up_"
 # The pictures are images, which cannot read the theme. Their text is drawn in this grey, which
@@ -110,7 +128,7 @@ _MISSING = "sensor.utility_tariffs_not_set_up_"
 EXAMPLE_INK = "#8b8f98"
 DARK_INK = "#e6e7ec"
 LIGHT_INK = "#1c1e26"
-_EXAMPLE_ID = re.compile(r"sensor\.(?:electricity|gas)_tariff_\w+")
+_EXAMPLE_ID = re.compile(r"sensor\.(?:(?:electricity|gas)_tariff|custom_utility)_\w+")
 
 
 def entity_ids(
@@ -301,7 +319,17 @@ async def build_dashboard(
 def _views(
     hass: HomeAssistant, entry: TariffConfigEntry, kind: TabKind, texts: dict[Path, str]
 ) -> list[dict[str, Any]]:
-    """The tab of one kind of tariff with the pages behind it, or nothing when it is not added."""
+    """The tabs of one kind of tariff with the pages behind them, or nothing when none is added.
+
+    Electricity and gas have one tab each. A custom utility has a tab of its own for each one.
+    """
+    if kind.service == SERVICE_CUSTOM:
+        return [
+            view
+            for coordinator in entry.runtime_data.values()
+            if coordinator.service == SERVICE_CUSTOM
+            for view in _utility_tab(hass, coordinator, kind, texts)
+        ]
     for coordinator in entry.runtime_data.values():
         if coordinator.service == kind.service:
             return _tab(hass, coordinator, kind, texts)
@@ -326,6 +354,18 @@ def _tab(
             .replace("HOME_CURRENCY", hass.config.currency)
         )
         views[0]["sections"].insert(0, _full_width(note))
+    return views
+
+
+def _utility_tab(
+    hass: HomeAssistant, coordinator: TariffCoordinator, kind: TabKind, texts: dict[Path, str]
+) -> list[dict[str, Any]]:
+    """The tab of one custom utility: its name and icon, and a path no other utility shares."""
+    views = _tab(hass, coordinator, kind, texts)
+    fuel = coordinator.fuel
+    views[0]["title"] = fuel.title
+    views[0]["icon"] = str(fuel.data.get(CONF_ICON) or UNIT_ICONS[coordinator.data.definition.unit])
+    views[0]["path"] = fuel.key.replace("_", "-")  # fixed for life, so a rename keeps the link
     return views
 
 
