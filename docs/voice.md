@@ -6,19 +6,22 @@ where your data goes.
 
 ## What you can ask
 
-Four read-only tools are offered to an AI conversation agent. Ask in your own words and the agent
+Seven read-only tools are offered to an AI conversation agent. Ask in your own words and the agent
 picks the tool.
 
 | You ask | Tool | It answers with |
 | --- | --- | --- |
-| "What is my bill so far?" | `utility_tariffs__get_bill` | The bill so far, the days it covers and when the period ends |
+| "What is my bill so far?" "What will it be?" | `utility_tariffs__get_bill` | The bill so far, the energy used, where it is heading, the last bill and the days covered |
+| "What did it cost today?" "And yesterday?" | `utility_tariffs__get_cost` | One day's cost and energy |
 | "How much have my solar panels and battery saved?" | `utility_tariffs__get_savings` | The saving this bill period, and the bill with and without |
+| "How can I save money?" | `utility_tariffs__get_ways_to_save` | Each way the last four weeks show, with its worth a month |
 | "Is my tariff the best one?" | `utility_tariffs__get_cheapest_plan` | Where your plan ranks, the cheapest plan and what it would have saved |
 | "When is electricity cheapest?" | `utility_tariffs__get_cheapest_time` | The cheapest window for a job of a length you give, as local clock times |
+| "What is the price now?" "When does it change?" | `utility_tariffs__get_price_now` | The price and band now, the next change and the price after it |
 
 A tool says plainly when it has nothing to answer with, for example when no energy meter is set. It
 never guesses. Each tool takes an optional `fuel` (electricity or gas). The time tool also takes
-`minutes`.
+`minutes`, and the cost tool takes `day` (today or yesterday).
 
 ## What you need
 
@@ -44,7 +47,7 @@ Everything runs inside Home Assistant. The tools read what the integration alrea
 outside service. Nothing leaves your home unless you choose a cloud assistant. In that case the
 question and the tool's answer, which are figures from your bill, go to the provider you chose. A
 local agent keeps all of it at home. An AI app that connects through Home Assistant's MCP server gets
-the same four tools, and that needs your instance to be reachable from the internet.
+the same tools, and that needs your instance to be reachable from the internet.
 
 ## Other assistants
 

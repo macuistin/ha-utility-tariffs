@@ -20,6 +20,7 @@ from homeassistant.setup import async_setup_component  # noqa: E402
 from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY, DOMAIN  # noqa: E402
 from tests.support.fuel import NOON, coordinator_of, setup_fuel  # noqa: E402
 from tests.support.history import fill_october  # noqa: E402
+from tests.support.meters import book_import, import_meter_setup, pass_minute  # noqa: E402
 
 METER = "sensor.meter_in"
 TODAY = date(2026, 11, 14)
@@ -49,7 +50,7 @@ async def test_no_tools_before_a_fuel_is_followed(hass: HomeAssistant) -> None:
     assert not [name for name in await _tools(hass) if name.startswith(DOMAIN)]
 
 
-async def test_four_read_only_tools_are_offered(
+async def test_seven_read_only_tools_are_offered(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     freezer.move_to(NOON)
@@ -58,10 +59,16 @@ async def test_four_read_only_tools_are_offered(
     ours = {n: t for n, t in (await _tools(hass)).items() if n.startswith(f"{DOMAIN}__")}
 
     assert set(ours) == {
-        f"{DOMAIN}__get_bill",
-        f"{DOMAIN}__get_savings",
-        f"{DOMAIN}__get_cheapest_plan",
-        f"{DOMAIN}__get_cheapest_time",
+        f"{DOMAIN}__{name}"
+        for name in (
+            "get_bill",
+            "get_cost",
+            "get_savings",
+            "get_ways_to_save",
+            "get_cheapest_plan",
+            "get_cheapest_time",
+            "get_price_now",
+        )
     }
     assert all(t.annotations.read_only and not t.annotations.destructive for t in ours.values())
     assert all(t.integration == DOMAIN and t.description for t in ours.values())
@@ -70,17 +77,17 @@ async def test_four_read_only_tools_are_offered(
 async def test_the_bill_tool_answers_when_a_meter_is_set(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    freezer.move_to(NOON)
-    hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
-    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
-    hass.states.async_set(METER, "112", {"unit_of_measurement": "kWh"})
-    await hass.async_block_till_done()
+    _entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 12, hour=9)
+    await pass_minute(hass, freezer)  # the bill is priced again each minute
 
     answer = (await _call(hass, f"{DOMAIN}__get_bill")).data
 
     assert answer["currency"] == "EUR"
     assert answer["days_in_period"] == 30
     assert isinstance(answer["bill_so_far"], float)
+    assert answer["energy_used_kwh"] > 0
+    assert "projected_bill" in answer and "last_bill" in answer
 
 
 async def test_the_bill_tool_says_so_without_a_meter(
@@ -162,3 +169,42 @@ async def test_the_tool_inputs_describe_themselves_to_a_model(
 
     assert set(described["properties"]) == {"fuel", "minutes"}
     assert not described.get("required")
+
+
+async def test_the_cost_tool_prices_the_day_from_the_meter(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    _entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 12, hour=9)
+
+    today = (await _call(hass, f"{DOMAIN}__get_cost")).data
+    yesterday = (await _call(hass, f"{DOMAIN}__get_cost", day="yesterday")).data
+
+    assert today["day"] == "2026-11-14"
+    assert today["cost"] > 0 and today["energy_used_kwh"] > 0
+    assert yesterday["available"] is False
+
+
+async def test_the_price_tool_gives_the_price_now_and_the_next_change(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    await setup_fuel(hass)
+
+    answer = (await _call(hass, f"{DOMAIN}__get_price_now")).data
+
+    assert answer["price_per_kwh"] > 0
+    assert answer["currency"] == "EUR"
+    assert "band" in answer
+
+
+async def test_ways_to_save_wait_for_a_week_of_use(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
+    await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
+
+    result = await _call(hass, f"{DOMAIN}__get_ways_to_save")
+
+    assert result.data["available"] is False

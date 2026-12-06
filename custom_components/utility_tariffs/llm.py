@@ -25,9 +25,12 @@ from homeassistant.helpers.llm import (
 )
 from homeassistant.util import dt as dt_util
 
+from .bill_lines import day_bill, projected_total
 from .const import DOMAIN, SERVICE_ELECTRICITY, SERVICES
+from .insight_sensor import recent
+from .insights import savings_of
 from .plan_search import summary
-from .priced import revised_bill_now, saving_now
+from .priced import last_bill_now, revised_bill_now, saving_now
 from .windows import current_window
 
 if TYPE_CHECKING:
@@ -82,8 +85,10 @@ class BillTool(_TariffTool):
     name = f"{DOMAIN}__get_bill"
     title = "Get the electricity bill so far"
     description = (
-        "The bill so far in the current bill period, priced from the home's own meters, with how "
-        "many days it covers. Use it for 'what is my bill so far'."
+        "The bill so far in the current bill period, priced from the home's own meters, with the "
+        "energy used, how many days it covers, where the bill is heading by the end of the "
+        "period and what the last bill was. Use it for 'what is my bill', 'how much energy have I "
+        "used' and 'what will my bill be'."
     )
     missing = "No energy meter is set, or nothing has been recorded in this bill period."
 
@@ -95,10 +100,31 @@ class BillTool(_TariffTool):
         return {
             "bill_so_far": _money(bill.total),
             "currency": coordinator.data.definition.currency,
+            "energy_used_kwh": round(
+                sum(sum(p.import_kwh_by_band.values()) for _, p in bill.pieces), 1
+            ),
             "days_priced": days,
             "days_in_period": bill.latest.period_days,
             "period_ends": bill.latest.next_first_day.isoformat(),
+            "projected_bill": _projected(coordinator, bill),
+            "last_bill": _last_bill(coordinator),
         }
+
+
+def _projected(coordinator: TariffCoordinator, bill: Any) -> float | None:
+    """The bill for the whole period at the pace of the recent days, None while it is unknown."""
+    accountant = coordinator.accountant
+    if accountant is None:
+        return None
+    total = projected_total(
+        accountant.store.history, coordinator.data, coordinator.fuel.options, bill
+    )
+    return None if total is None else _money(total)
+
+
+def _last_bill(coordinator: TariffCoordinator) -> float | None:
+    bill = last_bill_now(coordinator)
+    return None if bill is None else _money(bill.total)
 
 
 class SavingsTool(_TariffTool):
@@ -185,6 +211,101 @@ class BestTimeTool(_TariffTool):
         }
 
 
+class CostTool(_TariffTool):
+    name = f"{DOMAIN}__get_cost"
+    title = "Get what electricity cost today or yesterday"
+    description = (
+        "What one day of electricity cost, priced from the home's own meters at the prices of "
+        "that day, with the energy used. Use it for 'what did it cost today' and 'what did "
+        "yesterday cost'."
+    )
+    parameters = probatio.Schema(
+        {
+            FUEL: probatio.In(SERVICES),
+            probatio.Optional("day", description="today or yesterday. Today when left out."): (
+                probatio.In(("today", "yesterday"))
+            ),
+        }
+    )
+    missing = "No energy meter is set, or nothing has been recorded for that day."
+
+    def answer(self, coordinator: TariffCoordinator, args: dict[str, Any]) -> dict[str, Any] | None:
+        accountant = coordinator.accountant
+        if accountant is None:
+            return None
+        zone = coordinator.data.definition.timezone
+        day = dt_util.now().astimezone(zone).date()
+        if args.get("day") == "yesterday":
+            day -= timedelta(days=1)
+        history = accountant.store.history
+        if not any(d.coverage > 0 for d in history.between(day, day)):
+            return None
+        bill = day_bill(history, coordinator.data, coordinator.fuel.options, day)
+        return {
+            "day": day.isoformat(),
+            "cost": _money(bill.priced.total),
+            "energy_used_kwh": round(sum(bill.import_kwh_by_band.values()), 1),
+            "currency": coordinator.data.definition.currency,
+            "so_far": args.get("day") != "yesterday",
+        }
+
+
+class WaysToSaveTool(_TariffTool):
+    name = f"{DOMAIN}__get_ways_to_save"
+    title = "Get ways to pay less for electricity"
+    description = (
+        "What the last four weeks of the home's own use show it could save a month: a battery "
+        "that runs out early, always-on load, or use that could move to a cheaper time. Each way "
+        "has its kind and its worth a month. Use it for 'how can I save money' and 'where am I "
+        "wasting electricity'."
+    )
+    missing = "Fewer than a week of use is recorded, so no way to save can be shown yet."
+
+    def answer(self, coordinator: TariffCoordinator, args: dict[str, Any]) -> dict[str, Any] | None:
+        found = recent(coordinator)
+        savings = None if found is None else savings_of(found.days, found.rates)
+        if found is None or savings is None:
+            return None
+        return {
+            "per_month": _money(sum(s.amount for s in savings)),
+            "currency": coordinator.data.definition.currency,
+            "days_looked_at": len(found.days),
+            "ways": [{"kind": s.kind, "per_month": _money(s.amount), **s.detail} for s in savings],
+        }
+
+
+class PriceNowTool(_TariffTool):
+    name = f"{DOMAIN}__get_price_now"
+    title = "Get the electricity price now and the next change"
+    description = (
+        "The price a kWh right now, its rate band, and the next time the price changes with the "
+        "price after it, in the home's local time. Use it for 'what is the price now' and 'when "
+        "does the price change'."
+    )
+    missing = "The prices held do not cover now."
+
+    def answer(self, coordinator: TariffCoordinator, args: dict[str, Any]) -> dict[str, Any] | None:
+        data, now = coordinator.data, dt_util.now()
+        slot = data.slot_at(now)
+        if slot is None:
+            return None
+        found: dict[str, Any] = {
+            "price_per_kwh": round(float(slot.import_price), 4),
+            "band": slot.import_band,
+            "currency": data.definition.currency,
+        }
+        change = data.next_change(now)
+        if change is not None:
+            local = change.start.astimezone(data.definition.timezone)
+            found |= {
+                "next_change_at": local.strftime("%H:%M"),
+                "next_change_day": _day_word(local.date(), now.astimezone(local.tzinfo).date()),
+                "next_price_per_kwh": round(float(change.import_price), 4),
+                "next_band": change.import_band,
+            }
+        return found
+
+
 def _day_word(day: Any, today: Any) -> str:
     gap = day - today
     if gap == timedelta(0):
@@ -197,4 +318,14 @@ def async_get_tools(hass: HomeAssistant, llm_context: LLMContext, api_id: str) -
     """The tools for the Assist API, when a fuel is followed."""
     if api_id != LLM_API_ASSIST or not hass.config_entries.async_entries(DOMAIN):
         return None
-    return LLMTools(tools=[BillTool(), SavingsTool(), CheapestPlanTool(), BestTimeTool()])
+    return LLMTools(
+        tools=[
+            BillTool(),
+            CostTool(),
+            SavingsTool(),
+            WaysToSaveTool(),
+            CheapestPlanTool(),
+            BestTimeTool(),
+            PriceNowTool(),
+        ]
+    )
