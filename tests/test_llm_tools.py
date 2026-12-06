@@ -6,21 +6,20 @@ from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-import probatio
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import Context, HomeAssistant
 
-pytest.importorskip(
-    "homeassistant.components.llm"
-)  # the hook is newer than the oldest Home Assistant
+# The hook, and the schema library its tools use, are newer than the oldest Home Assistant.
+pytest.importorskip("homeassistant.components.llm")
+probatio = pytest.importorskip("probatio")
 
 from homeassistant.helpers import llm  # noqa: E402
 from homeassistant.setup import async_setup_component  # noqa: E402
 
 from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY, DOMAIN  # noqa: E402
 from tests.support.fuel import NOON, coordinator_of, setup_fuel  # noqa: E402
-from tests.test_plans import _fill_october  # noqa: E402
+from tests.support.history import fill_october  # noqa: E402
 
 METER = "sensor.meter_in"
 TODAY = date(2026, 11, 14)
@@ -115,7 +114,7 @@ async def test_the_plan_tool_names_the_cheapest_plan(
     hass.states.async_set(METER, "100", {"unit_of_measurement": "kWh"})
     entry = await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
     coordinator = coordinator_of(entry)
-    _fill_october(coordinator)
+    fill_october(coordinator)
     await coordinator.ranker.async_refresh(TODAY)
     ranking = coordinator.ranker.ranking
 
