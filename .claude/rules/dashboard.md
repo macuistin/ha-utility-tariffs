@@ -9,9 +9,12 @@ paths:
 
 # The bill dashboard
 
-- Each kind of tariff has an example: `docs/examples/bill-dashboard.yaml` (electricity) and
-  `gas-dashboard.yaml`. `dashboard_bill.yaml` and `dashboard_gas.yaml` are byte copies (a test
-  compares them), so edit the example and copy it.
+- Each kind of tariff has an example: `docs/examples/bill-dashboard.yaml` (electricity),
+  `gas-dashboard.yaml` and `custom-dashboard.yaml`. `dashboard_bill.yaml`, `dashboard_gas.yaml` and
+  `dashboard_custom.yaml` are byte copies (a test compares them), so edit the example and copy it.
+  Electricity and gas have one tab each. A custom utility has one for each subentry: the build sets
+  its title, icon and a path made from its fixed key, and the example's own `path: custom` is only
+  what the pasted copy uses.
 - Each tariff has one tab, the first view of its example. Every other view is a `subview` with
   that tab's path as `back_path`, opened by a relative `navigation_path` on a heading or a tile.
   Paths are unique across the examples: electricity keeps its own, others start with the kind
