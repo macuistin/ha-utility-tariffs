@@ -1,0 +1,122 @@
+# Example dashboard for a utility of your own (LPG, water, district heating and so on): the bill
+# and the price on one tab.
+#
+# How to use it: make a new dashboard (Settings, Dashboards, Add dashboard), open it, choose the
+# pencil, then the three dots, Raw configuration editor, and replace everything with this file.
+# For a second utility, paste the view again and change its `path` to something new.
+#
+# The entity ids use `custom_utility`, the name of the utility's device. Replace `custom_utility` in
+# every entity id with the name you gave the utility (Settings, Devices & services, Utility
+# Tariffs). Every card is a standard one, so nothing needs installing.
+#
+# What needs a setup option:
+#   The bill so far needs a meter in the options. The estimated bill needs a typical use. The
+#   bundled dashboard leaves out the cards whose sensor you do not have. This pasteable copy shows
+#   them all, so delete the cards you do not need.
+views:
+  - title: Utility
+    path: custom
+    icon: mdi:counter
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: This bill
+            icon: mdi:receipt-text
+          - type: markdown
+            grid_options:
+              columns: 12
+            content: |-
+              {% set bill_id = 'sensor.custom_utility_bill_so_far' %}
+              {% set guess_id = 'sensor.custom_utility_estimated_bill' %}
+              {% set last_id = 'sensor.custom_utility_last_bill' %}
+              {% set metered = has_value(bill_id) %}
+              {% set shown = bill_id if metered else guess_id %}
+              {% set unit = state_attr(shown, 'unit_of_measurement') or '' %}
+              {% set sym = {'EUR': '€', 'GBP': '£', 'USD': '$'}.get(unit, '') %}
+              {% set tail = '' if sym else ' ' ~ unit %}
+              {% if not has_value(shown) %}
+              <ha-alert alert-type="info" title="No bill yet">Choose a meter or a typical use in the options.</ha-alert>
+              {% else %}
+              {% set paid = states(shown) | float(0) %}
+              {% set day = state_attr(shown, 'days_priced') | int(0) %}
+              {% set of = [state_attr(shown, 'days_in_period') | int(1), 1] | max %}
+              {% set pace = state_attr(shown, 'projected_bill') %}
+              {% set last = states(last_id) | float(0) if has_value(last_id) else 0 %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 124' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              <text x='4' y='56' font-size='42' font-weight='700' fill='#8b8f98'>{{ sym }}{{ '%.2f' | format(paid) }}{{ tail }}</text>
+              <text x='5' y='80' font-size='14' fill='#8b8f98' fill-opacity='0.7'>{{ 'so far · day ' ~ day ~ ' of ' ~ of if metered else 'estimated for the whole bill' }}</text>
+              {% if metered and pace is not none and last > 0 %}
+              {% set move = 100 * (pace - last) / last %}
+              {% set hue = '#ef5350' if move > 0 else '#4caf50' %}
+              <rect x='4' y='93' width='150' height='24' rx='12' fill='{{ hue }}' fill-opacity='0.16'/>
+              <path d='{{ 'M16 110 l6 -10 l6 10 z' if move > 0 else 'M16 100 l6 10 l6 -10 z' }}' fill='{{ hue }}'/>
+              <text x='34' y='110' font-size='13' font-weight='600' fill='{{ hue }}'>{{ '%.0f' | format(move | abs) }}% {{ 'on' if move > 0 else 'under' }} last bill</text>
+              {% endif %}
+              {% if metered %}
+              <g transform='rotate(-90 334 62)'>
+              <circle cx='334' cy='62' r='48' fill='none' stroke='#8b8f98' stroke-opacity='0.18' stroke-width='10'/>
+              <circle cx='334' cy='62' r='48' fill='none' stroke='#8e6bd8' stroke-width='10' stroke-linecap='round' pathLength='100' stroke-dasharray='{{ (100 * day / of) | round(1) }} 100'/>
+              </g>
+              {% if pace is not none %}
+              <text x='334' y='56' font-size='11' text-anchor='middle' fill='#8b8f98' fill-opacity='0.7'>heading for</text>
+              <text x='334' y='76' font-size='17' font-weight='700' text-anchor='middle' fill='#8b8f98'>{{ sym }}{{ '%.0f' | format(pace) }}{{ tail }}</text>
+              {% else %}
+              <text x='334' y='68' font-size='15' font-weight='700' text-anchor='middle' fill='#8b8f98'>{{ (100 * day / of) | round(0) | int }}%</text>
+              {% endif %}
+              {% endif %}
+              </svg>{% endset %}
+              <img width="100%" alt="{{ '%.2f' | format(paid) }} {{ unit }}" src="data:image/svg+xml,{{ svg | urlencode }}">
+              {% endif %}
+          - type: tile
+            entity: sensor.custom_utility_used_this_bill_period
+            name: Used this bill
+            icon: mdi:counter
+            color: blue
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.custom_utility_last_bill
+            name: Last bill
+            icon: mdi:history
+            color: grey
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Right now
+            icon: mdi:flash
+          - type: markdown
+            grid_options:
+              columns: 12
+            content: |-
+              {% set price_id = 'sensor.custom_utility_price' %}
+              {% set parts = (state_attr(price_id, 'unit_of_measurement') or '').split('/') %}
+              {% set money = parts[0] %}
+              {% set per = parts[1] if parts | count > 1 else '' %}
+              {% set sym = {'EUR': '€', 'GBP': '£', 'USD': '$'}.get(money, '') %}
+              {% set tail = '' if sym else ' ' ~ money %}
+              {% if not has_value(price_id) %}
+              <ha-alert alert-type="info" title="No price yet">The price is not read yet.</ha-alert>
+              {% else %}
+              {% set price = states(price_id) | float(0) %}
+              {% set band = states('sensor.custom_utility_rate_band') %}
+              {% set next_id = 'sensor.custom_utility_next_price' %}
+              {% set next = states(next_id) | float(price) if has_value(next_id) else price %}
+              {% set change = states('sensor.custom_utility_next_price_change') | as_datetime %}
+              {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64' font-family='Roboto, Helvetica, Arial, sans-serif'>
+              <text x='4' y='34' font-size='30' font-weight='700' fill='#8b8f98'>{{ sym }}{{ '%.3f' | format(price) }}{{ tail }}</text>
+              <text x='4' y='54' font-size='13' fill='#8b8f98' fill-opacity='0.7'>{{ 'for each ' ~ per ~ ' at this moment' if per else 'at this moment' }}</text>
+              {% if band not in ['unknown', 'unavailable', ''] %}
+              <rect x='276' y='10' width='120' height='24' rx='12' fill='#26a69a' fill-opacity='0.18'/>
+              <text x='336' y='27' font-size='13' font-weight='600' text-anchor='middle' fill='#26a69a'>{{ band | e }}</text>
+              {% endif %}
+              {% if change and next != price %}
+              <text x='396' y='54' font-size='13' text-anchor='end' fill='#8b8f98' fill-opacity='0.7'>{{ 'cheaper' if next < price else 'dearer' }} at <tspan font-weight='700' fill-opacity='1'>{{ (change | as_local).strftime('%H:%M') }}</tspan></text>
+              {% endif %}
+              </svg>{% endset %}
+              <img width="100%" alt="The price now" src="data:image/svg+xml,{{ svg | urlencode }}">
+              {% endif %}

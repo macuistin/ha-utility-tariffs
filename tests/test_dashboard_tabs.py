@@ -22,6 +22,7 @@ from tests.helpers import PKG
 from tests.support.fuel import DATA, GAS, NOON, setup_fuel, subentry_id
 from tests.support.manual import BASE
 from tests.support.meters import METER, set_meter
+from tests.support.utility import add_first
 
 GAS_METER = "sensor.gas_energy"
 LANGUAGES = ["en", *sorted(path.stem for path in TEXT_DIR.glob("*.json"))]
@@ -275,3 +276,20 @@ def test_no_setup_page_asks_for_a_currency() -> None:
 
     assert "base_rate" in asked
     assert not {f for f in asked if "currency" in f}
+
+
+async def test_a_custom_utility_tab_draws_its_price_in_its_own_unit_and_its_estimate(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    hass.config.currency = "SEK"
+    await add_first(hass, "LPG tank", "l", {"typical_amount": 60.0, "typical_per": "month"})
+    config = await build_dashboard(hass)
+    assert config is not None
+
+    drawn = _drawn(hass, config["views"])
+
+    assert "for each L at this moment" in drawn
+    assert "estimated for the whole bill" in drawn
+    assert "No bill yet" not in drawn
+    assert "No price yet" not in drawn
