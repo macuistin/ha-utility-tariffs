@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import date, datetime, timedelta
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
 from zoneinfo import ZoneInfo
@@ -14,7 +14,6 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.template import Template
-from utility_tariffs_lib.tariff import SlotEnergy
 from utility_tariffs_lib.tariffstore import AsyncMemoryCache, AsyncStore, StoreError, folder_reader
 
 from custom_components.utility_tariffs import coordinator as coordinator_module
@@ -27,21 +26,12 @@ from tests.helpers import ROOT, async_reader
 from tests.support.building import build_store
 from tests.support.fixtures import country, flat, tariff, write_store
 from tests.support.fuel import DATA, NOON, coordinator_of, setup_fuel, state_of
+from tests.support.history import fill_october
 
 EXAMPLE = ROOT / "docs" / "examples" / "bill-dashboard.yaml"
 METER = "sensor.meter_in"
 DUBLIN = ZoneInfo("Europe/Dublin")
 TODAY = date(2026, 11, 14)
-
-
-def _fill_october(coordinator, kwh_per_slot: float = 0.5) -> None:
-    """Half-hourly import for every day of October, so the last whole bill is recorded."""
-    history = coordinator.accountant.store.history
-    cursor = datetime(2026, 10, 1, tzinfo=DUBLIN)
-    while cursor.month == 10:
-        end = cursor + timedelta(minutes=30)
-        history.record(SlotEnergy({"import": kwh_per_slot}), cursor, end)
-        cursor = end
 
 
 async def _entry(hass: HomeAssistant, freezer: FrozenDateTimeFactory):
@@ -73,7 +63,7 @@ async def test_a_cheaper_plan_is_ranked_first_and_suggested(
 ) -> None:
     entry = await _entry(hass, freezer)
     coordinator = coordinator_of(entry)
-    _fill_october(coordinator)
+    fill_october(coordinator)
 
     await coordinator.ranker.async_refresh(TODAY)
     coordinator.async_update_listeners()
@@ -114,7 +104,7 @@ async def test_the_cheapest_plan_raises_no_suggestion(
 ) -> None:
     entry = await _entry(hass, freezer)
     coordinator = coordinator_of(entry)
-    _fill_october(coordinator)
+    fill_october(coordinator)
     await coordinator.ranker.async_refresh(TODAY)
     assert ir.async_get(hass).async_get_issue(DOMAIN, "cheaper_plan") is not None
 
@@ -126,7 +116,7 @@ async def test_the_cheapest_plan_raises_no_suggestion(
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
     coordinator = coordinator_of(entry)
-    _fill_october(coordinator)
+    fill_october(coordinator)
     await coordinator.ranker.async_refresh(TODAY)
 
     assert coordinator.ranker.ranking.current_rank == 1
@@ -142,7 +132,7 @@ async def test_a_store_that_cannot_be_read_keeps_the_last_ranking(
 ) -> None:
     entry = await _entry(hass, freezer)
     coordinator = coordinator_of(entry)
-    _fill_october(coordinator)
+    fill_october(coordinator)
     kept = await coordinator.ranker.async_refresh(TODAY)
 
     async def down(*args, **kwargs):
@@ -170,7 +160,7 @@ async def test_a_network_only_plan_is_not_ranked_against_a_whole_bill(
     monkeypatch.setattr(coordinator_module, "store_access", lambda _hass, _service="electricity": access)
     entry = await _entry(hass, freezer)
     coordinator = coordinator_of(entry)
-    _fill_october(coordinator)
+    fill_october(coordinator)
 
     await coordinator.ranker.async_refresh(TODAY)
 
@@ -200,7 +190,7 @@ async def test_a_plan_not_sold_in_the_households_region_is_not_ranked(
         hass, {**DATA, "region": "IE-D"}, options={CONF_IMPORT_ENERGY: METER}
     )
     coordinator = coordinator_of(entry)
-    _fill_october(coordinator)
+    fill_october(coordinator)
 
     await coordinator.ranker.async_refresh(TODAY)
 

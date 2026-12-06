@@ -220,6 +220,7 @@ own rates.
 | [Features](docs/features.md) | Bill so far, savings, cheaper plans, Energy dashboard, bill summary |
 | [Energy dashboard](docs/energy-dashboard.md) | Which cost and compensation statistics to pick, and common mistakes |
 | [Entities and actions](docs/entities.md) | Every sensor, the price forecast and the actions |
+| [Voice and AI assistants](docs/voice.md) | Ask Assist about the bill, savings and cheapest plan |
 | [Example dashboard](docs/examples/README.md) | The bill on one page with a page behind each figure, to paste in, using standard cards |
 | [The tariff store](docs/tariff-store.md) | Where prices come from, how tariffs are kept current, the file format |
 | [Troubleshooting](docs/troubleshooting.md) | Common problems, known limitations, reporting a bug |
