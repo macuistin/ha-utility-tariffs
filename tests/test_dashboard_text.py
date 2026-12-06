@@ -13,13 +13,19 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.template import Template
 
-from custom_components.utility_tariffs.dashboard import TEMPLATE, build_dashboard
+from custom_components.utility_tariffs.dashboard import (
+    GAS_TEMPLATE,
+    NOTES,
+    TEMPLATE,
+    build_dashboard,
+)
 from custom_components.utility_tariffs.dashboard_text import TEXT_DIR, read_phrases, translated
 from tests.support.fuel import coordinator_of
 from tests.support.meters import book_energy, house_meter_setup
 
 LANGUAGES = sorted(path.stem for path in TEXT_DIR.glob("*.json"))
 ENGLISH = TEMPLATE.read_text("utf-8")
+EVERY_TEMPLATE = "".join(p.read_text("utf-8") for p in (TEMPLATE, GAS_TEMPLATE, NOTES))
 
 
 def test_the_dashboard_is_written_in_every_language_the_integration_has() -> None:
@@ -34,7 +40,7 @@ def test_every_phrase_is_on_the_dashboard_and_keeps_its_values(language: str) ->
 
     assert set(phrases) == set(read_phrases("de"))
     for english, other in phrases.items():
-        assert translated(ENGLISH, {english: f"{english}⁣"}) != ENGLISH, english
+        assert translated(EVERY_TEMPLATE, {english: f"{english}⁣"}) != EVERY_TEMPLATE, english
         assert other.count("{{") == english.count("{{"), english
         assert other.count("{%") == english.count("{%"), english
 
@@ -91,3 +97,12 @@ async def test_the_built_dashboard_follows_the_language_of_the_home(
     assert config is not None
     assert [view["title"] for view in config["views"]][:3] == ["Strom", "Geld sparen", "Ersparnisse"]
     assert "Posten für Posten" in json.dumps(config, ensure_ascii=False)
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_the_notes_still_read_as_cards_in_each_language(language: str) -> None:
+    notes = yaml.safe_load(translated(NOTES.read_text("utf-8"), read_phrases(language)))
+
+    assert "TARIFF_CURRENCY" in notes["currency"]["content"]
+    assert "HOME_CURRENCY" in notes["currency"]["content"]
+    assert notes["gone"]["content"].startswith("<ha-alert")

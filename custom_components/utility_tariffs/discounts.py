@@ -24,6 +24,7 @@ from utility_tariffs_lib.tariff import (
 )
 
 from .const import CONF_CONDITIONS, CONF_SIGNED_UP_ON
+from .units import price_unit
 
 
 def signed_up_on(options: Mapping[str, Any]) -> date | None:
@@ -92,7 +93,7 @@ def price_text(definition: TariffDefinition) -> str:
     prices = {
         band: float(price) for band, price in marginal_prices(definition).import_prices.items()
     }
-    unit = f"{definition.currency}/kWh"
+    unit = price_unit(definition)
     if len(prices) == 1:
         return f"{next(iter(prices.values()))} {unit}"
     return ", ".join(f"{band} {price}" for band, price in prices.items()) + f" {unit}"

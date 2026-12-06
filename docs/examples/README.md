@@ -1,8 +1,8 @@
 # The bill dashboard
 
-The integration comes with a dashboard for the bill. Its front page shows the bill so far with
-where it is heading, the price at this moment with today's prices as a strip, and a tile for each
-page behind it. Each heading and tile opens a page of its own.
+The integration comes with a dashboard for the bill, with a tab for each tariff you have added.
+A tab shows the bill so far with where it is heading, the price at this moment with today's prices
+as a strip, and a tile for each page behind it. Each heading and tile opens a page of its own.
 
 ![The front page on a wide screen](../images/bill-dashboard.png)
 
@@ -17,11 +17,36 @@ strategy:
 ```
 
 The integration builds the dashboard each time it opens, with the entity ids your install really
-has, so a renamed device or entity still works and nothing is pasted. It shows the first
-electricity tariff and leaves out a tile whose meter is not set. If the page says the strategy
-timed out, reload it once. To change the cards, paste the YAML below instead.
+has, so a renamed device or entity still works and nothing is pasted. It leaves out a tile whose
+sensor the tariff does not have. If the page says the strategy timed out, reload it once. To change
+the cards, paste the YAML below instead.
 
-## The pages
+## A tab for each tariff
+
+| Tariffs added | Tabs |
+| --- | --- |
+| Electricity | Electricity |
+| Gas | Gas |
+| Both | Electricity, then Gas |
+| A utility of your own | A tab for each one, after the others, named and iconed as you set it |
+
+A tab reads only its own tariff's sensors. A tariff whose plan the store no longer offers keeps its
+tab, with what to do. After adding or removing a tariff, reload a dashboard that is already open.
+
+Amounts are in the currency Home Assistant is set to. A plan from the store published in another
+currency is shown in its own, not converted, and its tab says so.
+
+The **Gas** tab has the price, the bill, **Save money**, **Tariff history**, **This bill** and
+**Plan**. The bill and the plan pages need a gas meter in the options. It has no export, solar,
+battery, efficiency or best time page.
+
+The tab of a utility of your own (LPG, water, district heating) shows the bill so far, or the
+estimate for a typical use when no meter is set, the price now in the unit you chose, such as
+`SEK/L`, its rate band and the next change. It has no pages behind it, since it has no store plan to
+compare. The pasteable copy is [custom-dashboard.yaml](custom-dashboard.yaml): paste it again for
+each utility and give each copy its own `path`.
+
+## The electricity pages
 
 | Page | What it shows |
 | --- | --- |
@@ -53,7 +78,7 @@ On a phone each page stacks into one column:
 </p>
 
 Its words follow the language Home Assistant is set to: Danish, Dutch, English, French, German,
-Irish, Italian, Portuguese or Spanish. Dates, the lines of a bill and plan names stay as they are.
+Irish, Italian, Polish, Portuguese or Spanish. Dates, the lines of a bill and plan names stay as they are.
 The translations were not written by native speakers, so tell us about a wrong or clumsy one.
 
 The pictures use sample meter readings priced on a published plan.
@@ -66,6 +91,9 @@ recorded energy. Nothing is estimated before that.
 
 ## Paste it instead
 
+
+A pasted copy does not change when you add or remove a tariff. The gas tab is in
+[gas-dashboard.yaml](gas-dashboard.yaml): add its views after the electricity ones, or paste it alone.
 
 1. Open your dashboard, choose **Edit**, then the three dots, then **Raw configuration editor**.
 2. Replace the whole contents with this file. To keep your other views, paste every item under `views:` after your own. The pages open each other by their `path`, so keep the paths as they are.

@@ -9,6 +9,30 @@ Each release has a section here. The release workflow publishes the section for 
 
 - **Ask an AI assistant about your bill.** An AI conversation agent can now answer "what is my bill so far", "how much have I saved", "is my tariff the best one" and "when is electricity cheapest", from your own figures. It uses four read-only tools and works with Assist chosen in the agent's AI tools. Nothing is sent anywhere unless you pick a cloud assistant. See `docs/voice.md`.
 
+- **A dashboard tab for each utility of your own.** The bundled dashboard now shows a tab for every custom utility, named and iconed as you set it. It has the bill so far (or the estimate when no meter is set), the price in its own unit such as SEK/L, its rate band and the next change. There is a pasteable copy in `docs/examples/custom-dashboard.yaml`. Reload a dashboard that is already open.
+
+## 1.9.0b1
+
+This beta adds utilities of your own and bills for them. Tell us if a price, a bill or a translation looks wrong.
+
+**Added**
+
+- **Utilities of your own.** Describe a utility the store does not hold, such as LPG, heating oil or water, with its unit, prices and an optional icon. A home can have several.
+- **Bills for your own utility from its meter**, counted in litres, cubic metres, kilograms, items or kWh.
+- **An estimated bill with no meter.** Give a typical use for gas or your own utility and an Estimated bill sensor says what this bill period would cost.
+- **A dashboard tab for each tariff.** The bundled dashboard shows electricity and gas on tabs of their own, and a home with gas alone now gets a dashboard.
+- Polish joins the other languages. The setup, options, entity names, service actions and repairs, the words in the attributes and the bill dashboard follow the language Home Assistant is set to. The translation was not written by a native speaker, so tell us about a wrong or clumsy phrase.
+
+**Changed**
+
+- Typed rates are always in the currency Home Assistant is set to, and the currency field is gone from the setup pages. If you typed rates in another currency, they are now read in Home Assistant's currency, without conversion.
+
+**Fixes**
+
+- **Meter use is kept when Home Assistant restarts.** The history was saved when a new half hour began, so a stop or a restart lost what the meters had counted since then, up to about half an hour. It is now saved when Home Assistant stops too. What a meter counts while Home Assistant is off is still not booked live.
+- **Costs in the Energy dashboard are repriced when a late price arrives.** On a plan that follows a price feed, a day whose prices were not yet published was written with no energy cost and never revisited until a reload. The next refresh now starts again from the first day, up to a week back, whose prices were missing, so the day is repriced as soon as they arrive. The energy still without a price is logged as a warning.
+- **Diagnostics show the energy with no price.** `energy_without_price_kwh` is what the last cost statistics write found with no price held. The docs no longer say such an hour is counted as free or left out: it costs only the standing charge until the price arrives.
+
 ## 1.8.0
 
 This is the biggest release so far. It introduces a full bill dashboard, built to make use of everything the integration records about your energy and your tariff, and it overhauls how the bill is calculated to feed it.

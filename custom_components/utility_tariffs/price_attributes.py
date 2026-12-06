@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Any, Literal
 
+from .units import price_unit
+
 if TYPE_CHECKING:
     from .coordinator import TariffData
 
@@ -51,7 +53,7 @@ def price_attributes(data: TariffData, now: datetime, flow: Flow) -> dict[str, A
     stats = data.day_stats(tomorrow, flow)
     valid = stats is not None and stats.complete
     return {
-        "unit": f"{data.definition.currency}/kWh",
+        "unit": price_unit(data.definition),
         "raw_today": _rows(data, (midnight, tomorrow), flow, iso=False),
         "raw_tomorrow": _rows(data, (tomorrow, tomorrow + timedelta(days=1)), flow, iso=False)
         if valid

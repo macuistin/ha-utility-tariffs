@@ -14,6 +14,7 @@ from custom_components.utility_tariffs.cost_hours import (
     export_credit,
     hourly_costs,
     running_sum,
+    unpriced_kwh,
 )
 
 UTC = timezone.utc
@@ -126,3 +127,69 @@ def test_a_clock_change_day_has_its_own_number_of_half_hours() -> None:
 
     assert len(rows) == 25
     assert sum(row.amount for row in rows) == pytest.approx(1.0)
+
+
+def test_energy_with_no_price_held_is_counted_and_costs_nothing() -> None:
+    prices = _prices((0, 6, "0.30", "0.05"))  # no price from 06:00
+    day = _day({2: 1.0, 14: 2.0, 15: 0.5})  # 01:00, then 07:00 and 07:30
+    basis = CostBasis(prices, Decimal(0), LATER)
+
+    rows = hourly_costs([day], "import", basis)
+
+    assert {row.start.hour: row.amount for row in rows}[7] == 0
+    assert unpriced_kwh([day], "import", basis) == pytest.approx(2.5)
+    assert unpriced_kwh([day], "export", basis) == 0
+
+
+def test_a_half_hour_that_is_not_finished_is_not_counted_as_unpriced() -> None:
+    day = _day({2: 1.0})
+    basis = CostBasis([], Decimal(0), MIDNIGHT + timedelta(hours=1))  # stops at 01:00
+
+    assert unpriced_kwh([day], "import", basis) == 0
+
+
+DUBLIN = ZoneInfo("Europe/Dublin")
+
+
+def _flat_prices(first: datetime, hours: int) -> list[PriceSlot]:
+    return [
+        PriceSlot(
+            first, first + timedelta(hours=hours), "band", "band", Decimal("0.30"), Decimal("0.05")
+        )
+    ]
+
+
+@pytest.mark.parametrize(
+    ("day", "hours"),
+    [(date(2026, 3, 29), 23), (date(2026, 10, 25), 25)],
+    ids=["spring-forward", "fall-back"],
+)
+def test_a_clock_change_day_has_its_real_length_and_one_standing_charge(
+    day: date, hours: int
+) -> None:
+    slot_day = SlotDay(day, DUBLIN)
+    first = slot_day.start.astimezone(UTC)
+    basis = CostBasis(_flat_prices(first, hours), Decimal("0.48"), first + timedelta(days=2))
+
+    rows = hourly_costs([slot_day], "import", basis)
+
+    assert slot_day.slot_count == hours * 2
+    assert [row.start for row in rows] == [first + timedelta(hours=h) for h in range(hours)]
+    assert sum(row.amount for row in rows) == pytest.approx(0.48)
+
+
+def test_energy_on_a_fall_back_day_lands_in_the_hour_it_was_used() -> None:
+    slot_day = SlotDay(date(2026, 10, 25), DUBLIN)
+    first = slot_day.start.astimezone(UTC)  # 23:00 UTC the day before
+    # Slots 2 and 4 start at 00:00 and 01:00 UTC. Both read 01:00 on an Irish clock, so a
+    # wall-clock sum would put them in one hour. Slot 8 is 03:00 UTC.
+    for slot in (2, 4, 8):
+        slot_day.flows["import"][slot] = 1.0
+    basis = CostBasis(_flat_prices(first, 25), Decimal(0), first + timedelta(days=2))
+
+    rows = hourly_costs([slot_day], "import", basis)
+
+    paid = {row.start: row.amount for row in rows if row.amount}
+    assert paid == {
+        first + timedelta(hours=hours): pytest.approx(0.30) for hours in (1, 2, 4)
+    }

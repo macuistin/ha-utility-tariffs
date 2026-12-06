@@ -45,8 +45,9 @@ class CostBasis:
 def hourly_costs(days: Iterable[SlotDay], flow: Flow, basis: CostBasis) -> list[HourCost]:
     """The cost of each full hour before the basis's end, oldest first, for the days given.
 
-    A half hour with energy but no price held is left out rather than priced as zero. For the
-    import flow the standing charge is added to every hour of every day given.
+    A half hour with energy but no price held adds no energy cost, so its hour is too low until
+    the price arrives: `unpriced_kwh` counts that energy. For the import flow the standing charge
+    is added to every hour of every day given.
     """
     starts = [slot.start for slot in basis.prices]
     totals: dict[datetime, float] = {}
@@ -57,6 +58,22 @@ def hourly_costs(days: Iterable[SlotDay], flow: Flow, basis: CostBasis) -> list[
     return [
         HourCost(hour, totals[hour]) for hour in sorted(totals) if hour + HOUR <= basis.until
     ]
+
+
+def unpriced_kwh(days: Iterable[SlotDay], flow: Flow, basis: CostBasis) -> float:
+    """The energy of the finished half hours of the days given that has no price held."""
+    starts = [slot.start for slot in basis.prices]
+    total = 0.0
+    for day in days:
+        series = day.flows[flow]
+        begin = day.start.astimezone(timezone.utc)
+        for index in range(day.slot_count):
+            moment = begin + _SLOT * index
+            if moment + _SLOT > basis.until:
+                break
+            if series[index] and _price_at(moment, basis.prices, starts) is None:
+                total += series[index]
+    return total
 
 
 def export_credit(days: Iterable[SlotDay], basis: CostBasis) -> float:

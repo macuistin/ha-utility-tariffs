@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.diagnostics import async_redact_data
 
-from .const import CONF_AREA, CONF_BATTERY_SOC, CONF_MANUAL, METER_TARGETS
+from .const import CONF_AREA, CONF_BATTERY_SOC, CONF_MANUAL, METER_TARGETS, SERVICE_CUSTOM
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -26,13 +26,20 @@ async def async_get_config_entry_diagnostics(
     """Each followed fuel with the household's own details removed, and what it holds."""
     return {
         "fuels": {
-            coordinator.service: {
+            _name(coordinator): {
                 "settings": async_redact_data(dict(coordinator.fuel.data), TO_REDACT),
                 "coordinator": _held(coordinator),
             }
             for coordinator in entry.runtime_data.values()
         }
     }
+
+
+def _name(coordinator: TariffCoordinator) -> str:
+    """The service, with the subentry id for a custom utility, as a home can have several."""
+    if coordinator.service == SERVICE_CUSTOM:
+        return f"{SERVICE_CUSTOM}_{coordinator.fuel.subentry_id}"
+    return coordinator.service
 
 
 def _held(coordinator: TariffCoordinator) -> dict[str, Any]:
@@ -62,6 +69,9 @@ def _held(coordinator: TariffCoordinator) -> dict[str, Any]:
         ),
         "meter_readings_left_out": (
             coordinator.accountant.excluded() if coordinator.accountant else []
+        ),
+        "energy_without_price_kwh": (
+            round(coordinator.cost_stats.unpriced_kwh, 3) if coordinator.cost_stats else 0.0
         ),
         "energy_by_day": (
             coordinator.accountant.store.history.summary(DAYS_OF_ENERGY)
