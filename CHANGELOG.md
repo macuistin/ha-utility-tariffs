@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.9.0b2
+
+This beta makes Import price follow the tier on plans that step with the kWh used in a bill. Tell us if a price looks wrong.
+
 **Added**
 
 - **Import price follows the tier your bill has reached.** On a plan whose price steps with the kWh used in a bill, such as a lower price for the first 1,000 kWh of the month, Import price is now the price of your next kWh. It starts on the first step and moves up when your import meter shows the bill period has passed the limit, and it starts again with each bill. It needs the import meter set in the options. Without one it stays as before, at the price of the last step. The day lists in its attributes and the band price sensors still show the last step.
