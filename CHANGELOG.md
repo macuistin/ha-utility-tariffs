@@ -9,6 +9,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 This beta makes Import price follow the tier your bill has reached, adds an AI assistant for questions about your bill, and a dashboard tab for each utility of your own. Tell us if a price or a bill looks wrong.
 
+**Changed**
+
+- **Needs tariff library 0.11.1.** The store's files no longer carry a source address, and older library versions refuse them. Home Assistant installs the newer library by itself when it updates the integration.
+
 **Removed**
 
 - **The `source_url` attribute of the Tariff information sensor.** The store no longer names where each plan's figures were read, so the attribute was empty or pointed nowhere. A template that used it needs to stop. Nothing else changes.
