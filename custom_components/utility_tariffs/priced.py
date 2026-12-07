@@ -8,6 +8,7 @@ whenever energy is booked, the plan is read again or a minute passes.
 
 from __future__ import annotations
 
+import logging
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -16,6 +17,8 @@ from utility_tariffs_lib.tariff import priced_by_usage
 
 from .bill import bill_so_far, last_bill, next_kwh_price_now, revised_bill_so_far
 from .savings import battery_saving, saving_so_far
+
+_LOGGER = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from utility_tariffs_lib.tariff import DefinitionSavings, PeriodBill, RevisedBill
@@ -44,9 +47,19 @@ def import_price_now(coordinator: TariffCoordinator) -> Decimal | None:
     if accountant is None or data.on_a_feed or not priced_by_usage(data.definition.total):
         return None
     history, options = accountant.store.history, coordinator.fuel.options
-    return coordinator.once(
-        "import_price", lambda: next_kwh_price_now(history, data, options, dt_util.now())
-    )
+
+    def work() -> Decimal | None:
+        price = next_kwh_price_now(history, data, options, dt_util.now())
+        bill = bill_now(coordinator)
+        _LOGGER.debug(
+            "Price of the next kWh on %s is %s: %s kWh counted in the bill period from %s",
+            data.definition.id, price,
+            None if bill is None else sum(bill.import_kwh_by_band.values()),
+            None if bill is None else bill.first_day,
+        )
+        return price
+
+    return coordinator.once("import_price", work)
 
 
 def revised_bill_now(coordinator: TariffCoordinator) -> RevisedBill | None:

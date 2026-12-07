@@ -13,6 +13,7 @@ from utility_tariffs_lib.tariffstore import AsyncMemoryCache, AsyncStore, folder
 
 from custom_components.utility_tariffs import coordinator, plan_steps
 from custom_components.utility_tariffs.const import CONF_BILL_START_DAY, CONF_IMPORT_ENERGY
+from custom_components.utility_tariffs.diagnostics import async_get_config_entry_diagnostics
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
 from tests.helpers import async_reader
 from tests.support.building import build_store
@@ -102,3 +103,21 @@ async def test_a_plan_with_no_tier_table_keeps_the_price_of_its_band(
     await _refresh(hass, followed)
     assert state_of(hass, "import_price") == "0.1"
 
+
+
+async def test_the_report_shows_what_the_tier_price_was_worked_out_from(
+    hass: HomeAssistant, follow: Follow, caplog: pytest.LogCaptureFixture
+) -> None:
+    followed = await follow({CONF_IMPORT_ENERGY: METER})
+    book_import(followed.accountant, 1200, hour=9)
+    caplog.set_level("DEBUG", logger="custom_components.utility_tariffs.priced")
+    await _refresh(hass, followed)
+    state_of(hass, "import_price")
+
+    report = await async_get_config_entry_diagnostics(hass, followed.config_entry)
+
+    held = report["fuels"]["electricity"]["coordinator"]
+    assert held["bill_period_start"] == "2026-11-01"
+    assert held["bill_kwh_counted"] == pytest.approx(1200)
+    assert held["price_of_next_kwh"] == pytest.approx(0.19)
+    assert "1200" in caplog.text and "0.190000" in caplog.text
