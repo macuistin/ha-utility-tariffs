@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Where your bill is on a tier table.** On a plan whose price steps with the kWh used in a bill, Import price and Bill so far now say which step you are on, the kWh used in the bill, the kWh left before the next step and the price after it. The bill dashboard shows it in a line under the price. A plan with no steps shows nothing extra. It needs the import meter set in the options. Its text is in English for now.
+
 ## 1.9.0
 
 **Update to this release.** The tariff store no longer names where each plan's figures were read, and older versions of the tariff library refuse its files. A home still on 1.8.0 or on the 1.9.0b1 beta can stop reading tariffs until it updates. This release needs tariff library 0.11.1, and Home Assistant installs it by itself.

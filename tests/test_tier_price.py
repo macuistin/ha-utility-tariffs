@@ -121,3 +121,44 @@ async def test_the_report_shows_what_the_tier_price_was_worked_out_from(
     assert held["bill_kwh_counted"] == pytest.approx(1200)
     assert held["price_of_next_kwh"] == pytest.approx(0.19)
     assert "1200" in caplog.text and "0.190000" in caplog.text
+
+
+async def test_the_price_says_which_step_the_bill_has_reached_and_how_far_it_is_from_the_next(
+    hass: HomeAssistant, follow: Follow
+) -> None:
+    followed = await follow({CONF_IMPORT_ENERGY: METER})
+    book_import(followed.accountant, 400, hour=9)
+    await _refresh(hass, followed)
+    state = hass.states.get("sensor.electricity_tariff_import_price")
+
+    assert state is not None
+    assert state.attributes["tier"] == 1
+    assert state.attributes["tier_count"] == 2
+    assert state.attributes["tier_kwh_used"] == pytest.approx(400)
+    assert state.attributes["tier_kwh_left"] == pytest.approx(600)
+    assert state.attributes["tier_price"] == pytest.approx(0.14)
+    assert state.attributes["next_tier_price"] == pytest.approx(0.19)
+
+
+async def test_past_the_limit_the_last_step_has_nothing_left(
+    hass: HomeAssistant, follow: Follow
+) -> None:
+    followed = await follow({CONF_IMPORT_ENERGY: METER})
+    book_import(followed.accountant, 1200, hour=9)
+    await _refresh(hass, followed)
+    state = hass.states.get("sensor.electricity_tariff_import_price")
+
+    assert state is not None
+    assert state.attributes["tier"] == 2
+    assert state.attributes["tier_kwh_left"] is None
+    assert state.attributes["next_tier_price"] is None
+
+
+async def test_a_plan_with_no_tiers_shows_no_step(hass: HomeAssistant, follow: Follow) -> None:
+    followed = await follow({CONF_IMPORT_ENERGY: METER}, tiers=False)
+    book_import(followed.accountant, 400, hour=9)
+    await _refresh(hass, followed)
+    state = hass.states.get("sensor.electricity_tariff_import_price")
+
+    assert state is not None
+    assert "tier" not in state.attributes

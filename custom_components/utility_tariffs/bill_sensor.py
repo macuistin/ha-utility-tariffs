@@ -26,7 +26,8 @@ from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .plan_memory import name_on
-from .priced import last_bill_now, revised_bill_now
+from .priced import last_bill_now, revised_bill_now, tier_now
+from .tier import tier_attributes
 from .units import shown_unit
 
 
@@ -127,6 +128,7 @@ class BillSensor(TariffEntity, SensorEntity):
             "days": rows,
             "plans": self._plans(bill),
             "switch_saving": self._switch_saving(bill),
+            **tier_attributes(tier_now(self.coordinator)),
         }
 
     def _last(self) -> LastBill:

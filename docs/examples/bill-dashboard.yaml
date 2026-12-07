@@ -137,6 +137,20 @@ views:
               </svg>{% endset %}
               <img width="100%" alt="The price now and through today" src="data:image/svg+xml,{{ svg | urlencode }}">
               {% endif %}
+          - type: markdown
+            grid_options:
+              columns: 12
+            visibility:
+              - condition: numeric_state
+                entity: sensor.electricity_tariff_import_price
+                attribute: tier
+                above: 0
+            content: |-
+              {% set e = 'sensor.electricity_tariff_import_price' %}
+              {% set unit = (state_attr(e, 'unit_of_measurement') or '').split('/')[0] %}
+              {% set sym = {'EUR': '€', 'GBP': '£', 'USD': '$'}.get(unit, '') %}
+              {% set left = state_attr(e, 'tier_kwh_left') %}
+              Price step {{ state_attr(e, 'tier') }} of {{ state_attr(e, 'tier_count') }}: {{ sym }}{{ '%.3f' | format(state_attr(e, 'tier_price') | float(0)) }} a kWh, {{ '%.0f' | format(state_attr(e, 'tier_kwh_used') | float(0)) }} kWh used this bill{% if left is not none %}, {{ '%.0f' | format(left | float(0)) }} kWh left before {{ sym }}{{ '%.3f' | format(state_attr(e, 'next_tier_price') | float(0)) }}{% endif %}.
           - type: tile
             entity: sensor.electricity_tariff_savings_this_bill_period
             name: Saved this bill
