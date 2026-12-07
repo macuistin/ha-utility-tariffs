@@ -5,12 +5,26 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.9.0
+
+**Update to this release.** The tariff store no longer names where each plan's figures were read, and older versions of the tariff library refuse its files. A home still on 1.8.0 or on the 1.9.0b1 beta can stop reading tariffs until it updates. This release needs tariff library 0.11.1, and Home Assistant installs it by itself.
+
+It also carries what the 1.9.0 beta added: Import price follows the tier your bill has reached, an AI assistant for questions about your bill, and a dashboard tab for each utility of your own. Tell us if a price or a bill looks wrong.
+
+**Removed**
+
+- **The `source_url` attribute of the Tariff information sensor.** The store no longer names where each plan's figures were read, so the attribute was empty or pointed nowhere. A template that used it needs to stop. Nothing else changes.
+
 **Added**
 
-- **Import price follows the tier your bill has reached.** On a plan whose price steps with the kWh used in a bill, such as a lower price for the first 1,000 kWh of the month, Import price is now the price of your next kWh. It starts on the first step and moves up when your import meter shows the bill period has passed the limit, and it starts again with each bill. It needs the import meter set in the options. Without one it stays as before, at the price of the last step. The day lists in its attributes and the band price sensors still show the last step.
+- **Import price follows the tier your bill has reached.** On a plan whose price steps with the kWh used in a bill, such as a lower price for the first 1,000 kWh of the month, Import price is now the price of your next kWh. It starts on the first step and moves up when your import meter shows the bill period has passed the limit, and it starts again with each bill. It needs the import meter set in the options. Without one it stays as before, at the price of the last step. The day lists in its attributes and the band price sensors still show the last step. Thank you to BluThunder2k for the suggestion in [issue 237](https://github.com/macuistin/ha-utility-tariffs/issues/237), which also started the Florida plans in the store.
 - **More in the diagnostics and a debug line for the tier price.** The diagnostics download now has the day the bill period started, the kWh counted in it and the price of the next kWh. With debug logging on, each refresh of a tier price writes one line with the same figures, so a report on a wrong price can be checked.
 - **Ask an AI assistant about your bill.** An AI conversation agent can now answer "what is my bill so far", "how much have I saved", "what did it cost today", "how can I save money", "is my tariff the best one", "when is electricity cheapest" and "what is the price now", from your own figures. It uses seven read-only tools and works with Assist chosen in the agent's AI tools. Nothing is sent anywhere unless you pick a cloud assistant. See `docs/voice.md`.
 - **A dashboard tab for each utility of your own.** The bundled dashboard now shows a tab for every custom utility, named and iconed as you set it. It has the bill so far (or the estimate when no meter is set), the price in its own unit such as SEK/L, its rate band and the next change. There is a pasteable copy in `docs/examples/custom-dashboard.yaml`. Reload a dashboard that is already open.
+
+**Changed**
+
+- **Needs tariff library 0.11.1.** The store's files no longer carry a source address, and older library versions refuse them. Home Assistant installs the newer library by itself when it updates the integration.
 
 ## 1.9.0b1
 
