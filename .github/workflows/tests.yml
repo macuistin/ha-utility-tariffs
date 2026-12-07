@@ -1,9 +1,27 @@
 name: Tests
 
+# A change that only touches prose or pictures cannot break a test, so it skips the suite.
+# CHANGELOG.md and docs/examples are left out of the list because tests read them.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "README*.md"
+      - "docs/*.md"
+      - "docs/images/**"
+      - "LICENSE"
+      - ".github/FUNDING.yml"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
   pull_request:
+    paths-ignore:
+      - "README*.md"
+      - "docs/*.md"
+      - "docs/images/**"
+      - "LICENSE"
+      - ".github/FUNDING.yml"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
   schedule:
     - cron: "23 3 * * *"
   # The tariffstore copy workflow starts this on the branch it pushes, because a pull request
