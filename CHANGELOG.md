@@ -5,9 +5,11 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
-## 1.9.0b2
+## 1.9.0
 
-This beta makes Import price follow the tier your bill has reached, adds an AI assistant for questions about your bill, and a dashboard tab for each utility of your own. Tell us if a price or a bill looks wrong.
+**Update to this release.** The tariff store no longer names where each plan's figures were read, and older versions of the tariff library refuse its files. A home still on 1.8.0 or on the 1.9.0b1 beta can stop reading tariffs until it updates. This release needs tariff library 0.11.1, and Home Assistant installs it by itself.
+
+It also carries what the 1.9.0 beta added: Import price follows the tier your bill has reached, an AI assistant for questions about your bill, and a dashboard tab for each utility of your own. Tell us if a price or a bill looks wrong.
 
 **Removed**
 
