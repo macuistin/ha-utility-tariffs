@@ -12,8 +12,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from homeassistant.util import dt as dt_util
+from utility_tariffs_lib.tariff import priced_by_usage
 
-from .bill import bill_so_far, last_bill, revised_bill_so_far
+from .bill import bill_so_far, last_bill, next_kwh_price_now, revised_bill_so_far
 from .savings import battery_saving, saving_so_far
 
 if TYPE_CHECKING:
@@ -30,6 +31,21 @@ def bill_now(coordinator: TariffCoordinator) -> PeriodBill | None:
     history, options = accountant.store.history, coordinator.fuel.options
     return coordinator.once(
         "bill", lambda: bill_so_far(history, coordinator.data, options, dt_util.now())
+    )
+
+
+def import_price_now(coordinator: TariffCoordinator) -> Decimal | None:
+    """The price of the next kWh where it depends on the kWh the bill period already holds.
+
+    None when the price of the band is the answer: a tariff with no tier table, one on a price
+    feed, or no import meter to count the period's kWh with.
+    """
+    accountant, data = coordinator.accountant, coordinator.data
+    if accountant is None or data.on_a_feed or not priced_by_usage(data.definition.total):
+        return None
+    history, options = accountant.store.history, coordinator.fuel.options
+    return coordinator.once(
+        "import_price", lambda: next_kwh_price_now(history, data, options, dt_util.now())
     )
 
 

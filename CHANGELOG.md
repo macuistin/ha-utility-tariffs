@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **Import price follows the tier your bill has reached.** On a plan whose price steps with the kWh used in a bill, such as a lower price for the first 1,000 kWh of the month, Import price is now the price of your next kWh. It starts on the first step and moves up when your import meter shows the bill period has passed the limit, and it starts again with each bill. It needs the import meter set in the options. Without one it stays as before, at the price of the last step. The day lists in its attributes and the band price sensors still show the last step.
 - **Ask an AI assistant about your bill.** An AI conversation agent can now answer "what is my bill so far", "how much have I saved", "what did it cost today", "how can I save money", "is my tariff the best one", "when is electricity cheapest" and "what is the price now", from your own figures. It uses seven read-only tools and works with Assist chosen in the agent's AI tools. Nothing is sent anywhere unless you pick a cloud assistant. See `docs/voice.md`.
 - **A dashboard tab for each utility of your own.** The bundled dashboard now shows a tab for every custom utility, named and iconed as you set it. It has the bill so far (or the estimate when no meter is set), the price in its own unit such as SEK/L, its rate band and the next change. There is a pasteable copy in `docs/examples/custom-dashboard.yaml`. Reload a dashboard that is already open.
 
