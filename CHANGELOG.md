@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.10.0b1
+
+This beta shows where your bill is on a tier table. Tell us if a step, a price or a number looks wrong.
+
 **Added**
 
 - **Where your bill is on a tier table.** On a plan whose price steps with the kWh used in a bill, Import price and Bill so far now say which step you are on, the kWh used in the bill, the kWh left before the next step and the price after it. The bill dashboard shows it in a line under the price. A plan with no steps shows nothing extra. It needs the import meter set in the options. Its text is in English for now.
