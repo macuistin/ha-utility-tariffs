@@ -13,10 +13,12 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import priced_by_usage
+from utility_tariffs_lib.tariff import price_steps, priced_by_usage
 
 from .bill import bill_so_far, last_bill, next_kwh_price_now, revised_bill_so_far
+from .bill_period import period_rules
 from .savings import battery_saving, saving_so_far
+from .tier import TierPosition, tier_position
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -60,6 +62,26 @@ def import_price_now(coordinator: TariffCoordinator) -> Decimal | None:
         return price
 
     return coordinator.once("import_price", work)
+
+
+def tier_now(coordinator: TariffCoordinator) -> TierPosition | None:
+    """Where the bill period stands on a tier table, or None when the price has no steps.
+
+    None as well with no import meter, on a price feed, or for a table the steps cannot describe.
+    """
+    bill = bill_now(coordinator)
+    data = coordinator.data
+    if bill is None or data.on_a_feed or not priced_by_usage(data.definition.total):
+        return None
+    now, options = dt_util.now(), coordinator.fuel.options
+
+    def work() -> TierPosition | None:
+        steps = price_steps(data.definition, now, period_rules(options, data.is_holiday))
+        if steps is None:
+            return None
+        return tier_position(steps, sum(bill.import_kwh_by_band.values(), Decimal(0)))
+
+    return coordinator.once("tier", work)
 
 
 def revised_bill_now(coordinator: TariffCoordinator) -> RevisedBill | None:

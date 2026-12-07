@@ -50,13 +50,14 @@ from .last_bill_sensor import LastBillSensor
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
-from .priced import import_price_now
+from .priced import import_price_now, tier_now
 from .savings_sensor import (
     BatterySavingsSensor,
     SavingsSensor,
     SavingsShareSensor,
     SolarSavingsSensor,
 )
+from .tier import tier_attributes
 from .units import price_unit
 from .windows import current_window
 
@@ -404,4 +405,6 @@ class TariffSensor(TariffEntity, SensorEntity):
         if discount is not None:  # nothing extra for a tariff with no discount running
             attributes["discount_ends"] = discount.day.isoformat()
             attributes["standard_price"] = band_prices(discount.standard.definition)
+        if flow == "import":
+            attributes.update(tier_attributes(tier_now(self.coordinator)))
         return attributes
