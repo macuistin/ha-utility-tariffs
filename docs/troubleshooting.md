@@ -26,6 +26,11 @@
   JavaScript module there. The pasteable example in `docs/examples` needs no script.
 - **Reporting a bug.** Open the integration, choose the three dots, **Download diagnostics**, and
   attach the file. Your area and the names of your energy sensors are removed from it.
+  On a tiered plan it also says which day the bill period started, the kWh counted in it and the
+  price of the next kWh, so a wrong tier price can be checked against your meter.
+- **A log for a wrong price.** Open the integration, choose **Enable debug logging**, wait a
+  minute, then choose **Disable debug logging**. Home Assistant downloads the log. Attach it with
+  the diagnostics file. Each refresh of a tier price writes one line with the kWh counted.
 
 ## Known limitations
 

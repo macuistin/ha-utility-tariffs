@@ -14,6 +14,7 @@ from utility_tariffs_lib.tariff import (
     RevisedBill,
     Revision,
     SlotHistory,
+    next_kwh_price,
     price_period,
     price_period_revised,
 )
@@ -22,6 +23,8 @@ from .bill_period import period_rules
 from .coordinator import TariffData
 from .plan_memory import plans_between
 
+# A price is a difference of two bills, so it is exact only to about a millionth.
+PRICE_PLACES = 6
 # Enough for a year of monthly bills. The history holds a little over a year.
 MAX_EARLIER_BILLS = 12
 
@@ -38,6 +41,20 @@ def bill_so_far(
     rules = period_rules(options, data.is_holiday)
     try:
         return price_period(history, data.definition, today, rules)
+    except MissingLoad:
+        return None
+
+
+def next_kwh_price_now(
+    history: SlotHistory, data: TariffData, options: Mapping[str, Any], now: datetime
+) -> Decimal | None:
+    """What a kWh imported now adds to the bill so far, at the block the bill period has reached.
+
+    None for a tariff with a connected load charge until the load is set, as for the bill.
+    """
+    rules = period_rules(options, data.is_holiday)
+    try:
+        return round(next_kwh_price(history, data.definition, now, rules), PRICE_PLACES)
     except MissingLoad:
         return None
 

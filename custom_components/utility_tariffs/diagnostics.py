@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.components.diagnostics import async_redact_data
 
 from .const import CONF_AREA, CONF_BATTERY_SOC, CONF_MANUAL, METER_TARGETS, SERVICE_CUSTOM
+from .priced import bill_now, import_price_now
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -73,9 +74,23 @@ def _held(coordinator: TariffCoordinator) -> dict[str, Any]:
         "energy_without_price_kwh": (
             round(coordinator.cost_stats.unpriced_kwh, 3) if coordinator.cost_stats else 0.0
         ),
+        **_bill_figures(coordinator),
         "energy_by_day": (
             coordinator.accountant.store.history.summary(DAYS_OF_ENERGY)
             if coordinator.accountant
             else []
         ),
+    }
+
+
+def _bill_figures(coordinator: TariffCoordinator) -> dict[str, Any]:
+    """Where the bill period stands, for a report on a tier price."""
+    bill = bill_now(coordinator)
+    price = import_price_now(coordinator)
+    return {
+        "bill_period_start": None if bill is None else bill.first_day.isoformat(),
+        "bill_kwh_counted": (
+            None if bill is None else float(sum(bill.import_kwh_by_band.values()))
+        ),
+        "price_of_next_kwh": None if price is None else float(price),
     }

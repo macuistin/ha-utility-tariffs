@@ -50,6 +50,7 @@ from .last_bill_sensor import LastBillSensor
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
+from .priced import import_price_now
 from .savings_sensor import (
     BatterySavingsSensor,
     SavingsSensor,
@@ -381,6 +382,10 @@ class TariffSensor(TariffEntity, SensorEntity):
 
     @property
     def native_value(self) -> str | float | datetime | None:
+        if self.entity_description.key == "import_price":
+            stepped = import_price_now(self.coordinator)
+            if stepped is not None:  # a tier table: the block the bill period has reached
+                return float(stepped)
         minutes = self.coordinator.fuel.options.get(
             CONF_WINDOW_MINUTES, DEFAULT_WINDOW_MINUTES
         )

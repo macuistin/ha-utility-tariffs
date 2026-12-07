@@ -41,7 +41,9 @@ is needed for the standing charge. It is already in the import cost.
 - **A price entity that does not show.** The dashboard lists only prices in your Home Assistant
   currency (**Settings, System, General**).
 - **Expecting tiered or demand charges.** These are not a price per kWh, so they are not in the
-  hourly figure. **Bill so far** includes them.
+  hourly figure of the cost statistics. **Bill so far** includes them. On a tiered plan with an
+  import meter set, **Import price** does follow the tier your bill has reached, so **Use an
+  entity with the current price** gives the dashboard the price of each kWh as you use it.
 - **Pointing at the wrong meter.** Grid consumption must be the same meter the integration reads.
   A different one gives a cost that does not match the kWh.
 
