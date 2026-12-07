@@ -126,7 +126,6 @@ class TariffSummarySensor(_Diagnostic, SensorEntity):
             "valid_from": definition.effective_from.isoformat(),
             "valid_to": None if definition.effective_to is None
             else definition.effective_to.isoformat(),
-            "source_url": definition.source_url,
             "complete": definition.complete,
             "own_rates": CONF_MANUAL in self.coordinator.fuel.data,
             "price_feeds": list(data.feeds),
