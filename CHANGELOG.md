@@ -7,6 +7,8 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **A Standing charge sensor.** It shows the fixed charge for each day, with tax and discounts applied, and zero for a plan with none. It needs no meter. Nothing to do on upgrade.
+- **The Import price and Export price sensors show `price_parts`.** It splits the price into energy, levies, discounts and taxes. It is left out on a price feed and on a tier table.
 - **A repair for one sensor saved as two energy meters.** Configure already refuses it. This finds an install saved before it did. The repair names the sensor, says to open Energy meters and Battery in Configure, and clears itself once each meter has its own sensor. Nothing to do on upgrade unless the repair appears.
 
 ## 1.10.0b3

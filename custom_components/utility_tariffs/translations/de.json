@@ -292,6 +292,9 @@
       "tariff_summary": {
         "name": "Tarifübersicht"
       },
+      "standing_charge": {
+        "name": "Grundpreis"
+      },
       "import_price": {
         "name": "Bezugspreis"
       },

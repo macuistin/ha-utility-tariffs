@@ -292,6 +292,9 @@
       "tariff_summary": {
         "name": "Resumen de la tarifa"
       },
+      "standing_charge": {
+        "name": "Término fijo"
+      },
       "import_price": {
         "name": "Precio de importación"
       },

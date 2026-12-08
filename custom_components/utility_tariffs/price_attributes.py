@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Any, Literal
 
+from utility_tariffs_lib.tariff import TariffDefinition, price_parts
+
 from .units import price_unit
 
 if TYPE_CHECKING:
@@ -61,3 +63,17 @@ def price_attributes(data: TariffData, now: datetime, flow: Flow) -> dict[str, A
         "tomorrow_valid": valid,
         "forecast": _rows(data, (now, now + timedelta(hours=FORECAST_HOURS)), flow, iso=True),
     }
+
+
+def band_price_parts(
+    definition: TariffDefinition, band: str, flow: Flow
+) -> dict[str, float] | None:
+    """The price of one more kWh in *band* split into energy, levies, discounts and taxes.
+
+    None when the bill cannot be split, for example a price set by a feed.
+    """
+    try:
+        found = price_parts(definition, band, export=flow == "export")
+    except (ValueError, KeyError):
+        return None
+    return {name: float(value) for name, value in found.parts.items()}

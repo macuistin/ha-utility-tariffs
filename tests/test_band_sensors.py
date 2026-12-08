@@ -34,6 +34,7 @@ def store(hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) 
         "p/three/1.json": _plan(THREE, {"Day": "0.3", "Night": "0.1", "Peak": "0.4"}),
         "p/four/1.json": _plan(FOUR, {"Day": "0.3", "Night": "0.1", "Peak": "0.4", "Boost": "0.05"}),
         "p/flat/1.json": flat(),
+        "p/free/1.json": tariff(areas={"all": {"standing": "0", "rates": {"Day": "0.3", "Night": "0.1"}}}),
         "p/grow/1.json": _plan(THREE[:2], {"Day": "0.3", "Night": "0.1"}),
         "p/grow/2.json": _plan(THREE, {"Day": "0.3", "Night": "0.1", "Peak": "0.4"}, "2026-11-20"),
         "p/shrink/1.json": _plan(THREE, {"Day": "0.3", "Night": "0.1", "Peak": "0.4"}),
@@ -176,3 +177,40 @@ async def test_a_band_sensor_splits_its_price_into_parts(
     assert state is not None
     parts = state.attributes["price_parts"]
     assert sum(parts.values()) == pytest.approx(float(state.state))
+
+
+async def test_the_import_price_shows_what_it_is_made_of(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
+) -> None:
+    freezer.move_to(NOON)
+    await setup_fuel(hass, _data("three"))
+
+    state = hass.states.get("sensor.electricity_tariff_import_price")
+
+    assert state is not None
+    assert sum(state.attributes["price_parts"].values()) == pytest.approx(float(state.state))
+
+
+async def test_the_standing_charge_is_shown_a_day(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
+) -> None:
+    freezer.move_to(NOON)
+    await setup_fuel(hass, _data("three"))
+
+    state = hass.states.get("sensor.electricity_tariff_standing_charge")
+
+    assert state is not None
+    assert float(state.state) == 1.0
+    assert state.attributes["unit_of_measurement"] == "EUR/d"
+
+
+async def test_a_plan_with_no_standing_charge_shows_zero(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
+) -> None:
+    freezer.move_to(NOON)
+    await setup_fuel(hass, _data("free"))
+
+    state = hass.states.get("sensor.electricity_tariff_standing_charge")
+
+    assert state is not None
+    assert float(state.state) == 0.0

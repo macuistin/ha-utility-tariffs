@@ -292,6 +292,9 @@
       "tariff_summary": {
         "name": "Riepilogo della tariffa"
       },
+      "standing_charge": {
+        "name": "Quota fissa"
+      },
       "import_price": {
         "name": "Prezzo di prelievo"
       },

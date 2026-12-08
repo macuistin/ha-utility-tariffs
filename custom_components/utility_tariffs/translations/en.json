@@ -292,6 +292,9 @@
       "tariff_summary": {
         "name": "Tariff summary"
       },
+      "standing_charge": {
+        "name": "Standing charge"
+      },
       "import_price": {
         "name": "Import price"
       },

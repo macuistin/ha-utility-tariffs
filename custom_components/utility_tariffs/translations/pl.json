@@ -292,6 +292,9 @@
       "tariff_summary": {
         "name": "Podsumowanie taryfy"
       },
+      "standing_charge": {
+        "name": "Opłata stała"
+      },
       "import_price": {
         "name": "Cena importu"
       },

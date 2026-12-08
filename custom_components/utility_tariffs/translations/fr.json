@@ -292,6 +292,9 @@
       "tariff_summary": {
         "name": "Résumé du tarif"
       },
+      "standing_charge": {
+        "name": "Abonnement"
+      },
       "import_price": {
         "name": "Prix d'achat"
       },

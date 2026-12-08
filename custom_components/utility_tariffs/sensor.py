@@ -17,7 +17,7 @@ from homeassistant.components.sensor import (
 from homeassistant.const import PERCENTAGE
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import price_rating
+from utility_tariffs_lib.tariff import price_rating, priced_by_usage, standing_charge_per_day
 from utility_tariffs_lib.tariff.price_stats import RATINGS
 
 from .band_sensor import async_setup_band_sensors
@@ -48,7 +48,7 @@ from .info_sensor import info_sensors
 from .insight_sensor import PossibleSavingSensor, TariffHistorySensor, UnitCostSensor
 from .last_bill_sensor import LastBillSensor
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
-from .price_attributes import price_attributes
+from .price_attributes import band_price_parts, price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
 from .priced import import_price_now, tier_now
 from .savings_sensor import (
@@ -58,7 +58,7 @@ from .savings_sensor import (
     SolarSavingsSensor,
 )
 from .tier import tier_attributes
-from .units import price_unit
+from .units import daily_unit, price_unit
 from .windows import current_window
 
 if TYPE_CHECKING:
@@ -74,6 +74,7 @@ class TariffSensorDescription(SensorEntityDescription):
 
     value: Callable[[TariffData, datetime, int], str | float | datetime | None]
     per_kwh: bool = False  # the unit is the tariff's currency per kWh
+    per_day: bool = False  # the unit is the tariff's currency a day
 
 
 def _price(value: Decimal | None) -> float | None:
@@ -101,6 +102,10 @@ def _next(field: str) -> Callable[[TariffData, datetime, int], str | float | dat
         return _price(getattr(slot, field))
 
     return read
+
+
+def _standing(data: TariffData, _now: datetime, _minutes: int) -> float:
+    return float(standing_charge_per_day(data.definition))
 
 
 def _previous(data: TariffData, now: datetime, _minutes: int) -> float | None:
@@ -168,6 +173,13 @@ def _window(
 
 
 SENSORS = (
+    TariffSensorDescription(
+        key="standing_charge",
+        translation_key="standing_charge",
+        suggested_display_precision=4,
+        per_day=True,
+        value=_standing,
+    ),
     TariffSensorDescription(
         key="import_price",
         translation_key="import_price",
@@ -380,6 +392,8 @@ class TariffSensor(TariffEntity, SensorEntity):
         self.entity_description = description
         if description.per_kwh:
             self._attr_native_unit_of_measurement = price_unit(coordinator.data.definition)
+        if description.per_day:
+            self._attr_native_unit_of_measurement = daily_unit(coordinator.data.definition)
 
     @property
     def native_value(self) -> str | float | datetime | None:
@@ -407,4 +421,21 @@ class TariffSensor(TariffEntity, SensorEntity):
             attributes["standard_price"] = band_prices(discount.standard.definition)
         if flow == "import":
             attributes.update(tier_attributes(tier_now(self.coordinator)))
+        parts = self._price_parts(now, flow)
+        if parts is not None:
+            attributes["price_parts"] = parts
         return attributes
+
+    def _price_parts(
+        self, now: datetime, flow: Literal["import", "export"]
+    ) -> dict[str, float] | None:
+        """What the price in force is made of. Not shown on a price feed or a tier table, where
+        the band's price is not the price in force."""
+        data = self.coordinator.data
+        slot = data.slot_at(now)
+        if data.on_a_feed or slot is None:
+            return None
+        if priced_by_usage(data.definition.total):
+            return None
+        band = slot.import_band if flow == "import" else slot.export_band
+        return band_price_parts(data.definition, band, flow)

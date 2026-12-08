@@ -16,12 +16,12 @@ from homeassistant.core import callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
-from utility_tariffs_lib.tariff import price_parts
 
 from .band_properties import band_runs, band_windows
 from .const import DOMAIN, SERVICE_ELECTRICITY
 from .entity import AddEntities, TariffEntity
 from .fuel import Fuel
+from .price_attributes import band_price_parts
 from .units import price_unit
 
 if TYPE_CHECKING:
@@ -96,13 +96,7 @@ class BandPriceSensor(TariffEntity, SensorEntity):
 
     def _parts(self) -> dict[str, float] | None:
         """The price split into energy, levies, discounts and taxes, or None when it cannot be."""
-        try:
-            found = price_parts(
-                self.coordinator.data.definition, self._band, export=self._flow == "export"
-            )
-        except (ValueError, KeyError):
-            return None
-        return {name: float(value) for name, value in found.parts.items()}
+        return band_price_parts(self.coordinator.data.definition, self._band, self._flow)
 
 
 def _unique_prefix(fuel: Fuel, flow: Flow) -> str:
