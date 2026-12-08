@@ -1277,6 +1277,10 @@
       "title": "En rabat er ved at slutte",
       "description": "Rabatten på {tariff} slutter den {date}. Prisen er derefter {price}. Tjek, om en anden tarif vil koste mindre."
     },
+    "meter_reused": {
+      "title": "To energimålere bruger den samme sensor",
+      "description": "{entity} er valgt til mere end én energimåler på {tariff}, så regningen og besparelserne bliver forkerte. Åbn Konfigurer, derefter Energimålere (og Batteri), og giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet har brugt, også fra solceller og batteri, ikke kun det, der kom fra nettet."
+    },
     "store_unreached": {
       "title": "Tarifdatabasen er ikke blevet nået i {days} dage",
       "description": "{tariff} kører på de priser, der er gemt på denne installation. De kan være forældede. Tjek forbindelsen, eller læs lageret igen fra integrationens indstillinger."

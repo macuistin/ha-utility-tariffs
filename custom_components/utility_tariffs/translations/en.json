@@ -1277,6 +1277,10 @@
       "title": "A discount is about to end",
       "description": "The discount on {tariff} ends on {date}. The price then is {price}. Check whether another plan would cost less."
     },
+    "meter_reused": {
+      "title": "Two energy meters use the same sensor",
+      "description": "{entity} is chosen for more than one energy meter on {tariff}, so the bill and the savings are wrong. Open Configure, then Energy meters (and Battery), and give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid."
+    },
     "store_unreached": {
       "title": "The tariff store has not been reached for {days} days",
       "description": "{tariff} is running on the prices saved on this install. They may be out of date. Check the connection, or read the store again from the integration's options."

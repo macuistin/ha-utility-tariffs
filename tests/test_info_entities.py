@@ -13,7 +13,7 @@ from utility_tariffs_lib.tariffstore import folder_reader
 from custom_components.utility_tariffs.const import DOMAIN
 from tests.support.building import build_store
 from tests.support.fixtures import CountingReader, tariff, write_store
-from tests.support.fuel import NOON, coordinator_of, setup_fuel, subentry_id
+from tests.support.fuel import NOON, coordinator_of, setup_fuel, subentry_id, subentry_of
 
 
 async def test_the_dates_the_prices_apply_are_shown(
@@ -116,5 +116,31 @@ async def test_days_without_reaching_the_store_raise_a_repair_that_clears_when_i
 
     reader.down = False
     await coordinator.async_refresh_store()
+    assert issues.async_get_issue(DOMAIN, issue_id) is None
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_a_sensor_saved_as_two_meters_raises_a_repair_that_clears_when_they_differ(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    entry = await setup_fuel(
+        hass, options={"import_energy_entity": "sensor.grid", "house_energy_entity": "sensor.grid"}
+    )
+    issues = ir.async_get(hass)
+    issue_id = f"meter_reused_{subentry_id(entry)}"
+
+    issue = issues.async_get_issue(DOMAIN, issue_id)
+    assert issue is not None
+    assert issue.translation_placeholders is not None
+    assert issue.translation_placeholders["entity"] == "sensor.grid"
+
+    sub = subentry_of(entry)
+    hass.config_entries.async_update_subentry(
+        entry, sub, data={**sub.data, "house_energy_entity": "sensor.house"}
+    )
+    await hass.config_entries.async_reload(entry.entry_id)  # as Configure does when it saves
+    await hass.async_block_till_done()
+
     assert issues.async_get_issue(DOMAIN, issue_id) is None
     await hass.config_entries.async_unload(entry.entry_id)

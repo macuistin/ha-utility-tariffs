@@ -1277,6 +1277,10 @@
       "title": "Ein Rabatt läuft bald aus",
       "description": "Der Rabatt auf {tariff} endet am {date}. Danach gilt der Preis {price}. Prüfen Sie, ob ein anderer Tarif günstiger wäre."
     },
+    "meter_reused": {
+      "title": "Zwei Energiezähler nutzen denselben Sensor",
+      "description": "{entity} ist bei {tariff} für mehr als einen Energiezähler gewählt, daher stimmen Rechnung und Ersparnis nicht. Öffne Konfigurieren, dann Energiezähler (und Batterie), und gib jedem Zähler einen eigenen Sensor. Der Zähler für das ganze Haus muss die gesamte Energie zählen, die das Haus verbraucht hat, auch von Solar und Batterie, nicht nur den Bezug aus dem Netz."
+    },
     "store_unreached": {
       "title": "Der Tarifspeicher war seit {days} Tagen nicht erreichbar",
       "description": "{tariff} läuft mit den auf dieser Installation gespeicherten Preisen. Sie sind möglicherweise veraltet. Prüfe die Verbindung oder lies den Tarifspeicher in den Optionen der Integration erneut."
