@@ -31,6 +31,26 @@
           "tariff": "O seu fornecedor de eletricidade e o plano que tem. Só são listados os planos com preços em vigor hoje. Escolha o seu fornecedor e o seu plano, ou escolha Introduzir os meus preços no topo da lista. Escreva para pesquisar na lista."
         }
       },
+      "plan_network": {
+        "title": "Escolha o plano de rede",
+        "description": "Passo {step}. No seu país a rede e o fornecimento são planos separados. Escolha primeiro o plano da empresa que opera as linhas até à sua casa. O plano de fornecimento vem a seguir. {country_note}",
+        "data": {
+          "tariff": "Plano de rede"
+        },
+        "data_description": {
+          "tariff": "O plano do operador de rede que opera as linhas até à sua casa. É o custo de rede na sua fatura. Só são listados planos com preços em vigor hoje. Escolha Escrever as minhas tarifas no topo da lista para escrever as suas. Escreva para pesquisar na lista."
+        }
+      },
+      "plan_supply": {
+        "title": "Escolha o plano de fornecimento",
+        "description": "Passo {step}. Escolha agora o plano do fornecedor a quem compra a eletricidade.",
+        "data": {
+          "tariff": "Plano de fornecimento"
+        },
+        "data_description": {
+          "tariff": "O plano do fornecedor que lhe vende a energia. Só são listados planos com preços em vigor hoje. Escreva para pesquisar na lista."
+        }
+      },
       "region": {
         "title": "Escolher a sua região",
         "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "O seu fornecedor de eletricidade e o plano que tem. Só são listados os planos com preços em vigor hoje. Escolha o seu fornecedor e o seu plano, ou escolha Introduzir os meus preços no topo da lista. Escreva para pesquisar na lista."
+        }
+      },
+      "plan_network": {
+        "title": "Escolha o plano de rede",
+        "description": "Passo {step}. No seu país a rede e o fornecimento são planos separados. Escolha primeiro o plano da empresa que opera as linhas até à sua casa. O plano de fornecimento vem a seguir. {country_note}",
+        "data": {
+          "tariff": "Plano de rede"
+        },
+        "data_description": {
+          "tariff": "O plano do operador de rede que opera as linhas até à sua casa. É o custo de rede na sua fatura. Só são listados planos com preços em vigor hoje. Escolha Escrever as minhas tarifas no topo da lista para escrever as suas. Escreva para pesquisar na lista."
+        }
+      },
+      "plan_supply": {
+        "title": "Escolha o plano de fornecimento",
+        "description": "Passo {step}. Escolha agora o plano do fornecedor a quem compra a eletricidade.",
+        "data": {
+          "tariff": "Plano de fornecimento"
+        },
+        "data_description": {
+          "tariff": "O plano do fornecedor que lhe vende a energia. Só são listados planos com preços em vigor hoje. Escreva para pesquisar na lista."
         }
       },
       "region": {

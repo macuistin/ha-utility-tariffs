@@ -31,6 +31,26 @@
           "tariff": "Il tuo fornitore di energia elettrica e l'offerta che hai. Sono elencate solo le offerte con prezzi in vigore oggi. Scegli fornitore e offerta, oppure scegli Inserisci i miei prezzi in cima all'elenco. Digita per cercare nell'elenco."
         }
       },
+      "plan_network": {
+        "title": "Scegli il piano di rete",
+        "description": "Passo {step}. Nel tuo paese la rete e la fornitura sono piani separati. Scegli prima il piano dell'azienda che gestisce le linee fino a casa tua. Il piano di fornitura viene dopo. {country_note}",
+        "data": {
+          "tariff": "Piano di rete"
+        },
+        "data_description": {
+          "tariff": "Il piano del gestore di rete che gestisce le linee fino a casa tua. È il costo di rete in bolletta. Sono elencati solo i piani con prezzi in vigore oggi. Scegli Inserisci le mie tariffe in cima all'elenco per inserire le tue. Scrivi per cercare nell'elenco."
+        }
+      },
+      "plan_supply": {
+        "title": "Scegli il piano di fornitura",
+        "description": "Passo {step}. Scegli ora il piano del fornitore da cui compri l'elettricità.",
+        "data": {
+          "tariff": "Piano di fornitura"
+        },
+        "data_description": {
+          "tariff": "Il piano del fornitore che ti vende l'energia. Sono elencati solo i piani con prezzi in vigore oggi. Scrivi per cercare nell'elenco."
+        }
+      },
       "region": {
         "title": "Scegli la tua regione",
         "description": "Le offerte in {country} sono vendute per regione. Scegli la regione in cui vivi e saranno elencate solo le offerte vendute lì.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "Il tuo fornitore di energia elettrica e l'offerta che hai. Sono elencate solo le offerte con prezzi in vigore oggi. Scegli fornitore e offerta, oppure scegli Inserisci i miei prezzi in cima all'elenco. Digita per cercare nell'elenco."
+        }
+      },
+      "plan_network": {
+        "title": "Scegli il piano di rete",
+        "description": "Passo {step}. Nel tuo paese la rete e la fornitura sono piani separati. Scegli prima il piano dell'azienda che gestisce le linee fino a casa tua. Il piano di fornitura viene dopo. {country_note}",
+        "data": {
+          "tariff": "Piano di rete"
+        },
+        "data_description": {
+          "tariff": "Il piano del gestore di rete che gestisce le linee fino a casa tua. È il costo di rete in bolletta. Sono elencati solo i piani con prezzi in vigore oggi. Scegli Inserisci le mie tariffe in cima all'elenco per inserire le tue. Scrivi per cercare nell'elenco."
+        }
+      },
+      "plan_supply": {
+        "title": "Scegli il piano di fornitura",
+        "description": "Passo {step}. Scegli ora il piano del fornitore da cui compri l'elettricità.",
+        "data": {
+          "tariff": "Piano di fornitura"
+        },
+        "data_description": {
+          "tariff": "Il piano del fornitore che ti vende l'energia. Sono elencati solo i piani con prezzi in vigore oggi. Scrivi per cercare nell'elenco."
         }
       },
       "region": {

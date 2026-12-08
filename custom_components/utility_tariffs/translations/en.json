@@ -31,6 +31,26 @@
           "tariff": "Your electricity supplier and the plan you are on. Only plans with prices in force today are listed. Choose your supplier and plan, or choose Type in my own rates at the top of the list. Type to search the list."
         }
       },
+      "plan_network": {
+        "title": "Choose your network plan",
+        "description": "Step {step}. In your country the network and the supply are separate plans. Choose the plan of the company that runs the power lines to your home first. The supply plan comes next. {country_note}",
+        "data": {
+          "tariff": "Network plan"
+        },
+        "data_description": {
+          "tariff": "The plan of the grid company that runs the lines to your home. It is the grid or network charge on your bill. Only plans with prices in force today are listed. Choose Type in my own rates at the top of the list to type your own. Type to search the list."
+        }
+      },
+      "plan_supply": {
+        "title": "Choose your supply plan",
+        "description": "Step {step}. Now choose the plan of the supplier you buy your electricity from.",
+        "data": {
+          "tariff": "Supply plan"
+        },
+        "data_description": {
+          "tariff": "The plan of the supplier that sells you the energy. Only plans with prices in force today are listed. Type to search the list."
+        }
+      },
       "region": {
         "title": "Choose your region",
         "description": "Plans in {country} are sold by region. Pick the region you live in, and only the plans sold there are listed.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "Your electricity supplier and the plan you are on. Only plans with prices in force today are listed. Choose your supplier and plan, or choose Type in my own rates at the top of the list. Type to search the list."
+        }
+      },
+      "plan_network": {
+        "title": "Choose your network plan",
+        "description": "Step {step}. In your country the network and the supply are separate plans. Choose the plan of the company that runs the power lines to your home first. The supply plan comes next. {country_note}",
+        "data": {
+          "tariff": "Network plan"
+        },
+        "data_description": {
+          "tariff": "The plan of the grid company that runs the lines to your home. It is the grid or network charge on your bill. Only plans with prices in force today are listed. Choose Type in my own rates at the top of the list to type your own. Type to search the list."
+        }
+      },
+      "plan_supply": {
+        "title": "Choose your supply plan",
+        "description": "Step {step}. Now choose the plan of the supplier you buy your electricity from.",
+        "data": {
+          "tariff": "Supply plan"
+        },
+        "data_description": {
+          "tariff": "The plan of the supplier that sells you the energy. Only plans with prices in force today are listed. Type to search the list."
         }
       },
       "region": {

@@ -31,6 +31,26 @@
           "tariff": "Dein Stromanbieter und dein Tarif. Es werden nur Tarife mit heute gültigen Preisen aufgeführt. Wähle deinen Anbieter und Tarif oder oben in der Liste „Eigene Preise eingeben“. Tippe, um die Liste zu durchsuchen."
         }
       },
+      "plan_network": {
+        "title": "Netztarif wählen",
+        "description": "Schritt {step}. In deinem Land sind Netz und Energielieferung getrennte Tarife. Wähle zuerst den Tarif des Unternehmens, das die Leitungen zu deinem Haus betreibt. Der Liefertarif folgt. {country_note}",
+        "data": {
+          "tariff": "Netztarif"
+        },
+        "data_description": {
+          "tariff": "Der Tarif des Netzbetreibers, der die Leitungen zu deinem Haus betreibt. Es ist das Netzentgelt auf deiner Rechnung. Nur Tarife mit heute gültigen Preisen werden angezeigt. Wähle oben in der Liste „Eigene Preise eingeben“, um eigene Preise einzutragen. Tippe, um die Liste zu durchsuchen."
+        }
+      },
+      "plan_supply": {
+        "title": "Liefertarif wählen",
+        "description": "Schritt {step}. Wähle jetzt den Tarif des Anbieters, bei dem du deinen Strom kaufst.",
+        "data": {
+          "tariff": "Liefertarif"
+        },
+        "data_description": {
+          "tariff": "Der Tarif des Anbieters, der dir die Energie verkauft. Nur Tarife mit heute gültigen Preisen werden angezeigt. Tippe, um die Liste zu durchsuchen."
+        }
+      },
       "region": {
         "title": "Region wählen",
         "description": "Tarife in {country} werden nach Region verkauft. Wähle deine Region, dann werden nur die dort angebotenen Tarife aufgeführt.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "Dein Stromanbieter und dein Tarif. Es werden nur Tarife mit heute gültigen Preisen aufgeführt. Wähle deinen Anbieter und Tarif oder oben in der Liste „Eigene Preise eingeben“. Tippe, um die Liste zu durchsuchen."
+        }
+      },
+      "plan_network": {
+        "title": "Netztarif wählen",
+        "description": "Schritt {step}. In deinem Land sind Netz und Energielieferung getrennte Tarife. Wähle zuerst den Tarif des Unternehmens, das die Leitungen zu deinem Haus betreibt. Der Liefertarif folgt. {country_note}",
+        "data": {
+          "tariff": "Netztarif"
+        },
+        "data_description": {
+          "tariff": "Der Tarif des Netzbetreibers, der die Leitungen zu deinem Haus betreibt. Es ist das Netzentgelt auf deiner Rechnung. Nur Tarife mit heute gültigen Preisen werden angezeigt. Wähle oben in der Liste „Eigene Preise eingeben“, um eigene Preise einzutragen. Tippe, um die Liste zu durchsuchen."
+        }
+      },
+      "plan_supply": {
+        "title": "Liefertarif wählen",
+        "description": "Schritt {step}. Wähle jetzt den Tarif des Anbieters, bei dem du deinen Strom kaufst.",
+        "data": {
+          "tariff": "Liefertarif"
+        },
+        "data_description": {
+          "tariff": "Der Tarif des Anbieters, der dir die Energie verkauft. Nur Tarife mit heute gültigen Preisen werden angezeigt. Tippe, um die Liste zu durchsuchen."
         }
       },
       "region": {
