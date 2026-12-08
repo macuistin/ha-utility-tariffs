@@ -20,7 +20,9 @@ from utility_tariffs_lib.tariff.slots import local_midnight
 
 from .backfill import BackfillResult, Filler, async_read_hours, slot_totals
 from .const import (
+    CONF_BATTERY_CHARGE_ENERGY,
     CONF_BATTERY_SOC,
+    CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
     DEFAULT_HISTORY_DAYS,
     DEFAULT_MAX_METER_KW,
@@ -29,6 +31,7 @@ from .const import (
 )
 from .energy_store import EnergyStore
 from .meter import Exclusion, RiseTracker, quantity_of
+from .meter_check import LAG_DAYS, home_meter_lags
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -37,6 +40,7 @@ if TYPE_CHECKING:
 
 POLL = timedelta(minutes=1)
 ISSUE_ID = "meter_readings_left_out"
+HOME_LAG_ISSUE = "home_meter_lags"
 # The repair issue stays this long after the last reading that was left out.
 ISSUE_HOLD = timedelta(hours=24)
 
@@ -49,6 +53,7 @@ class MeterSetup:
     max_kw: float = DEFAULT_MAX_METER_KW
     history_start: date | None = None  # the first day to fill from statistics
     unit: str = "kWh"  # what the tariff counts in, so what the meters are read as
+    fuel_id: str = ""  # names the repair about the home meter, so each fuel has its own
 
 
 _REASONS = {
@@ -77,6 +82,8 @@ class EnergyAccountant:
         self._max_kw = meters.max_kw
         self._history_start = meters.history_start
         self._unit = meters.unit
+        self._fuel_id = meters.fuel_id
+        self._lagging = False
         self.last_backfill = BackfillResult()
 
     async def async_start(self) -> Callable[[], None]:
@@ -127,6 +134,7 @@ class EnergyAccountant:
                 booked = True
         self._note_charge(now)
         self._report_suspect(now)
+        self._report_home_lag(now)
         if booked:
             self._on_booked()
 
@@ -185,6 +193,30 @@ class EnergyAccountant:
             },
         )
 
+    def _report_home_lag(self, now: datetime) -> None:
+        """Warn when the whole home meter counts less than the import meter, the sign of the
+        wrong sensor. A warning only, raised and cleared when the answer changes."""
+        if CONF_HOUSE_ENERGY not in self._meters or CONF_BATTERY_CHARGE_ENERGY in self._meters:
+            return
+        tz = self.store.history.tz
+        today = now.astimezone(tz).date()
+        days = self.store.history.between(
+            today - timedelta(days=LAG_DAYS), today - timedelta(days=1)
+        )
+        lagging = home_meter_lags(days)
+        if lagging == self._lagging:
+            return
+        self._lagging = lagging
+        issue = f"{HOME_LAG_ISSUE}_{self._fuel_id}"
+        if not lagging:
+            ir.async_delete_issue(self._hass, DOMAIN, issue)
+            return
+        ir.async_create_issue(
+            self._hass, DOMAIN, issue, is_fixable=False, severity=ir.IssueSeverity.WARNING,
+            translation_key=HOME_LAG_ISSUE,
+            translation_placeholders={"entity": self._meters[CONF_HOUSE_ENERGY]},
+        )
+
     def _latest_suspect(self) -> tuple[str, Exclusion] | None:
         found = [
             (self._meters[key], tracker.latest_suspect)
@@ -194,5 +226,6 @@ class EnergyAccountant:
         return max(found, key=lambda pair: pair[1].at, default=None)
 
     def clear_issue(self) -> None:
-        """Remove the repair issue, when the entry unloads."""
+        """Remove the repair issues, when the entry unloads."""
         ir.async_delete_issue(self._hass, DOMAIN, ISSUE_ID)
+        ir.async_delete_issue(self._hass, DOMAIN, f"{HOME_LAG_ISSUE}_{self._fuel_id}")

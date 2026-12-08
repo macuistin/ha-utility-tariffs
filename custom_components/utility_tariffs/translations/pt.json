@@ -1284,6 +1284,10 @@
       "title": "Dois contadores de energia usam o mesmo sensor",
       "description": "{entity} está escolhido para mais de um contador de energia em {tariff}, por isso a fatura e a poupança ficam erradas. Abra Configurar, depois Contadores de energia (e Bateria), e dê a cada contador o seu próprio sensor. O contador de toda a casa deve contar toda a energia usada pela casa, incluindo solar e bateria, e não só o que veio da rede."
     },
+    "home_meter_lags": {
+      "title": "O contador de toda a casa conta menos do que o de importação",
+      "description": "Nos últimos dias {entity}, escolhido como contador de toda a casa, contou claramente menos energia do que o contador de importação. Uma casa usa pelo menos o que importa, por isso provavelmente não é o sensor de toda a casa. Abra Configurar, depois Contadores de energia, e escolha um sensor que conte toda a energia usada, incluindo solar e bateria. Até lá as poupanças ficam erradas."
+    },
     "store_unreached": {
       "title": "O repositório de tarifários não é contactado há {days} dias",
       "description": "{tariff} está a usar os preços guardados nesta instalação. Podem estar desatualizados. Verifique a ligação ou volte a ler o repositório a partir das opções da integração."

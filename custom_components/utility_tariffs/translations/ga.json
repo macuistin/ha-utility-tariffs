@@ -1284,6 +1284,10 @@
       "title": "Úsáideann dhá mhéadar fuinnimh an braiteoir céanna",
       "description": "Roghnaíodh {entity} do níos mó ná méadar fuinnimh amháin ar {tariff}, mar sin tá an bille agus an coigilteas mícheart. Oscail Cumraigh, ansin Méadair fuinnimh (agus Ceallra), agus tabhair a braiteoir féin do gach méadar. Caithfidh méadar an tí iomláin an fuinneamh ar fad a d'úsáid an teach a chomhaireamh, solas na gréine agus an ceallra san áireamh, ní hamháin an méid a tháinig ón eangach."
     },
+    "home_meter_lags": {
+      "title": "Comhaireamhann méadar an tí iomláin níos lú ná an méadar allmhairithe",
+      "description": "Le blianta anuas, chomhairigh {entity}, a roghnaíodh mar mhéadar an tí iomláin, i bhfad níos lú fuinnimh ná an méadar allmhairithe. Úsáideann teach an méid a allmhairíonn sé ar a laghad, mar sin is dócha nach é braiteoir an tí iomláin é. Oscail Cumraigh, ansin Méadair fuinnimh, agus roghnaigh braiteoir a chomhaireamhann an fuinneamh ar fad a d'úsáid an teach, solas na gréine agus an ceallra san áireamh. Tá an coigilteas mícheart go dtí sin."
+    },
     "store_unreached": {
       "title": "Níor baineadh an stór taraifí amach le {days} lá",
       "description": "Tá {tariff} ag rith ar na praghsanna atá sábháilte ar an suiteáil seo. B'fhéidir go bhfuil siad as dáta. Seiceáil an nasc, nó léigh an stór arís ó roghanna an lánpháirtithe."

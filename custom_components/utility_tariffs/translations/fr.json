@@ -1284,6 +1284,10 @@
       "title": "Deux compteurs d'énergie utilisent le même capteur",
       "description": "{entity} est choisi pour plus d'un compteur d'énergie sur {tariff}, donc la facture et les économies sont faussées. Ouvrez Configurer, puis Compteurs d'énergie (et Batterie), et donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée par la maison, y compris le solaire et la batterie, pas seulement ce qui vient du réseau."
     },
+    "home_meter_lags": {
+      "title": "Le compteur de toute la maison compte moins que celui d'import",
+      "description": "Ces derniers jours, {entity}, choisi comme compteur de toute la maison, a compté nettement moins d'énergie que le compteur d'import. Une maison consomme au moins ce qu'elle importe, ce n'est donc probablement pas le capteur de toute la maison. Ouvrez Configurer, puis Compteurs d'énergie, et choisissez un capteur qui compte toute l'énergie utilisée, y compris le solaire et la batterie. Les économies sont faussées tant que ce n'est pas fait."
+    },
     "store_unreached": {
       "title": "La base de tarifs n'a pas été jointe depuis {days} jours",
       "description": "{tariff} fonctionne avec les prix enregistrés sur cette installation. Ils peuvent être périmés. Vérifiez la connexion ou relisez la base depuis les options de l'intégration."

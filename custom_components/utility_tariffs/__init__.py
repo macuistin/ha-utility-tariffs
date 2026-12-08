@@ -131,6 +131,7 @@ async def _async_start_accounting(
             float(fuel.options.get(CONF_MAX_METER_KW, MAX_RISE_PER_HOUR[unit])),
             _history_start(fuel),
             unit,
+            fuel.subentry_id,
         ),
         coordinator.async_update_listeners,
     )

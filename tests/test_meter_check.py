@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import issue_registry as ir
 
 from custom_components.utility_tariffs.const import (
     CONF_BATTERY_CHARGE_ENERGY,
@@ -18,7 +19,8 @@ from custom_components.utility_tariffs.const import (
 )
 from custom_components.utility_tariffs.meter_check import reused_meter
 from tests.options_support import open_menu
-from tests.support.fuel import NOON, options_of, setup_fuel
+from tests.support.fuel import NOON, options_of, setup_fuel, subentry_id
+from tests.support.meters import book_energy, house_meter_setup, pass_minute
 
 IMPORT = "sensor.grid_import_today"
 HOUSE = "sensor.house_load_today"
@@ -95,3 +97,49 @@ async def test_configure_refuses_a_battery_sensor_that_is_the_import_meter(
     assert page["step_id"] == "battery"
     assert page["errors"] == {"base": "meter_reused"}
     flow.async_abort(menu["flow_id"])
+
+
+async def test_a_home_meter_that_counts_less_than_the_import_raises_a_warning_that_clears(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await house_meter_setup(hass, freezer)
+    issues = ir.async_get(hass)
+    issue_id = f"home_meter_lags_{subentry_id(entry)}"
+    for day in (10, 11, 12):
+        book_energy(accountant, day, 10, flows={"import": 10.0}, loads={"house": 4.0})
+    await pass_minute(hass, freezer)
+
+    issue = issues.async_get_issue("utility_tariffs", issue_id)
+    assert issue is not None
+    assert issue.translation_placeholders == {"entity": "sensor.house_energy"}
+
+    for day in (10, 11, 12):
+        book_energy(accountant, day, 12, loads={"house": 8.0})
+    await pass_minute(hass, freezer)
+
+    assert issues.async_get_issue("utility_tariffs", issue_id) is None
+
+
+async def test_a_home_meter_that_counts_what_the_home_used_raises_no_warning(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await house_meter_setup(hass, freezer)
+    for day in (10, 11, 12):
+        book_energy(accountant, day, 10, flows={"import": 10.0}, loads={"house": 14.0})
+    await pass_minute(hass, freezer)
+
+    assert ir.async_get(hass).async_get_issue(
+        "utility_tariffs", f"home_meter_lags_{subentry_id(entry)}"
+    ) is None
+
+
+async def test_too_few_days_say_nothing_about_the_home_meter(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await house_meter_setup(hass, freezer)
+    book_energy(accountant, 12, 10, flows={"import": 30.0}, loads={"house": 4.0})
+    await pass_minute(hass, freezer)
+
+    assert ir.async_get(hass).async_get_issue(
+        "utility_tariffs", f"home_meter_lags_{subentry_id(entry)}"
+    ) is None

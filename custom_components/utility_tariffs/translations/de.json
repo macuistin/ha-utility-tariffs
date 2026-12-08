@@ -1284,6 +1284,10 @@
       "title": "Zwei Energiezähler nutzen denselben Sensor",
       "description": "{entity} ist bei {tariff} für mehr als einen Energiezähler gewählt, daher stimmen Rechnung und Ersparnis nicht. Öffne Konfigurieren, dann Energiezähler (und Batterie), und gib jedem Zähler einen eigenen Sensor. Der Zähler für das ganze Haus muss die gesamte Energie zählen, die das Haus verbraucht hat, auch von Solar und Batterie, nicht nur den Bezug aus dem Netz."
     },
+    "home_meter_lags": {
+      "title": "Der Zähler für das ganze Haus zählt weniger als der Bezugszähler",
+      "description": "In den letzten Tagen hat {entity}, als Zähler für das ganze Haus gewählt, deutlich weniger Energie gezählt als der Bezugszähler. Ein Haus verbraucht mindestens, was es bezieht, daher ist das wohl nicht der Sensor für das ganze Haus. Öffne Konfigurieren, dann Energiezähler, und wähle einen Sensor, der die gesamte verbrauchte Energie zählt, auch von Solar und Batterie. Bis dahin sind die Ersparnisse falsch."
+    },
     "store_unreached": {
       "title": "Der Tarifspeicher war seit {days} Tagen nicht erreichbar",
       "description": "{tariff} läuft mit den auf dieser Installation gespeicherten Preisen. Sie sind möglicherweise veraltet. Prüfe die Verbindung oder lies den Tarifspeicher in den Optionen der Integration erneut."

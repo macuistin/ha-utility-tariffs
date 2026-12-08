@@ -1284,6 +1284,10 @@
       "title": "Two energy meters use the same sensor",
       "description": "{entity} is chosen for more than one energy meter on {tariff}, so the bill and the savings are wrong. Open Configure, then Energy meters (and Battery), and give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid."
     },
+    "home_meter_lags": {
+      "title": "The whole home meter counts less than the import meter",
+      "description": "Over the last days {entity}, set as the whole home meter, counted clearly less energy than the import meter. A home uses at least what it imports, so this is probably not the whole home sensor. Open Configure, then Energy meters, and choose a sensor that counts all the energy the home used, including solar and battery. The savings are wrong until you do."
+    },
     "store_unreached": {
       "title": "The tariff store has not been reached for {days} days",
       "description": "{tariff} is running on the prices saved on this install. They may be out of date. Check the connection, or read the store again from the integration's options."

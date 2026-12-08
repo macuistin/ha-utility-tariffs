@@ -1284,6 +1284,10 @@
       "title": "Twee energiemeters gebruiken dezelfde sensor",
       "description": "{entity} is gekozen voor meer dan één energiemeter op {tariff}, dus de rekening en de besparing kloppen niet. Open Configureren, dan Energiemeters (en Batterij), en geef elke meter een eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis heeft gebruikt, ook van zon en batterij, niet alleen wat van het net kwam."
     },
+    "home_meter_lags": {
+      "title": "De meter voor het hele huis telt minder dan de afnamemeter",
+      "description": "De afgelopen dagen heeft {entity}, gekozen als meter voor het hele huis, duidelijk minder energie geteld dan de afnamemeter. Een huis gebruikt minstens wat het afneemt, dus dit is waarschijnlijk niet de sensor voor het hele huis. Open Configureren, dan Energiemeters, en kies een sensor die alle gebruikte energie telt, ook van zon en batterij. Tot dan kloppen de besparingen niet."
+    },
     "store_unreached": {
       "title": "Het tarievenarchief is al {days} dagen niet bereikt",
       "description": "{tariff} draait op de prijzen die op deze installatie zijn opgeslagen. Ze kunnen verouderd zijn. Controleer de verbinding of lees het archief opnieuw via de opties van de integratie."
