@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **The `source_url` attribute is back on the Tariff summary sensor.** It holds the page of the plan's country on powercompare.org. It no longer names where the figures were read. A template that used it works again. It needs the library from the same release, which Home Assistant installs by itself.
+
 **Fixes**
 
 - **The Energy dashboard cost follows a tier table.** On a plan whose price steps with the kWh used in a bill, the import cost statistics priced every kWh at the last step, so the first step was costed too high. Each kWh is now priced at the step it fell in, counted from the first day of the bill and started again on the next bill. The history is repriced the next time it is written, which happens at start and after a history fill. Plans with no tier table are unchanged.
