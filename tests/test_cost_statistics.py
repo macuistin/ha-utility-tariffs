@@ -265,9 +265,11 @@ async def test_a_refresh_after_a_late_price_day_reprices_it(
     real = stats._price_slots
     late = [date(2026, 11, 13)]
 
-    async def without_prices(first: date, today: date) -> tuple[tuple[object, ...], list[date]]:
-        prices, _missing = await real(first, today)  # type: ignore[misc]
-        return (), late
+    async def without_prices(
+        first: date, today: date
+    ) -> tuple[tuple[object, ...], list[date], list[object]]:
+        _prices, _missing, revisions = await real(first, today)  # type: ignore[misc]
+        return (), late, revisions
 
     monkeypatch.setattr(stats, "_price_slots", without_prices)
     written = await stats.async_rebuild()

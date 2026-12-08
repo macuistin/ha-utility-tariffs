@@ -239,9 +239,12 @@ plan, so look for "import cost" and "export compensation" in the picker. The
 - The whole history is written again at every start, after a history fill and after the
   `utility_tariffs.backfill` action. So when you follow a different plan, the history is priced
   under the new plan.
-- A tiered, demand or capacity charge is not a price per kWh, so it is not in an hour's figure. The
-  **Bill so far** sensor still includes it. On a tiered plan, the **Import price** sensor follows the
-  tier the bill period has reached once an import meter is set.
+- A demand or capacity charge is not a price per kWh, so it is not in an hour's figure. The
+  **Bill so far** sensor still includes it. On a tier table, each kWh of the import cost is priced
+  at the step it fell in, counted from the first day of the bill period, so a bill that crosses
+  the limit shows the step on the hour it crossed. The count starts again on each bill's first
+  day, follows a change of plan or price, and is redone for the history when it is written again.
+  The **Import price** sensor follows the same step once an import meter is set.
 - An hour with energy but no price held costs only the standing charge until the price arrives. The next refresh starts again from the first day, up to a week back, whose prices were missing, so the day is priced once they are there. The energy still without a price is logged as a warning and shown in the diagnostics as `energy_without_price_kwh`.
 
 ## History from your meters

@@ -7,10 +7,11 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 import pytest
-from utility_tariffs_lib.tariff import PriceSlot, SlotDay
+from utility_tariffs_lib.tariff import PriceSlot, PriceStep, SlotDay
 
 from custom_components.utility_tariffs.cost_hours import (
     CostBasis,
+    TierBasis,
     export_credit,
     hourly_costs,
     running_sum,
@@ -193,3 +194,68 @@ def test_energy_on_a_fall_back_day_lands_in_the_hour_it_was_used() -> None:
     assert paid == {
         first + timedelta(hours=hours): pytest.approx(0.30) for hours in (1, 2, 4)
     }
+
+
+# A tier table: 0.10 for the first 10 kWh of a bill period, 0.20 after. Bills start on the 15th.
+STEPS = (PriceStep(Decimal(0), Decimal("0.10")), PriceStep(Decimal(10), Decimal("0.20")))
+
+
+def _tiers(carried: float = 0.0) -> TierBasis:
+    def period_first(day: date) -> date:
+        return date(day.year, day.month, 15) if day.day >= 15 else date(day.year, day.month - 1, 15)
+
+    return TierBasis(lambda _moment: STEPS, period_first, carried)
+
+
+def _on(day: date, import_kwh: dict[int, float]) -> SlotDay:
+    out = SlotDay(day, UTC)
+    for slot, kwh in import_kwh.items():
+        out.flows["import"][slot] = kwh
+    return out
+
+
+def _tiered(days: list[SlotDay], carried: float = 0.0) -> dict[tuple[int, int], float]:
+    prices = [
+        PriceSlot(
+            MIDNIGHT, MIDNIGHT + timedelta(days=30), "band", "band", Decimal("0.20"), Decimal(0)
+        )
+    ]
+    basis = CostBasis(prices, Decimal(0), MIDNIGHT + timedelta(days=30), _tiers(carried))
+    return {(r.start.day, r.start.hour): r.amount for r in hourly_costs(days, "import", basis)}
+
+
+def test_a_block_is_priced_at_its_own_price_across_the_limit() -> None:
+    day = _on(date(2026, 11, 15), {2: 6.0, 4: 6.0})  # 6 kWh, then 6 more: 4 cheap and 2 dear
+
+    cost = _tiered([day])
+
+    assert cost[(15, 1)] == pytest.approx(0.60)  # inside the first block
+    assert cost[(15, 2)] == pytest.approx(4 * 0.10 + 2 * 0.20)  # crosses 10 kWh
+
+
+def test_kwh_already_counted_in_the_period_start_the_count() -> None:
+    day = _on(date(2026, 11, 16), {2: 5.0})
+
+    assert _tiered([day], carried=8.0)[(16, 1)] == pytest.approx(2 * 0.10 + 3 * 0.20)
+
+
+def test_the_count_starts_again_on_the_first_day_of_the_next_bill() -> None:
+    last = _on(date(2026, 11, 14), {2: 12.0})
+    first = _on(date(2026, 11, 15), {2: 5.0})
+
+    cost = _tiered([last, first])
+
+    assert cost[(14, 1)] == pytest.approx(10 * 0.10 + 2 * 0.20)
+    assert cost[(15, 1)] == pytest.approx(5 * 0.10)  # a new bill: the first block again
+
+
+def test_a_plan_with_no_steps_keeps_the_band_price() -> None:
+    day = _on(date(2026, 11, 15), {2: 12.0})
+    tiers = TierBasis(lambda _moment: None, _tiers().period_first)
+    prices = [
+        PriceSlot(MIDNIGHT, MIDNIGHT + timedelta(days=30), "b", "b", Decimal("0.20"), Decimal(0))
+    ]
+
+    rows = hourly_costs([day], "import", CostBasis(prices, Decimal(0), LATER + timedelta(days=30), tiers))
+
+    assert sum(row.amount for row in rows) == pytest.approx(2.40)
