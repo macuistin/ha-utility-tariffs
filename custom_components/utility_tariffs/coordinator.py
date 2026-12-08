@@ -60,6 +60,7 @@ from .freshness import STATUS_CURRENT, plan_status
 from .fuel import Fuel
 from .labels import Labels, async_labels
 from .manual import definition_from, uses_holidays
+from .pair import merge_slots
 from .plan_memory import PastPlan
 from .plan_reader import FEED_PAST_DAYS, STORE_ERRORS, PlanReader
 from .plan_repairs import FEED_HORIZON_DAYS, PRICES_LATE_HOUR, PlanRepairs
@@ -109,6 +110,12 @@ class TariffData:
     period_revisions: tuple[Revision, ...] = ()  # in force this bill period, if several
     history: tuple[Revision, ...] = ()  # each set of prices the store holds for the last years
     past_plans: tuple[PastPlan, ...] = ()  # the plans followed before this one, oldest first
+    supply: TariffDefinition | None = None  # the supply plan of a pair, the network plan being
+    # `definition`. The slots then hold the two prices added
+
+    @property
+    def paired(self) -> bool:
+        return self.supply is not None
 
     @property
     def on_a_feed(self) -> bool:
@@ -367,20 +374,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                     holidays_known = False
             revisions = with_discounts([Revision(today, definition)], self.fuel.options)
         else:
-            definition = await self._access.async_definition(
-                entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], today,
-                area=entry[CONF_AREA],
-            )
-            try:
-                is_holiday = await self._access.async_is_holiday(
-                    entry[CONF_COUNTRY], definition.region
-                )
-            except StoreError:
-                is_holiday, holidays_known = no_holidays, False
-            revisions = with_discounts(
-                [Revision(today, definition), *await self.reader.later_revisions(today)],
-                self.fuel.options,
-            )
+            definition, is_holiday, holidays_known, revisions = await self._store_plan(today)
         definition = revisions[0].definition  # today's, with any discount that ended already gone
         availability, reason = (
             (None, None) if self.service == SERVICE_CUSTOM
@@ -398,13 +392,56 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             slots = await self.hass.async_add_executor_job(
                 price_timeline, revisions, start, end, runs, no_holidays
             )
+        supply, slots = await self._with_supply(today, (start, end), is_holiday, slots)
         return TariffData(
             definition, slots, holidays_known, is_holiday, tuple(revisions),
             tuple(feed_of(name) for name in names), end, self._read_time(), availability, reason,
             await self._period_revisions(definition, is_holiday, today, names),
             await self.reader.history(definition, today, names),
             await self.reader.past_plans(self.hass.config.currency),
+            supply,
         )
+
+    async def _store_plan(
+        self, today: date
+    ) -> tuple[TariffDefinition, Callable[[date], bool], bool, list[Revision]]:
+        """The followed store plan today, how it counts holidays and its revisions to come."""
+        entry = self.fuel.data
+        holidays_known = True
+        definition = await self._access.async_definition(
+            entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], today,
+            area=entry[CONF_AREA],
+        )
+        try:
+            is_holiday = await self._access.async_is_holiday(
+                entry[CONF_COUNTRY], definition.region
+            )
+        except StoreError:
+            is_holiday, holidays_known = no_holidays, False
+        revisions = with_discounts(
+            [Revision(today, definition), *await self.reader.later_revisions(today)],
+            self.fuel.options,
+        )
+        return definition, is_holiday, holidays_known, revisions
+
+    async def _with_supply(
+        self, today: date, span: tuple[datetime, datetime], is_holiday: Callable[[date], bool],
+        slots: tuple[PriceSlot, ...],
+    ) -> tuple[TariffDefinition | None, tuple[PriceSlot, ...]]:
+        """The supply plan of a pair as it stands today, with the slots of both plans merged.
+        Without a supply plan, nothing and the slots as they are."""
+        keys = self.reader.supply_keys()
+        if keys is None:
+            return None, slots
+        country, provider, tariff, area = keys
+        definition = await self._access.async_definition(
+            country, provider, tariff, today, area=area
+        )
+        revisions = [Revision(today, definition), *await self.reader.later_revisions(today, keys)]
+        supply = await self.hass.async_add_executor_job(
+            price_timeline, revisions, span[0], span[1], {}, is_holiday
+        )
+        return definition, merge_slots(slots, supply)
 
     async def _period_revisions(
         self, definition: TariffDefinition, is_holiday: Callable[[date], bool], today: date,
