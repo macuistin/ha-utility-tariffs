@@ -980,7 +980,8 @@
       "invalid_tariff": "Questi prezzi non possono essere usati. Controlla i valori.",
       "empty_period": "Il prezzo deve iniziare e finire in orari diversi.",
       "unknown_plan": "Scegli un'offerta dall'elenco.",
-      "backfill_needs_meter": "Scegli prima il contatore di prelievo. Il riempimento ne legge le statistiche."
+      "backfill_needs_meter": "Scegli prima il contatore di prelievo. Il riempimento ne legge le statistiche.",
+      "meter_reused": "{entity} è scelto per più di un contatore. Dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata, compresi solare e batteria, non solo quella dalla rete."
     },
     "abort": {
       "cannot_connect": "Impossibile leggere l'archivio delle tariffe. Controlla la connessione e riprova.",

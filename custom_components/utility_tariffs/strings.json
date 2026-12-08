@@ -980,7 +980,8 @@
       "invalid_tariff": "These rates cannot be used. Check the values.",
       "empty_period": "The rate must start and end at different times.",
       "unknown_plan": "Choose a plan from the list.",
-      "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics."
+      "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics.",
+      "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid."
     },
     "abort": {
       "cannot_connect": "The tariff store could not be read. Check the connection and try again.",

@@ -980,7 +980,8 @@
       "invalid_tariff": "Tych stawek nie można użyć. Sprawdź wartości.",
       "empty_period": "Stawka musi zaczynać się i kończyć o różnych godzinach.",
       "unknown_plan": "Wybierz plan z listy.",
-      "backfill_needs_meter": "Najpierw wybierz licznik poboru. Uzupełnianie odczytuje jego statystyki."
+      "backfill_needs_meter": "Najpierw wybierz licznik poboru. Uzupełnianie odczytuje jego statystyki.",
+      "meter_reused": "{entity} wybrano dla więcej niż jednego licznika. Daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą w domu, także ze słońca i baterii, nie tylko z sieci."
     },
     "abort": {
       "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",

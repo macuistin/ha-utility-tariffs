@@ -70,6 +70,7 @@ from .const import (
 from .correction import DEFAULT_MODE, MODES
 from .energy_suggest import energy_dashboard_meters, gas_dashboard_meter
 from .fuel import Fuel
+from .meter_check import reused_meter
 from .option_fields import (
     _bill_fields,
     _gas_meter_fields,
@@ -146,6 +147,31 @@ def _number(unit: str | None = None) -> Any:
 
 def _suggest(key: str, options: Any) -> Any:
     return vol.Optional(key, description={"suggested_value": options.get(key)})
+
+
+def _answers(user_input: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
+    """What was typed for each of *keys*. A box left empty is a meter cleared."""
+    return {key: user_input.get(key) for key in keys}
+
+
+def _meter_page_fields(options: dict[str, Any]) -> dict[Any, Any]:
+    fields = {
+        key: value for key, value in _meter_fields(options).items() if str(key) in _METER_KEYS
+    }
+    fields[_suggest(CONF_MAX_METER_KW, options)] = _number("kW")
+    return fields
+
+
+def _battery_page_fields(options: dict[str, Any]) -> dict[Any, Any]:
+    energy = EntitySelector(EntitySelectorConfig(domain="sensor", device_class="energy"))
+    charge = EntitySelector(EntitySelectorConfig(domain="sensor", device_class="battery"))
+    return {
+        _suggest(CONF_BATTERY_DISCHARGE_ENERGY, options): energy,
+        _suggest(CONF_BATTERY_CHARGE_ENERGY, options): energy,
+        _suggest(CONF_BATTERY_SOC, options): charge,
+        _suggest(CONF_BATTERY_CAPACITY, options): _number("kWh"),
+        _suggest(CONF_BATTERY_WEAR, options): _number(),
+    }
 
 
 class TariffOptionsFlow(PlanSteps, OptionsFlow):
@@ -367,14 +393,23 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
     ) -> ConfigFlowResult:
         self._service = SERVICE_ELECTRICITY
         options = self._options_of(SERVICE_ELECTRICITY)
-        fields = {
-            key: value
-            for key, value in _meter_fields(options).items()
-            if str(key) in _METER_KEYS
-        }
-        fields[_suggest(CONF_MAX_METER_KW, options)] = _number("kW")
         keys = (*_METER_KEYS, CONF_MAX_METER_KW)
-        return await self._meters_page("meters", fields, keys, user_input)
+        if user_input is not None:
+            if clash := reused_meter({**options, **_answers(user_input, _METER_KEYS)}):
+                options = {**options, **_answers(user_input, keys)}
+                return self._meter_clash("meters", _meter_page_fields(options), clash)
+        return await self._meters_page("meters", _meter_page_fields(options), keys, user_input)
+
+    def _meter_clash(
+        self, step_id: str, fields: dict[Any, Any], entity: str
+    ) -> ConfigFlowResult:
+        """Show the page again, with what was typed, because one sensor is two meters."""
+        return self.async_show_form(
+            step_id=step_id,
+            data_schema=_schema(fields),
+            errors={"base": "meter_reused"},
+            description_placeholders={"entity": entity},
+        )
 
     async def async_step_meters_gas(
         self, user_input: dict[str, Any] | None = None
@@ -413,16 +448,11 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
     ) -> ConfigFlowResult:
         self._service = SERVICE_ELECTRICITY
         options = self._options_of(SERVICE_ELECTRICITY)
-        energy = EntitySelector(EntitySelectorConfig(domain="sensor", device_class="energy"))
-        charge = EntitySelector(EntitySelectorConfig(domain="sensor", device_class="battery"))
-        fields = {
-            _suggest(CONF_BATTERY_DISCHARGE_ENERGY, options): energy,
-            _suggest(CONF_BATTERY_CHARGE_ENERGY, options): energy,
-            _suggest(CONF_BATTERY_SOC, options): charge,
-            _suggest(CONF_BATTERY_CAPACITY, options): _number("kWh"),
-            _suggest(CONF_BATTERY_WEAR, options): _number(),
-        }
-        return await self._page("battery", fields, _BATTERY_KEYS, user_input)
+        if user_input is not None:
+            if clash := reused_meter({**options, **_answers(user_input, _BATTERY_KEYS)}):
+                options = {**options, **_answers(user_input, _BATTERY_KEYS)}
+                return self._meter_clash("battery", _battery_page_fields(options), clash)
+        return await self._page("battery", _battery_page_fields(options), _BATTERY_KEYS, user_input)
 
     async def async_step_windows(
         self, user_input: dict[str, Any] | None = None
