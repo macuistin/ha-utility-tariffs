@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.10.0b2
+
+This beta prices the Energy dashboard cost by the tier step each kWh fell in. Tell us if a cost looks wrong. It needs tariff library 0.12.1, which Home Assistant installs by itself.
+
 **Added**
 
 - **The `source_url` attribute is back on the Tariff summary sensor.** It holds the page of the plan's country on powercompare.org. It no longer names where the figures were read. A template that used it works again. It needs the library from the same release, which Home Assistant installs by itself.
