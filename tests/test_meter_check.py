@@ -74,6 +74,11 @@ async def test_configure_refuses_the_import_sensor_as_the_whole_home(
     )
     assert page["step_id"] == "init"
     flow.async_abort(menu["flow_id"])
+    # Saving the meter reloads the entry and starts the accountant's timer. Stop it here,
+    # or it can outlive the test.
+    await hass.async_block_till_done()
+    await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
 
 
 async def test_configure_refuses_a_battery_sensor_that_is_the_import_meter(
