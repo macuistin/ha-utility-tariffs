@@ -31,6 +31,26 @@
           "tariff": "Twój dostawca energii elektrycznej i plan, z którego korzystasz. Wymienione są tylko plany z cenami obowiązującymi dzisiaj. Wybierz dostawcę i plan albo wybierz Wpisz własne stawki na początku listy. Wpisz tekst, aby przeszukać listę."
         }
       },
+      "plan_network": {
+        "title": "Wybierz plan sieciowy",
+        "description": "Krok {step}. W Twoim kraju sieć i sprzedaż energii to osobne plany. Najpierw wybierz plan firmy, która prowadzi linie do Twojego domu. Plan sprzedaży następuje potem. {country_note}",
+        "data": {
+          "tariff": "Plan sieciowy"
+        },
+        "data_description": {
+          "tariff": "Plan operatora sieci, który prowadzi linie do Twojego domu. To opłata sieciowa na rachunku. Na liście są tylko plany z cenami obowiązującymi dziś. Wybierz Wpiszę własne stawki na górze listy, aby wpisać własne. Wpisz, aby przeszukać listę."
+        }
+      },
+      "plan_supply": {
+        "title": "Wybierz plan sprzedaży",
+        "description": "Krok {step}. Wybierz teraz plan sprzedawcy, od którego kupujesz prąd.",
+        "data": {
+          "tariff": "Plan sprzedaży"
+        },
+        "data_description": {
+          "tariff": "Plan sprzedawcy, który sprzedaje Ci energię. Na liście są tylko plany z cenami obowiązującymi dziś. Wpisz, aby przeszukać listę."
+        }
+      },
       "region": {
         "title": "Wybierz swój region",
         "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim.",
@@ -808,6 +828,26 @@
           "tariff": "Twój dostawca energii elektrycznej i plan, z którego korzystasz. Wymienione są tylko plany z cenami obowiązującymi dzisiaj. Wybierz dostawcę i plan albo wybierz Wpisz własne stawki na początku listy. Wpisz tekst, aby przeszukać listę."
         }
       },
+      "plan_network": {
+        "title": "Wybierz plan sieciowy",
+        "description": "Krok {step}. W Twoim kraju sieć i sprzedaż energii to osobne plany. Najpierw wybierz plan firmy, która prowadzi linie do Twojego domu. Plan sprzedaży następuje potem. {country_note}",
+        "data": {
+          "tariff": "Plan sieciowy"
+        },
+        "data_description": {
+          "tariff": "Plan operatora sieci, który prowadzi linie do Twojego domu. To opłata sieciowa na rachunku. Na liście są tylko plany z cenami obowiązującymi dziś. Wybierz Wpiszę własne stawki na górze listy, aby wpisać własne. Wpisz, aby przeszukać listę."
+        }
+      },
+      "plan_supply": {
+        "title": "Wybierz plan sprzedaży",
+        "description": "Krok {step}. Wybierz teraz plan sprzedawcy, od którego kupujesz prąd.",
+        "data": {
+          "tariff": "Plan sprzedaży"
+        },
+        "data_description": {
+          "tariff": "Plan sprzedawcy, który sprzedaje Ci energię. Na liście są tylko plany z cenami obowiązującymi dziś. Wpisz, aby przeszukać listę."
+        }
+      },
       "region": {
         "title": "Wybierz swój region",
         "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim.",
@@ -1283,6 +1323,10 @@
     "meter_reused": {
       "title": "Dwa liczniki energii używają tego samego czujnika",
       "description": "{entity} jest wybrany dla więcej niż jednego licznika energii w {tariff}, więc rachunek i oszczędności są błędne. Otwórz Konfiguruj, potem Liczniki energii (i Bateria) i daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą przez dom, także z fotowoltaiki i baterii, a nie tylko pobór z sieci."
+    },
+    "home_meter_lags": {
+      "title": "Licznik całego domu liczy mniej niż licznik poboru",
+      "description": "W ostatnich dniach {entity}, wybrany jako licznik całego domu, naliczył wyraźnie mniej energii niż licznik poboru. Dom zużywa co najmniej tyle, ile pobiera, więc to prawdopodobnie nie jest czujnik całego domu. Otwórz Konfiguruj, potem Liczniki energii i wybierz czujnik, który liczy całą zużytą energię, także z fotowoltaiki i baterii. Do tego czasu oszczędności są błędne."
     },
     "store_unreached": {
       "title": "Z magazynem taryf nie połączono się od {days} dni",

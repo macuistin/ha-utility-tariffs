@@ -31,6 +31,26 @@
           "tariff": "Din elleverandør og den plan, du er på. Kun planer med priser, der gælder i dag, vises. Vælg din leverandør og din plan, eller vælg Indtast mine egne priser øverst på listen. Skriv for at søge i listen."
         }
       },
+      "plan_network": {
+        "title": "Vælg din nettarif",
+        "description": "Trin {step}. I dit land er nettet og elleveringen to separate planer. Vælg først planen fra det selskab, der driver ledningerne til dit hjem. Elleveringen kommer næste. {country_note}",
+        "data": {
+          "tariff": "Nettarif"
+        },
+        "data_description": {
+          "tariff": "Planen fra netselskabet, der driver ledningerne til dit hjem. Det er nettariffen på din regning. Kun planer med priser i kraft i dag vises. Vælg Indtast mine egne priser øverst på listen for at skrive dine egne. Skriv for at søge på listen."
+        }
+      },
+      "plan_supply": {
+        "title": "Vælg din elleveringsplan",
+        "description": "Trin {step}. Vælg nu planen fra den leverandør, du køber din el af.",
+        "data": {
+          "tariff": "Elleveringsplan"
+        },
+        "data_description": {
+          "tariff": "Planen fra leverandøren, der sælger dig energien. Kun planer med priser i kraft i dag vises. Skriv for at søge på listen."
+        }
+      },
       "region": {
         "title": "Vælg din region",
         "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der.",
@@ -808,6 +828,26 @@
           "tariff": "Din elleverandør og den plan, du er på. Kun planer med priser, der gælder i dag, vises. Vælg din leverandør og din plan, eller vælg Indtast mine egne priser øverst på listen. Skriv for at søge i listen."
         }
       },
+      "plan_network": {
+        "title": "Vælg din nettarif",
+        "description": "Trin {step}. I dit land er nettet og elleveringen to separate planer. Vælg først planen fra det selskab, der driver ledningerne til dit hjem. Elleveringen kommer næste. {country_note}",
+        "data": {
+          "tariff": "Nettarif"
+        },
+        "data_description": {
+          "tariff": "Planen fra netselskabet, der driver ledningerne til dit hjem. Det er nettariffen på din regning. Kun planer med priser i kraft i dag vises. Vælg Indtast mine egne priser øverst på listen for at skrive dine egne. Skriv for at søge på listen."
+        }
+      },
+      "plan_supply": {
+        "title": "Vælg din elleveringsplan",
+        "description": "Trin {step}. Vælg nu planen fra den leverandør, du køber din el af.",
+        "data": {
+          "tariff": "Elleveringsplan"
+        },
+        "data_description": {
+          "tariff": "Planen fra leverandøren, der sælger dig energien. Kun planer med priser i kraft i dag vises. Skriv for at søge på listen."
+        }
+      },
       "region": {
         "title": "Vælg din region",
         "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der.",
@@ -1283,6 +1323,10 @@
     "meter_reused": {
       "title": "To energimålere bruger den samme sensor",
       "description": "{entity} er valgt til mere end én energimåler på {tariff}, så regningen og besparelserne bliver forkerte. Åbn Konfigurer, derefter Energimålere (og Batteri), og giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet har brugt, også fra solceller og batteri, ikke kun det, der kom fra nettet."
+    },
+    "home_meter_lags": {
+      "title": "Måleren for hele hjemmet tæller mindre end importmåleren",
+      "description": "I de seneste dage har {entity}, valgt som måler for hele hjemmet, talt tydeligt mindre energi end importmåleren. Et hjem bruger mindst det, det importerer, så det er sandsynligvis ikke sensoren for hele hjemmet. Åbn Konfigurer, derefter Energimålere, og vælg en sensor, der tæller al den energi, hjemmet har brugt, også fra solceller og batteri. Besparelserne er forkerte, indtil du gør det."
     },
     "store_unreached": {
       "title": "Tarifdatabasen er ikke blevet nået i {days} dage",

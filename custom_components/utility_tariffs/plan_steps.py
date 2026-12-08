@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 import voluptuous as vol
@@ -35,6 +35,9 @@ from .const import (
     CONF_PROVIDER,
     CONF_REGION,
     CONF_SERVICE,
+    CONF_SUPPLY_AREA,
+    CONF_SUPPLY_PROVIDER,
+    CONF_SUPPLY_TARIFF,
     CONF_TARIFF,
     DOMAIN,
     SERVICE_ELECTRICITY,
@@ -47,8 +50,12 @@ from .store import store_access
 
 # What a plan stores, replaced when the plan changes. The rest of a fuel's settings is kept.
 PLAN_KEYS = (
-    CONF_COUNTRY, CONF_REGION, CONF_PROVIDER, CONF_TARIFF, CONF_AREA, CONF_MANUAL, CONF_NAME
+    CONF_COUNTRY, CONF_REGION, CONF_PROVIDER, CONF_TARIFF, CONF_AREA, CONF_MANUAL, CONF_NAME,
+    CONF_SUPPLY_PROVIDER, CONF_SUPPLY_TARIFF, CONF_SUPPLY_AREA,
 )
+SUPPLY = "supply"
+NETWORK = "network"
+SUPPLY_PREFIX = "supply_"
 OWN_RATES = "own_rates"  # the key of the first choice label in the translations
 _LOGGER = logging.getLogger(__name__)
 STORE_ERRORS = (StoreError, OSError, ValueError, KeyError, TypeError)
@@ -82,13 +89,14 @@ class _Plan:
     tariff: str
     provider_name: str
     tariff_name: str
+    component: str | None = None  # "network" or "supply" for a plan that prices half a bill
 
 
-def _choices(plans: dict[str, _Plan], own_rates: str) -> dict[str, _Plan | None]:
+def _choices(plans: dict[str, _Plan], own_rates: str | None) -> dict[str, _Plan | None]:
     """Readable name to plan, own rates first. A name two plans share gets the plan id added."""
     ordered = sorted(plans.values(), key=lambda p: (p.provider_name, p.tariff_name))
     names = [f"{p.provider_name} \u2013 {p.tariff_name}" for p in ordered]
-    choices: dict[str, _Plan | None] = {own_rates: None}
+    choices: dict[str, _Plan | None] = {} if own_rates is None else {own_rates: None}
     for name, plan in zip(names, ordered, strict=True):
         choices[f"{name} ({plan.tariff})" if names.count(name) > 1 else name] = plan
     return choices
@@ -128,6 +136,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         self._manual: dict[str, Any] = {}
         self._template: Template = TEMPLATES[BLANK]
         self._defaults = CountryDefaults("GB", "GBP")
+        self._slot = ""  # "supply_" while the supply plan of a pair is being chosen
+        self._pair_network: tuple[str, str] | None = None  # the network plan's unique id, title
 
     def _current_country(self) -> str | None:
         """The country the list starts at, or None to start at the home's own."""
@@ -204,11 +214,18 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         access = store_access(self.hass, self._service)
         try:
             plans = await self._plans(access)
+            network = await self._plans(access, NETWORK)
+            supply = await self._plans(access, SUPPLY)
             note = await self._country_note(access)
         except STORE_ERRORS as err:
             return self._store_unreadable(err)
         if not plans:
             return self.async_abort(reason="no_tariffs")
+        split = bool(network) and bool(supply)
+        if split:  # the bill is two plans: whole-bill plans and network plans are listed here
+            plans = {key: plan for key, plan in plans.items() if key not in supply}
+            plans = {key: replace(plan, component=NETWORK) if key in network else plan
+                     for key, plan in plans.items()}
         choices = _choices(plans, await self._own_rates_label())
         errors: dict[str, str] = {}
         if user_input is not None:
@@ -216,9 +233,42 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
                 return await self._take(choices[user_input[CONF_TARIFF]])
             errors["base"] = "unknown_plan"
         return self.async_show_form(
-            step_id="plan",
+            step_id="plan_network" if split else "plan",
             data_schema=_plan_schema(list(choices), user_input),
             description_placeholders={**_progress(3), "country_note": note},
+            errors=errors,
+        )
+
+    async def async_step_plan_network(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The network plan, where the country sells the network and the supply apart."""
+        return await self.async_step_plan(user_input)
+
+    async def async_step_plan_supply(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The supply plan that goes with the network plan chosen before it."""
+        access = store_access(self.hass, self._service)
+        try:
+            plans = await self._plans(access, SUPPLY)
+        except STORE_ERRORS as err:
+            return self._store_unreadable(err)
+        choices = _choices(plans, None)
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            plan = choices.get(user_input[CONF_TARIFF])
+            if plan is not None:
+                self._chosen[CONF_SUPPLY_PROVIDER] = plan.provider
+                self._chosen[CONF_SUPPLY_TARIFF] = plan.tariff
+                self._names[SUPPLY_PREFIX + "provider"] = plan.provider_name
+                self._names[SUPPLY_PREFIX + "tariff"] = plan.tariff_name
+                return await self.async_step_area()
+            errors["base"] = "unknown_plan"
+        return self.async_show_form(
+            step_id="plan_supply",
+            data_schema=_plan_schema(list(choices), user_input),
+            description_placeholders=_progress(4),
             errors=errors,
         )
 
@@ -228,6 +278,10 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
             return await self.async_step_manual_template()
         self._chosen[CONF_PROVIDER], self._chosen[CONF_TARIFF] = plan.provider, plan.tariff
         self._names["provider"], self._names["tariff"] = plan.provider_name, plan.tariff_name
+        self._slot = ""
+        for key in (CONF_SUPPLY_PROVIDER, CONF_SUPPLY_TARIFF, CONF_SUPPLY_AREA):
+            self._chosen.pop(key, None)
+        self._pair_network = ("", "") if plan.component == NETWORK else None
         return await self.async_step_area()
 
     async def _own_rates_label(self) -> str:
@@ -238,17 +292,23 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         )
         return texts.get(key, "Type in my own rates")
 
-    async def _plans(self, access: TariffStoreAccess) -> dict[str, _Plan]:
-        """Plans with prices in force today, by `provider/tariff`."""
+    async def _plans(
+        self, access: TariffStoreAccess, component: str | None = None
+    ) -> dict[str, _Plan]:
+        """Plans with prices in force today, by `provider/tariff`. A *component* keeps the plans
+        that price that part of a bill."""
         today = dt_util.now().date()
         country = self._chosen[CONF_COUNTRY]
         plans: dict[str, _Plan] = {}
         for provider, provider_name in (await access.async_providers(country)).items():
             sold = await access.async_tariffs(
-                country, provider, today, region=self._chosen.get(CONF_REGION)
+                country, provider, today, component=component,
+                region=self._chosen.get(CONF_REGION),
             )
             for tariff, name in sold.items():
-                plans[f"{provider}/{tariff}"] = _Plan(provider, tariff, provider_name, name)
+                plans[f"{provider}/{tariff}"] = _Plan(
+                    provider, tariff, provider_name, name, component
+                )
         return plans
 
     async def _country_note(self, access: TariffStoreAccess) -> str:
@@ -260,50 +320,55 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
     async def async_step_area(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Step 3, only for a plan that is priced by area."""
+        """Step 3, only for a plan that is priced by area. A pair asks it for each plan."""
         access = store_access(self.hass, self._service)
+        slot = self._slot
+        provider, tariff = self._chosen[slot + CONF_PROVIDER], self._chosen[slot + CONF_TARIFF]
         try:
             areas = await access.async_areas(
-                self._chosen[CONF_COUNTRY],
-                self._chosen[CONF_PROVIDER],
-                self._chosen[CONF_TARIFF],
-                dt_util.now().date(),
+                self._chosen[CONF_COUNTRY], provider, tariff, dt_util.now().date()
             )
         except STORE_ERRORS as err:
             return self._store_unreadable(err)
         if user_input is None and len(areas) == 1:
             user_input = {CONF_AREA: next(iter(areas))}
         elif user_input is None:
-            named = await self._area_of_region(access)
+            named = await self._area_of_region(access, provider, tariff)
             user_input = {CONF_AREA: named} if named in areas else None
+        plan_name = f"{self._names[slot + 'provider']} {self._names[slot + 'tariff']}"
         if user_input is None:
             return self.async_show_form(
                 step_id="area",
                 data_schema=_choice(CONF_AREA, areas),
-                description_placeholders={
-                    **_progress(4),
-                    "plan": f"{self._names['provider']} {self._names['tariff']}",
-                },
+                description_placeholders={**_progress(4), "plan": plan_name},
             )
-        self._chosen[CONF_AREA] = user_input[CONF_AREA]
+        self._chosen[slot + CONF_AREA] = user_input[CONF_AREA]
         suffix = "" if len(areas) == 1 else f" ({areas[user_input[CONF_AREA]]})"
-        title = f"{self._names['provider']} {self._names['tariff']}{suffix}"
+        title = f"{plan_name}{suffix}"
         unique = "/".join(
-            self._chosen[key] for key in (CONF_COUNTRY, CONF_PROVIDER, CONF_TARIFF, CONF_AREA)
-        )
+            [self._chosen[CONF_COUNTRY], provider, tariff, self._chosen[slot + CONF_AREA]]
+        ) if not slot else "/".join([provider, tariff, self._chosen[slot + CONF_AREA]])
+        if self._pair_network is not None and not slot:
+            self._pair_network = (unique, title)  # the supply plan follows
+            self._slot = SUPPLY_PREFIX
+            return await self.async_step_plan_supply()
+        if self._pair_network is not None:
+            network_unique, network_title = self._pair_network
+            unique, title = f"{network_unique}+{unique}", f"{network_title} + {title}"
         if self._service != SERVICE_ELECTRICITY:
             unique = f"{self._service}/{unique}"
         return await self._plan_ready(unique, title, dict(self._chosen))
 
-    async def _area_of_region(self, access: TariffStoreAccess) -> str | None:
+    async def _area_of_region(
+        self, access: TariffStoreAccess, provider: str, tariff: str
+    ) -> str | None:
         """The area the chosen region names, so a household is not asked what it already said."""
         region = self._chosen.get(CONF_REGION)
         if region is None:
             return None
         try:
             return await access.async_area_for_region(
-                self._chosen[CONF_COUNTRY], self._chosen[CONF_PROVIDER],
-                self._chosen[CONF_TARIFF], dt_util.now().date(), region,
+                self._chosen[CONF_COUNTRY], provider, tariff, dt_util.now().date(), region,
             )
         except STORE_ERRORS:
             return None

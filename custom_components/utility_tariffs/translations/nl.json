@@ -31,6 +31,26 @@
           "tariff": "Je stroomleverancier en het contract dat je hebt. Alleen contracten met prijzen die vandaag gelden, staan in de lijst. Kies je leverancier en contract, of kies bovenaan de lijst Eigen tarieven invoeren. Typ om in de lijst te zoeken."
         }
       },
+      "plan_network": {
+        "title": "Kies je netplan",
+        "description": "Stap {step}. In jouw land zijn het net en de levering aparte plannen. Kies eerst het plan van het bedrijf dat de leidingen naar je huis beheert. Het leveringsplan volgt. {country_note}",
+        "data": {
+          "tariff": "Netplan"
+        },
+        "data_description": {
+          "tariff": "Het plan van de netbeheerder die de leidingen naar je huis beheert. Het is de netbeheerkost op je rekening. Alleen plannen met prijzen die vandaag gelden staan in de lijst. Kies bovenaan de lijst Mijn eigen tarieven invoeren om je eigen tarieven te typen. Typ om in de lijst te zoeken."
+        }
+      },
+      "plan_supply": {
+        "title": "Kies je leveringsplan",
+        "description": "Stap {step}. Kies nu het plan van de leverancier bij wie je je stroom koopt.",
+        "data": {
+          "tariff": "Leveringsplan"
+        },
+        "data_description": {
+          "tariff": "Het plan van de leverancier die je de energie verkoopt. Alleen plannen met prijzen die vandaag gelden staan in de lijst. Typ om in de lijst te zoeken."
+        }
+      },
       "region": {
         "title": "Kies je regio",
         "description": "Contracten in {country} worden per regio verkocht. Kies de regio waarin je woont, dan staan alleen de contracten die daar worden verkocht in de lijst.",
@@ -808,6 +828,26 @@
           "tariff": "Je stroomleverancier en het contract dat je hebt. Alleen contracten met prijzen die vandaag gelden, staan in de lijst. Kies je leverancier en contract, of kies bovenaan de lijst Eigen tarieven invoeren. Typ om in de lijst te zoeken."
         }
       },
+      "plan_network": {
+        "title": "Kies je netplan",
+        "description": "Stap {step}. In jouw land zijn het net en de levering aparte plannen. Kies eerst het plan van het bedrijf dat de leidingen naar je huis beheert. Het leveringsplan volgt. {country_note}",
+        "data": {
+          "tariff": "Netplan"
+        },
+        "data_description": {
+          "tariff": "Het plan van de netbeheerder die de leidingen naar je huis beheert. Het is de netbeheerkost op je rekening. Alleen plannen met prijzen die vandaag gelden staan in de lijst. Kies bovenaan de lijst Mijn eigen tarieven invoeren om je eigen tarieven te typen. Typ om in de lijst te zoeken."
+        }
+      },
+      "plan_supply": {
+        "title": "Kies je leveringsplan",
+        "description": "Stap {step}. Kies nu het plan van de leverancier bij wie je je stroom koopt.",
+        "data": {
+          "tariff": "Leveringsplan"
+        },
+        "data_description": {
+          "tariff": "Het plan van de leverancier die je de energie verkoopt. Alleen plannen met prijzen die vandaag gelden staan in de lijst. Typ om in de lijst te zoeken."
+        }
+      },
       "region": {
         "title": "Kies je regio",
         "description": "Contracten in {country} worden per regio verkocht. Kies de regio waarin je woont, dan staan alleen de contracten die daar worden verkocht in de lijst.",
@@ -1283,6 +1323,10 @@
     "meter_reused": {
       "title": "Twee energiemeters gebruiken dezelfde sensor",
       "description": "{entity} is gekozen voor meer dan één energiemeter op {tariff}, dus de rekening en de besparing kloppen niet. Open Configureren, dan Energiemeters (en Batterij), en geef elke meter een eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis heeft gebruikt, ook van zon en batterij, niet alleen wat van het net kwam."
+    },
+    "home_meter_lags": {
+      "title": "De meter voor het hele huis telt minder dan de afnamemeter",
+      "description": "De afgelopen dagen heeft {entity}, gekozen als meter voor het hele huis, duidelijk minder energie geteld dan de afnamemeter. Een huis gebruikt minstens wat het afneemt, dus dit is waarschijnlijk niet de sensor voor het hele huis. Open Configureren, dan Energiemeters, en kies een sensor die alle gebruikte energie telt, ook van zon en batterij. Tot dan kloppen de besparingen niet."
     },
     "store_unreached": {
       "title": "Het tarievenarchief is al {days} dagen niet bereikt",

@@ -506,3 +506,61 @@ async def test_a_country_without_regions_does_not_ask_for_one(
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"country": "IE"})
 
     assert result["step_id"] == "plan"
+
+
+def _split_store(root: Path) -> Path:
+    """A country that sells the network and the supply apart, and one plan that is a whole bill."""
+    folder = write_store(root, {
+        "w/whole/1.json": tariff(name="Whole", provider="W Energy"),
+        "grid/net/1.json": tariff(name="Network", provider="Grid Co", component="network"),
+        "sup/energy/1.json": tariff(name="Energy", provider="Supply Co", component="supply"),
+    })
+    build_store(folder)
+    return folder
+
+
+async def test_a_country_that_splits_the_bill_asks_for_the_network_then_the_supply_plan(
+    hass: HomeAssistant, use_store: Callable[..., Path], tmp_path: Path
+) -> None:
+    use_store(folder_reader(_split_store(tmp_path / "split")))
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"country": "IE"})
+    assert result["step_id"] == "plan_network"
+    choices = result["data_schema"].schema["tariff"].config["options"]
+    assert "Grid Co \u2013 Network" in choices and "W Energy \u2013 Whole" in choices
+    assert "Supply Co \u2013 Energy" not in choices
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"tariff": "Grid Co \u2013 Network"}
+    )
+    assert result["step_id"] == "area"
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"area": "urban"})
+    assert result["step_id"] == "plan_supply"
+    assert result["data_schema"].schema["tariff"].config["options"] == ["Supply Co \u2013 Energy"]
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"tariff": "Supply Co \u2013 Energy"}
+    )
+    assert result["step_id"] == "area"
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"area": "rural"})
+    assert result["step_id"] == "options"
+    result = await _skip_options(hass, result)
+
+    data = dict(subentry_of(result["result"]).data)
+    assert data["provider"] == "grid" and data["tariff"] == "net" and data["area"] == "urban"
+    assert data["supply_provider"] == "sup" and data["supply_tariff"] == "energy"
+    assert data["supply_area"] == "rural"
+    assert subentry_of(result["result"]).unique_id == "IE/grid/net/urban+sup/energy/rural"
+
+
+async def test_a_whole_bill_plan_in_a_split_country_needs_no_supply_plan(
+    hass: HomeAssistant, use_store: Callable[..., Path], tmp_path: Path
+) -> None:
+    use_store(folder_reader(_split_store(tmp_path / "split")))
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"country": "IE"})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"tariff": "W Energy \u2013 Whole"}
+    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"area": "urban"})
+
+    assert result["step_id"] == "options"

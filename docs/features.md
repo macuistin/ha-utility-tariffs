@@ -81,6 +81,11 @@ period began is added or taken off. A sensor for the energy taken out of the bat
 cost per kWh, take wear off. Without a record of what was bought for the battery, stored energy is
 valued at the cheapest rate band.
 
+A home uses at least what it imports. When the whole home sensor has counted clearly less than the
+import sensor over the last whole days (three days with both, and a tenth less or more), a repair
+says the sensor is probably not the whole home and the savings are wrong. It is not raised when a
+battery charge sensor is set, because charging from the grid is imported but is not use by the home.
+
 A second sensor, "Savings share this bill period", gives the saving as a percentage of what the
 bill would have been without it. It has `days_covered`, `days_in_period` and `coverage` attributes,
 so a new plan with a short history does not look like a full period. It is unknown when the bill

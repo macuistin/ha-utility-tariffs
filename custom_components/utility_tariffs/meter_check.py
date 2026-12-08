@@ -13,7 +13,14 @@ from .const import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Mapping, Sequence
+
+    from utility_tariffs_lib.tariff import SlotDay
+
+LAG_DAYS = 7  # the whole days looked at
+LAG_MIN_DAYS = 3  # days that must hold both meters before anything is said
+LAG_MIN_KWH = 10.0  # imported over those days, below which the figures say too little
+LAG_SHARE = 0.9  # the home counting less than this share of the import is too little
 
 # Each of these counts something different, so no two may be the same sensor.
 _ROLES = (
@@ -40,3 +47,18 @@ def reused_meter(chosen: Mapping[str, object]) -> str | None:
             return str(entity)
         seen.add(entity)
     return None
+
+
+def home_meter_lags(days: Sequence[SlotDay]) -> bool:
+    """Whether the whole home meter counted clearly less than the import meter.
+
+    The home uses at least what it imports, so a home meter that counts less is not the whole
+    home. Only whole days that hold both meters count, and the check stays quiet until there are
+    enough of them. The caller leaves out a home with a battery charge meter, because charging
+    from the grid is imported but is not use by the home.
+    """
+    both = [d for d in days if d.total("house") > 0 and d.total("import") > 0]
+    imported = sum(d.total("import") for d in both)
+    if len(both) < LAG_MIN_DAYS or imported < LAG_MIN_KWH:
+        return False
+    return sum(d.total("house") for d in both) < LAG_SHARE * imported

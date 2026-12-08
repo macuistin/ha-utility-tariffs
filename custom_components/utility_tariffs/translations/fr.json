@@ -31,6 +31,26 @@
           "tariff": "Votre fournisseur d'électricité et l'offre que vous avez souscrite. Seules les offres dont les prix sont en vigueur aujourd'hui sont listées. Choisissez votre fournisseur et votre offre, ou « Saisir mes propres tarifs » en haut de la liste. Saisissez du texte pour chercher dans la liste."
         }
       },
+      "plan_network": {
+        "title": "Choisissez votre offre de réseau",
+        "description": "Étape {step}. Dans votre pays, le réseau et la fourniture sont des offres séparées. Choisissez d'abord l'offre de l'entreprise qui exploite les lignes jusqu'à votre domicile. L'offre de fourniture vient ensuite. {country_note}",
+        "data": {
+          "tariff": "Offre de réseau"
+        },
+        "data_description": {
+          "tariff": "L'offre du gestionnaire de réseau qui exploite les lignes jusqu'à votre domicile. C'est le coût d'acheminement sur votre facture. Seules les offres aux prix en vigueur aujourd'hui sont listées. Choisissez Saisir mes propres tarifs en haut de la liste pour saisir les vôtres. Tapez pour chercher dans la liste."
+        }
+      },
+      "plan_supply": {
+        "title": "Choisissez votre offre de fourniture",
+        "description": "Étape {step}. Choisissez maintenant l'offre du fournisseur auquel vous achetez votre électricité.",
+        "data": {
+          "tariff": "Offre de fourniture"
+        },
+        "data_description": {
+          "tariff": "L'offre du fournisseur qui vous vend l'énergie. Seules les offres aux prix en vigueur aujourd'hui sont listées. Tapez pour chercher dans la liste."
+        }
+      },
       "region": {
         "title": "Choisir votre région",
         "description": "Les offres en {country} sont vendues par région. Choisissez votre région et seules les offres qui y sont vendues seront listées.",
@@ -808,6 +828,26 @@
           "tariff": "Votre fournisseur d'électricité et l'offre que vous avez souscrite. Seules les offres dont les prix sont en vigueur aujourd'hui sont listées. Choisissez votre fournisseur et votre offre, ou « Saisir mes propres tarifs » en haut de la liste. Saisissez du texte pour chercher dans la liste."
         }
       },
+      "plan_network": {
+        "title": "Choisissez votre offre de réseau",
+        "description": "Étape {step}. Dans votre pays, le réseau et la fourniture sont des offres séparées. Choisissez d'abord l'offre de l'entreprise qui exploite les lignes jusqu'à votre domicile. L'offre de fourniture vient ensuite. {country_note}",
+        "data": {
+          "tariff": "Offre de réseau"
+        },
+        "data_description": {
+          "tariff": "L'offre du gestionnaire de réseau qui exploite les lignes jusqu'à votre domicile. C'est le coût d'acheminement sur votre facture. Seules les offres aux prix en vigueur aujourd'hui sont listées. Choisissez Saisir mes propres tarifs en haut de la liste pour saisir les vôtres. Tapez pour chercher dans la liste."
+        }
+      },
+      "plan_supply": {
+        "title": "Choisissez votre offre de fourniture",
+        "description": "Étape {step}. Choisissez maintenant l'offre du fournisseur auquel vous achetez votre électricité.",
+        "data": {
+          "tariff": "Offre de fourniture"
+        },
+        "data_description": {
+          "tariff": "L'offre du fournisseur qui vous vend l'énergie. Seules les offres aux prix en vigueur aujourd'hui sont listées. Tapez pour chercher dans la liste."
+        }
+      },
       "region": {
         "title": "Choisir votre région",
         "description": "Les offres en {country} sont vendues par région. Choisissez votre région et seules les offres qui y sont vendues seront listées.",
@@ -1283,6 +1323,10 @@
     "meter_reused": {
       "title": "Deux compteurs d'énergie utilisent le même capteur",
       "description": "{entity} est choisi pour plus d'un compteur d'énergie sur {tariff}, donc la facture et les économies sont faussées. Ouvrez Configurer, puis Compteurs d'énergie (et Batterie), et donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée par la maison, y compris le solaire et la batterie, pas seulement ce qui vient du réseau."
+    },
+    "home_meter_lags": {
+      "title": "Le compteur de toute la maison compte moins que celui d'import",
+      "description": "Ces derniers jours, {entity}, choisi comme compteur de toute la maison, a compté nettement moins d'énergie que le compteur d'import. Une maison consomme au moins ce qu'elle importe, ce n'est donc probablement pas le capteur de toute la maison. Ouvrez Configurer, puis Compteurs d'énergie, et choisissez un capteur qui compte toute l'énergie utilisée, y compris le solaire et la batterie. Les économies sont faussées tant que ce n'est pas fait."
     },
     "store_unreached": {
       "title": "La base de tarifs n'a pas été jointe depuis {days} jours",
