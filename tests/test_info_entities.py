@@ -53,6 +53,7 @@ async def test_the_summary_names_the_plan_and_describes_it(
     assert attributes["revision"] == 1
     assert attributes["valid_from"] == "2026-11-01"
     assert attributes["valid_to"] is None
+    assert attributes["source_url"] == "https://example.test/prices"  # the store's address for the plan
     assert attributes["own_rates"] is False
     assert attributes["store_offline"] is False
     assert set(attributes["import_prices"]) == {"Day", "Night"}

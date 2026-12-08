@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **The `source_url` attribute is back on the Tariff summary sensor.** It holds the page of the plan's country on powercompare.org. It no longer names where the figures were read. A template that used it works again. It needs the library from the same release, which Home Assistant installs by itself.
+
 **Changed**
 
 - **Configure refuses one sensor for two meters.** On Energy meters and Battery, choosing the same sensor for more than one meter now shows an error that names the sensor, and keeps what you typed. A whole home meter set to the import sensor made solar look like a cost. Settings you saved before stay as they are, so check them if your savings look wrong.
