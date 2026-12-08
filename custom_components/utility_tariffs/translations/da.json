@@ -31,6 +31,26 @@
           "tariff": "Din elleverandør og den plan, du er på. Kun planer med priser, der gælder i dag, vises. Vælg din leverandør og din plan, eller vælg Indtast mine egne priser øverst på listen. Skriv for at søge i listen."
         }
       },
+      "plan_network": {
+        "title": "Vælg din nettarif",
+        "description": "Trin {step}. I dit land er nettet og elleveringen to separate planer. Vælg først planen fra det selskab, der driver ledningerne til dit hjem. Elleveringen kommer næste. {country_note}",
+        "data": {
+          "tariff": "Nettarif"
+        },
+        "data_description": {
+          "tariff": "Planen fra netselskabet, der driver ledningerne til dit hjem. Det er nettariffen på din regning. Kun planer med priser i kraft i dag vises. Vælg Indtast mine egne priser øverst på listen for at skrive dine egne. Skriv for at søge på listen."
+        }
+      },
+      "plan_supply": {
+        "title": "Vælg din elleveringsplan",
+        "description": "Trin {step}. Vælg nu planen fra den leverandør, du køber din el af.",
+        "data": {
+          "tariff": "Elleveringsplan"
+        },
+        "data_description": {
+          "tariff": "Planen fra leverandøren, der sælger dig energien. Kun planer med priser i kraft i dag vises. Skriv for at søge på listen."
+        }
+      },
       "region": {
         "title": "Vælg din region",
         "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "Din elleverandør og den plan, du er på. Kun planer med priser, der gælder i dag, vises. Vælg din leverandør og din plan, eller vælg Indtast mine egne priser øverst på listen. Skriv for at søge i listen."
+        }
+      },
+      "plan_network": {
+        "title": "Vælg din nettarif",
+        "description": "Trin {step}. I dit land er nettet og elleveringen to separate planer. Vælg først planen fra det selskab, der driver ledningerne til dit hjem. Elleveringen kommer næste. {country_note}",
+        "data": {
+          "tariff": "Nettarif"
+        },
+        "data_description": {
+          "tariff": "Planen fra netselskabet, der driver ledningerne til dit hjem. Det er nettariffen på din regning. Kun planer med priser i kraft i dag vises. Vælg Indtast mine egne priser øverst på listen for at skrive dine egne. Skriv for at søge på listen."
+        }
+      },
+      "plan_supply": {
+        "title": "Vælg din elleveringsplan",
+        "description": "Trin {step}. Vælg nu planen fra den leverandør, du køber din el af.",
+        "data": {
+          "tariff": "Elleveringsplan"
+        },
+        "data_description": {
+          "tariff": "Planen fra leverandøren, der sælger dig energien. Kun planer med priser i kraft i dag vises. Skriv for at søge på listen."
         }
       },
       "region": {

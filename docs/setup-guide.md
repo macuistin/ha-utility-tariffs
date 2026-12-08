@@ -42,6 +42,11 @@ flowchart TD
 
    ![Choose a supplier and plan](images/setup-4-plan.png)
 
+   Some countries sell the network and the supply apart, so the bill is two plans. There the first
+   list holds network plans, and a page for your supply plan follows once you have picked yours.
+   Each can have its own area. Both are saved with the plan. They are not priced together yet, so
+   the bill still follows the first plan alone.
+
 5. Where the plan's prices differ by area, pick your area. It is usually in the name of your
    distribution network or on your bill.
 

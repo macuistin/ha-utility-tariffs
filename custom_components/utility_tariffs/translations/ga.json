@@ -31,6 +31,26 @@
           "tariff": "Do sholáthraí leictreachais agus an plean atá agat. Ní liostaítear ach pleananna a bhfuil praghsanna i bhfeidhm inniu acu. Roghnaigh do sholáthraí agus do phlean, nó roghnaigh Cuir isteach mo phraghsanna féin ag barr an liosta. Clóscríobh chun cuardach a dhéanamh ar an liosta."
         }
       },
+      "plan_network": {
+        "title": "Roghnaigh do phlean líonra",
+        "description": "Céim {step}. Sa tír seo is pleananna ar leith iad an líonra agus an soláthar. Roghnaigh ar dtús plean an chuideachta a oibríonn na línte go dtí do theach. Tagann an plean soláthair ina dhiaidh. {country_note}",
+        "data": {
+          "tariff": "Plean líonra"
+        },
+        "data_description": {
+          "tariff": "Plean na cuideachta líonra a oibríonn na línte go dtí do theach. Is é muirear an líonra ar do bhille é. Níl liostaithe ach pleananna a bhfuil praghsanna i bhfeidhm acu inniu. Roghnaigh Clóscríobh mo rátaí féin ag barr an liosta chun do rátaí féin a chlóscríobh. Clóscríobh chun an liosta a chuardach."
+        }
+      },
+      "plan_supply": {
+        "title": "Roghnaigh do phlean soláthair",
+        "description": "Céim {step}. Roghnaigh anois plean an soláthraí ónar ceannaíonn tú d'leictreachas.",
+        "data": {
+          "tariff": "Plean soláthair"
+        },
+        "data_description": {
+          "tariff": "Plean an soláthraí a dhíolann an fuinneamh leat. Níl liostaithe ach pleananna a bhfuil praghsanna i bhfeidhm acu inniu. Clóscríobh chun an liosta a chuardach."
+        }
+      },
       "region": {
         "title": "Roghnaigh do réigiún",
         "description": "Díoltar pleananna in {country} de réir réigiúin. Roghnaigh an réigiún ina gcónaíonn tú agus ní liostófar ach na pleananna a dhíoltar ann.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "Do sholáthraí leictreachais agus an plean atá agat. Ní liostaítear ach pleananna a bhfuil praghsanna i bhfeidhm inniu acu. Roghnaigh do sholáthraí agus do phlean, nó roghnaigh Cuir isteach mo phraghsanna féin ag barr an liosta. Clóscríobh chun cuardach a dhéanamh ar an liosta."
+        }
+      },
+      "plan_network": {
+        "title": "Roghnaigh do phlean líonra",
+        "description": "Céim {step}. Sa tír seo is pleananna ar leith iad an líonra agus an soláthar. Roghnaigh ar dtús plean an chuideachta a oibríonn na línte go dtí do theach. Tagann an plean soláthair ina dhiaidh. {country_note}",
+        "data": {
+          "tariff": "Plean líonra"
+        },
+        "data_description": {
+          "tariff": "Plean na cuideachta líonra a oibríonn na línte go dtí do theach. Is é muirear an líonra ar do bhille é. Níl liostaithe ach pleananna a bhfuil praghsanna i bhfeidhm acu inniu. Roghnaigh Clóscríobh mo rátaí féin ag barr an liosta chun do rátaí féin a chlóscríobh. Clóscríobh chun an liosta a chuardach."
+        }
+      },
+      "plan_supply": {
+        "title": "Roghnaigh do phlean soláthair",
+        "description": "Céim {step}. Roghnaigh anois plean an soláthraí ónar ceannaíonn tú d'leictreachas.",
+        "data": {
+          "tariff": "Plean soláthair"
+        },
+        "data_description": {
+          "tariff": "Plean an soláthraí a dhíolann an fuinneamh leat. Níl liostaithe ach pleananna a bhfuil praghsanna i bhfeidhm acu inniu. Clóscríobh chun an liosta a chuardach."
         }
       },
       "region": {

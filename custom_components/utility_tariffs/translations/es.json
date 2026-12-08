@@ -31,6 +31,26 @@
           "tariff": "Tu comercializadora de electricidad y el plan que tienes. Solo se muestran planes con precios en vigor hoy. Elige tu proveedor y plan, o elige Introducir mis propios precios al principio de la lista. Escribe para buscar en la lista."
         }
       },
+      "plan_network": {
+        "title": "Elige tu plan de red",
+        "description": "Paso {step}. En tu país la red y el suministro son planes separados. Elige primero el plan de la empresa que opera las líneas hasta tu casa. El plan de suministro viene después. {country_note}",
+        "data": {
+          "tariff": "Plan de red"
+        },
+        "data_description": {
+          "tariff": "El plan de la empresa de red que opera las líneas hasta tu casa. Es el cargo de red de tu factura. Solo se listan planes con precios vigentes hoy. Elige Escribir mis propias tarifas al principio de la lista para escribir las tuyas. Escribe para buscar en la lista."
+        }
+      },
+      "plan_supply": {
+        "title": "Elige tu plan de suministro",
+        "description": "Paso {step}. Elige ahora el plan de la comercializadora a la que compras tu electricidad.",
+        "data": {
+          "tariff": "Plan de suministro"
+        },
+        "data_description": {
+          "tariff": "El plan de la comercializadora que te vende la energía. Solo se listan planes con precios vigentes hoy. Escribe para buscar en la lista."
+        }
+      },
       "region": {
         "title": "Elige tu región",
         "description": "Los planes de {country} se venden por región. Elige la región en la que vives y solo se mostrarán los planes que se venden allí.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "Tu comercializadora de electricidad y el plan que tienes. Solo se muestran planes con precios en vigor hoy. Elige tu proveedor y plan, o elige Introducir mis propios precios al principio de la lista. Escribe para buscar en la lista."
+        }
+      },
+      "plan_network": {
+        "title": "Elige tu plan de red",
+        "description": "Paso {step}. En tu país la red y el suministro son planes separados. Elige primero el plan de la empresa que opera las líneas hasta tu casa. El plan de suministro viene después. {country_note}",
+        "data": {
+          "tariff": "Plan de red"
+        },
+        "data_description": {
+          "tariff": "El plan de la empresa de red que opera las líneas hasta tu casa. Es el cargo de red de tu factura. Solo se listan planes con precios vigentes hoy. Elige Escribir mis propias tarifas al principio de la lista para escribir las tuyas. Escribe para buscar en la lista."
+        }
+      },
+      "plan_supply": {
+        "title": "Elige tu plan de suministro",
+        "description": "Paso {step}. Elige ahora el plan de la comercializadora a la que compras tu electricidad.",
+        "data": {
+          "tariff": "Plan de suministro"
+        },
+        "data_description": {
+          "tariff": "El plan de la comercializadora que te vende la energía. Solo se listan planes con precios vigentes hoy. Escribe para buscar en la lista."
         }
       },
       "region": {

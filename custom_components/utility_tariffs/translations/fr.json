@@ -31,6 +31,26 @@
           "tariff": "Votre fournisseur d'électricité et l'offre que vous avez souscrite. Seules les offres dont les prix sont en vigueur aujourd'hui sont listées. Choisissez votre fournisseur et votre offre, ou « Saisir mes propres tarifs » en haut de la liste. Saisissez du texte pour chercher dans la liste."
         }
       },
+      "plan_network": {
+        "title": "Choisissez votre offre de réseau",
+        "description": "Étape {step}. Dans votre pays, le réseau et la fourniture sont des offres séparées. Choisissez d'abord l'offre de l'entreprise qui exploite les lignes jusqu'à votre domicile. L'offre de fourniture vient ensuite. {country_note}",
+        "data": {
+          "tariff": "Offre de réseau"
+        },
+        "data_description": {
+          "tariff": "L'offre du gestionnaire de réseau qui exploite les lignes jusqu'à votre domicile. C'est le coût d'acheminement sur votre facture. Seules les offres aux prix en vigueur aujourd'hui sont listées. Choisissez Saisir mes propres tarifs en haut de la liste pour saisir les vôtres. Tapez pour chercher dans la liste."
+        }
+      },
+      "plan_supply": {
+        "title": "Choisissez votre offre de fourniture",
+        "description": "Étape {step}. Choisissez maintenant l'offre du fournisseur auquel vous achetez votre électricité.",
+        "data": {
+          "tariff": "Offre de fourniture"
+        },
+        "data_description": {
+          "tariff": "L'offre du fournisseur qui vous vend l'énergie. Seules les offres aux prix en vigueur aujourd'hui sont listées. Tapez pour chercher dans la liste."
+        }
+      },
       "region": {
         "title": "Choisir votre région",
         "description": "Les offres en {country} sont vendues par région. Choisissez votre région et seules les offres qui y sont vendues seront listées.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "Votre fournisseur d'électricité et l'offre que vous avez souscrite. Seules les offres dont les prix sont en vigueur aujourd'hui sont listées. Choisissez votre fournisseur et votre offre, ou « Saisir mes propres tarifs » en haut de la liste. Saisissez du texte pour chercher dans la liste."
+        }
+      },
+      "plan_network": {
+        "title": "Choisissez votre offre de réseau",
+        "description": "Étape {step}. Dans votre pays, le réseau et la fourniture sont des offres séparées. Choisissez d'abord l'offre de l'entreprise qui exploite les lignes jusqu'à votre domicile. L'offre de fourniture vient ensuite. {country_note}",
+        "data": {
+          "tariff": "Offre de réseau"
+        },
+        "data_description": {
+          "tariff": "L'offre du gestionnaire de réseau qui exploite les lignes jusqu'à votre domicile. C'est le coût d'acheminement sur votre facture. Seules les offres aux prix en vigueur aujourd'hui sont listées. Choisissez Saisir mes propres tarifs en haut de la liste pour saisir les vôtres. Tapez pour chercher dans la liste."
+        }
+      },
+      "plan_supply": {
+        "title": "Choisissez votre offre de fourniture",
+        "description": "Étape {step}. Choisissez maintenant l'offre du fournisseur auquel vous achetez votre électricité.",
+        "data": {
+          "tariff": "Offre de fourniture"
+        },
+        "data_description": {
+          "tariff": "L'offre du fournisseur qui vous vend l'énergie. Seules les offres aux prix en vigueur aujourd'hui sont listées. Tapez pour chercher dans la liste."
         }
       },
       "region": {

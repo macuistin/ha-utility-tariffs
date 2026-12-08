@@ -31,6 +31,26 @@
           "tariff": "Twój dostawca energii elektrycznej i plan, z którego korzystasz. Wymienione są tylko plany z cenami obowiązującymi dzisiaj. Wybierz dostawcę i plan albo wybierz Wpisz własne stawki na początku listy. Wpisz tekst, aby przeszukać listę."
         }
       },
+      "plan_network": {
+        "title": "Wybierz plan sieciowy",
+        "description": "Krok {step}. W Twoim kraju sieć i sprzedaż energii to osobne plany. Najpierw wybierz plan firmy, która prowadzi linie do Twojego domu. Plan sprzedaży następuje potem. {country_note}",
+        "data": {
+          "tariff": "Plan sieciowy"
+        },
+        "data_description": {
+          "tariff": "Plan operatora sieci, który prowadzi linie do Twojego domu. To opłata sieciowa na rachunku. Na liście są tylko plany z cenami obowiązującymi dziś. Wybierz Wpiszę własne stawki na górze listy, aby wpisać własne. Wpisz, aby przeszukać listę."
+        }
+      },
+      "plan_supply": {
+        "title": "Wybierz plan sprzedaży",
+        "description": "Krok {step}. Wybierz teraz plan sprzedawcy, od którego kupujesz prąd.",
+        "data": {
+          "tariff": "Plan sprzedaży"
+        },
+        "data_description": {
+          "tariff": "Plan sprzedawcy, który sprzedaje Ci energię. Na liście są tylko plany z cenami obowiązującymi dziś. Wpisz, aby przeszukać listę."
+        }
+      },
       "region": {
         "title": "Wybierz swój region",
         "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "Twój dostawca energii elektrycznej i plan, z którego korzystasz. Wymienione są tylko plany z cenami obowiązującymi dzisiaj. Wybierz dostawcę i plan albo wybierz Wpisz własne stawki na początku listy. Wpisz tekst, aby przeszukać listę."
+        }
+      },
+      "plan_network": {
+        "title": "Wybierz plan sieciowy",
+        "description": "Krok {step}. W Twoim kraju sieć i sprzedaż energii to osobne plany. Najpierw wybierz plan firmy, która prowadzi linie do Twojego domu. Plan sprzedaży następuje potem. {country_note}",
+        "data": {
+          "tariff": "Plan sieciowy"
+        },
+        "data_description": {
+          "tariff": "Plan operatora sieci, który prowadzi linie do Twojego domu. To opłata sieciowa na rachunku. Na liście są tylko plany z cenami obowiązującymi dziś. Wybierz Wpiszę własne stawki na górze listy, aby wpisać własne. Wpisz, aby przeszukać listę."
+        }
+      },
+      "plan_supply": {
+        "title": "Wybierz plan sprzedaży",
+        "description": "Krok {step}. Wybierz teraz plan sprzedawcy, od którego kupujesz prąd.",
+        "data": {
+          "tariff": "Plan sprzedaży"
+        },
+        "data_description": {
+          "tariff": "Plan sprzedawcy, który sprzedaje Ci energię. Na liście są tylko plany z cenami obowiązującymi dziś. Wpisz, aby przeszukać listę."
         }
       },
       "region": {

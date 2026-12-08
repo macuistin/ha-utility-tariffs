@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **A supply plan page in countries that sell the network and the supply apart.** Setup and Configure now ask for the network plan first, then the supply plan, and an area for each where the plan has areas. Both are saved. They are not priced together yet, so the bill and the prices still follow the first plan alone. A plan that is a whole bill, and every plan already followed, are unchanged.
 - **A Standing charge sensor.** It shows the fixed charge for each day, with tax and discounts applied, and zero for a plan with none. It needs no meter. Nothing to do on upgrade.
 - **The Import price and Export price sensors show `price_parts`.** It splits the price into energy, levies, discounts and taxes. It is left out on a price feed and on a tier table.
 - **A repair for one sensor saved as two energy meters.** Configure already refuses it. This finds an install saved before it did. The repair names the sensor, says to open Energy meters and Battery in Configure, and clears itself once each meter has its own sensor. Nothing to do on upgrade unless the repair appears.

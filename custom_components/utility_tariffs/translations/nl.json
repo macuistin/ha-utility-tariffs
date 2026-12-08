@@ -31,6 +31,26 @@
           "tariff": "Je stroomleverancier en het contract dat je hebt. Alleen contracten met prijzen die vandaag gelden, staan in de lijst. Kies je leverancier en contract, of kies bovenaan de lijst Eigen tarieven invoeren. Typ om in de lijst te zoeken."
         }
       },
+      "plan_network": {
+        "title": "Kies je netplan",
+        "description": "Stap {step}. In jouw land zijn het net en de levering aparte plannen. Kies eerst het plan van het bedrijf dat de leidingen naar je huis beheert. Het leveringsplan volgt. {country_note}",
+        "data": {
+          "tariff": "Netplan"
+        },
+        "data_description": {
+          "tariff": "Het plan van de netbeheerder die de leidingen naar je huis beheert. Het is de netbeheerkost op je rekening. Alleen plannen met prijzen die vandaag gelden staan in de lijst. Kies bovenaan de lijst Mijn eigen tarieven invoeren om je eigen tarieven te typen. Typ om in de lijst te zoeken."
+        }
+      },
+      "plan_supply": {
+        "title": "Kies je leveringsplan",
+        "description": "Stap {step}. Kies nu het plan van de leverancier bij wie je je stroom koopt.",
+        "data": {
+          "tariff": "Leveringsplan"
+        },
+        "data_description": {
+          "tariff": "Het plan van de leverancier die je de energie verkoopt. Alleen plannen met prijzen die vandaag gelden staan in de lijst. Typ om in de lijst te zoeken."
+        }
+      },
       "region": {
         "title": "Kies je regio",
         "description": "Contracten in {country} worden per regio verkocht. Kies de regio waarin je woont, dan staan alleen de contracten die daar worden verkocht in de lijst.",
@@ -806,6 +826,26 @@
         },
         "data_description": {
           "tariff": "Je stroomleverancier en het contract dat je hebt. Alleen contracten met prijzen die vandaag gelden, staan in de lijst. Kies je leverancier en contract, of kies bovenaan de lijst Eigen tarieven invoeren. Typ om in de lijst te zoeken."
+        }
+      },
+      "plan_network": {
+        "title": "Kies je netplan",
+        "description": "Stap {step}. In jouw land zijn het net en de levering aparte plannen. Kies eerst het plan van het bedrijf dat de leidingen naar je huis beheert. Het leveringsplan volgt. {country_note}",
+        "data": {
+          "tariff": "Netplan"
+        },
+        "data_description": {
+          "tariff": "Het plan van de netbeheerder die de leidingen naar je huis beheert. Het is de netbeheerkost op je rekening. Alleen plannen met prijzen die vandaag gelden staan in de lijst. Kies bovenaan de lijst Mijn eigen tarieven invoeren om je eigen tarieven te typen. Typ om in de lijst te zoeken."
+        }
+      },
+      "plan_supply": {
+        "title": "Kies je leveringsplan",
+        "description": "Stap {step}. Kies nu het plan van de leverancier bij wie je je stroom koopt.",
+        "data": {
+          "tariff": "Leveringsplan"
+        },
+        "data_description": {
+          "tariff": "Het plan van de leverancier die je de energie verkoopt. Alleen plannen met prijzen die vandaag gelden staan in de lijst. Typ om in de lijst te zoeken."
         }
       },
       "region": {
