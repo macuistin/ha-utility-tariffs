@@ -980,7 +980,8 @@
       "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de waarden.",
       "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
       "unknown_plan": "Kies een contract uit de lijst.",
-      "backfill_needs_meter": "Kies eerst de afnamemeter. Het vullen leest de statistieken ervan."
+      "backfill_needs_meter": "Kies eerst de afnamemeter. Het vullen leest de statistieken ervan.",
+      "meter_reused": "{entity} is voor meer dan één meter gekozen. Geef elke meter zijn eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis gebruikte, ook van zon en batterij, niet alleen wat van het net kwam."
     },
     "abort": {
       "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",

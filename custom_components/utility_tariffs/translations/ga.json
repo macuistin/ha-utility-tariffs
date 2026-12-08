@@ -980,7 +980,8 @@
       "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil na luachanna.",
       "empty_period": "Caithfidh an ráta tosú agus críochnú ag amanna difriúla.",
       "unknown_plan": "Roghnaigh plean ón liosta.",
-      "backfill_needs_meter": "Roghnaigh an méadar allmhairiúcháin ar dtús. Léann an líonadh a staitisticí."
+      "backfill_needs_meter": "Roghnaigh an méadar allmhairiúcháin ar dtús. Léann an líonadh a staitisticí.",
+      "meter_reused": "Roghnaíodh {entity} do níos mó ná méadar amháin. Tabhair braiteoir ar leith do gach méadar. Caithfidh méadar an tí iomláin an fhuinneamh go léir a d'úsáid an teach a chomhaireamh, solas na gréine agus ceallra san áireamh, ní hamháin an méid a tháinig ón ngreille."
     },
     "abort": {
       "cannot_connect": "Níorbh fhéidir an stór taraifí a léamh. Seiceáil an nasc agus bain triail eile as.",

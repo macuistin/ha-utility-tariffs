@@ -980,7 +980,8 @@
       "invalid_tariff": "Disse priser kan ikke bruges. Tjek værdierne.",
       "empty_period": "Taksten skal starte og slutte på forskellige tidspunkter.",
       "unknown_plan": "Vælg en plan fra listen.",
-      "backfill_needs_meter": "Vælg først importmåleren. Opfyldningen læser dens statistik."
+      "backfill_needs_meter": "Vælg først importmåleren. Opfyldningen læser dens statistik.",
+      "meter_reused": "{entity} er valgt til mere end én måler. Giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet brugte, også fra sol og batteri, ikke kun det fra nettet."
     },
     "abort": {
       "cannot_connect": "Tarifdatabasen kunne ikke læses. Tjek forbindelsen, og prøv igen.",

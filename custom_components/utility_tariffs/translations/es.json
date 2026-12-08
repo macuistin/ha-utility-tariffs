@@ -980,7 +980,8 @@
       "invalid_tariff": "Estos precios no se pueden usar. Comprueba los valores.",
       "empty_period": "El precio debe empezar y terminar a horas distintas.",
       "unknown_plan": "Elige un plan de la lista.",
-      "backfill_needs_meter": "Elige primero el contador de importación. El relleno lee sus estadísticas."
+      "backfill_needs_meter": "Elige primero el contador de importación. El relleno lee sus estadísticas.",
+      "meter_reused": "{entity} está elegido para más de un contador. Da a cada contador su propio sensor. El contador de toda la casa debe contar toda la energía que usó la casa, incluidas la solar y la batería, no solo la que vino de la red."
     },
     "abort": {
       "cannot_connect": "No se pudo leer el repositorio de tarifas. Comprueba la conexión e inténtalo de nuevo.",

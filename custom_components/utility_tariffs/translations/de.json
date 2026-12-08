@@ -980,7 +980,8 @@
       "invalid_tariff": "Diese Preise können nicht verwendet werden. Prüfe die Werte.",
       "empty_period": "Der Preis muss zu unterschiedlichen Zeiten beginnen und enden.",
       "unknown_plan": "Wähle einen Tarif aus der Liste.",
-      "backfill_needs_meter": "Wähle zuerst den Bezugszähler. Das Auffüllen liest dessen Statistiken."
+      "backfill_needs_meter": "Wähle zuerst den Bezugszähler. Das Auffüllen liest dessen Statistiken.",
+      "meter_reused": "{entity} ist für mehr als einen Zähler gewählt. Gib jedem Zähler einen eigenen Sensor. Der Zähler für das ganze Haus muss die gesamte Energie zählen, die das Haus verbraucht hat, auch von Solar und Batterie, nicht nur den Bezug aus dem Netz."
     },
     "abort": {
       "cannot_connect": "Der Tarifspeicher konnte nicht gelesen werden. Prüfe die Verbindung und versuche es erneut.",

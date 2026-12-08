@@ -980,7 +980,8 @@
       "invalid_tariff": "Ces tarifs ne peuvent pas être utilisés. Vérifiez les valeurs.",
       "empty_period": "Le tarif doit commencer et finir à des heures différentes.",
       "unknown_plan": "Choisissez une offre dans la liste.",
-      "backfill_needs_meter": "Choisissez d'abord le compteur d'achat. Le remplissage lit ses statistiques."
+      "backfill_needs_meter": "Choisissez d'abord le compteur d'achat. Le remplissage lit ses statistiques.",
+      "meter_reused": "{entity} est choisi pour plus d'un compteur. Donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée, solaire et batterie comprises, pas seulement celle venue du réseau."
     },
     "abort": {
       "cannot_connect": "La base de tarifs n'a pas pu être lue. Vérifiez la connexion et réessayez.",

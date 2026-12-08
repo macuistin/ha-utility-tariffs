@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Changed**
+
+- **Configure refuses one sensor for two meters.** On Energy meters and Battery, choosing the same sensor for more than one meter now shows an error that names the sensor, and keeps what you typed. A whole home meter set to the import sensor made solar look like a cost. Settings you saved before stay as they are, so check them if your savings look wrong.
+
 ## 1.10.0b1
 
 This beta shows where your bill is on a tier table. Tell us if a step, a price or a number looks wrong.
