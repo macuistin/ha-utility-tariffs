@@ -5,6 +5,14 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.10.0b3
+
+This beta mends a setup that fails with "source: needs an id and an https url". Tell us if a plan still fails to load. It needs tariff library 0.12.2, which Home Assistant installs by itself.
+
+**Fixes**
+
+- **A saved tariff file that no longer passes no longer stops setup.** The integration keeps a copy of the files it reads. When the tariff store corrected a file, a copy saved earlier could keep failing until the saved index was a day old. The library now reads the store's indexes again once and uses the corrected file. Nothing to do on upgrade.
+
 ## 1.10.0b2
 
 This beta prices the Energy dashboard cost by the tier step each kWh fell in. Tell us if a cost looks wrong. It needs tariff library 0.12.1, which Home Assistant installs by itself.
