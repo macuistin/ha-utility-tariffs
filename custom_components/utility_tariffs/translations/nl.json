@@ -1280,6 +1280,10 @@
       "title": "Een korting loopt bijna af",
       "description": "De korting op {tariff} eindigt op {date}. De prijs wordt dan {price}. Kijk of een ander tarief goedkoper zou zijn."
     },
+    "meter_reused": {
+      "title": "Twee energiemeters gebruiken dezelfde sensor",
+      "description": "{entity} is gekozen voor meer dan één energiemeter op {tariff}, dus de rekening en de besparing kloppen niet. Open Configureren, dan Energiemeters (en Batterij), en geef elke meter een eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis heeft gebruikt, ook van zon en batterij, niet alleen wat van het net kwam."
+    },
     "store_unreached": {
       "title": "Het tarievenarchief is al {days} dagen niet bereikt",
       "description": "{tariff} draait op de prijzen die op deze installatie zijn opgeslagen. Ze kunnen verouderd zijn. Controleer de verbinding of lees het archief opnieuw via de opties van de integratie."

@@ -1280,6 +1280,10 @@
       "title": "Um desconto está prestes a terminar",
       "description": "O desconto em {tariff} termina em {date}. O preço passa então a {price}. Veja se outra tarifa custaria menos."
     },
+    "meter_reused": {
+      "title": "Dois contadores de energia usam o mesmo sensor",
+      "description": "{entity} está escolhido para mais de um contador de energia em {tariff}, por isso a fatura e a poupança ficam erradas. Abra Configurar, depois Contadores de energia (e Bateria), e dê a cada contador o seu próprio sensor. O contador de toda a casa deve contar toda a energia usada pela casa, incluindo solar e bateria, e não só o que veio da rede."
+    },
     "store_unreached": {
       "title": "O repositório de tarifários não é contactado há {days} dias",
       "description": "{tariff} está a usar os preços guardados nesta instalação. Podem estar desatualizados. Verifique a ligação ou volte a ler o repositório a partir das opções da integração."

@@ -1280,6 +1280,10 @@
       "title": "Tá lascaine ag teacht chun deiridh",
       "description": "Críochnaíonn an lascaine ar {tariff} ar {date}. Is é {price} an praghas ansin. Seiceáil an gcosnódh plean eile níos lú."
     },
+    "meter_reused": {
+      "title": "Úsáideann dhá mhéadar fuinnimh an braiteoir céanna",
+      "description": "Roghnaíodh {entity} do níos mó ná méadar fuinnimh amháin ar {tariff}, mar sin tá an bille agus an coigilteas mícheart. Oscail Cumraigh, ansin Méadair fuinnimh (agus Ceallra), agus tabhair a braiteoir féin do gach méadar. Caithfidh méadar an tí iomláin an fuinneamh ar fad a d'úsáid an teach a chomhaireamh, solas na gréine agus an ceallra san áireamh, ní hamháin an méid a tháinig ón eangach."
+    },
     "store_unreached": {
       "title": "Níor baineadh an stór taraifí amach le {days} lá",
       "description": "Tá {tariff} ag rith ar na praghsanna atá sábháilte ar an suiteáil seo. B'fhéidir go bhfuil siad as dáta. Seiceáil an nasc, nó léigh an stór arís ó roghanna an lánpháirtithe."

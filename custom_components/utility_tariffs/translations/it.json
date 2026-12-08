@@ -1280,6 +1280,10 @@
       "title": "Uno sconto sta per terminare",
       "description": "Lo sconto su {tariff} termina il {date}. Il prezzo sarà poi {price}. Verifichi se un'altra tariffa costerebbe meno."
     },
+    "meter_reused": {
+      "title": "Due contatori di energia usano lo stesso sensore",
+      "description": "{entity} è scelto per più di un contatore di energia su {tariff}, quindi la bolletta e i risparmi risultano sbagliati. Apri Configura, poi Contatori di energia (e Batteria), e dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata dalla casa, compresi solare e batteria, non solo quella arrivata dalla rete."
+    },
     "store_unreached": {
       "title": "L'archivio delle tariffe non è raggiungibile da {days} giorni",
       "description": "{tariff} funziona con i prezzi salvati su questa installazione. Potrebbero essere superati. Controlla la connessione, oppure rileggi l'archivio dalle opzioni dell'integrazione."

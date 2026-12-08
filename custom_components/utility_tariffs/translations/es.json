@@ -1280,6 +1280,10 @@
       "title": "Un descuento está a punto de terminar",
       "description": "El descuento de {tariff} termina el {date}. El precio pasará a ser {price}. Compruebe si otra tarifa costaría menos."
     },
+    "meter_reused": {
+      "title": "Dos contadores de energía usan el mismo sensor",
+      "description": "{entity} está elegido para más de un contador de energía en {tariff}, por lo que la factura y el ahorro salen mal. Abre Configurar, luego Contadores de energía (y Batería), y da a cada contador su propio sensor. El contador de toda la casa debe contar toda la energía que usó la casa, incluidas la solar y la batería, no solo lo que vino de la red."
+    },
     "store_unreached": {
       "title": "No se ha podido acceder al repositorio de tarifas desde hace {days} días",
       "description": "{tariff} funciona con los precios guardados en esta instalación. Pueden estar desactualizados. Comprueba la conexión o vuelve a leer el repositorio desde las opciones de la integración."
