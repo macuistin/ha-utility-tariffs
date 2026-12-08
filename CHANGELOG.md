@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **A repair for one sensor saved as two energy meters.** Configure already refuses it. This finds an install saved before it did. The repair names the sensor, says to open Energy meters and Battery in Configure, and clears itself once each meter has its own sensor. Nothing to do on upgrade unless the repair appears.
+
 ## 1.10.0b3
 
 This beta mends a setup that fails with "source: needs an id and an https url". Tell us if a plan still fails to load. It needs tariff library 0.12.2, which Home Assistant installs by itself.

@@ -315,6 +315,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             if self.data is not None:
                 _LOGGER.warning("The tariff store could not be read, keeping saved prices: %s", err)
                 self.repairs.check_freshness(self.data)
+                self.repairs.check_meters()
                 return self.data
             raise UpdateFailed(
                 translation_domain=DOMAIN,
@@ -324,6 +325,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self._gone = None
         self.repairs.set_gone(self._gone)
         self.repairs.check_freshness(data)
+        self.repairs.check_meters()
         self.fuel.async_create_background_task(
             self.hass, self._check_corrections(), "utility_tariffs correction check"
         )

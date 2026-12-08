@@ -1277,6 +1277,10 @@
       "title": "Rabat wkrótce się kończy",
       "description": "Rabat na taryfie {tariff} kończy się {date}. Cena wyniesie wtedy {price}. Sprawdź, czy inny plan nie byłby tańszy."
     },
+    "meter_reused": {
+      "title": "Dwa liczniki energii używają tego samego czujnika",
+      "description": "{entity} jest wybrany dla więcej niż jednego licznika energii w {tariff}, więc rachunek i oszczędności są błędne. Otwórz Konfiguruj, potem Liczniki energii (i Bateria) i daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą przez dom, także z fotowoltaiki i baterii, a nie tylko pobór z sieci."
+    },
     "store_unreached": {
       "title": "Z magazynem taryf nie połączono się od {days} dni",
       "description": "Taryfa {tariff} działa na cenach zapisanych w tej instalacji. Mogą być nieaktualne. Sprawdź połączenie lub odczytaj magazyn ponownie w opcjach integracji."
