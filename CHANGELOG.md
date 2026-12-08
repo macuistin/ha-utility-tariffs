@@ -9,6 +9,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 - **The `source_url` attribute is back on the Tariff summary sensor.** It holds the page of the plan's country on powercompare.org. It no longer names where the figures were read. A template that used it works again. It needs the library from the same release, which Home Assistant installs by itself.
 
+**Fixes**
+
+- **The Energy dashboard cost follows a tier table.** On a plan whose price steps with the kWh used in a bill, the import cost statistics priced every kWh at the last step, so the first step was costed too high. Each kWh is now priced at the step it fell in, counted from the first day of the bill and started again on the next bill. The history is repriced the next time it is written, which happens at start and after a history fill. Plans with no tier table are unchanged.
+
 **Changed**
 
 - **Configure refuses one sensor for two meters.** On Energy meters and Battery, choosing the same sensor for more than one meter now shows an error that names the sensor, and keeps what you typed. A whole home meter set to the import sensor made solar look like a cost. Settings you saved before stay as they are, so check them if your savings look wrong.
