@@ -3,19 +3,24 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import datetime, timezone
+from dataclasses import replace
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
-from utility_tariffs_lib.tariff import PriceSlot
+from utility_tariffs_lib.tariff import PriceSlot, price_period
 from utility_tariffs_lib.tariffstore import folder_reader
 
+from custom_components.utility_tariffs.bill import supply_view
+from custom_components.utility_tariffs.bill_lines import day_bill
+from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY
 from custom_components.utility_tariffs.pair import merge_slots
 from tests.support.building import build_store
 from tests.support.fixtures import tariff, write_store
-from tests.support.fuel import DATA, NOON, setup_fuel, state_of
+from tests.support.fuel import DATA, NOON, coordinator_of, setup_fuel, state_of
+from tests.support.meters import METER, book_import, pass_minute, set_meter
 
 
 def _slot(start: int, end: int, band: str, price: str) -> PriceSlot:
@@ -79,3 +84,69 @@ async def test_the_price_sensors_follow_the_two_plans_added(
 
     assert state_of(hass, "import_price") == "0.4"  # the network's 0.3 by day, and 0.1 supply
     assert hass.states.get("sensor.electricity_tariff_import_price_day") is None
+
+
+async def test_the_bill_is_the_two_plans_billed_and_added(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path],
+    tmp_path: Path,
+) -> None:
+    folder = write_store(tmp_path / "pair", {
+        "grid/net/1.json": tariff(name="Network", provider="Grid Co", component="network"),
+        "sup/energy/1.json": tariff(
+            name="Energy", provider="Supply Co", component="supply",
+            bands=[{"name": "All day"}],
+            areas={"all": {"standing": "0.2", "rates": {"All day": "0.1"}}},
+        ),
+    })
+    build_store(folder)
+    use_store(folder_reader(folder))
+    freezer.move_to(NOON)
+    set_meter(hass, METER, 100.0)
+    entry = await setup_fuel(hass, {
+        **DATA, "provider": "grid", "tariff": "net",
+        "supply_provider": "sup", "supply_tariff": "energy", "supply_area": "all",
+    }, options={CONF_IMPORT_ENERGY: METER})
+    coordinator = coordinator_of(entry)
+    book_import(coordinator.accountant, 10.0, 10)
+    await pass_minute(hass, freezer)
+
+    history = coordinator.accountant.store.history
+    today = date(2026, 11, 14)
+    network = price_period(history, coordinator.data.definition, today).priced.total
+    supply = price_period(history, coordinator.data.pair.definition, today).priced.total
+
+    assert supply > 0 and network > 0
+    assert float(state_of(hass, "bill_so_far")) == float(network + supply)
+
+
+async def test_a_day_of_a_pair_is_the_two_plans_priced_for_it(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path],
+    tmp_path: Path,
+) -> None:
+    folder = write_store(tmp_path / "pair", {
+        "grid/net/1.json": tariff(name="Network", provider="Grid Co", component="network"),
+        "sup/energy/1.json": tariff(
+            name="Energy", provider="Supply Co", component="supply",
+            bands=[{"name": "All day"}],
+            areas={"all": {"standing": "0.2", "rates": {"All day": "0.1"}}},
+        ),
+    })
+    build_store(folder)
+    use_store(folder_reader(folder))
+    freezer.move_to(NOON)
+    set_meter(hass, METER, 100.0)
+    entry = await setup_fuel(hass, {
+        **DATA, "provider": "grid", "tariff": "net",
+        "supply_provider": "sup", "supply_tariff": "energy", "supply_area": "all",
+    }, options={CONF_IMPORT_ENERGY: METER})
+    coordinator = coordinator_of(entry)
+    book_import(coordinator.accountant, 10.0, 10)
+    history = coordinator.accountant.store.history
+    day = date(2026, 11, 14)
+
+    paired = day_bill(history, coordinator.data, {}, day)
+    own = day_bill(history, replace(coordinator.data, pair=None), {}, day)
+    supply = day_bill(history, supply_view(coordinator.data), {}, day)
+
+    assert paired.priced.total == own.priced.total + supply.priced.total
+    assert set(paired.priced.root.children) == {"network", "supply"}

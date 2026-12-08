@@ -7,6 +7,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Changed**
 
+- **The bill so far, the last bill and the days of a bill add the supply plan to the network plan.** Where you followed a network plan and a supply plan, each plan is billed on its own, with its own price changes and discounts, and the totals are added. Both plans bill the days you set in Configure, else the supply plan's. The lines of both plans show in the bill. The savings, the insights and the Energy dashboard cost still follow the network plan alone.
+
+**Changed**
+
 - **The price sensors add the supply plan to the network plan.** Where you followed a network plan and a supply plan (Norway, Denmark and the like), Import price, Next price change, the cheapest window and the price lists now hold the two prices added, from the two plans' rates and revisions. The rate band names show both plans' bands when the supply plan has more than one. The sensors for each rate band are not made for a pair, because a band has two rates. The bill, the savings and the Energy dashboard cost still follow the network plan alone. A plan with one plan is unchanged.
 
 **Added**
