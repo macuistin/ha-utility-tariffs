@@ -292,6 +292,9 @@
       "tariff_summary": {
         "name": "Tariefoverzicht"
       },
+      "standing_charge": {
+        "name": "Vastrecht"
+      },
       "import_price": {
         "name": "Afnameprijs"
       },

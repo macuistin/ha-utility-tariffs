@@ -292,6 +292,9 @@
       "tariff_summary": {
         "name": "Tarifoversigt"
       },
+      "standing_charge": {
+        "name": "Abonnement"
+      },
       "import_price": {
         "name": "Importpris"
       },

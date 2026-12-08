@@ -5,6 +5,11 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **A Standing charge sensor.** It shows the fixed charge for each day, with tax and discounts applied, and zero for a plan with none. It needs no meter. Nothing to do on upgrade.
+- **The Import price and Export price sensors show `price_parts`.** It splits the price into energy, levies, discounts and taxes. It is left out on a price feed and on a tier table.
+
 ## 1.10.0b3
 
 This beta mends a setup that fails with "source: needs an id and an https url". Tell us if a plan still fails to load. It needs tariff library 0.12.2, which Home Assistant installs by itself.

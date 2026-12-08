@@ -59,3 +59,8 @@ def shown_unit(unit: str) -> str:
 def price_unit(definition: TariffDefinition) -> str:
     """The unit of a price: the tariff's currency for one of its units."""
     return f"{definition.currency}/{shown_unit(definition.unit)}"
+
+
+def daily_unit(definition: TariffDefinition) -> str:
+    """The unit of a charge made each day: the tariff's currency a day."""
+    return f"{definition.currency}/d"
