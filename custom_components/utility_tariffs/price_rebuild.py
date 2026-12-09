@@ -120,7 +120,6 @@ class PriceRebuilder:
         """Write the right price for each hour from *first_day* up to the start of this hour."""
         coordinator = self._coordinator
         data = coordinator.data
-        entry = coordinator.fuel.data
         if "recorder" not in self._hass.config.components:
             return Rebuilt()
         if data is None or data.on_a_feed:

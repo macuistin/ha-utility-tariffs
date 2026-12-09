@@ -103,7 +103,7 @@ RATE_KEYS = (
     "base_rate_name", "base_rate", "export_rate", "standing_charge", "levy", "vat_rate",
     "vat_included",
 )
-RATE_FIELDS: dict[str, Any] = {
+RATE_FIELDS: dict[Any, Any] = {
     vol.Optional("base_rate_name"): cv.string,
     vol.Optional("base_rate"): vol.All(vol.Coerce(float), vol.Range(min=0)),
     vol.Optional("export_rate"): vol.All(vol.Coerce(float), vol.Range(min=0)),
@@ -129,10 +129,10 @@ REMOVE_RATES_SCHEMA: Any = vol.Schema({**CUSTOM_ONLY, vol.Required("from"): cv.d
 GET_RATES_SCHEMA: Any = vol.Schema(CUSTOM_ONLY)
 
 
-def _coordinator(call: ServiceCall) -> TariffCoordinator:
+def _coordinator(call: ServiceCall, only: str | None = None) -> TariffCoordinator:
     """The coordinator of the tariff the call names, from the integration's one entry."""
     entry = _entry(call.hass, call.data[ATTR_ENTRY])
-    service, name = call.data[ATTR_SERVICE], call.data.get(ATTR_UTILITY)
+    service, name = only or call.data[ATTR_SERVICE], call.data.get(ATTR_UTILITY)
     found = [
         coordinator
         for coordinator in entry.runtime_data.values()
@@ -274,8 +274,7 @@ async def _rebuild_prices(call: ServiceCall) -> ServiceResponse:
 
 def _custom(call: ServiceCall) -> TariffCoordinator:
     """The utility of your own the call names. Any other kind is refused."""
-    call.data = {**call.data, ATTR_SERVICE: SERVICE_CUSTOM}
-    coordinator = _coordinator(call)
+    coordinator = _coordinator(call, SERVICE_CUSTOM)
     try:
         check_custom(coordinator)
     except RateChangeError as err:
@@ -323,14 +322,15 @@ async def _get_rates(call: ServiceCall) -> ServiceResponse:
     """Every set of rates, the earliest first, and the day each starts."""
     coordinator = _custom(call)
     data = coordinator.fuel.data
-    rows = [{"from": None, "rates": dict(data[CONF_MANUAL])}]
+    rows: list[Any] = [{"from": None, "rates": dict(data[CONF_MANUAL])}]
     rows += [{"from": day.isoformat(), "rates": rates} for day, rates in changes_of(data)]
     today = dt_util.now().date()
-    return {
+    answer: Any = {
         "rates": rows,
         "in_force": rates_in_force(data, today),
         "maximum": MAX_RATE_CHANGES,
     }
+    return answer  # type: ignore[no-any-return]
 
 
 def async_register_services(hass: HomeAssistant) -> None:

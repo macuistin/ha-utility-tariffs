@@ -96,7 +96,9 @@ def uses_holidays(rates: dict[str, Any]) -> bool:
 
 def changes_of(data: Mapping[str, Any]) -> list[tuple[date, dict[str, Any]]]:
     """The dated changes of own rates after the first set, the earliest first."""
-    rows = [(date.fromisoformat(r["from"]), dict(r["rates"])) for r in data.get(CONF_RATE_CHANGES, ())]
+    rows = [
+        (date.fromisoformat(r["from"]), dict(r["rates"])) for r in data.get(CONF_RATE_CHANGES, ())
+    ]
     return sorted(rows, key=lambda row: row[0])
 
 
@@ -112,7 +114,8 @@ def revisions_between(revisions: Sequence[Revision], first: date, last: date) ->
     """The revision in force on *first*, then each one that starts after it up to *last*."""
     held = [r for r in revisions if r.first_day <= first]
     head = held[-1] if held else revisions[0]
-    return [Revision(first, head.definition), *[r for r in revisions if first < r.first_day <= last]]
+    later = [r for r in revisions if first < r.first_day <= last]
+    return [Revision(first, head.definition), *later]
 
 
 def rates_in_force(data: Mapping[str, Any], day: date) -> dict[str, Any]:
@@ -132,7 +135,7 @@ def with_change(
     data: Mapping[str, Any], day: date, rates: dict[str, Any], *, replace_day: bool = False
 ) -> list[dict[str, Any]]:
     """The saved changes with one set of rates starting on *day* added, or replaced."""
-    rows = {start: changed for start, changed in changes_of(data)}
+    rows = dict(changes_of(data))
     if day in rows and not replace_day:
         raise RateChangeError("change_exists")
     if day not in rows and len(rows) >= MAX_RATE_CHANGES:
@@ -143,7 +146,7 @@ def with_change(
 
 def without_change(data: Mapping[str, Any], day: date) -> list[dict[str, Any]]:
     """The saved changes with the one starting on *day* taken out."""
-    rows = {start: changed for start, changed in changes_of(data)}
+    rows = dict(changes_of(data))
     if day not in rows:
         raise RateChangeError("no_such_change")
     del rows[day]
