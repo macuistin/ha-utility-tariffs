@@ -1309,6 +1309,21 @@
     },
     "utility_not_named": {
       "message": "More than one tariff is of the service {service}. Give the utility's name."
+    },
+    "change_exists": {
+      "message": "A price change already starts on that day. Set replace to true to overwrite it, or pick another day."
+    },
+    "no_such_change": {
+      "message": "No price change starts on that day."
+    },
+    "too_many_changes": {
+      "message": "A utility can hold at most {limit} price changes. Remove an old one first."
+    },
+    "not_custom": {
+      "message": "Only a utility of your own has dated rates. A store plan changes through the store's revisions."
+    },
+    "invalid_tariff": {
+      "message": "These rates cannot be used. Check the values."
     }
   },
   "issues": {
