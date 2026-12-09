@@ -1309,6 +1309,21 @@
     },
     "utility_not_named": {
       "message": "More than one tariff is of the service {service}. Give the utility's name."
+    },
+    "change_exists": {
+      "message": "Un cambio di prezzo inizia già quel giorno. Imposta replace su true per sostituirlo, oppure scegli un altro giorno."
+    },
+    "no_such_change": {
+      "message": "Nessun cambio di prezzo inizia quel giorno."
+    },
+    "too_many_changes": {
+      "message": "Un servizio può contenere al massimo {limit} cambi di prezzo. Rimuovi prima uno vecchio."
+    },
+    "not_custom": {
+      "message": "Solo un servizio tuo ha tariffe con data. Una tariffa del catalogo cambia con le revisioni del catalogo."
+    },
+    "invalid_tariff": {
+      "message": "Queste tariffe non possono essere usate. Controlla i valori."
     }
   },
   "issues": {

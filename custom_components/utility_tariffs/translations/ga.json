@@ -1309,6 +1309,21 @@
     },
     "utility_not_named": {
       "message": "More than one tariff is of the service {service}. Give the utility's name."
+    },
+    "change_exists": {
+      "message": "Tosaíonn athrú praghais an lá sin cheana. Socraigh replace go true chun é a athsholáthar, nó roghnaigh lá eile."
+    },
+    "no_such_change": {
+      "message": "Ní thosaíonn athrú praghais ar an lá sin."
+    },
+    "too_many_changes": {
+      "message": "Is féidir {limit} athrú praghais ar a mhéad a bheith ag fóntais. Bain seanathrú ar dtús."
+    },
+    "not_custom": {
+      "message": "Ní bhíonn praghsanna dáta ach ag fóntais de do chuid féin. Athraíonn plean ón stór trí athbhreithnithe an stóir."
+    },
+    "invalid_tariff": {
+      "message": "Ní féidir na rátaí seo a úsáid. Seiceáil na luachanna."
     }
   },
   "issues": {

@@ -1309,6 +1309,21 @@
     },
     "utility_not_named": {
       "message": "More than one tariff is of the service {service}. Give the utility's name."
+    },
+    "change_exists": {
+      "message": "Er begint die dag al een prijswijziging. Zet replace op true om die te vervangen, of kies een andere dag."
+    },
+    "no_such_change": {
+      "message": "Er begint die dag geen prijswijziging."
+    },
+    "too_many_changes": {
+      "message": "Een voorziening kan hooguit {limit} prijswijzigingen bevatten. Verwijder eerst een oude."
+    },
+    "not_custom": {
+      "message": "Alleen een eigen voorziening heeft gedateerde tarieven. Een tarief uit de opslag verandert via de revisies van de opslag."
+    },
+    "invalid_tariff": {
+      "message": "Deze tarieven kunnen niet worden gebruikt. Controleer de waarden."
     }
   },
   "issues": {

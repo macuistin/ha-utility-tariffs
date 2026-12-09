@@ -1309,6 +1309,21 @@
     },
     "utility_not_named": {
       "message": "More than one tariff is of the service {service}. Give the utility's name."
+    },
+    "change_exists": {
+      "message": "An diesem Tag beginnt bereits eine Preisänderung. Setzen Sie replace auf true, um sie zu überschreiben, oder wählen Sie einen anderen Tag."
+    },
+    "no_such_change": {
+      "message": "An diesem Tag beginnt keine Preisänderung."
+    },
+    "too_many_changes": {
+      "message": "Ein Versorger kann höchstens {limit} Preisänderungen enthalten. Entfernen Sie zuerst eine alte."
+    },
+    "not_custom": {
+      "message": "Nur ein eigener Versorger hat datierte Preise. Ein Tarif aus dem Speicher ändert sich über die Revisionen des Speichers."
+    },
+    "invalid_tariff": {
+      "message": "Diese Preise können nicht verwendet werden. Prüfen Sie die Werte."
     }
   },
   "issues": {

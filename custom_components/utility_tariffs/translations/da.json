@@ -1309,6 +1309,21 @@
     },
     "utility_not_named": {
       "message": "More than one tariff is of the service {service}. Give the utility's name."
+    },
+    "change_exists": {
+      "message": "Der starter allerede en prisændring den dag. Sæt replace til true for at overskrive den, eller vælg en anden dag."
+    },
+    "no_such_change": {
+      "message": "Ingen prisændring starter den dag."
+    },
+    "too_many_changes": {
+      "message": "En forsyning kan højst have {limit} prisændringer. Fjern først en gammel."
+    },
+    "not_custom": {
+      "message": "Kun en forsyning, du selv har oprettet, har daterede priser. En plan fra lageret ændres via lagerets revisioner."
+    },
+    "invalid_tariff": {
+      "message": "Disse priser kan ikke bruges. Tjek værdierne."
     }
   },
   "issues": {
