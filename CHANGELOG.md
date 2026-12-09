@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Dated price changes for a utility of your own.** A price change carries the day it starts, so bills and prices before it keep the prices then in force. Open **Change this utility**, then **Prices over time**, to add, edit or remove a change. A change can start in the past, today or the future, and a utility holds up to 100. A change up to today rebuilds the price statistics, the cost statistics and the bill from its first affected day, with no reload. Setup also offers **Add a later price change**. Three actions do the same from an automation: `set_rates`, `remove_rates` and `get_rates`. They refuse a plan followed from the store. **Change this utility** now opens a menu first. Nothing to do on upgrade: a utility keeps its prices as its first prices. Part of #153.
+
 **Changed**
 
 - **The bill so far, the last bill and the days of a bill add the supply plan to the network plan.** Where you followed a network plan and a supply plan, each plan is billed on its own, with its own price changes and discounts, and the totals are added. Both plans bill the days you set in Configure, else the supply plan's. The lines of both plans show in the bill. The savings, the insights and the Energy dashboard cost still follow the network plan alone.

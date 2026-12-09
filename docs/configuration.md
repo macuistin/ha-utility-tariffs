@@ -87,6 +87,43 @@ used and the last bill. It has no plan ranking, cost rate or Energy dashboard co
 With a typical use and no meter, the utility has an **Estimated bill** sensor instead. The `find_window`, `get_prices` and `bill_summary`
 actions take `service: custom`, with `utility` naming which one when you have several.
 
+### Price changes over time
+
+A price change carries the day it starts, so earlier days keep the price in force then. Open
+**Change this utility** and choose **Prices over time**. It shows the price in force now, the next
+change and how many of the 100 changes a utility can hold are used.
+
+- **Add a price change** takes a start day and the prices, which start from the latest ones. A
+  change can start in the past, today or the future, and can sit between two others. Each change is
+  a complete set of prices that applies until the next one starts.
+- **Edit a price change** picks one from a list. Change its start day or prices, or switch on
+  **Remove this price change**. The first prices, which apply since the beginning, are edited
+  from **Name, prices and usage**.
+- A day can hold only one change.
+- A change up to today rebuilds the Import price and Export price statistics, the cost statistics
+  and the bill from its first affected day, at once. The check page says how many days. A future
+  change rebuilds nothing and starts on its day. Nothing reloads.
+
+At setup, the **Timed rates** menu also offers **Add a later price change**.
+
+An automation can do the same with three actions. Each takes the integration as `config_entry_id`
+and the name in `utility`, and refuses a plan followed from the store.
+
+```yaml
+action: utility_tariffs.set_rates
+data:
+  utility: LPG tank
+  from: "2026-12-20"   # defaults to today
+  base_rate: 1.10      # only what changes; the rest is copied from the prices in force that day
+  replace: false       # true to overwrite a change that already starts on that day
+```
+
+`set_rates` accepts `base_rate_name`, `base_rate`, `export_rate`, `standing_charge`, `levy`,
+`vat_rate` and `vat_included`. `remove_rates` takes `from` and removes the change that starts on
+that day. `get_rates` answers with `rates` (the first prices with `from` empty, then each change,
+earliest first), `in_force` and `maximum`. `set_rates` and `remove_rates` answer with `rebuilt`,
+`first_day` and `hours_written`.
+
 ## A typical use for gas
 
 With no gas meter, give a typical use on the Gas meter page. The **Estimated bill** sensor then
