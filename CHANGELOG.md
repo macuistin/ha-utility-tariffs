@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.10.0b4
+
+This beta adds dated price changes for a utility of your own, and bills a network plan and a supply plan together. Tell us if a price change does not take effect on its day, or if a pair of plans bills a wrong total.
+
 **Added**
 
 - **Dated price changes for a utility of your own.** A price change carries the day it starts, so bills and prices before it keep the prices then in force. Open **Change this utility**, then **Prices over time**, to add, edit or remove a change. A change can start in the past, today or the future, and a utility holds up to 100. A change up to today rebuilds the price statistics, the cost statistics and the bill from its first affected day, with no reload. Setup also offers **Add a later price change**. Three actions do the same from an automation: `set_rates`, `remove_rates` and `get_rates`. They refuse a plan followed from the store. **Change this utility** now opens a menu first. Nothing to do on upgrade: a utility keeps its prices as its first prices. Part of #153. The price sensor of such a utility has a `price_changes` attribute, and the custom utility dashboard tab shows a **Price changes** card with a table of them, drawn with a standard card.
