@@ -9,17 +9,23 @@ from decimal import Decimal
 from typing import Any
 
 from utility_tariffs_lib.tariff import (
+    Line,
     MissingLoad,
     PeriodBill,
+    PricedBill,
     RevisedBill,
     Revision,
     SlotHistory,
+    months_of,
     next_kwh_price,
     price_period,
     price_period_revised,
+    start_day_of,
+    start_month_of,
 )
 
 from .bill_period import period_rules
+from .const import CONF_BILL_MONTHS, CONF_BILL_START_DAY, CONF_BILL_START_MONTH
 from .coordinator import TariffData
 from .plan_memory import plans_between
 
@@ -27,6 +33,65 @@ from .plan_memory import plans_between
 PRICE_PLACES = 6
 # Enough for a year of monthly bills. The history holds a little over a year.
 MAX_EARLIER_BILLS = 12
+
+
+def supply_view(data: TariffData) -> TariffData:
+    """The data with the supply plan of a pair as the plan followed, to price it by itself."""
+    assert data.pair is not None  # noqa: S101  only called for a pair
+    pair = data.pair
+    return replace(
+        data, definition=pair.definition, revisions=pair.revisions,
+        period_revisions=pair.period_revisions, past_plans=(), pair=None,
+    )
+
+
+def network_view(data: TariffData) -> TariffData:
+    return replace(data, pair=None)
+
+
+def in_step(data: TariffData, options: Mapping[str, Any]) -> dict[str, Any]:
+    """The bill dates the household set, else the supply plan's, so both plans bill the same
+    days, as the bill is one document."""
+    assert data.pair is not None  # noqa: S101  only called for a pair
+    definition = data.pair.definition
+    own = {
+        CONF_BILL_START_DAY: start_day_of(definition),
+        CONF_BILL_MONTHS: months_of(definition),
+        CONF_BILL_START_MONTH: start_month_of(definition),
+    }
+    return {**options, **{key: value for key, value in own.items() if not options.get(key)}}
+
+
+def add_bills(network: PeriodBill, supply: PeriodBill) -> PeriodBill:
+    """Two bills of one period, as one. The lines are both plans' lines, and the kWh the network
+    plan's."""
+    total = network.priced.total + supply.priced.total
+    parts = {"network": network.priced.root, "supply": supply.priced.root}
+    return replace(network, priced=PricedBill(total, Line("sum", total, children=parts)))
+
+
+def _joined(network: RevisedBill | None, supply: RevisedBill | None) -> RevisedBill | None:
+    """The two plans' bills for the same days as one, in a single piece.
+
+    Its lines are the lines of every piece of both plans, so they add up to the total. The
+    piece is under the network plan's newest revision and holds the network plan's kWh.
+    """
+    if network is None or supply is None:
+        return None
+    parts = {
+        **{f"network {i}": bill.priced.root for i, (_, bill) in enumerate(network.pieces)},
+        **{f"supply {i}": bill.priced.root for i, (_, bill) in enumerate(supply.pieces)},
+    }
+    total = network.total + supply.total
+    revision, first = network.pieces[0][0], network.pieces[0][1]
+    latest = network.latest
+    piece = replace(
+        latest, first_day=first.first_day, priced_from=first.priced_from,
+        days=sum(bill.days for _, bill in network.pieces),
+        data_from=first.data_from, days_recorded=sum(b.days_recorded for _, b in network.pieces),
+        priced=PricedBill(total, Line("sum", total, children=parts)),
+    )
+    return RevisedBill(((revision, piece),))
 
 
 def bill_so_far(
@@ -37,6 +102,11 @@ def bill_so_far(
     The bill dates in *options* replace the tariff's own when the user has set them. A tariff
     with a connected load charge has no bill until the load is set, so this returns None.
     """
+    if data.pair is not None:
+        shared = in_step(data, options)
+        network = bill_so_far(history, network_view(data), shared, now)
+        supply = bill_so_far(history, supply_view(data), shared, now)
+        return None if network is None or supply is None else add_bills(network, supply)
     today = now.astimezone(data.definition.timezone).date()
     rules = period_rules(options, data.is_holiday)
     try:
@@ -68,6 +138,12 @@ def revised_bill_so_far(
     household changed plan, the store corrected a revision or a price changed inside the period,
     each piece has its own prices.
     """
+    if data.paired:
+        shared = in_step(data, options)
+        return _joined(
+            revised_bill_so_far(history, network_view(data), shared, now),
+            revised_bill_so_far(history, supply_view(data), shared, now),
+        )
     today = now.astimezone(data.definition.timezone).date()
     if data.past_plans:
         return _across_plans(history, data, options, (today, data.period_revisions))
@@ -95,6 +171,15 @@ def _across_plans(
     none when it had one.
     """
     through, current = priced
+    if data.pair is not None:
+        shared = in_step(data, options)
+        return _joined(
+            _across_plans(history, network_view(data), shared, priced),
+            _across_plans(
+                history, supply_view(data), shared,
+                (through, data.pair.period_revisions if current else ()),
+            ),
+        )
     rules = period_rules(options, data.is_holiday)
     try:
         first = price_period(history, data.definition, through, rules).first_day

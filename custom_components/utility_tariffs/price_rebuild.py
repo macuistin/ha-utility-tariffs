@@ -183,16 +183,20 @@ __all__ = ["ISSUE_CORRECTED", "PriceRebuilder", "Rebuilt"]
 
 
 async def revisions_since(
-    coordinator: TariffCoordinator, first_day: date, today: date
+    coordinator: TariffCoordinator, first_day: date, today: date,
+    plan: tuple[str, str, str, str] | None = None,
 ) -> list[Revision]:
-    """The definition in force on *first_day* and each one that started after it."""
+    """The definition in force on *first_day* and each one that started after it. The plan is
+    the followed one, or the one *plan* names (country, provider, tariff, area)."""
     entry = coordinator.fuel.data
     if CONF_MANUAL in entry:
         everything = revisions_of(entry, entry[CONF_NAME], coordinator.hass.config.currency)
         return revisions_between(everything, first_day, today)
     access = coordinator.access
-    where = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF])
-    area = entry[CONF_AREA]
+    country, provider, tariff, area = plan or (
+        entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], entry[CONF_AREA]
+    )
+    where = (country, provider, tariff)
     found = [Revision(first_day, await access.async_definition(*where, first_day, area=area))]
     for day, _number in await access.async_revision_starts(*where, first_day, today):
         found.append(Revision(day, await access.async_definition(*where, day, area=area)))

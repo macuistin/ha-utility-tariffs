@@ -114,8 +114,8 @@ def async_setup_band_sensors(
     def sync() -> None:
         flows = ("import",) if coordinator.service != SERVICE_ELECTRICITY else FLOWS
         wanted = {(flow, band) for flow in flows for band in band_names(coordinator.data, flow)}
-        if coordinator.data.on_a_feed:
-            wanted = set()  # a feed sets the price, so a band's price would only read zero
+        if coordinator.data.on_a_feed or coordinator.data.paired:
+            wanted = set()  # a feed sets the price, and a pair has two rates to a band
         new = sorted(wanted - added)
         if new:
             added.update(new)

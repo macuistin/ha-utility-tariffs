@@ -21,6 +21,9 @@ from .const import (
     CONF_NAME,
     CONF_PAST_PLANS,
     CONF_PROVIDER,
+    CONF_SUPPLY_AREA,
+    CONF_SUPPLY_PROVIDER,
+    CONF_SUPPLY_TARIFF,
     CONF_SWITCH_DAY,
     CONF_TARIFF,
 )
@@ -114,20 +117,34 @@ class PlanReader:
             return None, None
         return row.get("availability"), reason_for(row, language)
 
-    async def later_revisions(self, today: date) -> list[Revision]:
-        """The revisions the store already holds that start after today, with their definitions.
-        One that cannot be read ends the list, so a bad future file never hides today's prices."""
+    def supply_keys(self) -> tuple[str, str, str, str] | None:
+        """Country, provider, tariff and area of the supply plan, or None without one."""
         entry = self._fuel.data
+        if CONF_SUPPLY_TARIFF not in entry:
+            return None
+        return (
+            entry[CONF_COUNTRY], entry[CONF_SUPPLY_PROVIDER], entry[CONF_SUPPLY_TARIFF],
+            entry.get(CONF_SUPPLY_AREA, "all"),
+        )
+
+    async def later_revisions(
+        self, today: date, plan: tuple[str, str, str, str] | None = None
+    ) -> list[Revision]:
+        """The revisions the store already holds that start after today, with their definitions.
+        One that cannot be read ends the list, so a bad future file never hides today's prices.
+        The plan is the followed one, or the one *plan* names (country, provider, tariff, area)."""
+        entry = self._fuel.data
+        country, provider, tariff, area = plan or (
+            entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], entry[CONF_AREA]
+        )
         found: list[Revision] = []
         try:
             starts = await self._access.async_revision_starts(
-                entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], today,
-                today + timedelta(days=REVISION_DAYS),
+                country, provider, tariff, today, today + timedelta(days=REVISION_DAYS),
             )
             for first_day, _number in starts:
                 later = await self._access.async_definition(
-                    entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], first_day,
-                    area=entry[CONF_AREA],
+                    country, provider, tariff, first_day, area=area,
                 )
                 found.append(Revision(first_day, later))
         except STORE_ERRORS as err:
