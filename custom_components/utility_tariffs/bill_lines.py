@@ -18,6 +18,7 @@ from utility_tariffs_lib.tariff import (
     price_period,
 )
 
+from .bill import add_bills, in_step, network_view, supply_view
 from .bill_period import period_rules
 from .bill_summary import statement
 from .coordinator import TariffData
@@ -220,6 +221,12 @@ def day_bill(
     history: SlotHistory, data: TariffData, options: Mapping[str, Any], day: date
 ) -> PeriodBill:
     """One day priced on its own, with a period charge shared by the days priced."""
+    if data.pair is not None:
+        shared = in_step(data, options)
+        return add_bills(
+            day_bill(history, network_view(data), shared, day),
+            day_bill(history, supply_view(data), shared, day),
+        )
     rules = replace(period_rules(options, data.is_holiday), since=day)
     plan = definition_on(data.past_plans, data.definition, day)
     return price_period(history, plan, day, rules)

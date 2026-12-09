@@ -433,7 +433,7 @@ class TariffSensor(TariffEntity, SensorEntity):
         the band's price is not the price in force."""
         data = self.coordinator.data
         slot = data.slot_at(now)
-        if data.on_a_feed or slot is None:
+        if data.on_a_feed or data.paired or slot is None:
             return None
         if priced_by_usage(data.definition.total):
             return None
