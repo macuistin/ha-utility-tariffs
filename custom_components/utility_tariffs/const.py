@@ -70,6 +70,8 @@ CONF_PAST_PLANS = "past_plans"  # each plan followed before, with the day the ne
 CONF_SWITCH_DAY = "switch_day"  # the first day on the plan that followed, as an ISO date
 CONF_ENTITY_KEY = "entity_key"  # fixed when the entry is made, so a new plan keeps its entities
 CONF_MANUAL = "manual"  # the household's own rates, held in the entry, not read from the store
+CONF_RATE_CHANGES = "rate_changes"  # own rates: later dated sets of rates, each {"from", "rates"}
+MAX_RATE_CHANGES = 100  # a utility of your own holds at most this many dated changes
 CONF_NAME = "name"  # the title shown for the tariff, kept so a renamed plan does not rename it
 
 # Where a bill period starts and how long it runs. Unset, the tariff's own dates are used.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
@@ -15,7 +15,17 @@ from utility_tariffs_lib.tariff import WindowSearch, find_window
 
 from .bill import bill_so_far
 from .bill_summary import render_bill_html
-from .const import ALL_SERVICES, CONF_NAME, DOMAIN, SERVICE_ELECTRICITY
+from .const import (
+    ALL_SERVICES,
+    CONF_MANUAL,
+    CONF_NAME,
+    DOMAIN,
+    MAX_RATE_CHANGES,
+    SERVICE_CUSTOM,
+    SERVICE_ELECTRICITY,
+)
+from .manual import RateChangeError, changes_of, rates_in_force
+from .rate_changes import async_remove, async_set, check_custom
 from .units import price_unit
 from .windows import end_of_tomorrow
 
@@ -29,6 +39,9 @@ SERVICE_GET_PRICES = "get_prices"
 SERVICE_BILL_SUMMARY = "bill_summary"
 SERVICE_BACKFILL = "backfill"
 SERVICE_REBUILD_PRICES = "rebuild_prices"
+SERVICE_SET_RATES = "set_rates"
+SERVICE_REMOVE_RATES = "remove_rates"
+SERVICE_GET_RATES = "get_rates"
 ATTR_ENTRY = "config_entry_id"
 ATTR_SERVICE = "service"
 ATTR_UTILITY = "utility"  # which custom utility, by its name
@@ -84,6 +97,36 @@ REBUILD_PRICES_SCHEMA: Any = vol.Schema(
         vol.Required("start"): cv.date,
     }
 )
+
+
+RATE_KEYS = (
+    "base_rate_name", "base_rate", "export_rate", "standing_charge", "levy", "vat_rate",
+    "vat_included",
+)
+RATE_FIELDS: dict[str, Any] = {
+    vol.Optional("base_rate_name"): cv.string,
+    vol.Optional("base_rate"): vol.All(vol.Coerce(float), vol.Range(min=0)),
+    vol.Optional("export_rate"): vol.All(vol.Coerce(float), vol.Range(min=0)),
+    vol.Optional("standing_charge"): vol.All(vol.Coerce(float), vol.Range(min=0)),
+    vol.Optional("levy"): vol.All(vol.Coerce(float), vol.Range(min=0)),
+    vol.Optional("vat_rate"): vol.All(vol.Coerce(float), vol.Range(min=0, max=100)),
+    vol.Optional("vat_included"): cv.boolean,
+}
+CUSTOM_ONLY: dict[Any, Any] = {
+    vol.Required(ATTR_ENTRY): cv.string,
+    vol.Required(ATTR_UTILITY): cv.string,
+}
+
+SET_RATES_SCHEMA: Any = vol.Schema(
+    {
+        **CUSTOM_ONLY,
+        vol.Optional("from"): cv.date,
+        vol.Optional("replace", default=False): cv.boolean,
+        **RATE_FIELDS,
+    }
+)
+REMOVE_RATES_SCHEMA: Any = vol.Schema({**CUSTOM_ONLY, vol.Required("from"): cv.date})
+GET_RATES_SCHEMA: Any = vol.Schema(CUSTOM_ONLY)
 
 
 def _coordinator(call: ServiceCall) -> TariffCoordinator:
@@ -229,6 +272,67 @@ async def _rebuild_prices(call: ServiceCall) -> ServiceResponse:
     }
 
 
+def _custom(call: ServiceCall) -> TariffCoordinator:
+    """The utility of your own the call names. Any other kind is refused."""
+    call.data = {**call.data, ATTR_SERVICE: SERVICE_CUSTOM}
+    coordinator = _coordinator(call)
+    try:
+        check_custom(coordinator)
+    except RateChangeError as err:
+        raise _refused(err) from err
+    return coordinator
+
+
+def _refused(err: RateChangeError) -> ServiceValidationError:
+    return ServiceValidationError(
+        translation_domain=DOMAIN,
+        translation_key=str(err),
+        translation_placeholders={"limit": str(MAX_RATE_CHANGES)},
+    )
+
+
+def _applied(result: Any) -> ServiceResponse:
+    return {
+        "rebuilt": result.first_day is not None,
+        "first_day": None if result.first_day is None else result.first_day.isoformat(),
+        "hours_written": result.hours,
+    }
+
+
+async def _set_rates(call: ServiceCall) -> ServiceResponse:
+    """Start new rates on a day. What is not given is copied from the rates in force that day."""
+    coordinator = _custom(call)
+    day: date = call.data.get("from") or dt_util.now().date()
+    changes = {key: call.data[key] for key in RATE_KEYS if key in call.data}
+    try:
+        done = await async_set(coordinator, day, changes, replace_day=call.data["replace"])
+        return _applied(done)
+    except RateChangeError as err:
+        raise _refused(err) from err
+
+
+async def _remove_rates(call: ServiceCall) -> ServiceResponse:
+    coordinator = _custom(call)
+    try:
+        return _applied(await async_remove(coordinator, call.data["from"]))
+    except RateChangeError as err:
+        raise _refused(err) from err
+
+
+async def _get_rates(call: ServiceCall) -> ServiceResponse:
+    """Every set of rates, the earliest first, and the day each starts."""
+    coordinator = _custom(call)
+    data = coordinator.fuel.data
+    rows = [{"from": None, "rates": dict(data[CONF_MANUAL])}]
+    rows += [{"from": day.isoformat(), "rates": rates} for day, rates in changes_of(data)]
+    today = dt_util.now().date()
+    return {
+        "rates": rows,
+        "in_force": rates_in_force(data, today),
+        "maximum": MAX_RATE_CHANGES,
+    }
+
+
 def async_register_services(hass: HomeAssistant) -> None:
     hass.services.async_register(
         DOMAIN,
@@ -265,3 +369,11 @@ def async_register_services(hass: HomeAssistant) -> None:
         schema=REBUILD_PRICES_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
+    for name, handler, schema in (
+        (SERVICE_SET_RATES, _set_rates, SET_RATES_SCHEMA),
+        (SERVICE_REMOVE_RATES, _remove_rates, REMOVE_RATES_SCHEMA),
+        (SERVICE_GET_RATES, _get_rates, GET_RATES_SCHEMA),
+    ):
+        hass.services.async_register(
+            DOMAIN, name, handler, schema=schema, supports_response=SupportsResponse.ONLY
+        )

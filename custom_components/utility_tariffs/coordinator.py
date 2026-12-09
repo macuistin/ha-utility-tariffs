@@ -59,7 +59,7 @@ from .discounts import DiscountEnd, discount_end, with_discounts
 from .freshness import STATUS_CURRENT, plan_status
 from .fuel import Fuel
 from .labels import Labels, async_labels
-from .manual import definition_from, uses_holidays
+from .manual import changes_of, revisions_of, uses_holidays
 from .plan_memory import PastPlan
 from .plan_reader import FEED_PAST_DAYS, STORE_ERRORS, PlanReader
 from .plan_repairs import FEED_HORIZON_DAYS, PRICES_LATE_HOUR, PlanRepairs
@@ -358,14 +358,18 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         is_holiday: Callable[[date], bool]
         if CONF_MANUAL in entry:  # the household's own rates: priced here, holidays from the store
             rates = entry[CONF_MANUAL]
-            definition = definition_from(rates, entry[CONF_NAME], self.hass.config.currency)
+            own = revisions_of(entry, entry[CONF_NAME], self.hass.config.currency)
+            in_force = [r for r in own if r.first_day <= today][-1]
             is_holiday = no_holidays
-            if uses_holidays(rates):
+            if uses_holidays(rates) or any(uses_holidays(r) for _d, r in changes_of(entry)):
                 try:
                     is_holiday = await self._access.async_is_holiday(rates["country"], None)
                 except STORE_ERRORS:
                     holidays_known = False
-            revisions = with_discounts([Revision(today, definition)], self.fuel.options)
+            revisions = with_discounts(
+                [Revision(today, in_force.definition), *[r for r in own if r.first_day > today]],
+                self.fuel.options,
+            )
         else:
             definition = await self._access.async_definition(
                 entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], today,
@@ -417,7 +421,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         start_day, months, start_month = period_dates(definition, rules)
         first, _ = bill_period_bounds(start_day, today, months, start_month)
         if CONF_MANUAL in self.fuel.data:
-            found = [Revision(first, definition)]
+            found = await revisions_since(self, first, today)
         else:
             try:
                 starts = await self._access.async_revision_starts(
