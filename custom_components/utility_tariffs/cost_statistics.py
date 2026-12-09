@@ -278,10 +278,7 @@ class CostStatistics:
             return None
         entry = coordinator.fuel.data
         try:
-            if CONF_MANUAL in entry:
-                revisions = [Revision(first, data.definition)]
-            else:
-                revisions = await revisions_since(coordinator, first, today)
+            revisions = await revisions_since(coordinator, first, today)
             names = tuple(dict.fromkeys(n for r in revisions for n in series_names(r.definition)))
             runs = {}
             missing: set[date] = set()

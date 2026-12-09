@@ -253,7 +253,8 @@
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
-          "utility_usage": "Continue"
+          "utility_usage": "Continue",
+          "rate_add": "Add a later price change"
         }
       },
       "utility_period": {
@@ -278,6 +279,51 @@
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
         }
+      },
+      "rate_changes": {
+        "title": "Prices over time",
+        "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+        "menu_options": {
+          "rate_add": "Add a price change",
+          "rate_pick": "Edit a price change"
+        }
+      },
+      "rate_add": {
+        "title": "Add a price change",
+        "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+        "data": {
+          "start": "Starts on",
+          "base_rate_name": "Name of the rate",
+          "base_rate": "Price for one unit",
+          "standing_charge": "Standing charge",
+          "levy": "Monthly charge",
+          "vat_rate": "VAT or sales tax, percent",
+          "vat_included": "The prices already include the tax"
+        }
+      },
+      "rate_pick": {
+        "title": "Edit a price change",
+        "description": "Pick the price change to edit or remove.",
+        "data": {
+          "day": "Price change"
+        }
+      },
+      "rate_edit": {
+        "title": "Edit a price change",
+        "data": {
+          "start": "Starts on",
+          "base_rate_name": "Name of the rate",
+          "base_rate": "Price for one unit",
+          "standing_charge": "Standing charge",
+          "levy": "Monthly charge",
+          "vat_rate": "VAT or sales tax, percent",
+          "vat_included": "The prices already include the tax",
+          "remove": "Remove this price change"
+        }
+      },
+      "rate_check": {
+        "title": "Check before saving",
+        "description": "{where}"
       }
     },
     "abort": {
@@ -295,7 +341,9 @@
       "unknown_plan": "Choose a plan from the list.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
-      "wrong_unit": "This sensor does not measure the unit of the price."
+      "wrong_unit": "This sensor does not measure the unit of the price.",
+      "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
+      "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
     }
   },
   "entity": {
@@ -1162,6 +1210,88 @@
           "description": "Which of your own utilities, by its name. Needed only when you have more than one."
         }
       }
+    },
+    "set_rates": {
+      "name": "Set rates",
+      "description": "Starts new prices on a day for a utility of your own. What is not given is copied from the prices in force that day. A day up to today rebuilds the price history and the bill from that day.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The integration entry."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name."
+        },
+        "from": {
+          "name": "Starts on",
+          "description": "The day the prices start. Today when left out."
+        },
+        "replace": {
+          "name": "Replace",
+          "description": "Overwrite a price change that already starts on that day."
+        },
+        "base_rate_name": {
+          "name": "Name of the rate",
+          "description": "The name shown for the base rate."
+        },
+        "base_rate": {
+          "name": "Price for one unit",
+          "description": "The base price for one unit."
+        },
+        "export_rate": {
+          "name": "Export price",
+          "description": "The price paid for each unit exported."
+        },
+        "standing_charge": {
+          "name": "Standing charge",
+          "description": "The charge for each day."
+        },
+        "levy": {
+          "name": "Monthly charge",
+          "description": "The charge for each month."
+        },
+        "vat_rate": {
+          "name": "VAT or sales tax, percent",
+          "description": "The tax rate."
+        },
+        "vat_included": {
+          "name": "Prices include tax",
+          "description": "Whether the prices already include the tax."
+        }
+      }
+    },
+    "remove_rates": {
+      "name": "Remove rates",
+      "description": "Removes the price change that starts on a day, for a utility of your own. The days it covered take the change before it, and the history is rebuilt from that day.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The integration entry."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name."
+        },
+        "from": {
+          "name": "Starts on",
+          "description": "The start day of the price change to remove."
+        }
+      }
+    },
+    "get_rates": {
+      "name": "Get rates",
+      "description": "Lists every set of prices of a utility of your own, the earliest first, with the set in force today.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The integration entry."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name."
+        }
+      }
     }
   },
   "selector": {
@@ -1309,6 +1439,21 @@
     },
     "utility_not_named": {
       "message": "More than one tariff is of the service {service}. Give the utility's name."
+    },
+    "change_exists": {
+      "message": "A price change already starts on that day. Set replace to true to overwrite it, or pick another day."
+    },
+    "no_such_change": {
+      "message": "No price change starts on that day."
+    },
+    "too_many_changes": {
+      "message": "A utility can hold at most {limit} price changes. Remove an old one first."
+    },
+    "not_custom": {
+      "message": "Only a utility of your own has dated rates. A store plan changes through the store's revisions."
+    },
+    "invalid_tariff": {
+      "message": "These rates cannot be used. Check the values."
     }
   },
   "issues": {
@@ -1398,7 +1543,8 @@
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
-            "utility_usage": "Continue"
+            "utility_usage": "Continue",
+            "rate_add": "Add a later price change"
           }
         },
         "utility_period": {
@@ -1423,6 +1569,58 @@
             "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
             "typical_per": "The span the typical use is for."
           }
+        },
+        "rate_changes": {
+          "title": "Prices over time",
+          "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+          "menu_options": {
+            "rate_add": "Add a price change",
+            "rate_pick": "Edit a price change"
+          }
+        },
+        "rate_add": {
+          "title": "Add a price change",
+          "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+          "data": {
+            "start": "Starts on",
+            "base_rate_name": "Name of the rate",
+            "base_rate": "Price for one unit",
+            "standing_charge": "Standing charge",
+            "levy": "Monthly charge",
+            "vat_rate": "VAT or sales tax, percent",
+            "vat_included": "The prices already include the tax"
+          }
+        },
+        "rate_pick": {
+          "title": "Edit a price change",
+          "description": "Pick the price change to edit or remove.",
+          "data": {
+            "day": "Price change"
+          }
+        },
+        "rate_edit": {
+          "title": "Edit a price change",
+          "data": {
+            "start": "Starts on",
+            "base_rate_name": "Name of the rate",
+            "base_rate": "Price for one unit",
+            "standing_charge": "Standing charge",
+            "levy": "Monthly charge",
+            "vat_rate": "VAT or sales tax, percent",
+            "vat_included": "The prices already include the tax",
+            "remove": "Remove this price change"
+          }
+        },
+        "rate_check": {
+          "title": "Check before saving",
+          "description": "{where}"
+        },
+        "reconfigure": {
+          "title": "Change this utility",
+          "menu_options": {
+            "utility": "Name, prices and usage",
+            "rate_changes": "Prices over time"
+          }
         }
       },
       "error": {
@@ -1430,7 +1628,9 @@
         "empty_period": "The rate must start and end at different times.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
-        "wrong_unit": "This sensor does not measure the unit of the price."
+        "wrong_unit": "This sensor does not measure the unit of the price.",
+        "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
+        "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
       },
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",

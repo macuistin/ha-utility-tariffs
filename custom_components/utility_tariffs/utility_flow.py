@@ -24,8 +24,16 @@ class CustomUtilityFlow(UtilitySteps, ConfigSubentryFlow):
         subentry = self._get_reconfigure_subentry()
         self._start_utility(dict(subentry.data))
         self._editing = subentry.subentry_id
-        result: SubentryFlowResult = await self.async_step_utility()
-        return result
+        menu: SubentryFlowResult = self.async_show_menu(
+            step_id="reconfigure", menu_options=["utility", "rate_changes"]
+        )
+        return menu
+
+    def _coordinator_of_utility(self) -> Any:
+        """The running utility being changed, or None while one is being made."""
+        if self._editing is None:
+            return None
+        return self._get_entry().runtime_data.get(self._editing)
 
     async def _utility_ready(self, data: dict[str, Any]) -> SubentryFlowResult:
         if self._editing is None:

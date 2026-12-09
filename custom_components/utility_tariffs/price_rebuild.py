@@ -31,11 +31,13 @@ from .const import (
     CONF_CORRECTIONS,
     CONF_COUNTRY,
     CONF_MANUAL,
+    CONF_NAME,
     CONF_PROVIDER,
     CONF_TARIFF,
     DOMAIN,
 )
 from .correction import DEFAULT_MODE, MODE_AUTO, MODE_NEVER, detect, snapshot
+from .manual import revisions_between, revisions_of
 from .price_history import hourly_prices
 
 if TYPE_CHECKING:
@@ -118,10 +120,9 @@ class PriceRebuilder:
         """Write the right price for each hour from *first_day* up to the start of this hour."""
         coordinator = self._coordinator
         data = coordinator.data
-        entry = coordinator.fuel.data
         if "recorder" not in self._hass.config.components:
             return Rebuilt()
-        if CONF_MANUAL in entry or data is None or data.on_a_feed:
+        if data is None or data.on_a_feed:
             return Rebuilt()
         zone = data.definition.timezone
         today = dt_util.now().astimezone(zone).date()
@@ -188,6 +189,9 @@ async def revisions_since(
     """The definition in force on *first_day* and each one that started after it. The plan is
     the followed one, or the one *plan* names (country, provider, tariff, area)."""
     entry = coordinator.fuel.data
+    if CONF_MANUAL in entry:
+        everything = revisions_of(entry, entry[CONF_NAME], coordinator.hass.config.currency)
+        return revisions_between(everything, first_day, today)
     access = coordinator.access
     country, provider, tariff, area = plan or (
         entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], entry[CONF_AREA]

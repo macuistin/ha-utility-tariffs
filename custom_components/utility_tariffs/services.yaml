@@ -146,3 +146,90 @@ rebuild_prices:
       required: true
       selector:
         date:
+
+set_rates:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    utility:
+      required: true
+      example: LPG tank
+      selector:
+        text:
+    from:
+      selector:
+        date:
+    replace:
+      default: false
+      selector:
+        boolean:
+    base_rate_name:
+      selector:
+        text:
+    base_rate:
+      selector:
+        number:
+          min: 0
+          step: any
+          mode: box
+    export_rate:
+      selector:
+        number:
+          min: 0
+          step: any
+          mode: box
+    standing_charge:
+      selector:
+        number:
+          min: 0
+          step: any
+          mode: box
+    levy:
+      selector:
+        number:
+          min: 0
+          step: any
+          mode: box
+    vat_rate:
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: any
+          mode: box
+    vat_included:
+      selector:
+        boolean:
+
+remove_rates:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    utility:
+      required: true
+      example: LPG tank
+      selector:
+        text:
+    from:
+      required: true
+      selector:
+        date:
+
+get_rates:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    utility:
+      required: true
+      example: LPG tank
+      selector:
+        text:

@@ -120,3 +120,22 @@ views:
               </svg>{% endset %}
               <img width="100%" alt="The price now" src="data:image/svg+xml,{{ svg | urlencode }}">
               {% endif %}
+          - type: markdown
+            grid_options:
+              columns: 12
+            content: |-
+              {% set price_id = 'sensor.custom_utility_price' %}
+              {% set changes = state_attr(price_id, 'price_changes') %}
+              {% if changes %}
+              {% set unit = state_attr(price_id, 'unit') or '' %}
+              {% set today = now().date() | string %}
+              {% set ns = namespace(live='') %}
+              {% for c in changes %}{% if c['from'] is none or c['from'] <= today %}{% set ns.live = c['from'] or '' %}{% endif %}{% endfor %}
+              **Price changes** ({{ unit }})
+
+              | From | Price | |
+              |---|---|---|
+              {% for c in (changes | reverse | list)[:8] -%}
+              | {{ c['from'] or 'the first prices' }} | {{ '%.3f' | format(c['price']) }} | {{ 'in force now' if (c['from'] or '') == ns.live else ('coming' if c['from'] and c['from'] > today else '') }} |
+              {% endfor %}
+              {% endif %}

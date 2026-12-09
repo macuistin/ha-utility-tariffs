@@ -14,7 +14,7 @@ again every half hour until they are held. Nothing is guessed for the part not y
 from __future__ import annotations
 
 import logging
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from functools import cached_property
@@ -59,7 +59,7 @@ from .discounts import DiscountEnd, discount_end, with_discounts
 from .freshness import STATUS_CURRENT, plan_status
 from .fuel import Fuel
 from .labels import Labels, async_labels
-from .manual import definition_from, uses_holidays
+from .manual import changes_of, revisions_of, uses_holidays
 from .pair import merge_slots
 from .plan_memory import PastPlan
 from .plan_reader import FEED_PAST_DAYS, STORE_ERRORS, PlanReader
@@ -373,15 +373,8 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         holidays_known = True
         is_holiday: Callable[[date], bool]
         if CONF_MANUAL in entry:  # the household's own rates: priced here, holidays from the store
-            rates = entry[CONF_MANUAL]
-            definition = definition_from(rates, entry[CONF_NAME], self.hass.config.currency)
-            is_holiday = no_holidays
-            if uses_holidays(rates):
-                try:
-                    is_holiday = await self._access.async_is_holiday(rates["country"], None)
-                except STORE_ERRORS:
-                    holidays_known = False
-            revisions = with_discounts([Revision(today, definition)], self.fuel.options)
+            definition, later, is_holiday, holidays_known = await self._own_rates(entry, today)
+            revisions = with_discounts([Revision(today, definition), *later], self.fuel.options)
         else:
             definition, is_holiday, holidays_known, revisions = await self._store_plan(today)
         definition = revisions[0].definition  # today's, with any discount that ended already gone
@@ -410,6 +403,23 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             await self.reader.past_plans(self.hass.config.currency),
             pair,
         )
+
+    async def _own_rates(
+        self, entry: Mapping[str, Any], today: date
+    ) -> tuple[TariffDefinition, list[Revision], Callable[[date], bool], bool]:
+        """The household's own rates in force today, those that start later, and the holidays."""
+        own = revisions_of(entry, entry[CONF_NAME], self.hass.config.currency)
+        in_force = [r for r in own if r.first_day <= today][-1]
+        is_holiday: Callable[[date], bool] = no_holidays
+        known = True
+        sets = [entry[CONF_MANUAL], *(rates for _day, rates in changes_of(entry))]
+        if any(uses_holidays(rates) for rates in sets):
+            country = entry[CONF_MANUAL]["country"]
+            try:
+                is_holiday = await self._access.async_is_holiday(country, None)
+            except STORE_ERRORS:
+                known = False
+        return in_force.definition, [r for r in own if r.first_day > today], is_holiday, known
 
     async def _store_plan(
         self, today: date
@@ -465,7 +475,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         start_day, months, start_month = period_dates(definition, rules)
         first, _ = bill_period_bounds(start_day, today, months, start_month)
         if CONF_MANUAL in self.fuel.data:
-            found = [Revision(first, definition)]
+            found = await revisions_since(self, first, today)
         else:
             try:
                 starts = await self._access.async_revision_starts(

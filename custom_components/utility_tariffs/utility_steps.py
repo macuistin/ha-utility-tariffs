@@ -10,6 +10,7 @@ The prices are in Home Assistant's currency. They are held in the subentry and n
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 import voluptuous as vol
@@ -38,6 +39,7 @@ from .const import (
     CONF_IMPORT_ENERGY,
     CONF_MANUAL,
     CONF_NAME,
+    CONF_RATE_CHANGES,
     CONF_SERVICE,
     CONF_TYPICAL_AMOUNT,
     CONF_UNIT,
@@ -49,6 +51,7 @@ from .const import (
 from .manual import definition_from, problem_with
 from .option_fields import saved_typical, typical_fields
 from .plan_steps import _schema
+from .rate_change_steps import RateChangeSteps
 from .units import meter_factor, shown_unit
 
 _RATE_KEYS = (
@@ -72,7 +75,7 @@ def new_key() -> str:
     return f"{SERVICE_CUSTOM}_{ulid_util.ulid_now()[-10:].lower()}"
 
 
-class UtilitySteps(FlowHandler[Any, Any, Any]):
+class UtilitySteps(RateChangeSteps, FlowHandler[Any, Any, Any]):
     """The pages. A flow says what to do with the finished settings in `_utility_ready`."""
 
     hass: HomeAssistant
@@ -82,10 +85,15 @@ class UtilitySteps(FlowHandler[Any, Any, Any]):
         """Begin the pages, from a utility's saved settings when it is being changed."""
         self._utility = dict(saved or {})
         self._rates: dict[str, Any] = dict(self._utility.get(CONF_MANUAL, {}))
+        self._changes: list[dict[str, Any]] = list(self._utility.get(CONF_RATE_CHANGES, []))
         self._editing: str | None = None
+        self._picked: date | None = None
 
     async def _utility_ready(self, data: dict[str, Any]) -> Any:
         raise NotImplementedError
+
+    def _coordinator_of_utility(self) -> Any:
+        return None
 
     async def async_step_utility(self, user_input: dict[str, Any] | None = None) -> Any:
         """The name, the unit and the icon. The unit is fixed once the utility is made."""
@@ -173,6 +181,8 @@ class UtilitySteps(FlowHandler[Any, Any, Any]):
         options = ["utility_period", "utility_usage"]
         if self._rates["periods"]:
             options.insert(1, "utility_clear")
+        if self._editing is None:  # a utility being made can start with its earlier changes
+            options.insert(options.index("utility_usage"), "rate_add")
         return self.async_show_menu(step_id="utility_more", menu_options=options)
 
     async def async_step_utility_clear(self, user_input: dict[str, Any] | None = None) -> Any:
@@ -260,6 +270,9 @@ class UtilitySteps(FlowHandler[Any, Any, Any]):
             CONF_MANUAL: {**self._rates, CONF_NAME: name},
             **usage,
         }
+        changes = self._data_so_far().get(CONF_RATE_CHANGES)
+        if changes:
+            data[CONF_RATE_CHANGES] = list(changes)
         if CONF_ICON in self._utility:
             data[CONF_ICON] = self._utility[CONF_ICON]
         return data

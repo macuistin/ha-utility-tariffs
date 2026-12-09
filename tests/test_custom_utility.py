@@ -155,6 +155,7 @@ async def test_changing_a_utility_keeps_its_entities_and_takes_the_new_price_and
         (entry.entry_id, "custom"),
         context={"source": SOURCE_RECONFIGURE, "subentry_id": subentry.subentry_id},
     )
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "utility"})
     result = await flows.async_configure(
         result["flow_id"], {"name": "LPG tank", "icon": "mdi:fire-circle"}
     )
