@@ -28,6 +28,7 @@ from .const import (
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_EXPORT_ENERGY,
     CONF_HOUSE_ENERGY,
+    CONF_MANUAL,
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
     DOMAIN,
@@ -47,6 +48,7 @@ from .forecast_sensor import (
 from .info_sensor import info_sensors
 from .insight_sensor import PossibleSavingSensor, TariffHistorySensor, UnitCostSensor
 from .last_bill_sensor import LastBillSensor
+from .manual import changes_of
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import band_price_parts, price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
@@ -421,10 +423,25 @@ class TariffSensor(TariffEntity, SensorEntity):
             attributes["standard_price"] = band_prices(discount.standard.definition)
         if flow == "import":
             attributes.update(tier_attributes(tier_now(self.coordinator)))
+            changes = self._price_changes()
+            if changes:
+                attributes["price_changes"] = changes
         parts = self._price_parts(now, flow)
         if parts is not None:
             attributes["price_parts"] = parts
         return attributes
+
+    def _price_changes(self) -> list[dict[str, Any]]:
+        """The dated price changes of a utility of your own, earliest first. The first prices have
+        no start day. Left out when there are none, and for a plan followed from the store."""
+        data = self.coordinator.fuel.data
+        if CONF_MANUAL not in data or not changes_of(data):
+            return []
+        first = {"from": None, "price": float(data[CONF_MANUAL]["base_rate"])}
+        return [first, *(
+            {"from": day.isoformat(), "price": float(rates["base_rate"])}
+            for day, rates in changes_of(data)
+        )]
 
     def _price_parts(
         self, now: datetime, flow: Literal["import", "export"]

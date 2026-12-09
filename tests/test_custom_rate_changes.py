@@ -135,3 +135,36 @@ def test_a_period_is_priced_under_the_set_in_force_on_each_day() -> None:
     assert [(r.first_day, r.definition) for r in found] == [
         (date(2026, 2, 1), first), (date(2026, 3, 1), second), (date(2026, 9, 1), third),
     ]
+
+
+async def test_the_price_sensor_lists_the_changes_and_the_dashboard_card_shows_them(
+    hass: HomeAssistant,
+) -> None:
+    from pathlib import Path
+
+    import yaml
+    from homeassistant.helpers.template import Template
+
+    assert hass.states.get("sensor.lpg_tank_price") is not None
+    assert "price_changes" not in hass.states.get("sensor.lpg_tank_price").attributes  # type: ignore[union-attr]
+    await _call(hass, "set_rates", **{"from": "2026-10-01", "base_rate": 0.9})
+    await _call(hass, "set_rates", **{"from": "2026-12-20", "base_rate": 1.1})
+
+    attributes = hass.states.get("sensor.lpg_tank_price").attributes  # type: ignore[union-attr]
+    assert attributes["price_changes"] == [
+        {"from": None, "price": 1.0},
+        {"from": "2026-10-01", "price": 0.9},
+        {"from": "2026-12-20", "price": 1.1},
+    ]
+
+    root = Path(__file__).parents[1]
+    view = yaml.safe_load(
+        (root / "custom_components/utility_tariffs/dashboard_custom.yaml").read_text()
+    )["views"][0]
+    cards = [c for s in view["sections"] for c in s["cards"] if c.get("type") == "markdown"]
+    content = next(c["content"] for c in cards if "Price changes" in c["content"])
+    text = Template(content.replace("custom_utility", "lpg_tank"), hass).async_render()
+
+    assert "| the first prices | 1.000 |  |" in text
+    assert "| 2026-10-01 | 0.900 | in force now |" in text
+    assert "| 2026-12-20 | 1.100 | coming |" in text
