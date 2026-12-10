@@ -13,6 +13,7 @@ Each release has a section here. The release workflow publishes the section for 
 **Changed**
 
 - **The savings and the cost statistics follow a network plan and a supply plan together.** Where you follow a pair of plans, the saving this bill period, its solar and battery parts and the saving on each day of the bill are the savings on each plan added, and the Energy dashboard cost adds the supply plan's standing charge to the network plan's. The cheap-share figure, the tier steps of the cost statistics and the **Tariff history** sensor still follow the network plan alone. Nothing to do on upgrade. Part of #126.
+- **The dated price change pages, errors and actions are translated** into Danish, German, Spanish, French, Irish, Italian, Dutch, Polish and Portuguese, with the repair that says a plan moved to its successor. They are a first translation without a native reviewer, so tell us where a phrase reads badly. The rest of the pages of a utility of your own are still in English. Nothing to do on upgrade. Part of #153.
 
 **Added**
 

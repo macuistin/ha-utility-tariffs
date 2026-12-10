@@ -254,7 +254,7 @@
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
           "utility_usage": "Continue",
-          "rate_add": "Add a later price change"
+          "rate_add": "Een latere prijswijziging toevoegen"
         }
       },
       "utility_period": {
@@ -281,70 +281,70 @@
         }
       },
       "rate_changes": {
-        "title": "Prices over time",
-        "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+        "title": "Prijzen in de tijd",
+        "description": "Elke prijswijziging geldt vanaf haar dag tot de volgende. Rekeningen houden de prijzen aan die op elke dag golden.\n\n{summary}",
         "menu_options": {
-          "rate_add": "Add a price change",
-          "rate_pick": "Edit a price change"
+          "rate_add": "Een prijswijziging toevoegen",
+          "rate_pick": "Een prijswijziging bewerken"
         }
       },
       "rate_add": {
-        "title": "Add a price change",
-        "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+        "title": "Een prijswijziging toevoegen",
+        "description": "De prijzen beginnen bij de laatst geldende. Wijzig alleen wat afwijkt. Een dag in het verleden bouwt de geschiedenis vanaf die dag opnieuw op.",
         "data": {
-          "start": "Starts on",
-          "base_rate_name": "Name of the rate",
-          "base_rate": "Price for one unit",
-          "standing_charge": "Standing charge",
-          "levy": "Monthly charge",
-          "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax",
-          "edit_timed": "Change the timed rates of this price change"
+          "start": "Begint op",
+          "base_rate_name": "Naam van het tarief",
+          "base_rate": "Prijs per eenheid",
+          "standing_charge": "Vastrecht",
+          "levy": "Maandelijkse kosten",
+          "vat_rate": "Btw of omzetbelasting, in procenten",
+          "vat_included": "De prijzen bevatten de belasting al",
+          "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen"
         }
       },
       "rate_pick": {
-        "title": "Edit a price change",
-        "description": "Pick the price change to edit or remove.",
+        "title": "Een prijswijziging bewerken",
+        "description": "Kies de prijswijziging die je wilt bewerken of verwijderen.",
         "data": {
-          "day": "Price change"
+          "day": "Prijswijziging"
         }
       },
       "rate_edit": {
-        "title": "Edit a price change",
+        "title": "Een prijswijziging bewerken",
         "data": {
-          "start": "Starts on",
-          "base_rate_name": "Name of the rate",
-          "base_rate": "Price for one unit",
-          "standing_charge": "Standing charge",
-          "levy": "Monthly charge",
-          "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax",
-          "remove": "Remove this price change",
-          "edit_timed": "Change the timed rates of this price change"
+          "start": "Begint op",
+          "base_rate_name": "Naam van het tarief",
+          "base_rate": "Prijs per eenheid",
+          "standing_charge": "Vastrecht",
+          "levy": "Maandelijkse kosten",
+          "vat_rate": "Btw of omzetbelasting, in procenten",
+          "vat_included": "De prijzen bevatten de belasting al",
+          "remove": "Deze prijswijziging verwijderen",
+          "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen"
         }
       },
       "rate_check": {
-        "title": "Check before saving",
+        "title": "Controleren voor het opslaan",
         "description": "{where}"
       },
       "rate_timed": {
-        "title": "Timed rates of this price change",
-        "description": "{timed}\n\nTimed rates replace the base price at the times they cover.",
+        "title": "Tijdgebonden tarieven van deze prijswijziging",
+        "description": "{timed}\n\nTijdgebonden tarieven vervangen de basisprijs op de tijden die ze dekken.",
         "menu_options": {
-          "rate_timed_add": "Add a timed rate",
-          "rate_timed_clear": "Remove the timed rates",
-          "rate_timed_done": "Continue"
+          "rate_timed_add": "Een tijdgebonden tarief toevoegen",
+          "rate_timed_clear": "De tijdgebonden tarieven verwijderen",
+          "rate_timed_done": "Doorgaan"
         }
       },
       "rate_timed_add": {
-        "title": "Timed rate",
+        "title": "Tijdgebonden tarief",
         "data": {
-          "name": "Name",
-          "rate": "Price for one unit",
-          "start": "Starts",
-          "end": "Ends",
-          "days": "Days",
-          "holidays": "Public holidays"
+          "name": "Naam",
+          "rate": "Prijs per eenheid",
+          "start": "Begint",
+          "end": "Eindigt",
+          "days": "Dagen",
+          "holidays": "Feestdagen"
         }
       }
     },
@@ -364,8 +364,8 @@
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
-      "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-      "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+      "day_used": "Er begint al een prijswijziging op deze dag. Bewerk die of kies een andere dag.",
+      "too_many": "Je hebt de limiet van 100 prijswijzigingen bereikt. Verwijder eerst oude."
     }
   },
   "entity": {
@@ -1234,88 +1234,88 @@
       }
     },
     "set_rates": {
-      "name": "Set rates",
-      "description": "Starts new prices on a day for a utility of your own. What is not given is copied from the prices in force that day. A day up to today rebuilds the price history and the bill from that day.",
+      "name": "Prijzen instellen",
+      "description": "Start nieuwe prijzen op een dag voor een eigen voorziening. Wat niet is opgegeven, wordt overgenomen van de prijzen die op die dag golden. Een dag tot vandaag bouwt de prijsgeschiedenis en de rekening vanaf die dag opnieuw op.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Tarief",
+          "description": "De vermelding van de integratie."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Naam van de voorziening",
+          "description": "Welke van je eigen voorzieningen, op naam."
         },
         "from": {
-          "name": "Starts on",
-          "description": "The day the prices start. Today when left out."
+          "name": "Begint op",
+          "description": "De dag waarop de prijzen beginnen. Vandaag als het wordt weggelaten."
         },
         "replace": {
-          "name": "Replace",
-          "description": "Overwrite a price change that already starts on that day."
+          "name": "Vervangen",
+          "description": "Een prijswijziging overschrijven die op die dag al begint."
         },
         "base_rate_name": {
-          "name": "Name of the rate",
-          "description": "The name shown for the base rate."
+          "name": "Naam van het tarief",
+          "description": "De naam die voor het basistarief wordt getoond."
         },
         "base_rate": {
-          "name": "Price for one unit",
-          "description": "The base price for one unit."
+          "name": "Prijs per eenheid",
+          "description": "De basisprijs voor één eenheid."
         },
         "export_rate": {
-          "name": "Export price",
-          "description": "The price paid for each unit exported."
+          "name": "Terugleverprijs",
+          "description": "De prijs die voor elke teruggeleverde eenheid wordt betaald."
         },
         "standing_charge": {
-          "name": "Standing charge",
-          "description": "The charge for each day."
+          "name": "Vastrecht",
+          "description": "De kosten voor elke dag."
         },
         "levy": {
-          "name": "Monthly charge",
-          "description": "The charge for each month."
+          "name": "Maandelijkse kosten",
+          "description": "De kosten voor elke maand."
         },
         "vat_rate": {
-          "name": "VAT or sales tax, percent",
-          "description": "The tax rate."
+          "name": "Btw of omzetbelasting, in procenten",
+          "description": "Het belastingtarief."
         },
         "vat_included": {
-          "name": "Prices include tax",
-          "description": "Whether the prices already include the tax."
+          "name": "Prijzen inclusief belasting",
+          "description": "Of de prijzen de belasting al bevatten."
         },
         "periods": {
-          "name": "Timed rates",
-          "description": "A list of timed rates that replaces the timed rates of this price change. Each has a name, a rate, a start and an end time, and optionally days and a public holiday rule. Leave out to keep the ones in force, give an empty list to clear them."
+          "name": "Tijdgebonden tarieven",
+          "description": "Een lijst met tijdgebonden tarieven die de tijdgebonden tarieven van deze prijswijziging vervangt. Elk heeft een naam, een prijs, een begin- en eindtijd en eventueel dagen en een regel voor feestdagen. Laat weg om de geldende te houden, geef een lege lijst om ze te wissen."
         }
       }
     },
     "remove_rates": {
-      "name": "Remove rates",
-      "description": "Removes the price change that starts on a day, for a utility of your own. The days it covered take the change before it, and the history is rebuilt from that day.",
+      "name": "Prijzen verwijderen",
+      "description": "Verwijdert de prijswijziging die op een dag begint, voor een eigen voorziening. De dagen die ze dekte nemen de wijziging ervoor over en de geschiedenis wordt vanaf die dag opnieuw opgebouwd.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Tarief",
+          "description": "De vermelding van de integratie."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Naam van de voorziening",
+          "description": "Welke van je eigen voorzieningen, op naam."
         },
         "from": {
-          "name": "Starts on",
-          "description": "The start day of the price change to remove."
+          "name": "Begint op",
+          "description": "De begindag van de prijswijziging die wordt verwijderd."
         }
       }
     },
     "get_rates": {
-      "name": "Get rates",
-      "description": "Lists every set of prices of a utility of your own, the earliest first, with the set in force today.",
+      "name": "Prijzen ophalen",
+      "description": "Toont elke prijsreeks van een eigen voorziening, de oudste eerst, met de reeks die vandaag geldt.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Tarief",
+          "description": "De vermelding van de integratie."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Naam van de voorziening",
+          "description": "Welke van je eigen voorzieningen, op naam."
         }
       }
     }
@@ -1528,8 +1528,8 @@
       "description": "De opgeslagen prijzen van {tariff} vanaf {date} kwamen uit een versie die het archief sindsdien heeft vervangen. Voer de actie Prijzen herberekenen uit vanaf {date} om de juiste prijzen over je opgeslagen geschiedenis te schrijven, of wijzig in de opties onder Tarievenarchief wat er gebeurt."
     },
     "plan_replaced": {
-      "title": "Your plan moved to the plan that took over",
-      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
+      "title": "Je tarief is overgegaan naar het tarief dat het overnam",
+      "description": "{old} is beëindigd en de store noemt {new} als het tarief dat het overnam. Prijzen vanaf {date} gebruiken {new}, en eerdere dagen houden {old}. Als dat niet jouw tarief is, gebruik dan Opnieuw configureren om een ander te volgen."
     }
   },
   "config_subentries": {
@@ -1574,7 +1574,7 @@
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
             "utility_usage": "Continue",
-            "rate_add": "Add a later price change"
+            "rate_add": "Een latere prijswijziging toevoegen"
           }
         },
         "utility_period": {
@@ -1601,77 +1601,77 @@
           }
         },
         "rate_changes": {
-          "title": "Prices over time",
-          "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+          "title": "Prijzen in de tijd",
+          "description": "Elke prijswijziging geldt vanaf haar dag tot de volgende. Rekeningen houden de prijzen aan die op elke dag golden.\n\n{summary}",
           "menu_options": {
-            "rate_add": "Add a price change",
-            "rate_pick": "Edit a price change"
+            "rate_add": "Een prijswijziging toevoegen",
+            "rate_pick": "Een prijswijziging bewerken"
           }
         },
         "rate_add": {
-          "title": "Add a price change",
-          "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+          "title": "Een prijswijziging toevoegen",
+          "description": "De prijzen beginnen bij de laatst geldende. Wijzig alleen wat afwijkt. Een dag in het verleden bouwt de geschiedenis vanaf die dag opnieuw op.",
           "data": {
-            "start": "Starts on",
-            "base_rate_name": "Name of the rate",
-            "base_rate": "Price for one unit",
-            "standing_charge": "Standing charge",
-            "levy": "Monthly charge",
-            "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax",
-            "edit_timed": "Change the timed rates of this price change"
+            "start": "Begint op",
+            "base_rate_name": "Naam van het tarief",
+            "base_rate": "Prijs per eenheid",
+            "standing_charge": "Vastrecht",
+            "levy": "Maandelijkse kosten",
+            "vat_rate": "Btw of omzetbelasting, in procenten",
+            "vat_included": "De prijzen bevatten de belasting al",
+            "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen"
           }
         },
         "rate_pick": {
-          "title": "Edit a price change",
-          "description": "Pick the price change to edit or remove.",
+          "title": "Een prijswijziging bewerken",
+          "description": "Kies de prijswijziging die je wilt bewerken of verwijderen.",
           "data": {
-            "day": "Price change"
+            "day": "Prijswijziging"
           }
         },
         "rate_edit": {
-          "title": "Edit a price change",
+          "title": "Een prijswijziging bewerken",
           "data": {
-            "start": "Starts on",
-            "base_rate_name": "Name of the rate",
-            "base_rate": "Price for one unit",
-            "standing_charge": "Standing charge",
-            "levy": "Monthly charge",
-            "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax",
-            "remove": "Remove this price change",
-            "edit_timed": "Change the timed rates of this price change"
+            "start": "Begint op",
+            "base_rate_name": "Naam van het tarief",
+            "base_rate": "Prijs per eenheid",
+            "standing_charge": "Vastrecht",
+            "levy": "Maandelijkse kosten",
+            "vat_rate": "Btw of omzetbelasting, in procenten",
+            "vat_included": "De prijzen bevatten de belasting al",
+            "remove": "Deze prijswijziging verwijderen",
+            "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen"
           }
         },
         "rate_check": {
-          "title": "Check before saving",
+          "title": "Controleren voor het opslaan",
           "description": "{where}"
         },
         "reconfigure": {
-          "title": "Change this utility",
+          "title": "Deze voorziening wijzigen",
           "menu_options": {
-            "utility": "Name, prices and usage",
-            "rate_changes": "Prices over time"
+            "utility": "Naam, prijzen en verbruik",
+            "rate_changes": "Prijzen in de tijd"
           }
         },
         "rate_timed": {
-          "title": "Timed rates of this price change",
-          "description": "{timed}\n\nTimed rates replace the base price at the times they cover.",
+          "title": "Tijdgebonden tarieven van deze prijswijziging",
+          "description": "{timed}\n\nTijdgebonden tarieven vervangen de basisprijs op de tijden die ze dekken.",
           "menu_options": {
-            "rate_timed_add": "Add a timed rate",
-            "rate_timed_clear": "Remove the timed rates",
-            "rate_timed_done": "Continue"
+            "rate_timed_add": "Een tijdgebonden tarief toevoegen",
+            "rate_timed_clear": "De tijdgebonden tarieven verwijderen",
+            "rate_timed_done": "Doorgaan"
           }
         },
         "rate_timed_add": {
-          "title": "Timed rate",
+          "title": "Tijdgebonden tarief",
           "data": {
-            "name": "Name",
-            "rate": "Price for one unit",
-            "start": "Starts",
-            "end": "Ends",
-            "days": "Days",
-            "holidays": "Public holidays"
+            "name": "Naam",
+            "rate": "Prijs per eenheid",
+            "start": "Begint",
+            "end": "Eindigt",
+            "days": "Dagen",
+            "holidays": "Feestdagen"
           }
         }
       },
@@ -1681,8 +1681,8 @@
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",
-        "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-        "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+        "day_used": "Er begint al een prijswijziging op deze dag. Bewerk die of kies een andere dag.",
+        "too_many": "Je hebt de limiet van 100 prijswijzigingen bereikt. Verwijder eerst oude."
       },
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",

@@ -254,7 +254,7 @@
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
           "utility_usage": "Continue",
-          "rate_add": "Add a later price change"
+          "rate_add": "Tilføj en senere prisændring"
         }
       },
       "utility_period": {
@@ -281,70 +281,70 @@
         }
       },
       "rate_changes": {
-        "title": "Prices over time",
-        "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+        "title": "Priser over tid",
+        "description": "Hver prisændring gælder fra sin dag til den næste. Regninger beholder de priser, der gjaldt hver dag.\n\n{summary}",
         "menu_options": {
-          "rate_add": "Add a price change",
-          "rate_pick": "Edit a price change"
+          "rate_add": "Tilføj en prisændring",
+          "rate_pick": "Rediger en prisændring"
         }
       },
       "rate_add": {
-        "title": "Add a price change",
-        "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+        "title": "Tilføj en prisændring",
+        "description": "Priserne starter fra de senest gældende. Ændr kun det, der er anderledes. En dag i fortiden genopbygger historikken fra den dag.",
         "data": {
-          "start": "Starts on",
-          "base_rate_name": "Name of the rate",
-          "base_rate": "Price for one unit",
-          "standing_charge": "Standing charge",
-          "levy": "Monthly charge",
-          "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax",
-          "edit_timed": "Change the timed rates of this price change"
+          "start": "Starter den",
+          "base_rate_name": "Takstens navn",
+          "base_rate": "Pris pr. enhed",
+          "standing_charge": "Abonnement",
+          "levy": "Månedligt gebyr",
+          "vat_rate": "Moms eller salgsafgift, i procent",
+          "vat_included": "Priserne indeholder allerede afgiften",
+          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
         }
       },
       "rate_pick": {
-        "title": "Edit a price change",
-        "description": "Pick the price change to edit or remove.",
+        "title": "Rediger en prisændring",
+        "description": "Vælg den prisændring, du vil redigere eller fjerne.",
         "data": {
-          "day": "Price change"
+          "day": "Prisændring"
         }
       },
       "rate_edit": {
-        "title": "Edit a price change",
+        "title": "Rediger en prisændring",
         "data": {
-          "start": "Starts on",
-          "base_rate_name": "Name of the rate",
-          "base_rate": "Price for one unit",
-          "standing_charge": "Standing charge",
-          "levy": "Monthly charge",
-          "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax",
-          "remove": "Remove this price change",
-          "edit_timed": "Change the timed rates of this price change"
+          "start": "Starter den",
+          "base_rate_name": "Takstens navn",
+          "base_rate": "Pris pr. enhed",
+          "standing_charge": "Abonnement",
+          "levy": "Månedligt gebyr",
+          "vat_rate": "Moms eller salgsafgift, i procent",
+          "vat_included": "Priserne indeholder allerede afgiften",
+          "remove": "Fjern denne prisændring",
+          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
         }
       },
       "rate_check": {
-        "title": "Check before saving",
+        "title": "Tjek før du gemmer",
         "description": "{where}"
       },
       "rate_timed": {
-        "title": "Timed rates of this price change",
-        "description": "{timed}\n\nTimed rates replace the base price at the times they cover.",
+        "title": "Tidsbestemte takster for denne prisændring",
+        "description": "{timed}\n\nTidsbestemte takster erstatter grundprisen på de tidspunkter, de dækker.",
         "menu_options": {
-          "rate_timed_add": "Add a timed rate",
-          "rate_timed_clear": "Remove the timed rates",
-          "rate_timed_done": "Continue"
+          "rate_timed_add": "Tilføj en tidsbestemt takst",
+          "rate_timed_clear": "Fjern de tidsbestemte takster",
+          "rate_timed_done": "Fortsæt"
         }
       },
       "rate_timed_add": {
-        "title": "Timed rate",
+        "title": "Tidsbestemt takst",
         "data": {
-          "name": "Name",
-          "rate": "Price for one unit",
-          "start": "Starts",
-          "end": "Ends",
-          "days": "Days",
-          "holidays": "Public holidays"
+          "name": "Navn",
+          "rate": "Pris pr. enhed",
+          "start": "Starter",
+          "end": "Slutter",
+          "days": "Dage",
+          "holidays": "Helligdage"
         }
       }
     },
@@ -364,8 +364,8 @@
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
-      "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-      "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+      "day_used": "En prisændring starter allerede denne dag. Rediger den, eller vælg en anden dag.",
+      "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først."
     }
   },
   "entity": {
@@ -1234,88 +1234,88 @@
       }
     },
     "set_rates": {
-      "name": "Set rates",
-      "description": "Starts new prices on a day for a utility of your own. What is not given is copied from the prices in force that day. A day up to today rebuilds the price history and the bill from that day.",
+      "name": "Angiv priser",
+      "description": "Starter nye priser på en dag for en forsyning, du selv har oprettet. Det, der ikke er angivet, kopieres fra de priser, der gjaldt den dag. En dag til og med i dag genopbygger prishistorikken og regningen fra den dag.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Tarif",
+          "description": "Integrationens post."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, ved dens navn."
         },
         "from": {
-          "name": "Starts on",
-          "description": "The day the prices start. Today when left out."
+          "name": "Starter den",
+          "description": "Den dag priserne starter. I dag, hvis den udelades."
         },
         "replace": {
-          "name": "Replace",
-          "description": "Overwrite a price change that already starts on that day."
+          "name": "Erstat",
+          "description": "Overskriv en prisændring, der allerede starter den dag."
         },
         "base_rate_name": {
-          "name": "Name of the rate",
-          "description": "The name shown for the base rate."
+          "name": "Takstens navn",
+          "description": "Navnet, der vises for grundtaksten."
         },
         "base_rate": {
-          "name": "Price for one unit",
-          "description": "The base price for one unit."
+          "name": "Pris pr. enhed",
+          "description": "Grundprisen for én enhed."
         },
         "export_rate": {
-          "name": "Export price",
-          "description": "The price paid for each unit exported."
+          "name": "Eksportpris",
+          "description": "Prisen for hver eksporteret enhed."
         },
         "standing_charge": {
-          "name": "Standing charge",
-          "description": "The charge for each day."
+          "name": "Abonnement",
+          "description": "Gebyret for hver dag."
         },
         "levy": {
-          "name": "Monthly charge",
-          "description": "The charge for each month."
+          "name": "Månedligt gebyr",
+          "description": "Gebyret for hver måned."
         },
         "vat_rate": {
-          "name": "VAT or sales tax, percent",
-          "description": "The tax rate."
+          "name": "Moms eller salgsafgift, i procent",
+          "description": "Afgiftssatsen."
         },
         "vat_included": {
-          "name": "Prices include tax",
-          "description": "Whether the prices already include the tax."
+          "name": "Priserne inkluderer afgift",
+          "description": "Om priserne allerede indeholder afgiften."
         },
         "periods": {
-          "name": "Timed rates",
-          "description": "A list of timed rates that replaces the timed rates of this price change. Each has a name, a rate, a start and an end time, and optionally days and a public holiday rule. Leave out to keep the ones in force, give an empty list to clear them."
+          "name": "Tidsbestemte takster",
+          "description": "En liste over tidsbestemte takster, der erstatter de tidsbestemte takster for denne prisændring. Hver har et navn, en pris, et start- og et sluttidspunkt og eventuelt dage og en regel for helligdage. Udelad for at beholde de gældende, giv en tom liste for at rydde dem."
         }
       }
     },
     "remove_rates": {
-      "name": "Remove rates",
-      "description": "Removes the price change that starts on a day, for a utility of your own. The days it covered take the change before it, and the history is rebuilt from that day.",
+      "name": "Fjern priser",
+      "description": "Fjerner den prisændring, der starter en dag, for en forsyning, du selv har oprettet. De dage, den dækkede, tager ændringen før den, og historikken genopbygges fra den dag.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Tarif",
+          "description": "Integrationens post."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, ved dens navn."
         },
         "from": {
-          "name": "Starts on",
-          "description": "The start day of the price change to remove."
+          "name": "Starter den",
+          "description": "Startdagen for den prisændring, der skal fjernes."
         }
       }
     },
     "get_rates": {
-      "name": "Get rates",
-      "description": "Lists every set of prices of a utility of your own, the earliest first, with the set in force today.",
+      "name": "Hent priser",
+      "description": "Viser hvert prissæt for en forsyning, du selv har oprettet, det tidligste først, med det der gælder i dag.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Tarif",
+          "description": "Integrationens post."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, ved dens navn."
         }
       }
     }
@@ -1528,8 +1528,8 @@
       "description": "De gemte priser for {tariff} fra {date} stammer fra en revision, som tarifdatabasen siden har erstattet. Kør handlingen Genopbyg priser fra {date} for at skrive de rigtige priser over din gemte historik, eller ændr, hvad der sker, i indstillingerne under Tarifdatabase."
     },
     "plan_replaced": {
-      "title": "Your plan moved to the plan that took over",
-      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
+      "title": "Din tarif er flyttet til den tarif, der overtog",
+      "description": "{old} sluttede, og butikken angiver {new} som den tarif, der overtog. Priser fra {date} bruger {new}, og tidligere dage beholder {old}. Hvis det ikke er din tarif, så brug Omkonfigurer for at følge en anden."
     }
   },
   "config_subentries": {
@@ -1574,7 +1574,7 @@
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
             "utility_usage": "Continue",
-            "rate_add": "Add a later price change"
+            "rate_add": "Tilføj en senere prisændring"
           }
         },
         "utility_period": {
@@ -1601,77 +1601,77 @@
           }
         },
         "rate_changes": {
-          "title": "Prices over time",
-          "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+          "title": "Priser over tid",
+          "description": "Hver prisændring gælder fra sin dag til den næste. Regninger beholder de priser, der gjaldt hver dag.\n\n{summary}",
           "menu_options": {
-            "rate_add": "Add a price change",
-            "rate_pick": "Edit a price change"
+            "rate_add": "Tilføj en prisændring",
+            "rate_pick": "Rediger en prisændring"
           }
         },
         "rate_add": {
-          "title": "Add a price change",
-          "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+          "title": "Tilføj en prisændring",
+          "description": "Priserne starter fra de senest gældende. Ændr kun det, der er anderledes. En dag i fortiden genopbygger historikken fra den dag.",
           "data": {
-            "start": "Starts on",
-            "base_rate_name": "Name of the rate",
-            "base_rate": "Price for one unit",
-            "standing_charge": "Standing charge",
-            "levy": "Monthly charge",
-            "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax",
-            "edit_timed": "Change the timed rates of this price change"
+            "start": "Starter den",
+            "base_rate_name": "Takstens navn",
+            "base_rate": "Pris pr. enhed",
+            "standing_charge": "Abonnement",
+            "levy": "Månedligt gebyr",
+            "vat_rate": "Moms eller salgsafgift, i procent",
+            "vat_included": "Priserne indeholder allerede afgiften",
+            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
           }
         },
         "rate_pick": {
-          "title": "Edit a price change",
-          "description": "Pick the price change to edit or remove.",
+          "title": "Rediger en prisændring",
+          "description": "Vælg den prisændring, du vil redigere eller fjerne.",
           "data": {
-            "day": "Price change"
+            "day": "Prisændring"
           }
         },
         "rate_edit": {
-          "title": "Edit a price change",
+          "title": "Rediger en prisændring",
           "data": {
-            "start": "Starts on",
-            "base_rate_name": "Name of the rate",
-            "base_rate": "Price for one unit",
-            "standing_charge": "Standing charge",
-            "levy": "Monthly charge",
-            "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax",
-            "remove": "Remove this price change",
-            "edit_timed": "Change the timed rates of this price change"
+            "start": "Starter den",
+            "base_rate_name": "Takstens navn",
+            "base_rate": "Pris pr. enhed",
+            "standing_charge": "Abonnement",
+            "levy": "Månedligt gebyr",
+            "vat_rate": "Moms eller salgsafgift, i procent",
+            "vat_included": "Priserne indeholder allerede afgiften",
+            "remove": "Fjern denne prisændring",
+            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
           }
         },
         "rate_check": {
-          "title": "Check before saving",
+          "title": "Tjek før du gemmer",
           "description": "{where}"
         },
         "reconfigure": {
-          "title": "Change this utility",
+          "title": "Skift denne forsyning",
           "menu_options": {
-            "utility": "Name, prices and usage",
-            "rate_changes": "Prices over time"
+            "utility": "Navn, priser og forbrug",
+            "rate_changes": "Priser over tid"
           }
         },
         "rate_timed": {
-          "title": "Timed rates of this price change",
-          "description": "{timed}\n\nTimed rates replace the base price at the times they cover.",
+          "title": "Tidsbestemte takster for denne prisændring",
+          "description": "{timed}\n\nTidsbestemte takster erstatter grundprisen på de tidspunkter, de dækker.",
           "menu_options": {
-            "rate_timed_add": "Add a timed rate",
-            "rate_timed_clear": "Remove the timed rates",
-            "rate_timed_done": "Continue"
+            "rate_timed_add": "Tilføj en tidsbestemt takst",
+            "rate_timed_clear": "Fjern de tidsbestemte takster",
+            "rate_timed_done": "Fortsæt"
           }
         },
         "rate_timed_add": {
-          "title": "Timed rate",
+          "title": "Tidsbestemt takst",
           "data": {
-            "name": "Name",
-            "rate": "Price for one unit",
-            "start": "Starts",
-            "end": "Ends",
-            "days": "Days",
-            "holidays": "Public holidays"
+            "name": "Navn",
+            "rate": "Pris pr. enhed",
+            "start": "Starter",
+            "end": "Slutter",
+            "days": "Dage",
+            "holidays": "Helligdage"
           }
         }
       },
@@ -1681,8 +1681,8 @@
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",
-        "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-        "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+        "day_used": "En prisændring starter allerede denne dag. Rediger den, eller vælg en anden dag.",
+        "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først."
       },
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
