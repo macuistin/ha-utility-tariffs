@@ -104,6 +104,8 @@ change and how many of the 100 changes a utility can hold are used.
   and the bill from its first affected day, at once. The check page says how many days. A future
   change rebuilds nothing and starts on its day. Nothing reloads.
 
+To change the timed rates of a change, switch on **Change the timed rates of this price change** on its page. A menu then lists them, and offers to add one or remove them all, before the check page.
+
 At setup, the **Timed rates** menu also offers **Add a later price change**.
 
 An automation can do the same with three actions. Each takes the integration as `config_entry_id`
@@ -116,10 +118,17 @@ data:
   from: "2026-12-20"   # defaults to today
   base_rate: 1.10      # only what changes; the rest is copied from the prices in force that day
   replace: false       # true to overwrite a change that already starts on that day
+  periods:             # optional: replaces the timed rates of this change
+    - name: Night
+      rate: 0.40
+      start: "23:00:00"
+      end: "08:00:00"
+      days: [sat, sun]   # optional, every day when left out
+      holidays: normal   # optional: normal, weekend or sunday
 ```
 
 `set_rates` accepts `base_rate_name`, `base_rate`, `export_rate`, `standing_charge`, `levy`,
-`vat_rate` and `vat_included`. `remove_rates` takes `from` and removes the change that starts on
+`vat_rate`, `vat_included` and `periods`. Without `periods` a new change copies the timed rates in force that day, and an empty list clears them. A timed rate that starts and ends at the same time is refused. `remove_rates` takes `from` and removes the change that starts on
 that day. `get_rates` answers with `rates` (the first prices with `from` empty, then each change,
 earliest first), `in_force` and `maximum`. `set_rates` and `remove_rates` answer with `rebuilt`,
 `first_day` and `hours_written`.

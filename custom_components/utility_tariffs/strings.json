@@ -298,7 +298,8 @@
           "standing_charge": "Standing charge",
           "levy": "Monthly charge",
           "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax"
+          "vat_included": "The prices already include the tax",
+          "edit_timed": "Change the timed rates of this price change"
         }
       },
       "rate_pick": {
@@ -318,12 +319,33 @@
           "levy": "Monthly charge",
           "vat_rate": "VAT or sales tax, percent",
           "vat_included": "The prices already include the tax",
-          "remove": "Remove this price change"
+          "remove": "Remove this price change",
+          "edit_timed": "Change the timed rates of this price change"
         }
       },
       "rate_check": {
         "title": "Check before saving",
         "description": "{where}"
+      },
+      "rate_timed": {
+        "title": "Timed rates of this price change",
+        "description": "{timed}\n\nTimed rates replace the base price at the times they cover.",
+        "menu_options": {
+          "rate_timed_add": "Add a timed rate",
+          "rate_timed_clear": "Remove the timed rates",
+          "rate_timed_done": "Continue"
+        }
+      },
+      "rate_timed_add": {
+        "title": "Timed rate",
+        "data": {
+          "name": "Name",
+          "rate": "Price for one unit",
+          "start": "Starts",
+          "end": "Ends",
+          "days": "Days",
+          "holidays": "Public holidays"
+        }
       }
     },
     "abort": {
@@ -1258,6 +1280,10 @@
         "vat_included": {
           "name": "Prices include tax",
           "description": "Whether the prices already include the tax."
+        },
+        "periods": {
+          "name": "Timed rates",
+          "description": "A list of timed rates that replaces the timed rates of this price change. Each has a name, a rate, a start and an end time, and optionally days and a public holiday rule. Leave out to keep the ones in force, give an empty list to clear them."
         }
       }
     },
@@ -1592,7 +1618,8 @@
             "standing_charge": "Standing charge",
             "levy": "Monthly charge",
             "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax"
+            "vat_included": "The prices already include the tax",
+            "edit_timed": "Change the timed rates of this price change"
           }
         },
         "rate_pick": {
@@ -1612,7 +1639,8 @@
             "levy": "Monthly charge",
             "vat_rate": "VAT or sales tax, percent",
             "vat_included": "The prices already include the tax",
-            "remove": "Remove this price change"
+            "remove": "Remove this price change",
+            "edit_timed": "Change the timed rates of this price change"
           }
         },
         "rate_check": {
@@ -1624,6 +1652,26 @@
           "menu_options": {
             "utility": "Name, prices and usage",
             "rate_changes": "Prices over time"
+          }
+        },
+        "rate_timed": {
+          "title": "Timed rates of this price change",
+          "description": "{timed}\n\nTimed rates replace the base price at the times they cover.",
+          "menu_options": {
+            "rate_timed_add": "Add a timed rate",
+            "rate_timed_clear": "Remove the timed rates",
+            "rate_timed_done": "Continue"
+          }
+        },
+        "rate_timed_add": {
+          "title": "Timed rate",
+          "data": {
+            "name": "Name",
+            "rate": "Price for one unit",
+            "start": "Starts",
+            "end": "Ends",
+            "days": "Days",
+            "holidays": "Public holidays"
           }
         }
       },

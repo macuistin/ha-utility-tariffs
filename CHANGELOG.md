@@ -10,6 +10,10 @@ Each release has a section here. The release workflow publishes the section for 
 - **A plan that ends is followed to the plan that took over.** When the store says a plan has ended and names the plan that took over (`replaced_by`), your tariff moves to that plan from the day the old one ended, in the same area. Earlier days keep the old plan, as after Reconfigure, and a repair names both plans. Several ended plans can name the same one. With no successor, or no area that fits, nothing changes and the repair asks you to choose a plan, as before. Nothing to do on upgrade.
 - **A closed bill of a utility of your own is priced under the prices of each day.** When a dated price change fell inside the last bill, or inside an earlier bill, the Last bill sensor priced the whole bill at today's prices. It now prices each day under the set of prices in force on it, so the total matches what you were billed. The saving and cheap-share figures still use today's prices for the whole period, as the changelog of 1.8 says. Nothing to do on upgrade.
 
+**Added**
+
+- **Timed rates in a dated price change.** The `set_rates` action accepts `periods`, a list of timed rates that replaces those of the change. Left out, a new change copies the timed rates in force that day, and an empty list clears them. The **Add a price change** and **Edit a price change** pages have a switch, **Change the timed rates of this price change**, that opens a menu to add a timed rate or remove them all. Nothing to do on upgrade. Part of #153.
+
 ## 1.10.0b4
 
 This beta adds dated price changes for a utility of your own, and bills a network plan and a supply plan together. Tell us if a price change does not take effect on its day, or if a pair of plans bills a wrong total.

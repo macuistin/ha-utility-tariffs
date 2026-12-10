@@ -54,6 +54,8 @@ def rates_for(
 ) -> dict[str, Any]:
     """The rates in force on *day* with *changes* put over them, checked before they are kept."""
     rates = {**rates_in_force(coordinator.fuel.data, day), **changes}
+    if any(p["start"] == p["end"] for p in rates.get("periods", ())):
+        raise RateChangeError("invalid_tariff")
     why = problem_with(rates, coordinator.fuel.title, coordinator.hass.config.currency)
     if why is not None:
         raise RateChangeError("invalid_tariff")
