@@ -19,6 +19,7 @@ from utility_tariffs_lib.tariff import (
     price_period,
 )
 
+from .bill import add_bills, in_step, network_view, supply_view
 from .bill_period import period_dates, period_rules
 from .const import CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR
 from .coordinator import TariffData
@@ -52,10 +53,36 @@ def battery_of(options: Mapping[str, Any], opening: float | None) -> Battery | N
     return Battery(float(capacity), opening, float(options.get(CONF_BATTERY_WEAR, 0.0)))
 
 
+def add_savings(network: DefinitionSavings, supply: DefinitionSavings) -> DefinitionSavings:
+    """The savings of two plans billed over the same readings, as one.
+
+    Each plan prices the same energy, so the two bills and the value of the stored energy add. The
+    wear is the battery's, not a plan's, so it is counted once.
+    """
+    difference = network.bill_difference + supply.bill_difference
+    stored = network.stored_energy_value + supply.stored_energy_value
+    return replace(
+        network,
+        without_system=add_bills(network.without_system, supply.without_system),
+        actual=add_bills(network.actual, supply.actual),
+        bill_difference=difference,
+        stored_energy_value=stored,
+        total=difference + stored - network.battery_wear,
+    )
+
+
 def saving_so_far(
     history: SlotHistory, data: TariffData, options: Mapping[str, Any], now: datetime
 ) -> DefinitionSavings | None:
-    """The saving this bill period so far, or None while no house load has been recorded."""
+    """The saving this bill period so far, or None while no house load has been recorded.
+
+    For a network plan and a supply plan, the savings of each over the same bill dates, added.
+    """
+    if data.pair is not None:
+        shared = in_step(data, options)
+        network = saving_so_far(history, network_view(data), shared, now)
+        supply = saving_so_far(history, supply_view(data), shared, now)
+        return None if network is None or supply is None else add_savings(network, supply)
     definition = data.definition
     today = now.astimezone(definition.timezone).date()
     rules = period_rules(options, data.is_holiday)
@@ -82,14 +109,20 @@ def battery_saving(
     would count as saved. With no battery discharge recorded the battery saved nothing.
     """
     actual = saving.actual
+    if data.pair is not None:
+        options = in_step(data, options)
     first = actual.priced_from or actual.first_day
     days = history.between(first, actual.through)
     if not any(day.total("battery_discharge") for day in days):
         return Decimal(0)
     without = SlotHistory.from_days(history.tz, [_without_battery(day) for day in days])
     rules = replace(period_rules(options, data.is_holiday), since=actual.priced_from)
-    bill = price_period(without, data.definition, actual.through, rules)
-    difference = (bill.priced.total - actual.priced.total).quantize(_CENT, ROUND_HALF_UP)
+    plans = [data.definition] + ([data.pair.definition] if data.pair is not None else [])
+    total = sum(
+        (price_period(without, plan, actual.through, rules).priced.total for plan in plans),
+        Decimal(0),
+    )
+    difference = (total - actual.priced.total).quantize(_CENT, ROUND_HALF_UP)
     return difference + saving.stored_energy_value - saving.battery_wear
 
 

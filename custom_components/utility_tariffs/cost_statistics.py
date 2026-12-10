@@ -57,7 +57,7 @@ from .price_rebuild import revisions_since
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
-    from .coordinator import TariffCoordinator
+    from .coordinator import TariffCoordinator, TariffData
 
 _LOGGER = logging.getLogger(__name__)
 _VERSION = 1
@@ -67,6 +67,12 @@ _EARLIEST = date(2000, 1, 1)
 MAX_HOLD_DAYS = 7
 FLOWS: tuple[Literal["import", "export"], ...] = ("import", "export")
 _NAMES = {"import": "import cost", "export": "export compensation"}
+
+
+def _standing(data: TariffData) -> Decimal:
+    """The fixed charge for a day: both plans' of a network plan and a supply plan."""
+    charge = standing_charge_per_day(data.definition)
+    return charge if data.pair is None else charge + standing_charge_per_day(data.pair.definition)
 
 
 @dataclass(frozen=True)
@@ -133,7 +139,7 @@ class CostStatistics:
         prices, missing, revisions = found
         basis = CostBasis(
             prices,
-            standing_charge_per_day(data.definition),
+            _standing(data),
             dt_util.utcnow().replace(minute=0, second=0, microsecond=0),
             self._tiers(revisions, days[0].day),
         )

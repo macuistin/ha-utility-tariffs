@@ -24,6 +24,7 @@ from .bill_summary import statement
 from .coordinator import TariffData
 from .labels import Labels
 from .plan_memory import definition_on
+from .savings import add_savings
 
 PROJECTION_DAYS = 7  # the recent whole days whose average sets the pace of the projection
 DAILY_DAYS = 62  # the most recent days listed, so a long bill period keeps the attribute small
@@ -183,6 +184,11 @@ def _day_saving(
     history: SlotHistory, data: TariffData, options: Mapping[str, Any], day: date
 ) -> DefinitionSavings | None:
     """One day priced on its own: a period charge is shared by the days priced."""
+    if data.pair is not None:
+        shared = in_step(data, options)
+        network = _day_saving(history, network_view(data), shared, day)
+        supply = _day_saving(history, supply_view(data), shared, day)
+        return None if network is None or supply is None else add_savings(network, supply)
     rules = replace(period_rules(options, data.is_holiday), since=day)
     try:
         return definition_savings(history, data.definition, day, SavingsOptions(None, rules))

@@ -10,6 +10,10 @@ Each release has a section here. The release workflow publishes the section for 
 - **A plan that ends is followed to the plan that took over.** When the store says a plan has ended and names the plan that took over (`replaced_by`), your tariff moves to that plan from the day the old one ended, in the same area. Earlier days keep the old plan, as after Reconfigure, and a repair names both plans. Several ended plans can name the same one. With no successor, or no area that fits, nothing changes and the repair asks you to choose a plan, as before. Nothing to do on upgrade.
 - **A closed bill of a utility of your own is priced under the prices of each day.** When a dated price change fell inside the last bill, or inside an earlier bill, the Last bill sensor priced the whole bill at today's prices. It now prices each day under the set of prices in force on it, so the total matches what you were billed. The saving and cheap-share figures still use today's prices for the whole period, as the changelog of 1.8 says. Nothing to do on upgrade.
 
+**Changed**
+
+- **The savings and the cost statistics follow a network plan and a supply plan together.** Where you follow a pair of plans, the saving this bill period, its solar and battery parts and the saving on each day of the bill are the savings on each plan added, and the Energy dashboard cost adds the supply plan's standing charge to the network plan's. The cheap-share figure, the tier steps of the cost statistics and the **Tariff history** sensor still follow the network plan alone. Nothing to do on upgrade. Part of #126.
+
 **Added**
 
 - **Timed rates in a dated price change.** The `set_rates` action accepts `periods`, a list of timed rates that replaces those of the change. Left out, a new change copies the timed rates in force that day, and an empty list clears them. The **Add a price change** and **Edit a price change** pages have a switch, **Change the timed rates of this price change**, that opens a menu to add a timed rate or remove them all. Nothing to do on upgrade. Part of #153.
