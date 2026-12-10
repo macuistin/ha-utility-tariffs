@@ -41,7 +41,7 @@ def supply_view(data: TariffData) -> TariffData:
     pair = data.pair
     return replace(
         data, definition=pair.definition, revisions=pair.revisions,
-        period_revisions=pair.period_revisions, past_plans=(), pair=None,
+        period_revisions=pair.period_revisions, past_plans=(), pair=None, own_revisions=(),
     )
 
 
@@ -184,7 +184,9 @@ def _across_plans(
     try:
         first = price_period(history, data.definition, through, rules).first_day
         plans = plans_between(
-            data.past_plans, current or (Revision(first, data.definition),), (first, through)
+            data.past_plans,
+            current or data.own_revisions or (Revision(first, data.definition),),
+            (first, through),
         )
         return price_period_revised(history, plans, through, rules)
     except MissingLoad:

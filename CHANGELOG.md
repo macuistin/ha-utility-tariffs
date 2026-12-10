@@ -8,6 +8,7 @@ Each release has a section here. The release workflow publishes the section for 
 **Fixes**
 
 - **A plan that ends is followed to the plan that took over.** When the store says a plan has ended and names the plan that took over (`replaced_by`), your tariff moves to that plan from the day the old one ended, in the same area. Earlier days keep the old plan, as after Reconfigure, and a repair names both plans. Several ended plans can name the same one. With no successor, or no area that fits, nothing changes and the repair asks you to choose a plan, as before. Nothing to do on upgrade.
+- **A closed bill of a utility of your own is priced under the prices of each day.** When a dated price change fell inside the last bill, or inside an earlier bill, the Last bill sensor priced the whole bill at today's prices. It now prices each day under the set of prices in force on it, so the total matches what you were billed. The saving and cheap-share figures still use today's prices for the whole period, as the changelog of 1.8 says. Nothing to do on upgrade.
 
 ## 1.10.0b4
 
