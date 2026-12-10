@@ -1500,6 +1500,10 @@
     "tariff_corrected": {
       "title": "La base de tarifs a corrigé les prix de {tariff}",
       "description": "Les prix enregistrés de {tariff} à partir du {date} viennent d'une révision que la base de tarifs a depuis remplacée. Lancez l'action Recalculer les prix à partir du {date} pour écrire les bons prix sur votre historique enregistré, ou modifiez ce qui se passe dans les options, sous Base de tarifs."
+    },
+    "plan_replaced": {
+      "title": "Your plan moved to the plan that took over",
+      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
     }
   },
   "config_subentries": {

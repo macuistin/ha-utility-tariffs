@@ -1500,6 +1500,10 @@
     "tariff_corrected": {
       "title": "Der Tarifspeicher hat die Preise von {tariff} korrigiert",
       "description": "Die gespeicherten Preise von {tariff} ab dem {date} stammen aus einer Fassung, die der Tarifspeicher inzwischen ersetzt hat. Führe die Aktion „Preise neu berechnen“ ab dem {date} aus, um die richtigen Preise über deinen gespeicherten Verlauf zu schreiben, oder ändere in den Optionen unter Tarifspeicher, was geschieht."
+    },
+    "plan_replaced": {
+      "title": "Your plan moved to the plan that took over",
+      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
     }
   },
   "config_subentries": {

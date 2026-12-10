@@ -1500,6 +1500,10 @@
     "tariff_corrected": {
       "title": "Het archief heeft de prijzen van {tariff} gecorrigeerd",
       "description": "De opgeslagen prijzen van {tariff} vanaf {date} kwamen uit een versie die het archief sindsdien heeft vervangen. Voer de actie Prijzen herberekenen uit vanaf {date} om de juiste prijzen over je opgeslagen geschiedenis te schrijven, of wijzig in de opties onder Tarievenarchief wat er gebeurt."
+    },
+    "plan_replaced": {
+      "title": "Your plan moved to the plan that took over",
+      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
     }
   },
   "config_subentries": {

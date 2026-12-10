@@ -1500,6 +1500,10 @@
     "tariff_corrected": {
       "title": "Tarifdatabasen har rettet priserne for {tariff}",
       "description": "De gemte priser for {tariff} fra {date} stammer fra en revision, som tarifdatabasen siden har erstattet. Kør handlingen Genopbyg priser fra {date} for at skrive de rigtige priser over din gemte historik, eller ændr, hvad der sker, i indstillingerne under Tarifdatabase."
+    },
+    "plan_replaced": {
+      "title": "Your plan moved to the plan that took over",
+      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
     }
   },
   "config_subentries": {
