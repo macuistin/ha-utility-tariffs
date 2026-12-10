@@ -1235,15 +1235,15 @@
     },
     "set_rates": {
       "name": "Preise festlegen",
-      "description": "Beginnt an einem Tag mit neuen Preisen für eine eigene Versorgung. Was nicht angegeben ist, wird von den Preisen übernommen, die an diesem Tag galten. Ein Tag bis heute baut den Preisverlauf und die Rechnung ab diesem Tag neu auf.",
+      "description": "Beginnt an einem Tag mit neuen Preisen für einen eigenen Versorger. Was nicht angegeben ist, wird von den Preisen übernommen, die an diesem Tag galten. Ein Tag bis heute baut den Preisverlauf und die Rechnung ab diesem Tag neu auf.",
       "fields": {
         "config_entry_id": {
           "name": "Tarif",
           "description": "Der Integrationseintrag."
         },
         "utility": {
-          "name": "Name der Versorgung",
-          "description": "Welche deiner eigenen Versorgungen, mit ihrem Namen."
+          "name": "Name des Versorgers",
+          "description": "Welcher deiner eigenen Versorger, mit seinem Namen."
         },
         "from": {
           "name": "Gilt ab",
@@ -1289,15 +1289,15 @@
     },
     "remove_rates": {
       "name": "Preise entfernen",
-      "description": "Entfernt die Preisänderung, die an einem Tag beginnt, für eine eigene Versorgung. Die betroffenen Tage übernehmen die Änderung davor, und der Verlauf wird ab diesem Tag neu aufgebaut.",
+      "description": "Entfernt die Preisänderung, die an einem Tag beginnt, für einen eigenen Versorger. Die betroffenen Tage übernehmen die Änderung davor, und der Verlauf wird ab diesem Tag neu aufgebaut.",
       "fields": {
         "config_entry_id": {
           "name": "Tarif",
           "description": "Der Integrationseintrag."
         },
         "utility": {
-          "name": "Name der Versorgung",
-          "description": "Welche deiner eigenen Versorgungen, mit ihrem Namen."
+          "name": "Name des Versorgers",
+          "description": "Welcher deiner eigenen Versorger, mit seinem Namen."
         },
         "from": {
           "name": "Gilt ab",
@@ -1307,15 +1307,15 @@
     },
     "get_rates": {
       "name": "Preise abrufen",
-      "description": "Listet jede Preisgruppe einer eigenen Versorgung auf, die früheste zuerst, mit der heute geltenden.",
+      "description": "Listet jede Preisgruppe eines eigenen Versorgers auf, die früheste zuerst, mit der heute geltenden.",
       "fields": {
         "config_entry_id": {
           "name": "Tarif",
           "description": "Der Integrationseintrag."
         },
         "utility": {
-          "name": "Name der Versorgung",
-          "description": "Welche deiner eigenen Versorgungen, mit ihrem Namen."
+          "name": "Name des Versorgers",
+          "description": "Welcher deiner eigenen Versorger, mit seinem Namen."
         }
       }
     }
@@ -1648,7 +1648,7 @@
           "description": "{where}"
         },
         "reconfigure": {
-          "title": "Diese Versorgung ändern",
+          "title": "Diesen Versorger ändern",
           "menu_options": {
             "utility": "Name, Preise und Verbrauch",
             "rate_changes": "Preise im Zeitverlauf"
