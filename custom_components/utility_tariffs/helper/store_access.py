@@ -189,6 +189,15 @@ class TariffStoreAccess:
         block = await self._run(lambda: self._store.country(country))
         return dict(block["providers"][provider]["tariffs"][tariff]["revisions"])
 
+    async def async_replaced_by(
+        self, country: str, provider: str, tariff: str
+    ) -> tuple[str, str] | None:
+        """(provider, tariff) the store names as the plan that took over, or None."""
+        block = await self._run(lambda: self._store.country(country))
+        target = block["providers"][provider]["tariffs"][tariff].get("replaced_by")
+        found, _, name = (target or "").partition("/")
+        return (found, name) if name else None
+
     async def async_is_holiday(
         self, country: str, region: str | None = None
     ) -> Callable[[date], bool]:

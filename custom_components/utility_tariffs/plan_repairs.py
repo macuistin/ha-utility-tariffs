@@ -6,7 +6,7 @@ named by its subentry.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING
 
 from homeassistant.helpers import issue_registry as ir
@@ -34,6 +34,7 @@ ISSUE_DISCOUNT_ENDING = "discount_ending"
 ISSUE_STORE_UNREACHED = "store_unreached"
 ISSUE_PLAN_ENDED = "plan_ended"
 ISSUE_PLAN_WITHDRAWN = "plan_withdrawn"
+ISSUE_PLAN_REPLACED = "plan_replaced"
 ISSUE_METER_REUSED = "meter_reused"
 
 
@@ -49,6 +50,10 @@ class PlanRepairs:
         title = {"tariff": self._fuel.title}
         self._set(ISSUE_PLAN_ENDED, title if gone == "ended" else None)
         self._set(ISSUE_PLAN_WITHDRAWN, title if gone == "withdrawn" else None)
+
+    def set_replaced(self, old: str, new: str, day: date) -> None:
+        """Tell the household its ended plan was replaced by the plan the store names."""
+        self._set(ISSUE_PLAN_REPLACED, {"old": old, "new": new, "date": day.isoformat()})
 
     def check_meters(self) -> None:
         """Raise a repair for a sensor saved as two meters, and clear it once they differ.

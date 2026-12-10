@@ -1500,6 +1500,10 @@
     "tariff_corrected": {
       "title": "L'archivio ha corretto i prezzi di {tariff}",
       "description": "I prezzi salvati di {tariff} dal {date} provenivano da una revisione che l'archivio ha poi sostituito. Esegui l'azione Ricalcola prezzi dal {date} per scrivere i prezzi corretti sul tuo storico salvato, oppure cambia cosa succede nelle opzioni, in Archivio delle tariffe."
+    },
+    "plan_replaced": {
+      "title": "Your plan moved to the plan that took over",
+      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
     }
   },
   "config_subentries": {

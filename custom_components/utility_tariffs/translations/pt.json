@@ -1500,6 +1500,10 @@
     "tariff_corrected": {
       "title": "O repositório de tarifários corrigiu os preços de {tariff}",
       "description": "Os preços guardados de {tariff} desde {date} vieram de uma revisão que o repositório de tarifários entretanto substituiu. Execute a ação Reconstruir preços a partir de {date} para escrever os preços certos sobre o seu histórico guardado, ou altere o que acontece nas opções, em Repositório de tarifários."
+    },
+    "plan_replaced": {
+      "title": "Your plan moved to the plan that took over",
+      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
     }
   },
   "config_subentries": {

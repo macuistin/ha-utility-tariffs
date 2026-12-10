@@ -56,11 +56,12 @@ from .const import (
     SERVICE_ELECTRICITY,
 )
 from .discounts import DiscountEnd, discount_end, with_discounts
-from .freshness import STATUS_CURRENT, plan_status
+from .freshness import STATUS_CURRENT, STATUS_ENDED, plan_status
 from .fuel import Fuel
 from .labels import Labels, async_labels
 from .manual import changes_of, revisions_of, uses_holidays
 from .pair import merge_slots
+from .plan_follow import find_move
 from .plan_memory import PastPlan
 from .plan_reader import FEED_PAST_DAYS, STORE_ERRORS, PlanReader
 from .plan_repairs import FEED_HORIZON_DAYS, PRICES_LATE_HOUR, PlanRepairs
@@ -204,6 +205,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self.cost_stats: CostStatistics | None = None
         # "ended" or "withdrawn" while the store can no longer give this plan's prices.
         self._gone: str | None = None
+        self._moving = False  # a move to the successor is being made, so it is not made twice
         self.rebuilder = PriceRebuilder(hass, self)
         self.repairs = PlanRepairs(hass, self.fuel)
         # The words sensors put in attributes. English until the fuel starts, then the home's.
@@ -321,6 +323,8 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             data = await self._read(today)
         except STORE_ERRORS as err:
             self._gone = await self._gone_state(today)
+            if self._gone == STATUS_ENDED and await self._follow_successor(today):
+                return await self._async_update_data()
             self.repairs.set_gone(self._gone)
             if self._gone is not None and self.data is None:
                 raise UpdateFailed(
@@ -346,6 +350,21 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             self.hass, self._check_corrections(), "utility_tariffs correction check"
         )
         return data
+
+    async def _follow_successor(self, today: date) -> bool:
+        """Move the fuel to the plan that took over from an ended one. Whether it was moved."""
+        if self._moving or CONF_MANUAL in self.fuel.data:
+            return False
+        self._moving = True
+        try:
+            move = await find_move(self._access, self.fuel.data, today)
+            if move is None:
+                return False
+            self.fuel.async_update(self.hass, move.data)
+            self.repairs.set_replaced(move.old_name, move.new_name, move.first_day)
+            return True
+        finally:
+            self._moving = False
 
     async def _check_corrections(self) -> None:
         """Look for a corrected revision and, by the chosen mode, rebuild the saved prices."""

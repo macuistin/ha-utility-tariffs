@@ -1500,6 +1500,10 @@
     "tariff_corrected": {
       "title": "Cheartaigh an stór taraifí praghsanna {tariff}",
       "description": "Tháinig praghsanna sábháilte {tariff} ó {date} ó athbhreithniú a bhfuil an stór taraifí tar éis é a chur ina áit. Rith an gníomh Atógáil praghsanna ó {date} chun na praghsanna ceart a scríobh thar do stair shábháilte, nó athraigh cad a tharlaíonn sna roghanna faoi Stór taraifí."
+    },
+    "plan_replaced": {
+      "title": "Your plan moved to the plan that took over",
+      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
     }
   },
   "config_subentries": {

@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- **A plan that ends is followed to the plan that took over.** When the store says a plan has ended and names the plan that took over (`replaced_by`), your tariff moves to that plan from the day the old one ended, in the same area. Earlier days keep the old plan, as after Reconfigure, and a repair names both plans. Several ended plans can name the same one. With no successor, or no area that fits, nothing changes and the repair asks you to choose a plan, as before. Nothing to do on upgrade.
+
 ## 1.10.0b4
 
 This beta adds dated price changes for a utility of your own, and bills a network plan and a supply plan together. Tell us if a price change does not take effect on its day, or if a pair of plans bills a wrong total.

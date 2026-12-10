@@ -1500,6 +1500,10 @@
     "tariff_corrected": {
       "title": "Magazyn poprawił ceny taryfy {tariff}",
       "description": "Zapisane ceny taryfy {tariff} od {date} pochodziły z wersji, którą magazyn od tego czasu zastąpił. Uruchom akcję Odbuduj ceny od {date}, aby zapisać właściwe ceny nad zapisaną historią, lub zmień to, co się dzieje, w opcjach w sekcji Magazyn taryf."
+    },
+    "plan_replaced": {
+      "title": "Your plan moved to the plan that took over",
+      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
     }
   },
   "config_subentries": {
