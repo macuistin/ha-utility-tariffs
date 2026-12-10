@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.10.0b5
+
+This beta prices a closed bill under the prices of each of its days, lets a dated price change carry its own timed rates, adds the savings of a network plan and a supply plan together, and follows an ended plan to the plan that took over. Tell us if a bill that crosses a price change still totals wrongly, or if a pair of plans shows a wrong saving.
+
 **Fixes**
 
 - **A plan that ends is followed to the plan that took over.** When the store says a plan has ended and names the plan that took over (`replaced_by`), your tariff moves to that plan from the day the old one ended, in the same area. Earlier days keep the old plan, as after Reconfigure, and a repair names both plans. Several ended plans can name the same one. With no successor, or no area that fits, nothing changes and the repair asks you to choose a plan, as before. Nothing to do on upgrade.
