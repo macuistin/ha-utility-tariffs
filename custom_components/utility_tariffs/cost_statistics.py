@@ -147,18 +147,19 @@ class CostStatistics:
         checkpoint_at = datetime.combine(checkpoint_day, time.min, zone)
         sums: dict[str, float] = {}
         written = 0
-        self.unpriced_kwh = 0.0
+        # A local total: two writes can overlap at the awaits below, and a shared one counted twice.
+        unpriced = 0.0
         for flow in FLOWS:
             rows = await self._rows(days, flow, basis, base[flow])
             self._publish(flow, rows, data.definition.currency)
             sums[flow] = _total_before(rows, checkpoint_at, base[flow])
             written += len(rows)
-            self.unpriced_kwh += unpriced_kwh(days, flow, basis)
+            unpriced += unpriced_kwh(days, flow, basis)
         await self._store.async_save({"day": checkpoint_day.isoformat(), **sums})
-        self._report_unpriced()
+        self._report_unpriced(unpriced)
         _LOGGER.info("Wrote %d hours of cost statistics for %s", written, coordinator.fuel.title)
         await self._refresh_export_credit()
-        return Written(written, first, self.unpriced_kwh)
+        return Written(written, first, unpriced)
 
     async def _rows(
         self, days: list[Any], flow: Literal["import", "export"], basis: CostBasis, base: float
@@ -167,13 +168,14 @@ class CostStatistics:
         costs = await self._hass.async_add_executor_job(hourly_costs, days, flow, basis)
         return running_sum(costs, base)
 
-    def _report_unpriced(self) -> None:
-        if self.unpriced_kwh:
+    def _report_unpriced(self, unpriced: float) -> None:
+        self.unpriced_kwh = unpriced
+        if unpriced:
             _LOGGER.warning(
                 "%s: %.2f kWh in the cost statistics has no price yet and costs only the "
                 "standing charge. It is repriced when the prices arrive.",
                 self._coordinator.fuel.title,
-                self.unpriced_kwh,
+                unpriced,
             )
 
     def _tiers(self, revisions: list[Revision], first: date) -> TierBasis | None:
