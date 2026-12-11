@@ -209,6 +209,10 @@ wächst weiter. Die Abdeckung ist ungleich: Manche Länder haben jeden Anbieter,
 einzigen regulierten Tarif. Synchronisierungsjobs halten die Preise aktuell, doch Anbieter ändern
 ihre Seiten, und eine Quelle kann ausfallen.
 
+**Strom:** Albanien, Andorra, Argentinien, Armenien, Aserbaidschan, Australien, Bahrain, Belgien, Bermuda, Bosnien und Herzegowina, Brasilien, Bulgarien, Chile, Deutschland, Dominikanische Republik, Dänemark, Ecuador, Estland, Finnland, Frankreich, Georgien, Ghana, Griechenland, Indien, Irland, Island, Israel, Italien, Japan, Kamerun, Kanada, Kenia, Kolumbien, Kosovo, Kroatien, Lettland, Liechtenstein, Luxemburg, Malaysia, Malta, Mauritius, Monaco, Montenegro, Namibia, Nordmazedonien, Norwegen, Oman, Pakistan, Peru, Philippinen, Polen, Portugal, Republik Moldau, Ruanda, Rumänien, Sambia, San Marino, Schweiz, Senegal, Serbien, Singapur, Slowakei, Slowenien, Spanien, Sri Lanka, Südafrika, Südkorea, Tadschikistan, Taiwan, Trinidad und Tobago, Türkei, Uganda, Ungarn, Uruguay, Vereinigte Staaten, Vereinigtes Königreich, Vietnam, Zypern, Äthiopien, Österreich.
+
+**Gas:** Australien, Dänemark, Irland, Kanada, Kroatien, Mexiko, Polen, Portugal, Singapur, Sonderverwaltungsregion Hongkong, Spanien, Vereinigtes Königreich.
+
 Um vor der Installation zu sehen, was verfügbar ist, durchstöbere dieselben Daten auf
 [powercompare.org](https://powercompare.org), einer eigenen Seite, Land für Land.
 

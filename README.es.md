@@ -205,6 +205,10 @@ creciendo. La cobertura es desigual: algunos países tienen todos los proveedore
 tarifa regulada. Los trabajos de sincronización mantienen los precios al día, pero los proveedores
 cambian sus páginas y una fuente puede romperse.
 
+**Electricidad:** Albania, Alemania, Andorra, Argentina, Armenia, Australia, Austria, Azerbaiyán, Baréin, Bermudas, Bosnia y Herzegovina, Brasil, Bulgaria, Bélgica, Camerún, Canadá, Chile, Chipre, Colombia, Corea del Sur, Croacia, Dinamarca, Ecuador, Eslovaquia, Eslovenia, España, Estados Unidos, Estonia, Etiopía, Filipinas, Finlandia, Francia, Georgia, Ghana, Grecia, Hungría, India, Irlanda, Islandia, Israel, Italia, Japón, Kenia, Kosovo, Letonia, Liechtenstein, Luxemburgo, Macedonia del Norte, Malasia, Malta, Mauricio, Moldavia, Montenegro, Mónaco, Namibia, Noruega, Omán, Pakistán, Perú, Polonia, Portugal, Reino Unido, República Dominicana, Ruanda, Rumanía, San Marino, Senegal, Serbia, Singapur, Sri Lanka, Sudáfrica, Suiza, Taiwán, Tayikistán, Trinidad y Tobago, Turquía, Uganda, Uruguay, Vietnam, Zambia.
+
+**Gas:** Australia, Canadá, Croacia, Dinamarca, España, Irlanda, México, Polonia, Portugal, RAE de Hong Kong (China), Reino Unido, Singapur.
+
 Para ver qué hay antes de instalar, consulta los mismos datos en
 [powercompare.org](https://powercompare.org), un sitio aparte, país por país.
 

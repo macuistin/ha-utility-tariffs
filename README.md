@@ -198,6 +198,10 @@ The store holds plans in 80 countries for electricity and about a dozen for gas,
 is still growing. Coverage is uneven: some countries have every supplier, others one regulated
 tariff. Sync jobs keep the rates current, but suppliers change their pages and a source can break.
 
+**Electricity:** Albania, Andorra, Argentina, Armenia, Australia, Austria, Azerbaijan, Bahrain, Belgium, Bermuda, Bosnia & Herzegovina, Brazil, Bulgaria, Cameroon, Canada, Chile, Colombia, Croatia, Cyprus, Denmark, Dominican Republic, Ecuador, Estonia, Ethiopia, Finland, France, Georgia, Germany, Ghana, Greece, Hungary, Iceland, India, Ireland, Israel, Italy, Japan, Kenya, Kosovo, Latvia, Liechtenstein, Luxembourg, Malaysia, Malta, Mauritius, Moldova, Monaco, Montenegro, Namibia, North Macedonia, Norway, Oman, Pakistan, Peru, Philippines, Poland, Portugal, Romania, Rwanda, San Marino, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Switzerland, Taiwan, Tajikistan, Trinidad & Tobago, Türkiye, Uganda, United Kingdom, United States, Uruguay, Vietnam, Zambia.
+
+**Gas:** Australia, Canada, Croatia, Denmark, Hong Kong SAR China, Ireland, Mexico, Poland, Portugal, Singapore, Spain, United Kingdom.
+
 To see what is available before you install, browse the same data on
 [powercompare.org](https://powercompare.org), a separate site, country by country.
 
