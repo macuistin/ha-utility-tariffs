@@ -1,5 +1,7 @@
 # Utility Tariffs
 
+### Know what your energy bill will be before it arrives. In more than 70 countries, on your supplier's real tariff, or your own.
+
 **English** · [Deutsch](README.de.md) · [Español](README.es.md)
 
 ![Utility Tariffs logo](custom_components/utility_tariffs/brand/logo.png)
@@ -16,10 +18,14 @@
 [commits-badge]: https://img.shields.io/github/commit-activity/y/macuistin/ha-utility-tariffs
 [licence-badge]: https://img.shields.io/github/license/macuistin/ha-utility-tariffs
 
-**What is your electricity really costing you?** Utility Tariffs follows your actual plan, from your
-actual supplier, and prices every half hour the way your bill does: standing charge, levies, taxes,
-day and night rates and export. It shows the bill so far, what solar and a battery saved, and
-whether another plan would have been cheaper for the energy you used.
+- **Your bill so far, as your supplier will print it:** standing charge, tiers and bands, day and
+  night rates, levies, taxes, export credit and your bill dates.
+- **Your real tariff in two minutes:** pick your country, supplier and plan from a maintained tariff
+  store. Rates update themselves each night.
+- **Are you on the right plan?** Your last bill is priced again under every other plan, and you see
+  what the cheapest would have saved.
+- **Your own tariff if yours is not listed:** type in your own rates, or add any utility priced per kWh, cubic
+  metre, litre or kilogram, with price changes from the day you set.
 
 **Install:** search for **Utility Tariffs** in the Marketplace (HACS). [Quick install](#quick-install) has the steps.
 
@@ -38,15 +44,18 @@ this page show sample meter readings priced on published tariffs.
 
 ## Why use it
 
-- **It knows your plan.** Pick your country, supplier and plan from a maintained tariff store with
-  plans in more than 70 countries, or type in your own rates.
-- **It prices the whole bill.** Not a wholesale price: the price you pay, with the standing
-  charge, levies and taxes the plan has.
+- **It follows your real tariff.** Pick your country, supplier and plan from a maintained tariff
+  store with plans in more than 70 countries. It holds the structure of the plan, not one flat
+  price: standing charge, tiers, bands, levies and taxes.
+- **It prices the whole bill.** Not a wholesale price: the price you pay, with your supplier's bill
+  dates, so the bill so far matches the bill you will get.
+- **You can define your own.** Type in a tariff the store does not hold, for electricity or gas, or
+  add a utility of your own priced per kWh, cubic metre, litre, kilogram or item. Add price changes
+  with the day each starts, and earlier days keep the price they had.
 - **It keeps itself current.** Price changes are read from the store each night, so a new rate or
   tax does not wait for you to edit a number.
 - **It needs no particular hardware.** Prices work on their own. For the bill, give it any energy
   sensor in kWh that only ever rises.
-- **Electricity and gas**, one plan of each, side by side.
 
 ## The bill dashboard
 
@@ -117,7 +126,7 @@ standing charge.
 | **Cheaper plans** | Your last bill re-priced under every other plan in your country and area |
 | **Gas** | One gas plan beside your electricity plan, with its own price, bill and device |
 | **Energy dashboard** | Price entities, and cost and compensation statistics with the standing charge in them |
-| **Your own rates** | Flat, day and night, peak and timed rates typed in, for a plan the store does not hold |
+| **Your own tariffs** | Flat, day and night, peak and timed rates typed in for a plan the store does not hold, and utilities of your own priced per kWh, cubic metre, litre, kilogram or item, each with its own dated price changes, bill and dashboard tab |
 | **Works offline** | Tariffs and prices are held on disk, so sensors keep moving when the store cannot be reached |
 
 <p align="center">
@@ -189,9 +198,8 @@ The store holds plans in more than 70 countries for electricity and about a doze
 is still growing. Coverage is uneven: some countries have every supplier, others one regulated
 tariff. Sync jobs keep the rates current, but suppliers change their pages and a source can break.
 
-To see what is available before you install, browse the plans for each country on
-[powercompare.org](https://powercompare.org), a sister site. It is a separate project, not where
-this integration gets its data.
+To see what is available before you install, browse the same data on
+[powercompare.org](https://powercompare.org), a separate site, country by country.
 
 **Is your supplier missing, or does a rate look wrong?** Please
 [tell us](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
@@ -227,10 +235,10 @@ own rates.
 
 ## How it is built
 
-All tariff, price, window, ranking, savings and billing code lives in
-the [`utility-tariffs-lib`](https://pypi.org/project/utility-tariffs-lib/) package, installed as one
-pinned release. This repository is the Home Assistant glue around it. Electricity and gas are supported.
-Water and heating oil are not yet.
+I built a store of tariffs from around the world and update it every day. To use them I built my
+own billing engine, which prices a bill the way a supplier does. This repository is the Home
+Assistant part that puts the results in your home. When I saw the data I had collected, I put it on
+[powercompare.org](https://powercompare.org) so that you can browse the same data there.
 
 ## Licence
 

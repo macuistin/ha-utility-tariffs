@@ -1,5 +1,7 @@
 # Utility Tariffs
 
+### Sabe cuánto será tu factura de energía antes de que llegue. En más de 70 países, con la tarifa real de tu proveedor o con la tuya.
+
 [English](README.md) · [Deutsch](README.de.md) · **Español**
 
 > Esta traducción no la ha revisado un hablante nativo. Si algo suena raro o es incorrecto,
@@ -20,11 +22,15 @@
 [commits-badge]: https://img.shields.io/github/commit-activity/y/macuistin/ha-utility-tariffs
 [licence-badge]: https://img.shields.io/github/license/macuistin/ha-utility-tariffs
 
-**¿Cuánto te cuesta de verdad la electricidad?** Utility Tariffs sigue tu plan real, de tu
-proveedor real, y calcula el precio de cada media hora igual que tu factura: término fijo, cargos,
-impuestos, precios de día y de noche y exportación. Te muestra la factura hasta ahora, lo que
-ahorraron la energía solar y la batería, y si otro plan habría salido más barato con la energía que
-usaste.
+- **Tu factura hasta ahora, como la emitirá tu proveedor:** término fijo, tramos y bandas, precios de
+  día y de noche, cargos, impuestos, compensación por exportación y tus fechas de facturación.
+- **Tu tarifa real en dos minutos:** elige país, proveedor y plan en un repositorio de tarifas
+  mantenido. Los precios se actualizan solos cada noche.
+- **¿Estás en el plan adecuado?** Tu última factura se calcula de nuevo con cada otro plan y ves lo
+  que habría ahorrado el más barato.
+- **Tu propia tarifa si la tuya no está:** escribe tus propios precios o añade cualquier suministro
+  que se pague por kWh, metro cúbico, litro o kilogramo, con cambios de precio desde el día que
+  indiques.
 
 **Instalar:** busca **Utility Tariffs** en el Marketplace (HACS). [Instalación rápida](#instalación-rápida) tiene los pasos.
 
@@ -43,15 +49,18 @@ de esta página usan lecturas de contador de ejemplo con tarifas publicadas.
 
 ## Por qué usarla
 
-- **Conoce tu plan.** Elige tu país, proveedor y plan en un repositorio de tarifas mantenido, con
-  planes de más de 70 países, o escribe tus propios precios.
-- **Calcula la factura completa.** No un precio mayorista: el precio que pagas, con el término
-  fijo, los cargos y los impuestos del plan.
+- **Sigue tu tarifa real.** Elige país, proveedor y plan en un repositorio de tarifas mantenido, con
+  planes de más de 70 países. Guarda la estructura del plan, no un único precio: término fijo,
+  tramos, bandas, cargos e impuestos.
+- **Calcula la factura completa.** No un precio mayorista: el precio que pagas, con las fechas de
+  facturación de tu proveedor, para que la factura hasta ahora coincida con la que recibirás.
+- **Puedes definir las tuyas.** Escribe una tarifa que el repositorio no tenga, de electricidad o
+  gas, o añade un suministro propio con precio por kWh, metro cúbico, litro, kilogramo o unidad.
+  Añade cambios de precio con el día en que empiezan y los días anteriores conservan su precio.
 - **Se mantiene al día.** Los cambios de precio se leen del repositorio cada noche, así que un
   precio o un impuesto nuevo no espera a que edites un número.
 - **No necesita ningún equipo concreto.** Los precios funcionan solos. Para la factura, dale
   cualquier sensor de energía en kWh que solo suba.
-- **Electricidad y gas**, un plan de cada uno, lado a lado.
 
 ## El panel de la factura
 
@@ -124,7 +133,7 @@ coste y de crédito por exportación que incluyen el término fijo.
 | **Planes más baratos** | Tu última factura recalculada con todos los demás planes de tu país y zona |
 | **Gas** | Un plan de gas junto a tu plan de electricidad, con su propio precio, factura y dispositivo |
 | **Panel de Energía** | Entidades de precio y estadísticas de coste y compensación con el término fijo incluido |
-| **Tus propios precios** | Precios fijos, de día y noche, punta y por horario escritos por ti, para un plan que el repositorio no tiene |
+| **Tus propias tarifas** | Precios fijos, de día y noche, punta y por horario escritos por ti, para un plan que el repositorio no tiene, y suministros propios con precio por kWh, metro cúbico, litro, kilogramo o unidad, cada uno con sus cambios de precio con fecha, su factura y su pestaña en el panel |
 | **Funciona sin conexión** | Las tarifas y los precios se guardan en disco, así que los sensores siguen moviéndose cuando no se puede llegar al repositorio |
 
 <p align="center">
@@ -196,9 +205,8 @@ creciendo. La cobertura es desigual: algunos países tienen todos los proveedore
 tarifa regulada. Los trabajos de sincronización mantienen los precios al día, pero los proveedores
 cambian sus páginas y una fuente puede romperse.
 
-Para ver qué hay antes de instalar, consulta los planes de cada país en
-[powercompare.org](https://powercompare.org), un sitio hermano. Es un proyecto aparte, no de donde
-esta integración saca sus datos.
+Para ver qué hay antes de instalar, consulta los mismos datos en
+[powercompare.org](https://powercompare.org), un sitio aparte, país por país.
 
 **¿Falta tu proveedor o un precio parece incorrecto?** Por favor,
 [avísanos](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
@@ -235,10 +243,10 @@ La documentación está solo en inglés.
 
 ## Cómo está hecha
 
-Todo el código de tarifas, precios, tramos, clasificación, ahorros y facturación vive en el paquete
-[`utility-tariffs-lib`](https://pypi.org/project/utility-tariffs-lib/), instalado como una versión
-fija. Este repositorio es el código de Home Assistant que lo rodea. Se admiten electricidad y gas.
-El agua y el gasóleo de calefacción todavía no.
+Creé un repositorio de tarifas de todo el mundo y lo actualizo cada día. Para usarlas creé mi propio
+motor de facturación, que calcula una factura como lo hace un proveedor. Este repositorio es la parte
+de Home Assistant que lleva los resultados a tu casa. Cuando vi los datos que había reunido, los
+puse en [powercompare.org](https://powercompare.org) para que puedas consultar allí los mismos datos.
 
 ## Licencia
 
