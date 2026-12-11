@@ -16,10 +16,13 @@
 [commits-badge]: https://img.shields.io/github/commit-activity/y/macuistin/ha-utility-tariffs
 [licence-badge]: https://img.shields.io/github/license/macuistin/ha-utility-tariffs
 
-**What is your electricity really costing you?** Utility Tariffs follows your actual plan, from your
-actual supplier, and prices every half hour the way your bill does: standing charge, levies, taxes,
-day and night rates and export. It shows the bill so far, what solar and a battery saved, and
-whether another plan would have been cheaper for the energy you used.
+**What are your energy bills really costing you?** Utility Tariffs prices your bill the way your
+supplier does, from your supplier's real tariff, in more than 70 countries. It follows your plan's
+standing charge, tiers and bands, day and night rates, levies, taxes, export credit and bill
+period, half hour by half hour. It shows the bill so far, what solar and a battery saved, and
+whether another plan would have been cheaper for the energy you used. If your plan is not in the
+store, or you pay for something else, such as heating oil, water or LPG, you can define your own
+tariff, with prices that change on dates you set.
 
 **Install:** search for **Utility Tariffs** in the Marketplace (HACS). [Quick install](#quick-install) has the steps.
 
@@ -38,15 +41,18 @@ this page show sample meter readings priced on published tariffs.
 
 ## Why use it
 
-- **It knows your plan.** Pick your country, supplier and plan from a maintained tariff store with
-  plans in more than 70 countries, or type in your own rates.
-- **It prices the whole bill.** Not a wholesale price: the price you pay, with the standing
-  charge, levies and taxes the plan has.
+- **It follows your real tariff.** Pick your country, supplier and plan from a maintained tariff
+  store with plans in more than 70 countries. It holds the structure of the plan, not one flat
+  price: standing charge, tiers, bands, levies and taxes.
+- **It prices the whole bill.** Not a wholesale price: the price you pay, with your supplier's bill
+  dates, so the bill so far matches the bill you will get.
+- **You can define your own.** Type in a tariff the store does not hold, for electricity or gas, or
+  add a utility of your own priced per kWh, cubic metre, litre, kilogram or item. Add price changes
+  with the day each starts, and earlier days keep the price they had.
 - **It keeps itself current.** Price changes are read from the store each night, so a new rate or
   tax does not wait for you to edit a number.
 - **It needs no particular hardware.** Prices work on their own. For the bill, give it any energy
   sensor in kWh that only ever rises.
-- **Electricity and gas**, one plan of each, side by side.
 
 ## The bill dashboard
 
@@ -117,7 +123,7 @@ standing charge.
 | **Cheaper plans** | Your last bill re-priced under every other plan in your country and area |
 | **Gas** | One gas plan beside your electricity plan, with its own price, bill and device |
 | **Energy dashboard** | Price entities, and cost and compensation statistics with the standing charge in them |
-| **Your own rates** | Flat, day and night, peak and timed rates typed in, for a plan the store does not hold |
+| **Your own tariffs** | Flat, day and night, peak and timed rates typed in for a plan the store does not hold, and utilities of your own priced per kWh, cubic metre, litre, kilogram or item, each with its own dated price changes, bill and dashboard tab |
 | **Works offline** | Tariffs and prices are held on disk, so sensors keep moving when the store cannot be reached |
 
 <p align="center">
