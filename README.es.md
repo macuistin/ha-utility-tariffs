@@ -1,6 +1,6 @@
 # Utility Tariffs
 
-### Sabe cuánto será tu factura de energía antes de que llegue. En más de 70 países, con la tarifa real de tu proveedor o con la tuya.
+### Sabe cuánto será tu factura de energía antes de que llegue. En 80 países, con la tarifa real de tu proveedor o con la tuya.
 
 [English](README.md) · [Deutsch](README.de.md) · **Español**
 
@@ -50,7 +50,7 @@ de esta página usan lecturas de contador de ejemplo con tarifas publicadas.
 ## Por qué usarla
 
 - **Sigue tu tarifa real.** Elige país, proveedor y plan en un repositorio de tarifas mantenido, con
-  planes de más de 70 países. Guarda la estructura del plan, no un único precio: término fijo,
+  planes de 80 países. Guarda la estructura del plan, no un único precio: término fijo,
   tramos, bandas, cargos e impuestos.
 - **Calcula la factura completa.** No un precio mayorista: el precio que pagas, con las fechas de
   facturación de tu proveedor, para que la factura hasta ahora coincida con la que recibirás.
@@ -181,7 +181,7 @@ Los ids de tus entidades empiezan con el nombre del dispositivo de tu tarifa. La
 
 ## Instalación rápida
 
-1. En el Marketplace (HACS), busca **Utility Tariffs**, descárgala y reinicia Home Assistant.
+1. En el Marketplace, busca **Utility Tariffs**, descárgala y reinicia Home Assistant.
 2. Abre Ajustes, Dispositivos y servicios, Añadir integración, y elige **Utility Tariffs**.
 3. Elige electricidad o gas, luego tu país, proveedor y plan, o escribe tus propios precios.
 4. Opcional: elige tus contadores de energía, para la factura, los ahorros y la clasificación de planes.
@@ -200,7 +200,7 @@ Home Assistant necesita acceso a internet para leer el repositorio de tarifas. L
 
 ## Cobertura y cómo ayudar
 
-El repositorio tiene planes de más de 70 países para electricidad y una docena para gas, y sigue
+El repositorio tiene planes de 80 países para electricidad y una docena para gas, y sigue
 creciendo. La cobertura es desigual: algunos países tienen todos los proveedores, otros una sola
 tarifa regulada. Los trabajos de sincronización mantienen los precios al día, pero los proveedores
 cambian sus páginas y una fuente puede romperse.
