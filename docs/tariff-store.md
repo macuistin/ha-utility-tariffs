@@ -1,10 +1,9 @@
 # The tariff store
 
-The integration reads its prices from a maintained tariff store. All tariff, price,
-window, ranking, savings and billing code is written and tested in the `utility-tariffs-lib`
-package on [PyPI](https://pypi.org/project/utility-tariffs-lib/), listed in `manifest.json` and
-installed as one pinned release. This integration is the Home Assistant
-glue around it: the cache, timers, repairs, storage and entities.
+The integration reads its prices from a maintained tariff store of tariffs from around the world,
+updated every day. A billing engine, written for the store, works out the bill from those tariffs.
+This integration is the Home Assistant part around it: the cache, timers, repairs, storage and
+entities.
 
 ```mermaid
 flowchart LR

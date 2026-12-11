@@ -1,6 +1,6 @@
 # Utility Tariffs
 
-### Wisse, was deine Energierechnung sein wird, bevor sie kommt. In mehr als 70 Ländern, mit dem echten Tarif deines Anbieters oder deinem eigenen.
+### Wisse, was deine Energierechnung sein wird, bevor sie kommt. In 80 Ländern, mit dem echten Tarif deines Anbieters oder deinem eigenen.
 
 [English](README.md) · **Deutsch** · [Español](README.es.md)
 
@@ -50,7 +50,7 @@ auf dieser Seite zeigen Beispiel-Zählerstände, bewertet mit veröffentlichten 
 ## Warum sie nutzen
 
 - **Sie folgt deinem echten Tarif.** Wähle Land, Anbieter und Tarif aus einem gepflegten
-  Tarifspeicher mit Tarifen aus mehr als 70 Ländern. Er enthält den Aufbau des Tarifs, nicht einen
+  Tarifspeicher mit Tarifen aus 80 Ländern. Er enthält den Aufbau des Tarifs, nicht einen
   einzigen Preis: Grundpreis, Stufen, Zeitbänder, Abgaben und Steuern.
 - **Sie rechnet die ganze Rechnung.** Kein Börsenpreis, sondern der Preis, den du zahlst, mit den
   Abrechnungsdaten deines Anbieters, damit die Rechnung bisher zu der Rechnung passt, die du bekommst.
@@ -185,7 +185,7 @@ Die IDs deiner Entitäten beginnen mit dem Namen des Geräts deines Tarifs. Die
 
 ## Schnellinstallation
 
-1. Suche im Marketplace (HACS) nach **Utility Tariffs**, lade es herunter und starte Home Assistant neu.
+1. Suche im Marketplace nach **Utility Tariffs**, lade es herunter und starte Home Assistant neu.
 2. Öffne Einstellungen, Geräte & Dienste, Integration hinzufügen, und wähle **Utility Tariffs**.
 3. Wähle Strom oder Gas, dann Land, Anbieter und Tarif, oder gib deine eigenen Preise ein.
 4. Optional: Wähle deine Energiezähler, für die Rechnung, die Einsparungen und die Tarifrangliste.
@@ -204,10 +204,14 @@ Home Assistant braucht Internetzugang, um den Tarifspeicher zu lesen. Die
 
 ## Abdeckung und wie du helfen kannst
 
-Der Speicher enthält Tarife aus mehr als 70 Ländern für Strom und etwa einem Dutzend für Gas und
+Der Speicher enthält Tarife aus 80 Ländern für Strom und etwa einem Dutzend für Gas und
 wächst weiter. Die Abdeckung ist ungleich: Manche Länder haben jeden Anbieter, andere einen
 einzigen regulierten Tarif. Synchronisierungsjobs halten die Preise aktuell, doch Anbieter ändern
 ihre Seiten, und eine Quelle kann ausfallen.
+
+**Strom:** Albanien, Andorra, Argentinien, Armenien, Aserbaidschan, Australien, Bahrain, Belgien, Bermuda, Bosnien und Herzegowina, Brasilien, Bulgarien, Chile, Deutschland, Dominikanische Republik, Dänemark, Ecuador, Estland, Finnland, Frankreich, Georgien, Ghana, Griechenland, Indien, Irland, Island, Israel, Italien, Japan, Kamerun, Kanada, Kenia, Kolumbien, Kosovo, Kroatien, Lettland, Liechtenstein, Luxemburg, Malaysia, Malta, Mauritius, Monaco, Montenegro, Namibia, Nordmazedonien, Norwegen, Oman, Pakistan, Peru, Philippinen, Polen, Portugal, Republik Moldau, Ruanda, Rumänien, Sambia, San Marino, Schweiz, Senegal, Serbien, Singapur, Slowakei, Slowenien, Spanien, Sri Lanka, Südafrika, Südkorea, Tadschikistan, Taiwan, Trinidad und Tobago, Türkei, Uganda, Ungarn, Uruguay, Vereinigte Staaten, Vereinigtes Königreich, Vietnam, Zypern, Äthiopien, Österreich.
+
+**Gas:** Australien, Dänemark, Irland, Kanada, Kroatien, Mexiko, Polen, Portugal, Singapur, Sonderverwaltungsregion Hongkong, Spanien, Vereinigtes Königreich.
 
 Um vor der Installation zu sehen, was verfügbar ist, durchstöbere dieselben Daten auf
 [powercompare.org](https://powercompare.org), einer eigenen Seite, Land für Land.
