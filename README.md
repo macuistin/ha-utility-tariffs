@@ -24,8 +24,8 @@
   store. Rates update themselves each night.
 - **Are you on the right plan?** Your last bill is priced again under every other plan, and you see
   what the cheapest would have saved.
-- **Your own tariff if yours is not listed:** typed in or for any utility, per kWh, cubic metre,
-  litre or kilogram, with price changes from the day you set.
+- **Your own tariff if yours is not listed:** type in your own rates, or add any utility priced per kWh, cubic
+  metre, litre or kilogram, with price changes from the day you set.
 
 **Install:** search for **Utility Tariffs** in the Marketplace (HACS). [Quick install](#quick-install) has the steps.
 
