@@ -1,5 +1,7 @@
 # Utility Tariffs
 
+### Know what your energy bill will be before it arrives. In more than 70 countries, on your supplier's real tariff, or your own.
+
 **English** · [Deutsch](README.de.md) · [Español](README.es.md)
 
 ![Utility Tariffs logo](custom_components/utility_tariffs/brand/logo.png)
@@ -16,13 +18,14 @@
 [commits-badge]: https://img.shields.io/github/commit-activity/y/macuistin/ha-utility-tariffs
 [licence-badge]: https://img.shields.io/github/license/macuistin/ha-utility-tariffs
 
-**What are your energy bills really costing you?** Utility Tariffs prices your bill the way your
-supplier does, from your supplier's real tariff, in more than 70 countries. It follows your plan's
-standing charge, tiers and bands, day and night rates, levies, taxes, export credit and bill
-period, half hour by half hour. It shows the bill so far, what solar and a battery saved, and
-whether another plan would have been cheaper for the energy you used. If your plan is not in the
-store, or you pay for something else, such as heating oil, water or LPG, you can define your own
-tariff, with prices that change on dates you set.
+- **Your bill so far, as your supplier will print it:** standing charge, tiers and bands, day and
+  night rates, levies, taxes, export credit and your bill dates.
+- **Your real tariff in two minutes:** pick your country, supplier and plan from a maintained tariff
+  store. Rates update themselves each night.
+- **Are you on the right plan?** Your last bill is priced again under every other plan, and you see
+  what the cheapest would have saved.
+- **Your own tariff if yours is not listed:** typed in or for any utility, per kWh, cubic metre,
+  litre or kilogram, with price changes from the day you set.
 
 **Install:** search for **Utility Tariffs** in the Marketplace (HACS). [Quick install](#quick-install) has the steps.
 
