@@ -198,9 +198,8 @@ The store holds plans in more than 70 countries for electricity and about a doze
 is still growing. Coverage is uneven: some countries have every supplier, others one regulated
 tariff. Sync jobs keep the rates current, but suppliers change their pages and a source can break.
 
-To see what is available before you install, browse the plans for each country on
-[powercompare.org](https://powercompare.org), a sister site. It is a separate project, not where
-this integration gets its data.
+To see what is available before you install, browse the same data on
+[powercompare.org](https://powercompare.org), a separate site, country by country.
 
 **Is your supplier missing, or does a rate look wrong?** Please
 [tell us](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
@@ -236,10 +235,10 @@ own rates.
 
 ## How it is built
 
-All tariff, price, window, ranking, savings and billing code lives in
-the [`utility-tariffs-lib`](https://pypi.org/project/utility-tariffs-lib/) package, installed as one
-pinned release. This repository is the Home Assistant glue around it. Electricity and gas are supported.
-Water and heating oil are not yet.
+I built a store of tariffs from around the world and update it every day. To use them I built my
+own billing engine, which prices a bill the way a supplier does. This repository is the Home
+Assistant part that puts the results in your home. When I saw the data I had collected, I put it on
+[powercompare.org](https://powercompare.org) so that you can browse the same data there.
 
 ## Licence
 

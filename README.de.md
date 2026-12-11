@@ -209,9 +209,8 @@ wächst weiter. Die Abdeckung ist ungleich: Manche Länder haben jeden Anbieter,
 einzigen regulierten Tarif. Synchronisierungsjobs halten die Preise aktuell, doch Anbieter ändern
 ihre Seiten, und eine Quelle kann ausfallen.
 
-Um vor der Installation zu sehen, was verfügbar ist, durchstöbere die Tarife jedes Landes auf
-[powercompare.org](https://powercompare.org), einer Schwesterseite. Es ist ein eigenes Projekt und
-nicht die Quelle der Daten dieser Integration.
+Um vor der Installation zu sehen, was verfügbar ist, durchstöbere dieselben Daten auf
+[powercompare.org](https://powercompare.org), einer eigenen Seite, Land für Land.
 
 **Fehlt dein Anbieter, oder sieht ein Preis falsch aus?** Bitte
 [sag uns Bescheid](https://github.com/macuistin/ha-utility-tariffs/issues/new?template=tariff-source.md).
@@ -249,10 +248,11 @@ Die Dokumentation gibt es nur auf Englisch.
 
 ## Wie sie aufgebaut ist
 
-Der gesamte Code für Tarife, Preise, Zeitfenster, Rangfolge, Einsparungen und Abrechnung liegt im
-Paket [`utility-tariffs-lib`](https://pypi.org/project/utility-tariffs-lib/), installiert als eine
-festgelegte Version. Dieses Repository ist der Home-Assistant-Code drumherum. Strom und Gas werden
-unterstützt. Wasser und Heizöl noch nicht.
+Ich habe einen Speicher mit Tarifen aus aller Welt aufgebaut und aktualisiere ihn jeden Tag. Um sie
+zu nutzen, habe ich meine eigene Abrechnungs-Engine gebaut, die eine Rechnung so berechnet, wie es
+ein Anbieter tut. Dieses Repository ist der Home-Assistant-Teil, der die Ergebnisse in dein Zuhause
+bringt. Als ich die gesammelten Daten sah, habe ich sie auf [powercompare.org](https://powercompare.org)
+gestellt, damit du dieselben Daten dort durchstöbern kannst.
 
 ## Lizenz
 
