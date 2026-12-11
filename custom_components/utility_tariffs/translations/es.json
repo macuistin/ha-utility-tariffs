@@ -254,7 +254,7 @@
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
           "utility_usage": "Continue",
-          "rate_add": "Add a later price change"
+          "rate_add": "Añadir un cambio de precio posterior"
         }
       },
       "utility_period": {
@@ -281,49 +281,71 @@
         }
       },
       "rate_changes": {
-        "title": "Prices over time",
-        "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+        "title": "Precios a lo largo del tiempo",
+        "description": "Cada cambio de precio se aplica desde su día hasta el siguiente. Las facturas conservan los precios vigentes cada día.\n\n{summary}",
         "menu_options": {
-          "rate_add": "Add a price change",
-          "rate_pick": "Edit a price change"
+          "rate_add": "Añadir un cambio de precio",
+          "rate_pick": "Editar un cambio de precio"
         }
       },
       "rate_add": {
-        "title": "Add a price change",
-        "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+        "title": "Añadir un cambio de precio",
+        "description": "Los precios parten de los últimos vigentes. Cambia solo lo que difiere. Un día pasado reconstruye el historial desde ese día.",
         "data": {
-          "start": "Starts on",
-          "base_rate_name": "Name of the rate",
-          "base_rate": "Price for one unit",
-          "standing_charge": "Standing charge",
-          "levy": "Monthly charge",
-          "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax"
+          "start": "Empieza el",
+          "base_rate_name": "Nombre de la tarifa",
+          "base_rate": "Precio por unidad",
+          "standing_charge": "Término fijo",
+          "levy": "Cargo mensual",
+          "vat_rate": "IVA o impuesto sobre ventas, en porcentaje",
+          "vat_included": "Los precios ya incluyen el impuesto",
+          "edit_timed": "Cambiar las tarifas por franja de este cambio de precio"
         }
       },
       "rate_pick": {
-        "title": "Edit a price change",
-        "description": "Pick the price change to edit or remove.",
+        "title": "Editar un cambio de precio",
+        "description": "Elige el cambio de precio que quieres editar o quitar.",
         "data": {
-          "day": "Price change"
+          "day": "Cambio de precio"
         }
       },
       "rate_edit": {
-        "title": "Edit a price change",
+        "title": "Editar un cambio de precio",
         "data": {
-          "start": "Starts on",
-          "base_rate_name": "Name of the rate",
-          "base_rate": "Price for one unit",
-          "standing_charge": "Standing charge",
-          "levy": "Monthly charge",
-          "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax",
-          "remove": "Remove this price change"
+          "start": "Empieza el",
+          "base_rate_name": "Nombre de la tarifa",
+          "base_rate": "Precio por unidad",
+          "standing_charge": "Término fijo",
+          "levy": "Cargo mensual",
+          "vat_rate": "IVA o impuesto sobre ventas, en porcentaje",
+          "vat_included": "Los precios ya incluyen el impuesto",
+          "remove": "Quitar este cambio de precio",
+          "edit_timed": "Cambiar las tarifas por franja de este cambio de precio"
         }
       },
       "rate_check": {
-        "title": "Check before saving",
+        "title": "Comprobar antes de guardar",
         "description": "{where}"
+      },
+      "rate_timed": {
+        "title": "Tarifas por franja de este cambio de precio",
+        "description": "{timed}\n\nLas tarifas por franja sustituyen al precio base en las horas que cubren.",
+        "menu_options": {
+          "rate_timed_add": "Añadir una tarifa por franja",
+          "rate_timed_clear": "Quitar las tarifas por franja",
+          "rate_timed_done": "Continuar"
+        }
+      },
+      "rate_timed_add": {
+        "title": "Tarifa por franja",
+        "data": {
+          "name": "Nombre",
+          "rate": "Precio por unidad",
+          "start": "Empieza",
+          "end": "Termina",
+          "days": "Días",
+          "holidays": "Festivos"
+        }
       }
     },
     "abort": {
@@ -342,8 +364,8 @@
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
-      "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-      "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+      "day_used": "Ya empieza un cambio de precio ese día. Edita ese o elige otro día.",
+      "too_many": "Has llegado al límite de 100 cambios de precio. Quita primero los antiguos."
     }
   },
   "entity": {
@@ -1212,84 +1234,88 @@
       }
     },
     "set_rates": {
-      "name": "Set rates",
-      "description": "Starts new prices on a day for a utility of your own. What is not given is copied from the prices in force that day. A day up to today rebuilds the price history and the bill from that day.",
+      "name": "Fijar precios",
+      "description": "Inicia nuevos precios un día para un suministro propio. Lo que no se indique se copia de los precios vigentes ese día. Un día hasta hoy reconstruye el historial de precios y la factura desde ese día.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Tarifa",
+          "description": "La entrada de la integración."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Nombre del suministro",
+          "description": "Cuál de tus suministros propios, por su nombre."
         },
         "from": {
-          "name": "Starts on",
-          "description": "The day the prices start. Today when left out."
+          "name": "Empieza el",
+          "description": "El día en que empiezan los precios. Hoy si se omite."
         },
         "replace": {
-          "name": "Replace",
-          "description": "Overwrite a price change that already starts on that day."
+          "name": "Reemplazar",
+          "description": "Sobrescribir un cambio de precio que ya empieza ese día."
         },
         "base_rate_name": {
-          "name": "Name of the rate",
-          "description": "The name shown for the base rate."
+          "name": "Nombre de la tarifa",
+          "description": "El nombre que se muestra para la tarifa base."
         },
         "base_rate": {
-          "name": "Price for one unit",
-          "description": "The base price for one unit."
+          "name": "Precio por unidad",
+          "description": "El precio base de una unidad."
         },
         "export_rate": {
-          "name": "Export price",
-          "description": "The price paid for each unit exported."
+          "name": "Precio de exportación",
+          "description": "El precio pagado por cada unidad exportada."
         },
         "standing_charge": {
-          "name": "Standing charge",
-          "description": "The charge for each day."
+          "name": "Término fijo",
+          "description": "El cargo por cada día."
         },
         "levy": {
-          "name": "Monthly charge",
-          "description": "The charge for each month."
+          "name": "Cargo mensual",
+          "description": "El cargo por cada mes."
         },
         "vat_rate": {
-          "name": "VAT or sales tax, percent",
-          "description": "The tax rate."
+          "name": "IVA o impuesto sobre ventas, en porcentaje",
+          "description": "El tipo de impuesto."
         },
         "vat_included": {
-          "name": "Prices include tax",
-          "description": "Whether the prices already include the tax."
+          "name": "Los precios incluyen impuesto",
+          "description": "Si los precios ya incluyen el impuesto."
+        },
+        "periods": {
+          "name": "Tarifas por franja",
+          "description": "Una lista de tarifas por franja que sustituye a las de este cambio de precio. Cada una tiene un nombre, un precio, una hora de inicio y de fin y, opcionalmente, días y una regla para festivos. Omítela para conservar las vigentes, o da una lista vacía para borrarlas."
         }
       }
     },
     "remove_rates": {
-      "name": "Remove rates",
-      "description": "Removes the price change that starts on a day, for a utility of your own. The days it covered take the change before it, and the history is rebuilt from that day.",
+      "name": "Quitar precios",
+      "description": "Quita el cambio de precio que empieza un día, para un suministro propio. Los días que cubría toman el cambio anterior y el historial se reconstruye desde ese día.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Tarifa",
+          "description": "La entrada de la integración."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Nombre del suministro",
+          "description": "Cuál de tus suministros propios, por su nombre."
         },
         "from": {
-          "name": "Starts on",
-          "description": "The start day of the price change to remove."
+          "name": "Empieza el",
+          "description": "El día de inicio del cambio de precio que se quita."
         }
       }
     },
     "get_rates": {
-      "name": "Get rates",
-      "description": "Lists every set of prices of a utility of your own, the earliest first, with the set in force today.",
+      "name": "Obtener precios",
+      "description": "Lista cada conjunto de precios de un suministro propio, el más antiguo primero, con el vigente hoy.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Tarifa",
+          "description": "La entrada de la integración."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Nombre del suministro",
+          "description": "Cuál de tus suministros propios, por su nombre."
         }
       }
     }
@@ -1502,8 +1528,8 @@
       "description": "Los precios guardados de {tariff} desde el {date} procedían de una revisión que el repositorio ha sustituido desde entonces. Ejecuta la acción Recalcular precios desde el {date} para escribir los precios correctos sobre tu historial guardado, o cambia lo que ocurre en las opciones, en Repositorio de tarifas."
     },
     "plan_replaced": {
-      "title": "Your plan moved to the plan that took over",
-      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
+      "title": "Tu tarifa ha pasado a la tarifa que tomó el relevo",
+      "description": "{old} terminó y el almacén indica {new} como la tarifa que tomó el relevo. Los precios desde el {date} usan {new} y los días anteriores conservan {old}. Si no es tu tarifa, usa Reconfigurar para seguir otra."
     }
   },
   "config_subentries": {
@@ -1548,7 +1574,7 @@
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
             "utility_usage": "Continue",
-            "rate_add": "Add a later price change"
+            "rate_add": "Añadir un cambio de precio posterior"
           }
         },
         "utility_period": {
@@ -1575,55 +1601,77 @@
           }
         },
         "rate_changes": {
-          "title": "Prices over time",
-          "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+          "title": "Precios a lo largo del tiempo",
+          "description": "Cada cambio de precio se aplica desde su día hasta el siguiente. Las facturas conservan los precios vigentes cada día.\n\n{summary}",
           "menu_options": {
-            "rate_add": "Add a price change",
-            "rate_pick": "Edit a price change"
+            "rate_add": "Añadir un cambio de precio",
+            "rate_pick": "Editar un cambio de precio"
           }
         },
         "rate_add": {
-          "title": "Add a price change",
-          "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+          "title": "Añadir un cambio de precio",
+          "description": "Los precios parten de los últimos vigentes. Cambia solo lo que difiere. Un día pasado reconstruye el historial desde ese día.",
           "data": {
-            "start": "Starts on",
-            "base_rate_name": "Name of the rate",
-            "base_rate": "Price for one unit",
-            "standing_charge": "Standing charge",
-            "levy": "Monthly charge",
-            "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax"
+            "start": "Empieza el",
+            "base_rate_name": "Nombre de la tarifa",
+            "base_rate": "Precio por unidad",
+            "standing_charge": "Término fijo",
+            "levy": "Cargo mensual",
+            "vat_rate": "IVA o impuesto sobre ventas, en porcentaje",
+            "vat_included": "Los precios ya incluyen el impuesto",
+            "edit_timed": "Cambiar las tarifas por franja de este cambio de precio"
           }
         },
         "rate_pick": {
-          "title": "Edit a price change",
-          "description": "Pick the price change to edit or remove.",
+          "title": "Editar un cambio de precio",
+          "description": "Elige el cambio de precio que quieres editar o quitar.",
           "data": {
-            "day": "Price change"
+            "day": "Cambio de precio"
           }
         },
         "rate_edit": {
-          "title": "Edit a price change",
+          "title": "Editar un cambio de precio",
           "data": {
-            "start": "Starts on",
-            "base_rate_name": "Name of the rate",
-            "base_rate": "Price for one unit",
-            "standing_charge": "Standing charge",
-            "levy": "Monthly charge",
-            "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax",
-            "remove": "Remove this price change"
+            "start": "Empieza el",
+            "base_rate_name": "Nombre de la tarifa",
+            "base_rate": "Precio por unidad",
+            "standing_charge": "Término fijo",
+            "levy": "Cargo mensual",
+            "vat_rate": "IVA o impuesto sobre ventas, en porcentaje",
+            "vat_included": "Los precios ya incluyen el impuesto",
+            "remove": "Quitar este cambio de precio",
+            "edit_timed": "Cambiar las tarifas por franja de este cambio de precio"
           }
         },
         "rate_check": {
-          "title": "Check before saving",
+          "title": "Comprobar antes de guardar",
           "description": "{where}"
         },
         "reconfigure": {
-          "title": "Change this utility",
+          "title": "Cambiar este suministro",
           "menu_options": {
-            "utility": "Name, prices and usage",
-            "rate_changes": "Prices over time"
+            "utility": "Nombre, precios y consumo",
+            "rate_changes": "Precios a lo largo del tiempo"
+          }
+        },
+        "rate_timed": {
+          "title": "Tarifas por franja de este cambio de precio",
+          "description": "{timed}\n\nLas tarifas por franja sustituyen al precio base en las horas que cubren.",
+          "menu_options": {
+            "rate_timed_add": "Añadir una tarifa por franja",
+            "rate_timed_clear": "Quitar las tarifas por franja",
+            "rate_timed_done": "Continuar"
+          }
+        },
+        "rate_timed_add": {
+          "title": "Tarifa por franja",
+          "data": {
+            "name": "Nombre",
+            "rate": "Precio por unidad",
+            "start": "Empieza",
+            "end": "Termina",
+            "days": "Días",
+            "holidays": "Festivos"
           }
         }
       },
@@ -1633,8 +1681,8 @@
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",
-        "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-        "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+        "day_used": "Ya empieza un cambio de precio ese día. Edita ese o elige otro día.",
+        "too_many": "Has llegado al límite de 100 cambios de precio. Quita primero los antiguos."
       },
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",

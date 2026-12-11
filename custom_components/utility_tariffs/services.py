@@ -24,7 +24,7 @@ from .const import (
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
 )
-from .manual import RateChangeError, changes_of, rates_in_force
+from .manual import HOLIDAY_RULES, WEEKDAYS, RateChangeError, changes_of, rates_in_force
 from .rate_changes import async_remove, async_set, check_custom
 from .units import price_unit
 from .windows import end_of_tomorrow
@@ -112,6 +112,21 @@ RATE_FIELDS: dict[Any, Any] = {
     vol.Optional("vat_rate"): vol.All(vol.Coerce(float), vol.Range(min=0, max=100)),
     vol.Optional("vat_included"): cv.boolean,
 }
+def _clock(value: Any) -> str:
+    """A time of day as the saved rates hold it, such as 23:00:00."""
+    return str(cv.time(value).replace(microsecond=0).isoformat())
+
+
+PERIOD_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required("name"): cv.string,
+        vol.Required("rate"): vol.All(vol.Coerce(float), vol.Range(min=0)),
+        vol.Required("start"): _clock,
+        vol.Required("end"): _clock,
+        vol.Optional("days"): vol.All(cv.ensure_list, [vol.In(WEEKDAYS)]),
+        vol.Optional("holidays"): vol.In(HOLIDAY_RULES),
+    }
+)
 CUSTOM_ONLY: dict[Any, Any] = {
     vol.Required(ATTR_ENTRY): cv.string,
     vol.Required(ATTR_UTILITY): cv.string,
@@ -122,6 +137,7 @@ SET_RATES_SCHEMA: Any = vol.Schema(
         **CUSTOM_ONLY,
         vol.Optional("from"): cv.date,
         vol.Optional("replace", default=False): cv.boolean,
+        vol.Optional("periods"): vol.All(cv.ensure_list, [PERIOD_SCHEMA]),
         **RATE_FIELDS,
     }
 )
@@ -302,7 +318,7 @@ async def _set_rates(call: ServiceCall) -> ServiceResponse:
     """Start new rates on a day. What is not given is copied from the rates in force that day."""
     coordinator = _custom(call)
     day: date = call.data.get("from") or dt_util.now().date()
-    changes = {key: call.data[key] for key in RATE_KEYS if key in call.data}
+    changes = {key: call.data[key] for key in (*RATE_KEYS, "periods") if key in call.data}
     try:
         done = await async_set(coordinator, day, changes, replace_day=call.data["replace"])
         return _applied(done)

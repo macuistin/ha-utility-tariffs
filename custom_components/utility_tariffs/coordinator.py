@@ -122,6 +122,7 @@ class TariffData:
     past_plans: tuple[PastPlan, ...] = ()  # the plans followed before this one, oldest first
     pair: SupplyPlan | None = None  # the supply plan of a pair, the network plan being
     # `definition`. The slots then hold the two prices added
+    own_revisions: tuple[Revision, ...] = ()  # every set of own rates by its first day, else none
 
     @property
     def paired(self) -> bool:
@@ -421,7 +422,15 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             await self.reader.history(definition, today, names),
             await self.reader.past_plans(self.hass.config.currency),
             pair,
+            self._own_revisions(entry),
         )
+
+    def _own_revisions(self, entry: Mapping[str, Any]) -> tuple[Revision, ...]:
+        """Every set of the household's own rates, so a closed bill is priced under the set in
+        force on each of its days. None for a plan followed from the store."""
+        if CONF_MANUAL not in entry:
+            return ()
+        return tuple(revisions_of(entry, entry[CONF_NAME], self.hass.config.currency))
 
     async def _own_rates(
         self, entry: Mapping[str, Any], today: date

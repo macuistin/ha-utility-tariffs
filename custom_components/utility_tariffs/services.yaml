@@ -166,6 +166,10 @@ set_rates:
       default: false
       selector:
         boolean:
+    periods:
+      example: '[{"name": "Night", "rate": 0.5, "start": "23:00:00", "end": "08:00:00"}]'
+      selector:
+        object:
     base_rate_name:
       selector:
         text:

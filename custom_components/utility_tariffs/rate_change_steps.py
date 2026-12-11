@@ -4,6 +4,8 @@
   rate_add       a start day and the prices, which start from the latest ones
   rate_pick      one dated change, picked from a list (the menu's "edit" option)
   rate_edit      its start day and prices, with a switch to remove it
+  rate_timed     a menu of the timed rates of the change, reached by a switch on the two forms
+  rate_timed_add one timed rate, with the same fields as the timed rate page of a utility
   rate_check     what the change rebuilds, before it is saved
 
 At first setup the changes are kept in the flow until the utility is made. When a utility is
@@ -40,7 +42,7 @@ from .manual import (
     with_change,
     without_change,
 )
-from .plan_steps import _schema
+from .plan_steps import _period_schema, _schema
 from .units import shown_unit
 
 if TYPE_CHECKING:
@@ -48,6 +50,7 @@ if TYPE_CHECKING:
 
 CHANGE_FIELDS = (
     "base_rate_name", "base_rate", "standing_charge", "levy", "vat_rate", "vat_included",
+    "periods",
 )
 SHOWN = 5  # how many earlier changes the summary lists
 
@@ -61,6 +64,8 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
     _editing: str | None
     _picked: date | None
     _asked: dict[str, Any]
+    _timed: list[dict[str, Any]]
+    _timed_ask: dict[str, Any]
 
     def _coordinator_of_utility(self) -> TariffCoordinator | None:
         raise NotImplementedError
@@ -124,6 +129,7 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
             ),
             field("vat_included", False): BooleanSelector(),
         }
+        fields[vol.Required("edit_timed", default=False)] = BooleanSelector()
         if remove:
             fields[vol.Required("remove", default=False)] = BooleanSelector()
         return _schema(fields)
@@ -133,8 +139,9 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
         if user_input is not None:
             errors = self._problem(date.fromisoformat(user_input["start"]), user_input, None)
             if not errors:
-                return await self._checked(
-                    date.fromisoformat(user_input["start"]), user_input, None, remove=False
+                return await self._after_form(
+                    date.fromisoformat(user_input["start"]), user_input, None,
+                    list(self._latest().get("periods", [])),
                 )
         return self.async_show_form(
             step_id="rate_add",
@@ -170,12 +177,69 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
                 return await self._checked(picked, {}, picked, remove=True)
             errors = self._problem(start, user_input, picked)
             if not errors:
-                return await self._checked(start, user_input, picked, remove=False)
+                return await self._after_form(
+                    start, user_input, picked,
+                    list(dict(changes_of(self._data_so_far()))[picked].get("periods", [])),
+                )
         held = dict(dict(changes_of(self._data_so_far()))[picked])
         given = user_input or {**held, "start": picked.isoformat()}
         return self.async_show_form(
             step_id="rate_edit", data_schema=self._fields(given, remove=True), errors=errors
         )
+
+    async def _after_form(
+        self, day: date, given: dict[str, Any], old: date | None, held: list[dict[str, Any]]
+    ) -> Any:
+        """The check page, or the timed rates first when the form asked to change them."""
+        if given.get("edit_timed"):
+            self._timed_ask = {"day": day, "given": given, "old": old}
+            self._timed = held
+            return await self.async_step_rate_timed()
+        return await self._checked(day, given, old, remove=False)
+
+    def _timed_text(self) -> str:
+        return "\n".join(
+            f"{p['name']}: {p['rate']:g}, {p['start'][:5]} to {p['end'][:5]}" for p in self._timed
+        ) or "None"
+
+    async def async_step_rate_timed(self, user_input: dict[str, Any] | None = None) -> Any:
+        options = ["rate_timed_add", "rate_timed_done"]
+        if self._timed:
+            options.insert(1, "rate_timed_clear")
+        return self.async_show_menu(
+            step_id="rate_timed", menu_options=options,
+            description_placeholders={"timed": self._timed_text()},
+        )
+
+    async def async_step_rate_timed_clear(self, user_input: dict[str, Any] | None = None) -> Any:
+        self._timed = []
+        return await self.async_step_rate_timed()
+
+    async def async_step_rate_timed_add(self, user_input: dict[str, Any] | None = None) -> Any:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            period = {k: v for k, v in user_input.items() if v not in ("", [], None)}
+            ask = self._timed_ask
+            rates = {
+                **rates_in_force(self._data_so_far(), ask["day"]), **self._changed(ask["given"]),
+                "periods": [*self._timed, period],
+            }
+            if user_input["start"] == user_input["end"]:
+                errors["base"] = "empty_period"
+            elif problem_with(rates, "check", self.hass.config.currency):
+                errors["base"] = "invalid_tariff"
+            else:
+                self._timed = [*self._timed, period]
+                return await self.async_step_rate_timed()
+        return self.async_show_form(
+            step_id="rate_timed_add", data_schema=_period_schema(user_input), errors=errors,
+            last_step=False,
+        )
+
+    async def async_step_rate_timed_done(self, user_input: dict[str, Any] | None = None) -> Any:
+        ask = self._timed_ask
+        given = {**ask["given"], "periods": self._timed}
+        return await self._checked(ask["day"], given, ask["old"], remove=False)
 
     def _problem(
         self, day: date, given: dict[str, Any], moved_from: date | None

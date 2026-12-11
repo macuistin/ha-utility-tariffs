@@ -254,7 +254,7 @@
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
           "utility_usage": "Continue",
-          "rate_add": "Add a later price change"
+          "rate_add": "Cuir athrú praghais níos déanaí leis"
         }
       },
       "utility_period": {
@@ -281,49 +281,71 @@
         }
       },
       "rate_changes": {
-        "title": "Prices over time",
-        "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+        "title": "Praghsanna le himeacht ama",
+        "description": "Baineann gach athrú praghais óna lá go dtí an chéad cheann eile. Coinníonn billí na praghsanna a bhí i bhfeidhm gach lá.\n\n{summary}",
         "menu_options": {
-          "rate_add": "Add a price change",
-          "rate_pick": "Edit a price change"
+          "rate_add": "Cuir athrú praghais leis",
+          "rate_pick": "Cuir athrú praghais in eagar"
         }
       },
       "rate_add": {
-        "title": "Add a price change",
-        "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+        "title": "Cuir athrú praghais leis",
+        "description": "Tosaíonn na praghsanna ó na cinn is déanaí. Athraigh an méid atá difriúil amháin. Athchruthaíonn lá san am atá caite an stair ón lá sin.",
         "data": {
-          "start": "Starts on",
-          "base_rate_name": "Name of the rate",
-          "base_rate": "Price for one unit",
-          "standing_charge": "Standing charge",
-          "levy": "Monthly charge",
-          "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax"
+          "start": "Tosaíonn ar",
+          "base_rate_name": "Ainm an ráta",
+          "base_rate": "Praghas an aonaid",
+          "standing_charge": "Muirear seasta",
+          "levy": "Muirear míosúil",
+          "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
+          "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
+          "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
         }
       },
       "rate_pick": {
-        "title": "Edit a price change",
-        "description": "Pick the price change to edit or remove.",
+        "title": "Cuir athrú praghais in eagar",
+        "description": "Roghnaigh an t-athrú praghais atá le cur in eagar nó le baint.",
         "data": {
-          "day": "Price change"
+          "day": "Athrú praghais"
         }
       },
       "rate_edit": {
-        "title": "Edit a price change",
+        "title": "Cuir athrú praghais in eagar",
         "data": {
-          "start": "Starts on",
-          "base_rate_name": "Name of the rate",
-          "base_rate": "Price for one unit",
-          "standing_charge": "Standing charge",
-          "levy": "Monthly charge",
-          "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax",
-          "remove": "Remove this price change"
+          "start": "Tosaíonn ar",
+          "base_rate_name": "Ainm an ráta",
+          "base_rate": "Praghas an aonaid",
+          "standing_charge": "Muirear seasta",
+          "levy": "Muirear míosúil",
+          "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
+          "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
+          "remove": "Bain an t-athrú praghais seo",
+          "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
         }
       },
       "rate_check": {
-        "title": "Check before saving",
+        "title": "Seiceáil sula sábhálfaidh tú",
         "description": "{where}"
+      },
+      "rate_timed": {
+        "title": "Rátaí ama an athraithe praghais seo",
+        "description": "{timed}\n\nCuireann rátaí ama an praghas bunúsach in ionad a bpraghais san am a chlúdaíonn siad.",
+        "menu_options": {
+          "rate_timed_add": "Cuir ráta ama leis",
+          "rate_timed_clear": "Bain na rátaí ama",
+          "rate_timed_done": "Lean ar aghaidh"
+        }
+      },
+      "rate_timed_add": {
+        "title": "Ráta ama",
+        "data": {
+          "name": "Ainm",
+          "rate": "Praghas an aonaid",
+          "start": "Tosaíonn",
+          "end": "Críochnaíonn",
+          "days": "Laethanta",
+          "holidays": "Laethanta saoire poiblí"
+        }
       }
     },
     "abort": {
@@ -342,8 +364,8 @@
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
-      "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-      "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+      "day_used": "Tosaíonn athrú praghais cheana féin ar an lá seo. Cuir an ceann sin in eagar, nó roghnaigh lá eile.",
+      "too_many": "Tá teorainn 100 athrú praghais bainte amach agat. Bain cinn d'aois ar dtús."
     }
   },
   "entity": {
@@ -1212,84 +1234,88 @@
       }
     },
     "set_rates": {
-      "name": "Set rates",
-      "description": "Starts new prices on a day for a utility of your own. What is not given is copied from the prices in force that day. A day up to today rebuilds the price history and the bill from that day.",
+      "name": "Socraigh praghsanna",
+      "description": "Tosaíonn sé praghsanna nua ar lá do fhóntas leat féin. Cóipeáiltear an méid nach dtugtar ó na praghsanna a bhí i bhfeidhm an lá sin. Athchruthaíonn lá suas go dtí inniu stair na bpraghsanna agus an bille ón lá sin.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Taraif",
+          "description": "Iontráil an chomhtháthaithe."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Ainm an fhóntais",
+          "description": "Cé acu de do chuid fóntas féin, de réir a ainm."
         },
         "from": {
-          "name": "Starts on",
-          "description": "The day the prices start. Today when left out."
+          "name": "Tosaíonn ar",
+          "description": "An lá a thosaíonn na praghsanna. Inniu más fágtha ar lár."
         },
         "replace": {
-          "name": "Replace",
-          "description": "Overwrite a price change that already starts on that day."
+          "name": "Cuir ionad",
+          "description": "Forscríobh athrú praghais a thosaíonn cheana féin an lá sin."
         },
         "base_rate_name": {
-          "name": "Name of the rate",
-          "description": "The name shown for the base rate."
+          "name": "Ainm an ráta",
+          "description": "An t-ainm a thaispeántar don ráta bunúsach."
         },
         "base_rate": {
-          "name": "Price for one unit",
-          "description": "The base price for one unit."
+          "name": "Praghas an aonaid",
+          "description": "An praghas bunúsach d'aonad amháin."
         },
         "export_rate": {
-          "name": "Export price",
-          "description": "The price paid for each unit exported."
+          "name": "Praghas easpórtála",
+          "description": "An praghas a íoctar as gach aonad easpórtáilte."
         },
         "standing_charge": {
-          "name": "Standing charge",
-          "description": "The charge for each day."
+          "name": "Muirear seasta",
+          "description": "An muirear do gach lá."
         },
         "levy": {
-          "name": "Monthly charge",
-          "description": "The charge for each month."
+          "name": "Muirear míosúil",
+          "description": "An muirear do gach mí."
         },
         "vat_rate": {
-          "name": "VAT or sales tax, percent",
-          "description": "The tax rate."
+          "name": "CBL nó cáin dhíolacháin, faoin gcéad",
+          "description": "An ráta cánach."
         },
         "vat_included": {
-          "name": "Prices include tax",
-          "description": "Whether the prices already include the tax."
+          "name": "Tá cáin sna praghsanna",
+          "description": "An bhfuil an cháin sna praghsanna cheana."
+        },
+        "periods": {
+          "name": "Rátaí ama",
+          "description": "Liosta de rátaí ama a chuireann ionad rátaí ama an athraithe praghais seo. Tá ainm, praghas, am tosaigh agus am deiridh ag gach ceann, agus roghnach laethanta agus riail laethanta saoire poiblí. Fág ar lár chun na cinn atá i bhfeidhm a choinneáil, tabhair liosta folamh chun iad a ghlanadh."
         }
       }
     },
     "remove_rates": {
-      "name": "Remove rates",
-      "description": "Removes the price change that starts on a day, for a utility of your own. The days it covered take the change before it, and the history is rebuilt from that day.",
+      "name": "Bain praghsanna",
+      "description": "Baineann sé an t-athrú praghais a thosaíonn ar lá, do fhóntas leat féin. Glacann na laethanta a chlúdaigh sé leis an athrú roimhe, agus athchruthaítear an stair ón lá sin.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Taraif",
+          "description": "Iontráil an chomhtháthaithe."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Ainm an fhóntais",
+          "description": "Cé acu de do chuid fóntas féin, de réir a ainm."
         },
         "from": {
-          "name": "Starts on",
-          "description": "The start day of the price change to remove."
+          "name": "Tosaíonn ar",
+          "description": "Lá tosaigh an athraithe praghais atá le baint."
         }
       }
     },
     "get_rates": {
-      "name": "Get rates",
-      "description": "Lists every set of prices of a utility of your own, the earliest first, with the set in force today.",
+      "name": "Faigh praghsanna",
+      "description": "Liostaíonn sé gach tacar praghsanna d'fhóntas leat féin, an ceann is luaithe ar dtús, leis an gceann atá i bhfeidhm inniu.",
       "fields": {
         "config_entry_id": {
-          "name": "Tariff",
-          "description": "The integration entry."
+          "name": "Taraif",
+          "description": "Iontráil an chomhtháthaithe."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name."
+          "name": "Ainm an fhóntais",
+          "description": "Cé acu de do chuid fóntas féin, de réir a ainm."
         }
       }
     }
@@ -1502,8 +1528,8 @@
       "description": "Tháinig praghsanna sábháilte {tariff} ó {date} ó athbhreithniú a bhfuil an stór taraifí tar éis é a chur ina áit. Rith an gníomh Atógáil praghsanna ó {date} chun na praghsanna ceart a scríobh thar do stair shábháilte, nó athraigh cad a tharlaíonn sna roghanna faoi Stór taraifí."
     },
     "plan_replaced": {
-      "title": "Your plan moved to the plan that took over",
-      "description": "{old} ended and the store names {new} as the plan that took over. Prices from {date} use {new}, and earlier days keep {old}. If that is not your plan, use Reconfigure to follow another one."
+      "title": "Bhog do phlean chuig an bplean a ghlac ionad",
+      "description": "Tháinig deireadh le {old} agus ainmníonn an stór {new} mar an plean a ghlac ionad. Úsáideann praghsanna ó {date} {new}, agus coinníonn laethanta níos luaithe {old}. Mura é do phlean é, úsáid Athchumraigh chun ceann eile a leanúint."
     }
   },
   "config_subentries": {
@@ -1548,7 +1574,7 @@
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
             "utility_usage": "Continue",
-            "rate_add": "Add a later price change"
+            "rate_add": "Cuir athrú praghais níos déanaí leis"
           }
         },
         "utility_period": {
@@ -1575,55 +1601,77 @@
           }
         },
         "rate_changes": {
-          "title": "Prices over time",
-          "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
+          "title": "Praghsanna le himeacht ama",
+          "description": "Baineann gach athrú praghais óna lá go dtí an chéad cheann eile. Coinníonn billí na praghsanna a bhí i bhfeidhm gach lá.\n\n{summary}",
           "menu_options": {
-            "rate_add": "Add a price change",
-            "rate_pick": "Edit a price change"
+            "rate_add": "Cuir athrú praghais leis",
+            "rate_pick": "Cuir athrú praghais in eagar"
           }
         },
         "rate_add": {
-          "title": "Add a price change",
-          "description": "The prices start from the latest ones. Change only what differs. A day in the past rebuilds the history from that day.",
+          "title": "Cuir athrú praghais leis",
+          "description": "Tosaíonn na praghsanna ó na cinn is déanaí. Athraigh an méid atá difriúil amháin. Athchruthaíonn lá san am atá caite an stair ón lá sin.",
           "data": {
-            "start": "Starts on",
-            "base_rate_name": "Name of the rate",
-            "base_rate": "Price for one unit",
-            "standing_charge": "Standing charge",
-            "levy": "Monthly charge",
-            "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax"
+            "start": "Tosaíonn ar",
+            "base_rate_name": "Ainm an ráta",
+            "base_rate": "Praghas an aonaid",
+            "standing_charge": "Muirear seasta",
+            "levy": "Muirear míosúil",
+            "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
+            "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
+            "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
           }
         },
         "rate_pick": {
-          "title": "Edit a price change",
-          "description": "Pick the price change to edit or remove.",
+          "title": "Cuir athrú praghais in eagar",
+          "description": "Roghnaigh an t-athrú praghais atá le cur in eagar nó le baint.",
           "data": {
-            "day": "Price change"
+            "day": "Athrú praghais"
           }
         },
         "rate_edit": {
-          "title": "Edit a price change",
+          "title": "Cuir athrú praghais in eagar",
           "data": {
-            "start": "Starts on",
-            "base_rate_name": "Name of the rate",
-            "base_rate": "Price for one unit",
-            "standing_charge": "Standing charge",
-            "levy": "Monthly charge",
-            "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax",
-            "remove": "Remove this price change"
+            "start": "Tosaíonn ar",
+            "base_rate_name": "Ainm an ráta",
+            "base_rate": "Praghas an aonaid",
+            "standing_charge": "Muirear seasta",
+            "levy": "Muirear míosúil",
+            "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
+            "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
+            "remove": "Bain an t-athrú praghais seo",
+            "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
           }
         },
         "rate_check": {
-          "title": "Check before saving",
+          "title": "Seiceáil sula sábhálfaidh tú",
           "description": "{where}"
         },
         "reconfigure": {
-          "title": "Change this utility",
+          "title": "Athraigh an fóntas seo",
           "menu_options": {
-            "utility": "Name, prices and usage",
-            "rate_changes": "Prices over time"
+            "utility": "Ainm, praghsanna agus úsáid",
+            "rate_changes": "Praghsanna le himeacht ama"
+          }
+        },
+        "rate_timed": {
+          "title": "Rátaí ama an athraithe praghais seo",
+          "description": "{timed}\n\nCuireann rátaí ama an praghas bunúsach in ionad a bpraghais san am a chlúdaíonn siad.",
+          "menu_options": {
+            "rate_timed_add": "Cuir ráta ama leis",
+            "rate_timed_clear": "Bain na rátaí ama",
+            "rate_timed_done": "Lean ar aghaidh"
+          }
+        },
+        "rate_timed_add": {
+          "title": "Ráta ama",
+          "data": {
+            "name": "Ainm",
+            "rate": "Praghas an aonaid",
+            "start": "Tosaíonn",
+            "end": "Críochnaíonn",
+            "days": "Laethanta",
+            "holidays": "Laethanta saoire poiblí"
           }
         }
       },
@@ -1633,8 +1681,8 @@
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",
-        "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-        "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+        "day_used": "Tosaíonn athrú praghais cheana féin ar an lá seo. Cuir an ceann sin in eagar, nó roghnaigh lá eile.",
+        "too_many": "Tá teorainn 100 athrú praghais bainte amach agat. Bain cinn d'aois ar dtús."
       },
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
