@@ -1,5 +1,7 @@
 # Utility Tariffs
 
+### Wisse, was deine Energierechnung sein wird, bevor sie kommt. In mehr als 70 Ländern, mit dem echten Tarif deines Anbieters oder deinem eigenen.
+
 [English](README.md) · **Deutsch** · [Español](README.es.md)
 
 > Diese Übersetzung wurde nicht von einer Muttersprachlerin oder einem Muttersprachler geprüft. Wenn
@@ -20,11 +22,15 @@
 [commits-badge]: https://img.shields.io/github/commit-activity/y/macuistin/ha-utility-tariffs
 [licence-badge]: https://img.shields.io/github/license/macuistin/ha-utility-tariffs
 
-**Was kostet dich dein Strom wirklich?** Utility Tariffs folgt deinem tatsächlichen Tarif bei deinem
-tatsächlichen Anbieter und berechnet jede halbe Stunde so, wie es deine Rechnung tut: Grundpreis,
-Abgaben, Steuern, Tag- und Nachtpreise und Einspeisung. Es zeigt die Rechnung bisher, was Solar und
-Batterie gespart haben und ob ein anderer Tarif für die Energie, die du verbraucht hast, günstiger
-gewesen wäre.
+- **Deine Rechnung bisher, so wie dein Anbieter sie ausstellt:** Grundpreis, Stufen und Zeitbänder,
+  Tag- und Nachtpreise, Abgaben, Steuern, Einspeisevergütung und deine Abrechnungsdaten.
+- **Dein echter Tarif in zwei Minuten:** Wähle Land, Anbieter und Tarif aus einem gepflegten
+  Tarifspeicher. Die Preise aktualisieren sich jede Nacht von selbst.
+- **Bist du im richtigen Tarif?** Deine letzte Rechnung wird unter jedem anderen Tarif neu berechnet,
+  und du siehst, was der günstigste gespart hätte.
+- **Dein eigener Tarif, falls deiner fehlt:** Gib deine eigenen Preise ein oder füge jedes Gut hinzu,
+  das pro kWh, Kubikmeter, Liter oder Kilogramm abgerechnet wird, mit Preisänderungen ab dem Tag,
+  den du festlegst.
 
 **Installation:** Suche im Marketplace (HACS) nach **Utility Tariffs**. Die Schritte stehen unter [Schnellinstallation](#schnellinstallation).
 
@@ -43,15 +49,19 @@ auf dieser Seite zeigen Beispiel-Zählerstände, bewertet mit veröffentlichten 
 
 ## Warum sie nutzen
 
-- **Sie kennt deinen Tarif.** Wähle Land, Anbieter und Tarif aus einem gepflegten Tarifspeicher mit
-  Tarifen aus mehr als 70 Ländern, oder gib deine eigenen Preise ein.
-- **Sie rechnet die ganze Rechnung.** Kein Börsenpreis, sondern der Preis, den du zahlst, mit
-  Grundpreis, Abgaben und Steuern des Tarifs.
+- **Sie folgt deinem echten Tarif.** Wähle Land, Anbieter und Tarif aus einem gepflegten
+  Tarifspeicher mit Tarifen aus mehr als 70 Ländern. Er enthält den Aufbau des Tarifs, nicht einen
+  einzigen Preis: Grundpreis, Stufen, Zeitbänder, Abgaben und Steuern.
+- **Sie rechnet die ganze Rechnung.** Kein Börsenpreis, sondern der Preis, den du zahlst, mit den
+  Abrechnungsdaten deines Anbieters, damit die Rechnung bisher zu der Rechnung passt, die du bekommst.
+- **Du kannst eigene Tarife festlegen.** Gib einen Tarif ein, den der Speicher nicht enthält, für
+  Strom oder Gas, oder füge ein eigenes Gut hinzu, das pro kWh, Kubikmeter, Liter, Kilogramm oder
+  Stück abgerechnet wird. Füge Preisänderungen mit dem Starttag hinzu, frühere Tage behalten ihren
+  Preis.
 - **Sie bleibt aktuell.** Preisänderungen werden jede Nacht aus dem Speicher gelesen, ein neuer
   Preis oder eine neue Steuer wartet also nicht darauf, dass du eine Zahl änderst.
 - **Sie braucht keine bestimmte Hardware.** Die Preise funktionieren allein. Für die Rechnung gib
   ihr einen beliebigen Energiesensor in kWh, der nur steigt.
-- **Strom und Gas**, je ein Tarif, nebeneinander.
 
 ## Das Rechnungs-Dashboard
 
@@ -127,7 +137,7 @@ Kosten und Einspeisevergütung, die den Grundpreis enthalten.
 | **Günstigere Tarife** | Deine letzte Rechnung, neu bewertet unter jedem anderen Tarif in deinem Land und Gebiet |
 | **Gas** | Ein Gastarif neben deinem Stromtarif, mit eigenem Preis, eigener Rechnung und eigenem Gerät |
 | **Energie-Dashboard** | Preisentitäten sowie Kosten- und Vergütungsstatistiken mit dem Grundpreis darin |
-| **Deine eigenen Preise** | Feste, Tag-/Nacht-, Spitzen- und zeitgesteuerte Preise, von dir eingegeben, für einen Tarif, den der Speicher nicht enthält |
+| **Deine eigenen Tarife** | Feste, Tag-/Nacht-, Spitzen- und zeitgesteuerte Preise, von dir eingegeben, für einen Tarif, den der Speicher nicht enthält, und eigene Güter, abgerechnet pro kWh, Kubikmeter, Liter, Kilogramm oder Stück, jeweils mit eigenen Preisänderungen mit Datum, eigener Rechnung und eigenem Dashboard-Tab |
 | **Funktioniert offline** | Tarife und Preise liegen auf dem Datenträger, die Sensoren laufen also weiter, wenn der Speicher nicht erreichbar ist |
 
 <p align="center">
