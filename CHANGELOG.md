@@ -7,7 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.10.0
 
-This release brings together the 1.10.0 betas. It shows where your bill is on a tier table, prices the Energy dashboard cost by tier step, adds dated price changes for a utility of your own, and bills a network plan and a supply plan together. It needs tariff library 0.12.2, which Home Assistant installs by itself. Tell us if a bill, a saving or a price looks wrong.
+This release shows where your bill is on a tier table, prices the Energy dashboard cost by tier step, adds dated price changes for a utility of your own, and bills a network plan and a supply plan together. Tell us if a bill, a saving or a price looks wrong.
 
 **Added**
 
@@ -22,7 +22,6 @@ This release brings together the 1.10.0 betas. It shows where your bill is on a 
 **Changed**
 
 - **Configure refuses one sensor for two meters.** The error names the sensor and keeps what you typed. Settings saved before stay as they are, so check them if your savings look wrong.
-- **Needs tariff library 0.12.2.**
 
 **Fixes**
 
