@@ -1311,6 +1311,32 @@
         }
       }
     },
+    "import_usage": {
+      "name": "Importar consumo",
+      "description": "Preenche meias-horas do histórico a partir de um CSV de energia consumida, como uma exportação do fornecedor ou algumas faturas. Cada linha é repartida por igual pelas meias-horas que cobre. As meias-horas que o contador registou em direto nunca são alteradas, e uma importação posterior substitui a anterior.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarifa",
+          "description": "A tarifa cujo histórico deve ser preenchido."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Linhas start,end,kwh com a primeira linha a nomear as colunas, e flow (import ou export) se quiser. Uma data sozinha começa à meia-noite e o fim não é incluído. Use este ou Ficheiro."
+        },
+        "file": {
+          "name": "Ficheiro",
+          "description": "Um ficheiro CSV numa pasta permitida pelo Home Assistant, como a pasta www da sua configuração. Use este ou CSV."
+        }
+      }
+    },
     "rebuild_prices": {
       "name": "Reconstruir preços",
       "description": "Escreve os preços que cada hora deveria ter tido, segundo a revisão do tarifário então em vigor, sobre o histórico guardado dos sensores Preço de importação e Preço de exportação a partir de um dia. Um tarifário com preços de um feed não é alterado, porque os seus preços vêm do feed.",
@@ -1586,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Estas tarifas não podem ser usadas. Verifique os valores."
+    },
+    "usage_unreadable": {
+      "message": "Não foi possível ler o consumo. {error}"
+    },
+    "file_not_allowed": {
+      "message": "O Home Assistant não pode ler {file}. Ponha-o na pasta www ou media da sua configuração, ou adicione a sua pasta a allowlist_external_dirs."
     }
   },
   "issues": {

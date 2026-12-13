@@ -253,6 +253,36 @@ backfill:
       selector:
         date:
 
+import_usage:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    service:
+      default: electricity
+      selector:
+        select:
+          options:
+            - electricity
+            - gas
+            - custom
+          translation_key: service
+    utility:
+      example: LPG tank
+      selector:
+        text:
+    csv:
+      example: "start,end,kwh\n2026-10-01,2026-11-01,250"
+      selector:
+        text:
+          multiline: true
+    file:
+      example: usage.csv
+      selector:
+        text:
+
 rebuild_prices:
   fields:
     config_entry_id:

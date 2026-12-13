@@ -26,6 +26,9 @@ Every feature below that uses energy needs an import meter set in the
 - Check a supplier's bill: call `utility_tariffs.check_bill` with the bill's first and last day and
   its total. It prices the same days from your meters and says how far the bill is off. A bill
   your history does not fully cover is left unmatched.
+- Fill history from a supplier's usage download or some bills, for the time before your meter was
+  set: call `utility_tariffs.import_usage` with a CSV of `start,end,kwh` rows. Half hours your
+  meter booked live are never touched.
 - Find out whether another plan would have cost less with **Cheapest plan saving**.
 
 ## Bill so far

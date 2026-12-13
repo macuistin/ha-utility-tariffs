@@ -1311,6 +1311,32 @@
         }
       }
     },
+    "import_usage": {
+      "name": "Verbrauch importieren",
+      "description": "Füllt halbe Stunden des Verlaufs aus einer CSV mit verbrauchter Energie, etwa dem Verbrauchsexport eines Anbieters oder einigen Rechnungen. Jede Zeile wird gleichmäßig auf die halben Stunden verteilt, die sie abdeckt. Halbe Stunden, die Ihr Zähler live erfasst hat, werden nie angetastet, und ein späterer Import ersetzt einen früheren.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, dessen Verlauf aufgefüllt werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Zeilen start,end,kwh, wobei die erste Zeile die Spalten benennt, und auf Wunsch flow (import oder export). Ein Datum allein beginnt um Mitternacht, das Ende zählt nicht mit. Dies oder Datei verwenden."
+        },
+        "file": {
+          "name": "Datei",
+          "description": "Eine CSV-Datei in einem von Home Assistant erlaubten Ordner, etwa dem Ordner www Ihrer Konfiguration. Dies oder CSV verwenden."
+        }
+      }
+    },
     "rebuild_prices": {
       "name": "Preise neu berechnen",
       "description": "Schreibt ab einem Tag die Preise, die jede Stunde unter der damals gültigen Tariffassung hätte haben müssen, über den gespeicherten Verlauf der Sensoren Bezugspreis und Einspeisepreis. Ein Tarif mit Preis-Feed bleibt unberührt, da seine Preise aus dem Feed stammen.",
@@ -1586,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Diese Preise können nicht verwendet werden. Prüfen Sie die Werte."
+    },
+    "usage_unreadable": {
+      "message": "Der Verbrauch konnte nicht gelesen werden. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant darf {file} nicht lesen. Legen Sie sie in den Ordner www oder media Ihrer Konfiguration oder fügen Sie ihren Ordner zu allowlist_external_dirs hinzu."
     }
   },
   "issues": {

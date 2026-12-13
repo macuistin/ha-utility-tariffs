@@ -1311,6 +1311,32 @@
         }
       }
     },
+    "import_usage": {
+      "name": "Importér forbrug",
+      "description": "Udfylder halve timer i historikken fra en CSV med brugt energi, fx en leverandørs forbrugsdownload eller nogle få regninger. Hver række fordeles jævnt over de halve timer, den dækker. Halve timer, din måler har registreret live, røres aldrig, og en senere import erstatter en tidligere.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Tariffen, hvis historik skal udfyldes."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el eller gas. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Linjer med start,end,kwh, hvor første linje navngiver kolonnerne, og flow (import eller export) hvis du vil. En dato alene starter ved midnat, og slutningen er ikke med. Brug denne eller Fil."
+        },
+        "file": {
+          "name": "Fil",
+          "description": "En CSV-fil i en mappe, Home Assistant tillader, fx www-mappen i din konfiguration. Brug denne eller CSV."
+        }
+      }
+    },
     "rebuild_prices": {
       "name": "Genopbyg priser",
       "description": "Skriver de priser, hver time skulle have haft, under den revision af tariffen, der dengang gjaldt, over den gemte historik for sensorerne Importpris og Eksportpris fra en dag. En tarif, der prissættes fra en feed, røres ikke, fordi dens priser kommer fra feedet.",
@@ -1586,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Disse priser kan ikke bruges. Tjek værdierne."
+    },
+    "usage_unreadable": {
+      "message": "Forbruget kunne ikke læses. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant må ikke læse {file}. Læg den i mappen www eller media i din konfiguration, eller føj dens mappe til allowlist_external_dirs."
     }
   },
   "issues": {

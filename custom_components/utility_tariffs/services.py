@@ -20,21 +20,25 @@ from utility_tariffs_lib.tariff import (
     select_slots,
 )
 
+from .backfill import Filler
 from .bill import bill_so_far
 from .bill_check import check_period, difference
 from .bill_summary import render_bill_html
 from .const import (
     ALL_SERVICES,
+    CONF_IMPORT_ENERGY,
     CONF_MANUAL,
     CONF_NAME,
     DOMAIN,
     MAX_RATE_CHANGES,
+    METER_TARGETS,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
 )
 from .manual import HOLIDAY_RULES, WEEKDAYS, RateChangeError, changes_of, rates_in_force
 from .rate_changes import async_remove, async_set, check_custom
 from .units import price_unit
+from .usage_import import UsageError, parse_usage, usage_totals
 from .windows import end_of_tomorrow
 
 if TYPE_CHECKING:
@@ -48,6 +52,7 @@ SERVICE_CHECK_BILL = "check_bill"
 SERVICE_GET_PRICES = "get_prices"
 SERVICE_BILL_SUMMARY = "bill_summary"
 SERVICE_BACKFILL = "backfill"
+SERVICE_IMPORT_USAGE = "import_usage"
 SERVICE_REBUILD_PRICES = "rebuild_prices"
 SERVICE_SET_RATES = "set_rates"
 SERVICE_REMOVE_RATES = "remove_rates"
@@ -124,6 +129,19 @@ BILL_SUMMARY_SCHEMA: Any = vol.Schema(
         vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
         vol.Optional(ATTR_UTILITY): cv.string,
     }
+)
+
+IMPORT_USAGE_SCHEMA: Any = vol.All(
+    vol.Schema(
+        {
+            vol.Required(ATTR_ENTRY): cv.string,
+            vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+            vol.Optional(ATTR_UTILITY): cv.string,
+            vol.Optional("csv"): cv.string,
+            vol.Optional("file"): cv.string,
+        }
+    ),
+    cv.has_at_least_one_key("csv", "file"),
 )
 
 BACKFILL_SCHEMA: Any = vol.Schema(
@@ -413,6 +431,59 @@ async def _backfill(call: ServiceCall) -> ServiceResponse:
     }
 
 
+async def _import_usage(call: ServiceCall) -> ServiceResponse:
+    """Fill half hours from usage rows in a CSV, where no live reading or statistic did."""
+    coordinator = _coordinator(call)
+    accountant = coordinator.accountant
+    if accountant is None:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter_history")
+    hass = call.hass
+    text: str | None = call.data.get("csv")
+    if text is None:
+        text = await hass.async_add_executor_job(_read_allowed, hass, call.data["file"])
+    history = accountant.store.history
+    try:
+        totals = usage_totals(parse_usage(text or "", history.tz), history.tz)
+    except UsageError as err:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="usage_unreadable",
+            translation_placeholders={"error": str(err)},
+        ) from err
+    filler = Filler(history, accountant.store.backfilled, METER_TARGETS, CONF_IMPORT_ENERGY)
+    result = filler.fill(totals)
+    if result.slots:
+        accountant.store.schedule_save()
+        coordinator.async_update_listeners()
+        if coordinator.cost_stats is not None:
+            await coordinator.cost_stats.async_rebuild()
+    return {
+        "half_hours_filled": result.slots,
+        "first_day": None if result.first is None else result.first.isoformat(),
+        "last_day": None if result.last is None else result.last.isoformat(),
+    }
+
+
+def _read_allowed(hass: HomeAssistant, name: str) -> str:
+    """The text of a file in a folder Home Assistant allows, such as the configuration folder."""
+    path = hass.config.path(name)
+    if not hass.config.is_allowed_path(path):
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="file_not_allowed",
+            translation_placeholders={"file": name},
+        )
+    try:
+        with open(path, encoding="utf-8-sig") as handle:  # noqa: PTH123
+            return handle.read()
+    except OSError as err:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="usage_unreadable",
+            translation_placeholders={"error": f"{name}: {err.strerror}"},
+        ) from err
+
+
 async def _rebuild_prices(call: ServiceCall) -> ServiceResponse:
     """Write the price statistics again from a day, under the revision in force each hour."""
     result = await _coordinator(call).rebuilder.async_rebuild(call.data["start"])
@@ -525,6 +596,13 @@ def async_register_services(hass: HomeAssistant) -> None:
         SERVICE_BACKFILL,
         _backfill,
         schema=BACKFILL_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_IMPORT_USAGE,
+        _import_usage,
+        schema=IMPORT_USAGE_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
     hass.services.async_register(

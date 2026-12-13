@@ -1311,6 +1311,32 @@
         }
       }
     },
+    "import_usage": {
+      "name": "Verbruik importeren",
+      "description": "Vult halfuren van de geschiedenis uit een CSV met verbruikte energie, zoals een verbruiksdownload van de leverancier of enkele rekeningen. Elke rij wordt gelijk verdeeld over de halfuren die ze dekt. Halfuren die uw meter live heeft vastgelegd blijven onaangetast en een latere import vervangt een eerdere.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief waarvan de geschiedenis wordt gevuld."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Regels start,end,kwh waarvan de eerste regel de kolommen noemt, en desgewenst flow (import of export). Een datum alleen begint om middernacht en het einde telt niet mee. Gebruik dit of Bestand."
+        },
+        "file": {
+          "name": "Bestand",
+          "description": "Een CSV-bestand in een map die Home Assistant toestaat, zoals de map www van uw configuratie. Gebruik dit of CSV."
+        }
+      }
+    },
     "rebuild_prices": {
       "name": "Prijzen herberekenen",
       "description": "Schrijft de prijzen die elk uur had moeten hebben, volgens de toen geldende versie van het tarief, over de opgeslagen geschiedenis van de sensoren Afnameprijs en Terugleverprijs vanaf een dag. Een tarief met prijzen uit een feed blijft ongemoeid, omdat de prijzen uit de feed komen.",
@@ -1586,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Deze tarieven kunnen niet worden gebruikt. Controleer de waarden."
+    },
+    "usage_unreadable": {
+      "message": "Het verbruik kon niet worden gelezen. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant mag {file} niet lezen. Zet het in de map www of media van uw configuratie of voeg de map toe aan allowlist_external_dirs."
     }
   },
   "issues": {

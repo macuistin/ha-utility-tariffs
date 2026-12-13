@@ -1311,6 +1311,32 @@
         }
       }
     },
+    "import_usage": {
+      "name": "Iompórtáil úsáid",
+      "description": "Líonann sé leathuaireanta den stair ó CSV d'fhuinneamh a úsáideadh, mar íoslódáil úsáide ón soláthraí nó cúpla bille. Roinntear gach sraith go cothrom ar na leathuaireanta a chlúdaíonn sí. Ní dhéantar teagmháil riamh le leathuaireanta a thaifead do mhéadar beo, agus cuireann iompórtáil níos déanaí ceann níos luaithe ina áit.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taraif",
+          "description": "An taraif a bhfuil a stair le líonadh."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas nó gás. Leictreachas mura sonraítear."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Línte start,end,kwh agus an chéad líne ag ainmniú na gcolún, agus flow (import nó export) más mian leat. Tosaíonn dáta leis féin ag meán oíche agus ní chuirtear an deireadh san áireamh. Úsáid é seo nó Comhad."
+        },
+        "file": {
+          "name": "Comhad",
+          "description": "Comhad CSV i bhfillteán a cheadaíonn Home Assistant, mar fhillteán www do chumraíochta. Úsáid é seo nó CSV."
+        }
+      }
+    },
     "rebuild_prices": {
       "name": "Atógáil praghsanna",
       "description": "Scríobhann sé na praghsanna ba chóir a bheith ag gach uair, faoin athbhreithniú ar an taraif a bhí i bhfeidhm ansin, thar stair shábháilte na mbraiteoirí Praghas allmhairithe agus Praghas easpórtála ó lá. Fágtar taraif a bhfuil praghsanna uirthi ó fhotha gan athrú, mar tagann a praghsanna ón bhfotha.",
@@ -1586,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Ní féidir na rátaí seo a úsáid. Seiceáil na luachanna."
+    },
+    "usage_unreadable": {
+      "message": "Níorbh fhéidir an úsáid a léamh. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Ní cheadaítear do Home Assistant {file} a léamh. Cuir i bhfillteán www nó media do chumraíochta é, nó cuir a fhillteán le allowlist_external_dirs."
     }
   },
   "issues": {

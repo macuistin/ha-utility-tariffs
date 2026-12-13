@@ -1311,6 +1311,32 @@
         }
       }
     },
+    "import_usage": {
+      "name": "Importuj zużycie",
+      "description": "Wypełnia półgodziny historii z pliku CSV ze zużytą energią, na przykład z pobrania zużycia od dostawcy lub z kilku rachunków. Każdy wiersz jest rozdzielany równo na półgodziny, które obejmuje. Półgodzin zapisanych na żywo przez licznik nigdy się nie rusza, a późniejszy import zastępuje wcześniejszy.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa, której historię uzupełnić."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Wiersze start,end,kwh, z pierwszym wierszem nazywającym kolumny, oraz opcjonalnie flow (import lub export). Sama data zaczyna się o północy, a koniec nie jest wliczany. Użyj tego lub Pliku."
+        },
+        "file": {
+          "name": "Plik",
+          "description": "Plik CSV w folderze dozwolonym przez Home Assistant, na przykład w folderze www konfiguracji. Użyj tego lub CSV."
+        }
+      }
+    },
     "rebuild_prices": {
       "name": "Odbuduj ceny",
       "description": "Zapisuje ceny, jakie powinna mieć każda godzina, według wersji taryfy obowiązującej wtedy, nad zapisaną historią czujników Cena importu i Cena eksportu od wybranego dnia. Taryfa wyceniana z kanału cen jest pomijana, ponieważ jej ceny pochodzą z kanału.",
@@ -1586,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Tych stawek nie można użyć. Sprawdź wartości."
+    },
+    "usage_unreadable": {
+      "message": "Nie udało się odczytać zużycia. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant nie może odczytać {file}. Umieść go w folderze www lub media konfiguracji albo dodaj jego folder do allowlist_external_dirs."
     }
   },
   "issues": {

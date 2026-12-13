@@ -1311,6 +1311,32 @@
         }
       }
     },
+    "import_usage": {
+      "name": "Import usage",
+      "description": "Fills half hours of your history from a CSV of energy used, such as a supplier's usage download or a few bills. Each row is spread evenly over the half hours it covers. Half hours your meter booked live are never touched, and a later import replaces an earlier one.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff whose history to fill."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Lines of start,end,kwh with a first line naming the columns, and flow (import or export) if you like. A date alone starts at midnight and the end is not included. Use this or File."
+        },
+        "file": {
+          "name": "File",
+          "description": "A CSV file in a folder Home Assistant allows, such as the www folder of your configuration. Use this or CSV."
+        }
+      }
+    },
     "rebuild_prices": {
       "name": "Rebuild prices",
       "description": "Writes the prices each hour should have had, under the revision of the tariff in force then, over the saved history of the Import price and Export price sensors from a day. A tariff priced from a feed is left alone, because its prices come from the feed.",
@@ -1586,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "These rates cannot be used. Check the values."
+    },
+    "usage_unreadable": {
+      "message": "The usage could not be read. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant may not read {file}. Put it in the www or media folder of your configuration, or add its folder to allowlist_external_dirs."
     }
   },
   "issues": {

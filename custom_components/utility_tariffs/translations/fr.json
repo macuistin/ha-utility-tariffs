@@ -1311,6 +1311,32 @@
         }
       }
     },
+    "import_usage": {
+      "name": "Importer la consommation",
+      "description": "Remplit des demi-heures de l'historique à partir d'un CSV d'énergie consommée, comme un relevé du fournisseur ou quelques factures. Chaque ligne est répartie à parts égales sur les demi-heures qu'elle couvre. Les demi-heures relevées en direct par le compteur ne sont jamais modifiées, et un import ultérieur remplace le précédent.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif dont il faut remplir l'historique."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité ou gaz. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Des lignes start,end,kwh avec une première ligne nommant les colonnes, et flow (import ou export) si vous voulez. Une date seule commence à minuit et la fin n'est pas incluse. Utilisez ceci ou Fichier."
+        },
+        "file": {
+          "name": "Fichier",
+          "description": "Un fichier CSV dans un dossier autorisé par Home Assistant, comme le dossier www de votre configuration. Utilisez ceci ou CSV."
+        }
+      }
+    },
     "rebuild_prices": {
       "name": "Recalculer les prix",
       "description": "Écrit les prix que chaque heure aurait dû avoir, selon la révision du tarif alors en vigueur, sur l'historique enregistré des capteurs Prix d'achat et Prix de rachat à partir d'un jour donné. Un tarif tarifé depuis un flux n'est pas touché, car ses prix viennent du flux.",
@@ -1586,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Ces tarifs ne peuvent pas être utilisés. Vérifiez les valeurs."
+    },
+    "usage_unreadable": {
+      "message": "La consommation n'a pas pu être lue. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant ne peut pas lire {file}. Placez-le dans le dossier www ou media de votre configuration, ou ajoutez son dossier à allowlist_external_dirs."
     }
   },
   "issues": {
