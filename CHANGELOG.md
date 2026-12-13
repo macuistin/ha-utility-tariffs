@@ -5,6 +5,32 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.10.0
+
+This release shows where your bill is on a tier table, prices the Energy dashboard cost by tier step, adds dated price changes for a utility of your own, and bills a network plan and a supply plan together. Tell us if a bill, a saving or a price looks wrong.
+
+**Added**
+
+- **Where your bill is on a tier table.** On a plan whose price steps with the kWh used in a bill, Import price and Bill so far say which step you are on, the kWh used, the kWh left before the next step and the price after it. It needs the import meter set in the options.
+- **Dated price changes for a utility of your own.** A price change carries the day it starts, so earlier bills and prices keep the prices then in force. Open **Change this utility**, then **Prices over time**. The `set_rates`, `remove_rates` and `get_rates` actions do the same from an automation. A change can carry its own timed rates. The custom utility dashboard tab shows a **Price changes** card.
+- **A network plan and a supply plan together.** Setup and Configure ask for the network plan, then the supply plan, with an area for each. The price sensors, the bill, the last bill, the savings and the Energy dashboard cost add the two plans. The cheap-share figure, the tier steps of the cost statistics and the **Tariff history** sensor still follow the network plan alone.
+- **A Standing charge sensor, and `price_parts`.** The sensor shows the fixed charge for each day. Import price and Export price split the price into energy, levies, discounts and taxes.
+- **Two repairs.** One warns when the whole home meter counts less than the import meter. The other finds one sensor saved as two energy meters.
+- **The `source_url` attribute is back on the Tariff summary sensor.** It holds the page of the plan's country on powercompare.org.
+- **Translations** of the dated price change pages into Danish, German, Spanish, French, Irish, Italian, Dutch, Polish and Portuguese. They are a first translation without a native reviewer.
+
+**Changed**
+
+- **Configure refuses one sensor for two meters.** The error names the sensor and keeps what you typed. Settings saved before stay as they are, so check them if your savings look wrong.
+
+**Fixes**
+
+- **A plan that ends is followed to the plan that took over** (`replaced_by`), from the day the old one ended. Earlier days keep the old plan. With no successor, a repair asks you to choose a plan.
+- **A closed bill of a utility of your own is priced under the prices of each day,** so the total matches what you were billed.
+- **The Energy dashboard cost follows a tier table.** Each kWh is priced at the step it fell in, and the history is repriced the next time it is written.
+- **A saved tariff file that no longer passes no longer stops setup.**
+- **The unpriced energy in the cost statistics is counted once.** Two writes that overlapped could count the same energy twice in the warning and in the diagnostics. Nothing to do on upgrade.
+
 ## 1.10.0b5
 
 This beta prices a closed bill under the prices of each of its days, lets a dated price change carry its own timed rates, adds the savings of a network plan and a supply plan together, and follows an ended plan to the plan that took over. Tell us if a bill that crosses a price change still totals wrongly, or if a pair of plans shows a wrong saving.
