@@ -7,13 +7,21 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 import voluptuous as vol
+from homeassistant.components import persistent_notification
 from homeassistant.core import ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import SlotSearch, WindowSearch, find_window, select_slots
+from utility_tariffs_lib.tariff import (
+    DateRange,
+    SlotSearch,
+    WindowSearch,
+    find_window,
+    select_slots,
+)
 
 from .bill import bill_so_far
+from .bill_check import check_period, difference
 from .bill_summary import render_bill_html
 from .const import (
     ALL_SERVICES,
@@ -36,6 +44,7 @@ if TYPE_CHECKING:
 
 SERVICE_FIND_WINDOW = "find_window"
 SERVICE_FIND_CHEAPEST_SLOTS = "find_cheapest_slots"
+SERVICE_CHECK_BILL = "check_bill"
 SERVICE_GET_PRICES = "get_prices"
 SERVICE_BILL_SUMMARY = "bill_summary"
 SERVICE_BACKFILL = "backfill"
@@ -79,6 +88,22 @@ FIND_CHEAPEST_SLOTS_SCHEMA: Any = vol.Schema(
         vol.Optional("power_kw", default=1.0): vol.All(vol.Coerce(float), vol.Range(min=0.001)),
         vol.Optional("earliest_start"): cv.datetime,
         vol.Optional("latest_end"): cv.datetime,
+    }
+)
+
+CHECK_BILL_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required(ATTR_ENTRY): cv.string,
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
+        vol.Required("first_day"): cv.date,
+        vol.Required("last_day"): cv.date,
+        vol.Required("amount"): vol.All(vol.Coerce(Decimal), vol.Range(min=0)),
+        vol.Optional("kwh"): vol.All(vol.Coerce(Decimal), vol.Range(min=0)),
+        vol.Optional("threshold_percent", default=10): vol.All(
+            vol.Coerce(float), vol.Range(min=0, max=1000)
+        ),
+        vol.Optional("notify", default=False): cv.boolean,
     }
 )
 
@@ -264,6 +289,60 @@ async def _find_cheapest_slots(call: ServiceCall) -> ServiceResponse:
     }
 
 
+async def _check_bill(call: ServiceCall) -> ServiceResponse:
+    """A supplier's bill against what the meters recorded over the same days."""
+    coordinator = _coordinator(call)
+    accountant = coordinator.accountant
+    if accountant is None:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter")
+    first, last = call.data["first_day"], call.data["last_day"]
+    if last < first:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="end_before_start")
+    data = coordinator.data
+    found = await call.hass.async_add_executor_job(
+        check_period,
+        accountant.store.history,
+        data,
+        coordinator.fuel.options,
+        DateRange(first, last),
+    )
+    reply: dict[str, Any] = {
+        "matched": found.matched,
+        "coverage": round(found.coverage, 3),
+        "currency": data.definition.currency,
+    }
+    if not found.matched or found.metered_total is None or found.metered_kwh is None:
+        return reply
+    amount = call.data["amount"]
+    gap, percent = difference(amount, found.metered_total)
+    over = percent is not None and abs(percent) > Decimal(str(call.data["threshold_percent"]))
+    reply.update(
+        billed=float(amount),
+        metered=float(found.metered_total),
+        difference=float(gap),
+        difference_percent=None if percent is None else float(percent),
+        metered_kwh=float(found.metered_kwh),
+        exceeds_threshold=over,
+    )
+    if "kwh" in call.data:
+        reply["billed_kwh"] = float(call.data["kwh"])
+        reply["kwh_difference"] = float(call.data["kwh"] - found.metered_kwh)
+    if over and call.data["notify"]:
+        _notify_gap(call.hass, reply, first, last)
+    return reply
+
+
+def _notify_gap(hass: HomeAssistant, reply: dict[str, Any], first: date, last: date) -> None:
+    persistent_notification.async_create(
+        hass,
+        f"The bill for {first} to {last} is {reply['billed']:.2f} {reply['currency']}. "
+        f"Your meters priced the same days at {reply['metered']:.2f} "
+        f"({reply['difference_percent']:+.1f}%).",
+        title="Bill differs from your meters",
+        notification_id=f"{DOMAIN}_bill_check_{first}_{last}",
+    )
+
+
 async def _get_prices(call: ServiceCall) -> ServiceResponse:
     """The held prices that overlap the range, cut to it. Defaults to the next 24 hours."""
     data = _coordinator(call).data
@@ -418,6 +497,13 @@ def async_register_services(hass: HomeAssistant) -> None:
         SERVICE_FIND_CHEAPEST_SLOTS,
         _find_cheapest_slots,
         schema=FIND_CHEAPEST_SLOTS_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_CHECK_BILL,
+        _check_bill,
+        schema=CHECK_BILL_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
     hass.services.async_register(

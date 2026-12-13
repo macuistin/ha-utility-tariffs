@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Comprobar factura",
+      "description": "Compara la factura de un proveedor con lo que registraron sus contadores en los mismos días, a los precios de su plan. Una factura que el historial de los contadores no cubre por completo queda sin conciliar, nunca dividida a estimación.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarifa",
+          "description": "La tarifa en la que buscar."
+        },
+        "service": {
+          "name": "Servicio",
+          "description": "Qué tarifa usar: electricidad o gas. Electricidad si se omite."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Primer día",
+          "description": "El primer día de la factura."
+        },
+        "last_day": {
+          "name": "Último día",
+          "description": "El último día de la factura, incluido."
+        },
+        "amount": {
+          "name": "Importe",
+          "description": "El total de la factura, en la moneda del plan."
+        },
+        "kwh": {
+          "name": "Energía",
+          "description": "Los kWh que indica la factura. Opcional."
+        },
+        "threshold_percent": {
+          "name": "Umbral",
+          "description": "Cuánto puede diferir la factura de los contadores, en porcentaje, antes de marcarse."
+        },
+        "notify": {
+          "name": "Notificar",
+          "description": "Crea una notificación cuando la factura difiere más que el umbral."
+        }
+      }
+    },
     "get_prices": {
       "name": "Obtener precios",
       "description": "Devuelve el precio de importación y de exportación de cada tramo de tiempo de un intervalo, a lo largo de todas las revisiones que contiene el repositorio. Para una tarifa con feed de precios se detiene donde se publican los precios, e indica que lo hace.",

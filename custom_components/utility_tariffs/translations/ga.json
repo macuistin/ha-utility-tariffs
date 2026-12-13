@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Seiceáil an bille",
+      "description": "Cuireann sé bille soláthraí i gcomparáid leis an méid a thaifead do mhéadair thar na laethanta céanna, ag praghsanna do phlean. Fágtar bille nach clúdaíonn stair na méadar go hiomlán é gan mheaitseáil, gan é a roinnt ar buille faoi thuairim.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taraif",
+          "description": "An taraif le cuardach."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas nó gás. Leictreachas mura sonraítear."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "An chéad lá",
+          "description": "An chéad lá den bhille."
+        },
+        "last_day": {
+          "name": "An lá deireanach",
+          "description": "An lá deireanach den bhille, san áireamh."
+        },
+        "amount": {
+          "name": "Méid",
+          "description": "Iomlán an bhille, in airgeadra an phlean."
+        },
+        "kwh": {
+          "name": "Fuinneamh",
+          "description": "An líon kWh a deir an bille. Roghnach."
+        },
+        "threshold_percent": {
+          "name": "Tairseach",
+          "description": "An méid a fhéadfaidh an bille a bheith difriúil ó na méadair, i gcéatadán, sula marcáiltear é."
+        },
+        "notify": {
+          "name": "Cuir in iúl",
+          "description": "Cruthaigh fógra nuair a bhíonn an bille difriúil faoi bhreis ar an tairseach."
+        }
+      }
+    },
     "get_prices": {
       "name": "Faigh praghsanna",
       "description": "Tugann sé praghas allmhairithe agus easpórtála gach tréimhse ama i raon ar ais, thar gach athbhreithniú atá sa stór. I gcás taraife ar fhotha praghsanna stopann sé san áit a bhfoilsítear na praghsanna, agus deir sé amhlaidh.",

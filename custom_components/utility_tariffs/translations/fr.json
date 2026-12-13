@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Vérifier la facture",
+      "description": "Compare la facture d'un fournisseur à ce que vos compteurs ont enregistré sur les mêmes jours, au prix de votre offre. Une facture que l'historique des compteurs ne couvre pas entièrement reste non rapprochée, jamais découpée au jugé.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif à explorer."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité ou gaz. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Premier jour",
+          "description": "Le premier jour de la facture."
+        },
+        "last_day": {
+          "name": "Dernier jour",
+          "description": "Le dernier jour de la facture, inclus."
+        },
+        "amount": {
+          "name": "Montant",
+          "description": "Le total de la facture, dans la devise de l'offre."
+        },
+        "kwh": {
+          "name": "Énergie",
+          "description": "Les kWh que la facture indique. Facultatif."
+        },
+        "threshold_percent": {
+          "name": "Seuil",
+          "description": "L'écart autorisé entre la facture et les compteurs, en pourcentage, avant d'être signalé."
+        },
+        "notify": {
+          "name": "Notifier",
+          "description": "Crée une notification quand la facture s'écarte de plus que le seuil."
+        }
+      }
+    },
     "get_prices": {
       "name": "Obtenir les prix",
       "description": "Renvoie le prix d'achat et de rachat de chaque période dans une plage, sur toutes les révisions que contient la base. Pour un tarif sur un flux de prix, elle s'arrête là où les prix sont publiés, et le signale.",

@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Check bill",
+      "description": "Sets a supplier's bill against what your meters recorded over the same days, priced at your plan's prices. A bill the meter history does not fully cover is left unmatched, never split by a guess.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff to search."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "First day",
+          "description": "The first day of the bill."
+        },
+        "last_day": {
+          "name": "Last day",
+          "description": "The last day of the bill, included."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "The total on the bill, in the plan's currency."
+        },
+        "kwh": {
+          "name": "Energy",
+          "description": "The kWh the bill says you used. Optional."
+        },
+        "threshold_percent": {
+          "name": "Threshold",
+          "description": "How far the bill may differ from the meters, in percent, before it is flagged."
+        },
+        "notify": {
+          "name": "Notify",
+          "description": "Create a notification when the bill differs by more than the threshold."
+        }
+      }
+    },
     "get_prices": {
       "name": "Get prices",
       "description": "Returns the import and export price of every stretch of time in a range, over every revision the store holds. For a tariff on a price feed it stops where the prices are published, and says so.",

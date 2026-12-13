@@ -126,6 +126,61 @@ find_cheapest_slots:
       selector:
         datetime:
 
+check_bill:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    service:
+      default: electricity
+      selector:
+        select:
+          options:
+            - electricity
+            - gas
+            - custom
+          translation_key: service
+    utility:
+      example: LPG tank
+      selector:
+        text:
+    first_day:
+      required: true
+      selector:
+        date:
+    last_day:
+      required: true
+      selector:
+        date:
+    amount:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          step: any
+    kwh:
+      selector:
+        number:
+          min: 0
+          max: 10000000
+          step: any
+          unit_of_measurement: kWh
+    threshold_percent:
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 1000
+          step: any
+          unit_of_measurement: "%"
+    notify:
+      default: false
+      selector:
+        boolean:
+
 get_prices:
   fields:
     config_entry_id:

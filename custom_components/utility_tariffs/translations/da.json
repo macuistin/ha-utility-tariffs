@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Kontrollér regning",
+      "description": "Sætter en leverandørs regning op mod det, dine målere har registreret over de samme dage, til din plans priser. En regning, målerhistorikken ikke dækker helt, forbliver uafstemt og deles aldrig på skøn.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el eller gas. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Første dag",
+          "description": "Regningens første dag."
+        },
+        "last_day": {
+          "name": "Sidste dag",
+          "description": "Regningens sidste dag, medregnet."
+        },
+        "amount": {
+          "name": "Beløb",
+          "description": "Regningens samlede beløb i planens valuta."
+        },
+        "kwh": {
+          "name": "Energi",
+          "description": "De kWh, regningen angiver. Valgfrit."
+        },
+        "threshold_percent": {
+          "name": "Grænse",
+          "description": "Hvor meget regningen må afvige fra målerne, i procent, før den markeres."
+        },
+        "notify": {
+          "name": "Giv besked",
+          "description": "Opret en notifikation, når regningen afviger mere end grænsen."
+        }
+      }
+    },
     "get_prices": {
       "name": "Hent priser",
       "description": "Returnerer import- og eksportprisen for hvert tidsrum i et interval, over alle de revisioner, lageret rummer. For en tarif på en prisfeed stopper den, hvor priserne er offentliggjort, og siger det.",

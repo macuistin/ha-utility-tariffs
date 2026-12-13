@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Controlla la bolletta",
+      "description": "Confronta la bolletta di un fornitore con ciò che i contatori hanno registrato negli stessi giorni, ai prezzi del piano. Una bolletta che lo storico dei contatori non copre per intero resta non abbinata, mai divisa a stima.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa in cui cercare."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità o gas. Elettricità se omesso."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Primo giorno",
+          "description": "Il primo giorno della bolletta."
+        },
+        "last_day": {
+          "name": "Ultimo giorno",
+          "description": "L'ultimo giorno della bolletta, incluso."
+        },
+        "amount": {
+          "name": "Importo",
+          "description": "Il totale della bolletta, nella valuta del piano."
+        },
+        "kwh": {
+          "name": "Energia",
+          "description": "I kWh indicati in bolletta. Facoltativo."
+        },
+        "threshold_percent": {
+          "name": "Soglia",
+          "description": "Di quanto la bolletta può differire dai contatori, in percentuale, prima di essere segnalata."
+        },
+        "notify": {
+          "name": "Notifica",
+          "description": "Crea una notifica quando la bolletta differisce più della soglia."
+        }
+      }
+    },
     "get_prices": {
       "name": "Ottieni prezzi",
       "description": "Restituisce il prezzo di prelievo e di immissione di ogni intervallo di tempo in un periodo, su tutte le revisioni presenti nell'archivio. Per una tariffa con feed di prezzi si ferma dove i prezzi sono pubblicati, e lo segnala.",

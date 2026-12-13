@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Rekening controleren",
+      "description": "Zet de rekening van een leverancier naast wat uw meters over dezelfde dagen hebben vastgelegd, tegen de prijzen van uw plan. Een rekening die de meetgeschiedenis niet helemaal dekt blijft ongematcht en wordt nooit op gevoel gesplitst.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief om in te zoeken."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Eerste dag",
+          "description": "De eerste dag van de rekening."
+        },
+        "last_day": {
+          "name": "Laatste dag",
+          "description": "De laatste dag van de rekening, inbegrepen."
+        },
+        "amount": {
+          "name": "Bedrag",
+          "description": "Het totaal van de rekening, in de valuta van het plan."
+        },
+        "kwh": {
+          "name": "Energie",
+          "description": "De kWh die de rekening noemt. Optioneel."
+        },
+        "threshold_percent": {
+          "name": "Drempel",
+          "description": "Hoeveel de rekening mag afwijken van de meters, in procenten, voordat ze wordt gemarkeerd."
+        },
+        "notify": {
+          "name": "Melden",
+          "description": "Maak een melding wanneer de rekening meer dan de drempel afwijkt."
+        }
+      }
+    },
     "get_prices": {
       "name": "Prijzen ophalen",
       "description": "Geeft de afname- en terugleverprijs van elk tijdvak in een bereik, over alle versies die het archief bevat. Bij een tarief op een prijsfeed stopt het waar de prijzen worden gepubliceerd, en dat wordt vermeld.",

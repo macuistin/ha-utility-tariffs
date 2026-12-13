@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Verificar fatura",
+      "description": "Compara a fatura de um fornecedor com o que os seus contadores registaram nos mesmos dias, aos preços do seu plano. Uma fatura que o histórico dos contadores não cobre por inteiro fica por conciliar, nunca dividida por estimativa.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarifário",
+          "description": "O tarifário a pesquisar."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Primeiro dia",
+          "description": "O primeiro dia da fatura."
+        },
+        "last_day": {
+          "name": "Último dia",
+          "description": "O último dia da fatura, incluído."
+        },
+        "amount": {
+          "name": "Montante",
+          "description": "O total da fatura, na moeda do plano."
+        },
+        "kwh": {
+          "name": "Energia",
+          "description": "Os kWh que a fatura indica. Opcional."
+        },
+        "threshold_percent": {
+          "name": "Limite",
+          "description": "Quanto a fatura pode diferir dos contadores, em percentagem, antes de ser sinalizada."
+        },
+        "notify": {
+          "name": "Notificar",
+          "description": "Cria uma notificação quando a fatura difere mais do que o limite."
+        }
+      }
+    },
     "get_prices": {
       "name": "Obter preços",
       "description": "Devolve o preço de importação e exportação de cada período num intervalo, em todas as revisões que o repositório contém. Para um tarifário num feed de preços, para onde os preços estão publicados e indica-o.",

@@ -23,6 +23,9 @@ Every feature below that uses energy needs an import meter set in the
   hours of the night: call `utility_tariffs.find_cheapest_slots` with `mode: separate`.
 - Warn when the price is high: trigger on **Import price rating** becoming `high` or `very_high`.
 - Send the bill by email or notification with `utility_tariffs.bill_summary`.
+- Check a supplier's bill: call `utility_tariffs.check_bill` with the bill's first and last day and
+  its total. It prices the same days from your meters and says how far the bill is off. A bill
+  your history does not fully cover is left unmatched.
 - Find out whether another plan would have cost less with **Cheapest plan saving**.
 
 ## Bill so far

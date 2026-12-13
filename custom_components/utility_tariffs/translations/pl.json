@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Sprawdź rachunek",
+      "description": "Zestawia rachunek dostawcy z tym, co zarejestrowały liczniki w tych samych dniach, po cenach planu. Rachunek, którego historia liczników nie obejmuje w całości, pozostaje niedopasowany i nigdy nie jest dzielony na oko.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Pierwszy dzień",
+          "description": "Pierwszy dzień rachunku."
+        },
+        "last_day": {
+          "name": "Ostatni dzień",
+          "description": "Ostatni dzień rachunku, włącznie."
+        },
+        "amount": {
+          "name": "Kwota",
+          "description": "Suma na rachunku w walucie planu."
+        },
+        "kwh": {
+          "name": "Energia",
+          "description": "kWh podane na rachunku. Opcjonalnie."
+        },
+        "threshold_percent": {
+          "name": "Próg",
+          "description": "O ile rachunek może się różnić od liczników, w procentach, zanim zostanie oznaczony."
+        },
+        "notify": {
+          "name": "Powiadom",
+          "description": "Utwórz powiadomienie, gdy rachunek różni się o więcej niż próg."
+        }
+      }
+    },
     "get_prices": {
       "name": "Pobierz ceny",
       "description": "Zwraca cenę importu i eksportu każdego odcinka czasu w zakresie, we wszystkich wersjach, jakie zawiera magazyn. Dla taryfy opartej na kanale cen kończy się tam, gdzie ceny są publikowane, i informuje o tym.",

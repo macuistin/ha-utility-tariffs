@@ -44,7 +44,7 @@ price known, with the import and export price, band and source, and says whether
 fully covered and where the prices are known until. The
 `find_window` action finds the cheapest or dearest stretch for a load of a given power. The
 `find_cheapest_slots` action finds the cheapest slots that add up to a length of time, either as one
-stretch or as separate slots (`mode`), with an optional minimum or maximum price. All three return
+stretch or as separate slots (`mode`), with an optional minimum or maximum price. The `check_bill` action sets a supplier's bill against the meters over the same days (see below). All four return
 their answer, so use them with `response_variable`.
 
 ### Charting the prices

@@ -1203,6 +1203,48 @@
         }
       }
     },
+    "check_bill": {
+      "name": "Rechnung prüfen",
+      "description": "Stellt die Rechnung eines Anbieters dem gegenüber, was Ihre Zähler an denselben Tagen erfasst haben, zu den Preisen Ihres Tarifs. Eine Rechnung, die der Zählerverlauf nicht ganz abdeckt, bleibt ungeprüft und wird nie nach Schätzung aufgeteilt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Erster Tag",
+          "description": "Der erste Tag der Rechnung."
+        },
+        "last_day": {
+          "name": "Letzter Tag",
+          "description": "Der letzte Tag der Rechnung, eingeschlossen."
+        },
+        "amount": {
+          "name": "Betrag",
+          "description": "Der Rechnungsbetrag in der Währung des Tarifs."
+        },
+        "kwh": {
+          "name": "Energie",
+          "description": "Die kWh, die die Rechnung nennt. Optional."
+        },
+        "threshold_percent": {
+          "name": "Schwelle",
+          "description": "Wie weit die Rechnung von den Zählern abweichen darf, in Prozent, bevor sie markiert wird."
+        },
+        "notify": {
+          "name": "Benachrichtigen",
+          "description": "Erstellt eine Benachrichtigung, wenn die Rechnung mehr als die Schwelle abweicht."
+        }
+      }
+    },
     "get_prices": {
       "name": "Preise abrufen",
       "description": "Liefert den Bezugs- und Einspeisepreis jedes Zeitabschnitts in einem Bereich, über alle im Tarifspeicher vorhandenen Fassungen. Bei einem Tarif mit Preis-Feed endet die Ausgabe dort, wo die Preise veröffentlicht sind, und weist darauf hin.",
