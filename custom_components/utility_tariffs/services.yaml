@@ -50,6 +50,82 @@ find_window:
       selector:
         datetime:
 
+find_cheapest_slots:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    service:
+      default: electricity
+      selector:
+        select:
+          options:
+            - electricity
+            - gas
+            - custom
+          translation_key: service
+    utility:
+      example: LPG tank
+      selector:
+        text:
+    duration:
+      required: true
+      example: "03:00:00"
+      selector:
+        duration:
+    mode:
+      default: separate
+      selector:
+        select:
+          options:
+            - separate
+            - continuous
+          translation_key: slot_mode
+    flow:
+      default: import
+      selector:
+        select:
+          options:
+            - import
+            - export
+          translation_key: flow
+    highest:
+      default: false
+      selector:
+        boolean:
+    prefer_latest:
+      default: false
+      selector:
+        boolean:
+    min_price:
+      selector:
+        number:
+          min: 0
+          max: 100000
+          step: any
+    max_price:
+      selector:
+        number:
+          min: 0
+          max: 100000
+          step: any
+    power_kw:
+      default: 1
+      selector:
+        number:
+          min: 0.001
+          max: 1000
+          step: any
+          unit_of_measurement: kW
+    earliest_start:
+      selector:
+        datetime:
+    latest_end:
+      selector:
+        datetime:
+
 get_prices:
   fields:
     config_entry_id:

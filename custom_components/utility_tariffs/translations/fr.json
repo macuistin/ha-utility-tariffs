@@ -1145,6 +1145,64 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Trouver les créneaux les moins chers",
+      "description": "Trouve les créneaux les moins chers (ou les plus chers) qui totalisent une durée donnée dans les deux prochains jours de prix. Ils peuvent former un seul bloc ou des créneaux séparés, par exemple les trois heures les moins chères de la nuit.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif à explorer."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité ou gaz. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de fonctionnement de la charge."
+        },
+        "mode": {
+          "name": "Créneaux",
+          "description": "Séparés prend les créneaux les moins chers où qu'ils soient. Continu prend un seul bloc ininterrompu."
+        },
+        "flow": {
+          "name": "Sens",
+          "description": "Achat : ce que vous payez. Rachat : ce que vous recevez."
+        },
+        "highest": {
+          "name": "Plus chère",
+          "description": "Trouver la période la plus chère au lieu de la moins chère."
+        },
+        "prefer_latest": {
+          "name": "Préférer le plus tard",
+          "description": "À prix égal, choisit les créneaux les plus tardifs. Sinon, les plus tôt."
+        },
+        "min_price": {
+          "name": "Prix minimum",
+          "description": "N'utilise jamais un créneau en dessous de ce prix, par kWh."
+        },
+        "max_price": {
+          "name": "Prix maximum",
+          "description": "N'utilise jamais un créneau au-dessus de ce prix, par kWh. Rien n'est trouvé si les créneaux restants totalisent moins que la durée."
+        },
+        "power_kw": {
+          "name": "Puissance",
+          "description": "La charge en kilowatts. Le coût est celui d'une charge de cette taille."
+        },
+        "earliest_start": {
+          "name": "Début au plus tôt",
+          "description": "La période ne peut pas commencer avant. Par défaut, maintenant."
+        },
+        "latest_end": {
+          "name": "Fin au plus tard",
+          "description": "La période doit se terminer avant cette heure."
+        }
+      }
+    },
     "get_prices": {
       "name": "Obtenir les prix",
       "description": "Renvoie le prix d'achat et de rachat de chaque période dans une plage, sur toutes les révisions que contient la base. Pour un tarif sur un flux de prix, elle s'arrête là où les prix sont publiés, et le signale.",
@@ -1429,6 +1487,12 @@
         "day": "Day",
         "month": "Month",
         "year": "Year"
+      }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Créneaux séparés",
+        "continuous": "Un seul bloc"
       }
     }
   },

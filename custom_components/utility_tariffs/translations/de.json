@@ -1145,6 +1145,64 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Günstigste Zeitfenster finden",
+      "description": "Findet die günstigsten (oder teuersten) Zeitfenster, die zusammen eine bestimmte Dauer ergeben, in den Preisen der nächsten zwei Tage. Sie können ein durchgehender Block oder einzelne Zeitfenster sein, zum Beispiel die drei günstigsten Stunden der Nacht.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Last läuft."
+        },
+        "mode": {
+          "name": "Zeitfenster",
+          "description": "Einzeln nimmt die günstigsten Zeitfenster, wo immer sie liegen. Durchgehend nimmt einen einzigen unterbrechungsfreien Block."
+        },
+        "flow": {
+          "name": "Richtung",
+          "description": "Bezug nutzt die Preise, die du zahlst, Einspeisung die, die du erhältst."
+        },
+        "highest": {
+          "name": "Teuerstes",
+          "description": "Das teuerste Zeitfenster statt des günstigsten suchen."
+        },
+        "prefer_latest": {
+          "name": "Spätere bevorzugen",
+          "description": "Bei gleichem Preis werden die späteren Zeitfenster gewählt. Sonst die früheren."
+        },
+        "min_price": {
+          "name": "Mindestpreis",
+          "description": "Nutzt nie ein Zeitfenster unter diesem Preis, pro kWh."
+        },
+        "max_price": {
+          "name": "Höchstpreis",
+          "description": "Nutzt nie ein Zeitfenster über diesem Preis, pro kWh. Es wird nichts gefunden, wenn die übrigen Zeitfenster weniger als die Dauer ergeben."
+        },
+        "power_kw": {
+          "name": "Leistung",
+          "description": "Die Last in Kilowatt. Die Kosten gelten für eine Last dieser Größe."
+        },
+        "earliest_start": {
+          "name": "Frühester Beginn",
+          "description": "Das Zeitfenster darf nicht vor diesem Zeitpunkt beginnen. Standard ist jetzt."
+        },
+        "latest_end": {
+          "name": "Spätestes Ende",
+          "description": "Das Zeitfenster muss bis zu diesem Zeitpunkt enden."
+        }
+      }
+    },
     "get_prices": {
       "name": "Preise abrufen",
       "description": "Liefert den Bezugs- und Einspeisepreis jedes Zeitabschnitts in einem Bereich, über alle im Tarifspeicher vorhandenen Fassungen. Bei einem Tarif mit Preis-Feed endet die Ausgabe dort, wo die Preise veröffentlicht sind, und weist darauf hin.",
@@ -1429,6 +1487,12 @@
         "day": "Day",
         "month": "Month",
         "year": "Year"
+      }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Einzelne Zeitfenster",
+        "continuous": "Ein Block"
       }
     }
   },

@@ -1145,6 +1145,64 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Trova le fasce più economiche",
+      "description": "Trova le fasce più economiche (o più care) che sommano una durata data nei prezzi dei prossimi due giorni. Possono essere un unico blocco o fasce separate, per esempio le tre ore più economiche della notte.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa in cui cercare."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità o gas. Elettricità se omesso."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Durata",
+          "description": "Per quanto tempo funziona il carico."
+        },
+        "mode": {
+          "name": "Fasce",
+          "description": "Separate prende le fasce più economiche ovunque siano. Continue prende un unico blocco senza interruzioni."
+        },
+        "flow": {
+          "name": "Direzione",
+          "description": "Il prelievo usa quanto paghi, l'immissione quanto ti viene pagato."
+        },
+        "highest": {
+          "name": "Più cara",
+          "description": "Trova la finestra più cara invece di quella più economica."
+        },
+        "prefer_latest": {
+          "name": "Preferisci la più tarda",
+          "description": "A parità di prezzo sceglie le fasce più tarde. Altrimenti le più presto."
+        },
+        "min_price": {
+          "name": "Prezzo minimo",
+          "description": "Non usa mai una fascia sotto questo prezzo, per kWh."
+        },
+        "max_price": {
+          "name": "Prezzo massimo",
+          "description": "Non usa mai una fascia sopra questo prezzo, per kWh. Non si trova nulla se le fasce rimaste sommano meno della durata."
+        },
+        "power_kw": {
+          "name": "Potenza",
+          "description": "Il carico in kilowatt. Il costo è quello di un carico di questa potenza."
+        },
+        "earliest_start": {
+          "name": "Inizio più anticipato",
+          "description": "La finestra non può iniziare prima di questo momento. Predefinito: adesso."
+        },
+        "latest_end": {
+          "name": "Fine più tardiva",
+          "description": "La finestra deve terminare entro quest'ora."
+        }
+      }
+    },
     "get_prices": {
       "name": "Ottieni prezzi",
       "description": "Restituisce il prezzo di prelievo e di immissione di ogni intervallo di tempo in un periodo, su tutte le revisioni presenti nell'archivio. Per una tariffa con feed di prezzi si ferma dove i prezzi sono pubblicati, e lo segnala.",
@@ -1429,6 +1487,12 @@
         "day": "Day",
         "month": "Month",
         "year": "Year"
+      }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Fasce separate",
+        "continuous": "Un solo blocco"
       }
     }
   },

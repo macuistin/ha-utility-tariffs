@@ -1145,6 +1145,64 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Find cheapest slots",
+      "description": "Finds the cheapest (or dearest) slots that add up to a length of time in the next two days of prices. They can be one unbroken stretch or separate slots, such as the cheapest three hours of the night.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff to search."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How much time in total the load needs."
+        },
+        "mode": {
+          "name": "Slots",
+          "description": "Separate takes the cheapest slots wherever they fall. Continuous takes one unbroken stretch."
+        },
+        "flow": {
+          "name": "Direction",
+          "description": "Import prices what you pay, export what you are paid."
+        },
+        "highest": {
+          "name": "Dearest",
+          "description": "Pick the dearest slots instead of the cheapest."
+        },
+        "prefer_latest": {
+          "name": "Prefer latest",
+          "description": "When slots cost the same, pick the later ones. The earlier ones are picked when this is off."
+        },
+        "min_price": {
+          "name": "Minimum price",
+          "description": "Never use a slot priced below this, per kWh."
+        },
+        "max_price": {
+          "name": "Maximum price",
+          "description": "Never use a slot priced above this, per kWh. Nothing is found when the slots left add up to less than the duration."
+        },
+        "power_kw": {
+          "name": "Power",
+          "description": "The load in kilowatts. The cost is for a load of this size."
+        },
+        "earliest_start": {
+          "name": "Earliest start",
+          "description": "Nothing before this time is used. Defaults to now."
+        },
+        "latest_end": {
+          "name": "Latest end",
+          "description": "Nothing after this time is used."
+        }
+      }
+    },
     "get_prices": {
       "name": "Get prices",
       "description": "Returns the import and export price of every stretch of time in a range, over every revision the store holds. For a tariff on a price feed it stops where the prices are published, and says so.",
@@ -1429,6 +1487,12 @@
         "day": "Day",
         "month": "Month",
         "year": "Year"
+      }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Separate slots",
+        "continuous": "One stretch"
       }
     }
   },

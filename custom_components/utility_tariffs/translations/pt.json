@@ -1145,6 +1145,64 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Encontrar os períodos mais baratos",
+      "description": "Encontra os períodos mais baratos (ou mais caros) que somam uma duração dada nos próximos dois dias de preços. Podem ser um bloco contínuo ou períodos separados, como as três horas mais baratas da noite.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarifário",
+          "description": "O tarifário a pesquisar."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Duração",
+          "description": "Durante quanto tempo a carga funciona."
+        },
+        "mode": {
+          "name": "Períodos",
+          "description": "Separados usa os períodos mais baratos onde estiverem. Contínuo usa um único bloco sem interrupções."
+        },
+        "flow": {
+          "name": "Sentido",
+          "description": "Importação preço o que paga, exportação o que recebe."
+        },
+        "highest": {
+          "name": "Mais cara",
+          "description": "Encontrar a janela mais cara em vez da mais barata."
+        },
+        "prefer_latest": {
+          "name": "Preferir o mais tarde",
+          "description": "Com o mesmo preço, escolhe os períodos mais tardios. Caso contrário, os mais cedo."
+        },
+        "min_price": {
+          "name": "Preço mínimo",
+          "description": "Nunca usa um período abaixo deste preço, por kWh."
+        },
+        "max_price": {
+          "name": "Preço máximo",
+          "description": "Nunca usa um período acima deste preço, por kWh. Nada é encontrado se os períodos restantes somarem menos do que a duração."
+        },
+        "power_kw": {
+          "name": "Potência",
+          "description": "A carga em quilowatts. O custo é para uma carga deste tamanho."
+        },
+        "earliest_start": {
+          "name": "Início mais cedo",
+          "description": "A janela não pode começar antes disto. Por omissão, agora."
+        },
+        "latest_end": {
+          "name": "Fim mais tarde",
+          "description": "A janela tem de terminar até esta hora."
+        }
+      }
+    },
     "get_prices": {
       "name": "Obter preços",
       "description": "Devolve o preço de importação e exportação de cada período num intervalo, em todas as revisões que o repositório contém. Para um tarifário num feed de preços, para onde os preços estão publicados e indica-o.",
@@ -1429,6 +1487,12 @@
         "day": "Day",
         "month": "Month",
         "year": "Year"
+      }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Períodos separados",
+        "continuous": "Um só bloco"
       }
     }
   },

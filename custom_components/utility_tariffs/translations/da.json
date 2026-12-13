@@ -1145,6 +1145,64 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Find billigste tidsrum",
+      "description": "Finder de billigste (eller dyreste) tidsrum, der tilsammen udgør en given varighed, i de næste to dages priser. De kan være ét sammenhængende stykke eller adskilte tidsrum, fx de tre billigste timer om natten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el eller gas. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Varighed",
+          "description": "Hvor længe belastningen kører."
+        },
+        "mode": {
+          "name": "Tidsrum",
+          "description": "Adskilte tager de billigste tidsrum, hvor de end ligger. Sammenhængende tager ét ubrudt stykke."
+        },
+        "flow": {
+          "name": "Retning",
+          "description": "Import prisfastsætter det, du betaler, eksport det, du får."
+        },
+        "highest": {
+          "name": "Dyreste",
+          "description": "Find det dyreste tidsrum i stedet for det billigste."
+        },
+        "prefer_latest": {
+          "name": "Foretræk seneste",
+          "description": "Ved samme pris vælges de senere tidsrum. Ellers vælges de tidligere."
+        },
+        "min_price": {
+          "name": "Mindstepris",
+          "description": "Bruger aldrig et tidsrum under denne pris, pr. kWh."
+        },
+        "max_price": {
+          "name": "Maksimumpris",
+          "description": "Bruger aldrig et tidsrum over denne pris, pr. kWh. Intet findes, hvis de resterende tidsrum udgør mindre end varigheden."
+        },
+        "power_kw": {
+          "name": "Effekt",
+          "description": "Belastningen i kilowatt. Prisen gælder for en belastning af denne størrelse."
+        },
+        "earliest_start": {
+          "name": "Tidligste start",
+          "description": "Tidsrummet må ikke starte før dette. Standard er nu."
+        },
+        "latest_end": {
+          "name": "Seneste slut",
+          "description": "Tidsrummet skal slutte inden dette tidspunkt."
+        }
+      }
+    },
     "get_prices": {
       "name": "Hent priser",
       "description": "Returnerer import- og eksportprisen for hvert tidsrum i et interval, over alle de revisioner, lageret rummer. For en tarif på en prisfeed stopper den, hvor priserne er offentliggjort, og siger det.",
@@ -1429,6 +1487,12 @@
         "day": "Day",
         "month": "Month",
         "year": "Year"
+      }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Adskilte tidsrum",
+        "continuous": "Ét stykke"
       }
     }
   },

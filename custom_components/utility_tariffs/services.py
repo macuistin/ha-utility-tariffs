@@ -11,7 +11,7 @@ from homeassistant.core import ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import WindowSearch, find_window
+from utility_tariffs_lib.tariff import SlotSearch, WindowSearch, find_window, select_slots
 
 from .bill import bill_so_far
 from .bill_summary import render_bill_html
@@ -35,6 +35,7 @@ if TYPE_CHECKING:
     from .coordinator import TariffConfigEntry, TariffCoordinator
 
 SERVICE_FIND_WINDOW = "find_window"
+SERVICE_FIND_CHEAPEST_SLOTS = "find_cheapest_slots"
 SERVICE_GET_PRICES = "get_prices"
 SERVICE_BILL_SUMMARY = "bill_summary"
 SERVICE_BACKFILL = "backfill"
@@ -55,6 +56,26 @@ FIND_WINDOW_SCHEMA: Any = vol.Schema(
         vol.Required("duration"): vol.All(cv.time_period, vol.Range(min=timedelta(minutes=1))),
         vol.Optional("flow", default="import"): vol.In(FLOWS),
         vol.Optional("highest", default=False): cv.boolean,
+        vol.Optional("power_kw", default=1.0): vol.All(vol.Coerce(float), vol.Range(min=0.001)),
+        vol.Optional("earliest_start"): cv.datetime,
+        vol.Optional("latest_end"): cv.datetime,
+    }
+)
+
+SLOT_MODES = ("separate", "continuous")
+_PRICE = vol.All(vol.Coerce(Decimal), vol.Range(min=0))
+FIND_CHEAPEST_SLOTS_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required(ATTR_ENTRY): cv.string,
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
+        vol.Required("duration"): vol.All(cv.time_period, vol.Range(min=timedelta(minutes=1))),
+        vol.Optional("mode", default="separate"): vol.In(SLOT_MODES),
+        vol.Optional("flow", default="import"): vol.In(FLOWS),
+        vol.Optional("highest", default=False): cv.boolean,
+        vol.Optional("prefer_latest", default=False): cv.boolean,
+        vol.Optional("min_price"): _PRICE,
+        vol.Optional("max_price"): _PRICE,
         vol.Optional("power_kw", default=1.0): vol.All(vol.Coerce(float), vol.Range(min=0.001)),
         vol.Optional("earliest_start"): cv.datetime,
         vol.Optional("latest_end"): cv.datetime,
@@ -208,6 +229,41 @@ async def _find_window(call: ServiceCall) -> ServiceResponse:
     }
 
 
+async def _find_cheapest_slots(call: ServiceCall) -> ServiceResponse:
+    """The cheapest slots that add up to the duration, together or apart."""
+    data = _coordinator(call).data
+    search = SlotSearch(
+        duration=call.data["duration"],
+        mode=call.data["mode"],
+        flow=call.data["flow"],
+        highest=call.data["highest"],
+        latest=call.data["prefer_latest"],
+        min_price=call.data.get("min_price"),
+        max_price=call.data.get("max_price"),
+        earliest_start=_aware(call.data.get("earliest_start")) or dt_util.now(),
+        latest_end=_aware(call.data.get("latest_end")) or end_of_tomorrow(data, dt_util.now()),
+    )
+    found = await call.hass.async_add_executor_job(select_slots, data.slots, search)
+    if found is None:
+        return {"found": False}
+    power = Decimal(str(call.data["power_kw"]))
+    return {
+        "found": True,
+        "complete": found.complete,
+        "start": found.picks[0].start.isoformat(),
+        "end": found.picks[-1].end.isoformat(),
+        "minutes": int(found.duration.total_seconds() // 60),
+        "average_price": float(found.average_price),
+        "cost": float(found.cost * power),
+        "runs": [{"start": a.isoformat(), "end": b.isoformat()} for a, b in found.runs],
+        "slots": [
+            {"start": p.start.isoformat(), "end": p.end.isoformat(), "price": float(p.price)}
+            for p in found.picks
+        ],
+        "currency": data.definition.currency,
+    }
+
+
 async def _get_prices(call: ServiceCall) -> ServiceResponse:
     """The held prices that overlap the range, cut to it. Defaults to the next 24 hours."""
     data = _coordinator(call).data
@@ -355,6 +411,13 @@ def async_register_services(hass: HomeAssistant) -> None:
         SERVICE_FIND_WINDOW,
         _find_window,
         schema=FIND_WINDOW_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_FIND_CHEAPEST_SLOTS,
+        _find_cheapest_slots,
+        schema=FIND_CHEAPEST_SLOTS_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
     hass.services.async_register(

@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Cheapest hours that need not touch.** The `find_cheapest_slots` action finds the cheapest (or dearest) slots that add up to a length of time in the next two days of prices. `mode: separate` takes the cheapest slots wherever they fall, such as the cheapest three hours of the night for a pool pump. `mode: continuous` takes one unbroken stretch. A minimum or maximum price, a latest end and a tie rule are optional. The answer lists each run to switch on and off, with the cost and average price. Translations are a first translation without a native reviewer.
+
 ## 1.10.0
 
 This release shows where your bill is on a tier table, prices the Energy dashboard cost by tier step, adds dated price changes for a utility of your own, and bills a network plan and a supply plan together. Tell us if a bill, a saving or a price looks wrong.

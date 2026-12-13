@@ -1145,6 +1145,64 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Goedkoopste tijdsloten zoeken",
+      "description": "Zoekt de goedkoopste (of duurste) tijdsloten die samen een bepaalde duur vormen in de prijzen van de komende twee dagen. Ze kunnen één aaneengesloten blok zijn of losse tijdsloten, bijvoorbeeld de drie goedkoopste uren van de nacht.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief om in te zoeken."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang de belasting draait."
+        },
+        "mode": {
+          "name": "Tijdsloten",
+          "description": "Los neemt de goedkoopste tijdsloten waar ze ook liggen. Aaneengesloten neemt één ononderbroken blok."
+        },
+        "flow": {
+          "name": "Richting",
+          "description": "Afname gebruikt wat je betaalt, teruglevering wat je krijgt."
+        },
+        "highest": {
+          "name": "Duurste",
+          "description": "Zoek het duurste venster in plaats van het goedkoopste."
+        },
+        "prefer_latest": {
+          "name": "Laatste voorkeur",
+          "description": "Bij dezelfde prijs worden de latere tijdsloten gekozen. Anders de vroegere."
+        },
+        "min_price": {
+          "name": "Minimumprijs",
+          "description": "Gebruikt nooit een tijdslot onder deze prijs, per kWh."
+        },
+        "max_price": {
+          "name": "Maximumprijs",
+          "description": "Gebruikt nooit een tijdslot boven deze prijs, per kWh. Er wordt niets gevonden als de overgebleven tijdsloten samen korter zijn dan de duur."
+        },
+        "power_kw": {
+          "name": "Vermogen",
+          "description": "De belasting in kilowatt. De kosten gelden voor een belasting van deze grootte."
+        },
+        "earliest_start": {
+          "name": "Vroegste begin",
+          "description": "Het venster mag niet voor dit tijdstip beginnen. Standaard nu."
+        },
+        "latest_end": {
+          "name": "Uiterste einde",
+          "description": "Het venster moet uiterlijk op dit tijdstip eindigen."
+        }
+      }
+    },
     "get_prices": {
       "name": "Prijzen ophalen",
       "description": "Geeft de afname- en terugleverprijs van elk tijdvak in een bereik, over alle versies die het archief bevat. Bij een tarief op een prijsfeed stopt het waar de prijzen worden gepubliceerd, en dat wordt vermeld.",
@@ -1429,6 +1487,12 @@
         "day": "Day",
         "month": "Month",
         "year": "Year"
+      }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Losse tijdsloten",
+        "continuous": "Eén blok"
       }
     }
   },

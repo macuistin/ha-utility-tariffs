@@ -1145,6 +1145,64 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Znajdź najtańsze przedziały",
+      "description": "Znajduje najtańsze (lub najdroższe) przedziały, które razem dają podany czas, w cenach z najbliższych dwóch dni. Mogą tworzyć jeden ciągły blok albo osobne przedziały, na przykład trzy najtańsze godziny nocy.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Jak długo pracuje odbiornik."
+        },
+        "mode": {
+          "name": "Przedziały",
+          "description": "Osobne wybiera najtańsze przedziały, gdziekolwiek są. Ciągłe wybiera jeden nieprzerwany blok."
+        },
+        "flow": {
+          "name": "Kierunek",
+          "description": "Import to to, co płacisz, eksport to to, co otrzymujesz."
+        },
+        "highest": {
+          "name": "Najdroższe",
+          "description": "Znajdź najdroższe okno zamiast najtańszego."
+        },
+        "prefer_latest": {
+          "name": "Preferuj późniejsze",
+          "description": "Przy tej samej cenie wybiera późniejsze przedziały. W przeciwnym razie wcześniejsze."
+        },
+        "min_price": {
+          "name": "Cena minimalna",
+          "description": "Nigdy nie używa przedziału poniżej tej ceny, za kWh."
+        },
+        "max_price": {
+          "name": "Cena maksymalna",
+          "description": "Nigdy nie używa przedziału powyżej tej ceny, za kWh. Nic nie zostanie znalezione, jeśli pozostałe przedziały dają mniej niż podany czas."
+        },
+        "power_kw": {
+          "name": "Moc",
+          "description": "Moc odbiornika w kilowatach. Koszt dotyczy odbiornika o tej mocy."
+        },
+        "earliest_start": {
+          "name": "Najwcześniejszy początek",
+          "description": "Okno nie może zacząć się wcześniej. Domyślnie teraz."
+        },
+        "latest_end": {
+          "name": "Najpóźniejszy koniec",
+          "description": "Okno musi skończyć się do tej godziny."
+        }
+      }
+    },
     "get_prices": {
       "name": "Pobierz ceny",
       "description": "Zwraca cenę importu i eksportu każdego odcinka czasu w zakresie, we wszystkich wersjach, jakie zawiera magazyn. Dla taryfy opartej na kanale cen kończy się tam, gdzie ceny są publikowane, i informuje o tym.",
@@ -1429,6 +1487,12 @@
         "day": "Day",
         "month": "Month",
         "year": "Year"
+      }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Osobne przedziały",
+        "continuous": "Jeden blok"
       }
     }
   },

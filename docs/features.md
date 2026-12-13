@@ -19,6 +19,8 @@ Every feature below that uses energy needs an import meter set in the
 
 - Start a load in the cheapest window: trigger on **Cheapest window active**, or call
   `utility_tariffs.find_window` for a load of a given power and length.
+- Run a load for a number of hours that need not be next to each other, such as the cheapest three
+  hours of the night: call `utility_tariffs.find_cheapest_slots` with `mode: separate`.
 - Warn when the price is high: trigger on **Import price rating** becoming `high` or `very_high`.
 - Send the bill by email or notification with `utility_tariffs.bill_summary`.
 - Find out whether another plan would have cost less with **Cheapest plan saving**.

@@ -1145,6 +1145,64 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Aimsigh na sliotáin is saoire",
+      "description": "Aimsíonn sé na sliotáin is saoire (nó is costasaí) a chuireann le chéile fad ama áirithe sna chéad dhá lá eile de phraghsanna. Is féidir iad a bheith ina n-aon bhloc amháin nó ina sliotáin ar leith, mar shampla na trí uair is saoire san oíche.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taraif",
+          "description": "An taraif le cuardach."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas nó gás. Leictreachas mura sonraítear."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Fad",
+          "description": "Cá fhad a ritheann an t-ualach."
+        },
+        "mode": {
+          "name": "Sliotáin",
+          "description": "Roghnaíonn Ar leith na sliotáin is saoire cibé áit a bhfuil siad. Roghnaíonn Leanúnach bloc amháin gan bhriseadh."
+        },
+        "flow": {
+          "name": "Treo",
+          "description": "Praghsálann allmhairiú an méid a íocann tú, easpórtáil an méid a íoctar leat."
+        },
+        "highest": {
+          "name": "Is daoire",
+          "description": "Aimsigh an fhuinneog is daoire in ionad na cinn is saoire."
+        },
+        "prefer_latest": {
+          "name": "Roghnaigh an ceann is déanaí",
+          "description": "Nuair a bhíonn an praghas mar an gcéanna, roghnaítear na sliotáin is déanaí. Nó roghnaítear na cinn is luaithe."
+        },
+        "min_price": {
+          "name": "Íosphraghas",
+          "description": "Ní úsáidtear sliotán faoin phraghas seo choíche, in aghaidh an kWh."
+        },
+        "max_price": {
+          "name": "Uastraghas",
+          "description": "Ní úsáidtear sliotán os cionn an phraghais seo choíche, in aghaidh an kWh. Ní aimsítear aon rud mura gcuireann na sliotáin atá fágtha suas leis an fhad."
+        },
+        "power_kw": {
+          "name": "Cumhacht",
+          "description": "An t-ualach i gcilea-vata. Baineann an costas le hualach den mhéid seo."
+        },
+        "earliest_start": {
+          "name": "An tús is luaithe",
+          "description": "Ní fhéadfaidh an fhuinneog tosú roimhe seo. Is é anois an réamhshocrú."
+        },
+        "latest_end": {
+          "name": "An deireadh is déanaí",
+          "description": "Caithfidh an fhuinneog críochnú faoin am seo."
+        }
+      }
+    },
     "get_prices": {
       "name": "Faigh praghsanna",
       "description": "Tugann sé praghas allmhairithe agus easpórtála gach tréimhse ama i raon ar ais, thar gach athbhreithniú atá sa stór. I gcás taraife ar fhotha praghsanna stopann sé san áit a bhfoilsítear na praghsanna, agus deir sé amhlaidh.",
@@ -1429,6 +1487,12 @@
         "day": "Day",
         "month": "Month",
         "year": "Year"
+      }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Sliotáin ar leith",
+        "continuous": "Bloc amháin"
       }
     }
   },
