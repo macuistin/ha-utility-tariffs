@@ -1,0 +1,62 @@
+blueprint:
+  name: "Utility Tariffs: low price alert"
+  description: >-
+    Runs your actions when the price of electricity falls to a low rating, so you can start a load, charge a car or send a notification.
+  domain: automation
+  source_url: https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/low_price.yaml
+  input:
+    rating_sensor:
+      name: Import price rating
+      description: The Import price rating sensor of your tariff.
+      selector:
+        entity:
+          filter:
+            - integration: utility_tariffs
+              domain: sensor
+    price_sensor:
+      name: Import price
+      description: >-
+        The Import price sensor of the same tariff. Only used to put the price
+        in the message.
+      selector:
+        entity:
+          filter:
+            - integration: utility_tariffs
+              domain: sensor
+    levels:
+      name: Act on these ratings
+      description: The automation runs when the rating becomes one of these.
+      default: [very_low, low]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Very low
+              value: very_low
+            - label: Low
+              value: low
+    actions:
+      name: Actions
+      description: >-
+        What to do. The variables `rating`, `price` and `message` are available,
+        for example a notification with `{{ message }}`.
+      default: []
+      selector:
+        action: {}
+
+mode: single
+variables:
+  rating_sensor: !input rating_sensor
+  price_sensor: !input price_sensor
+triggers:
+  - trigger: state
+    entity_id: !input rating_sensor
+    to: !input levels
+actions:
+  - variables:
+      rating: "{{ states(rating_sensor) }}"
+      price: "{{ states(price_sensor) }}"
+      message: >-
+        Electricity is cheap now: the price is {{ price }} ({{ rating | replace('_', ' ') }}).
+  - choose: []
+    default: !input actions

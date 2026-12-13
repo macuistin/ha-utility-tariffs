@@ -21,7 +21,7 @@ Every feature below that uses energy needs an import meter set in the
   `utility_tariffs.find_window` for a load of a given power and length.
 - Run a load for a number of hours that need not be next to each other, such as the cheapest three
   hours of the night: call `utility_tariffs.find_cheapest_slots` with `mode: separate`.
-- Warn when the price is high: trigger on **Import price rating** becoming `high` or `very_high`.
+- Warn when the price is high or low with a ready-made blueprint (see [Price alert blueprints](#price-alert-blueprints)), or trigger on **Import price rating** becoming `high` or `very_high`.
 - Send the bill by email or notification with `utility_tariffs.bill_summary`.
 - Check a supplier's bill: call `utility_tariffs.check_bill` with the bill's first and last day and
   its total. It prices the same days from your meters and says how far the bill is off. A bill
@@ -286,3 +286,18 @@ data:
   service: electricity  # or gas, electricity when left out
 response_variable: bill
 ```
+
+## Price alert blueprints
+
+Two automation blueprints run your own actions when the **Import price rating** reaches a level you
+choose. Import one with **Settings > Automations & scenes > Blueprints > Import blueprint** and
+paste its address:
+
+- Low price alert: `https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/low_price.yaml`
+  (acts on `very_low` and `low` by default)
+- High price alert: `https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/high_price.yaml`
+  (acts on `very_high` by default)
+
+Pick the rating sensor and the import price sensor of your tariff, the ratings to act on and the
+actions. The actions can use `{{ message }}`, `{{ rating }}` and `{{ price }}`, for example in a
+notification. The alert runs when the rating changes to one of the levels, not while it stays there.
