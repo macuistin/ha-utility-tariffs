@@ -7,26 +7,38 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 import voluptuous as vol
+from homeassistant.components import persistent_notification
 from homeassistant.core import ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import WindowSearch, find_window
+from utility_tariffs_lib.tariff import (
+    DateRange,
+    SlotSearch,
+    WindowSearch,
+    find_window,
+    select_slots,
+)
 
+from .backfill import Filler
 from .bill import bill_so_far
+from .bill_check import check_period, difference
 from .bill_summary import render_bill_html
 from .const import (
     ALL_SERVICES,
+    CONF_IMPORT_ENERGY,
     CONF_MANUAL,
     CONF_NAME,
     DOMAIN,
     MAX_RATE_CHANGES,
+    METER_TARGETS,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
 )
 from .manual import HOLIDAY_RULES, WEEKDAYS, RateChangeError, changes_of, rates_in_force
 from .rate_changes import async_remove, async_set, check_custom
 from .units import price_unit
+from .usage_import import UsageError, parse_usage, usage_totals
 from .windows import end_of_tomorrow
 
 if TYPE_CHECKING:
@@ -35,9 +47,12 @@ if TYPE_CHECKING:
     from .coordinator import TariffConfigEntry, TariffCoordinator
 
 SERVICE_FIND_WINDOW = "find_window"
+SERVICE_FIND_CHEAPEST_SLOTS = "find_cheapest_slots"
+SERVICE_CHECK_BILL = "check_bill"
 SERVICE_GET_PRICES = "get_prices"
 SERVICE_BILL_SUMMARY = "bill_summary"
 SERVICE_BACKFILL = "backfill"
+SERVICE_IMPORT_USAGE = "import_usage"
 SERVICE_REBUILD_PRICES = "rebuild_prices"
 SERVICE_SET_RATES = "set_rates"
 SERVICE_REMOVE_RATES = "remove_rates"
@@ -61,6 +76,42 @@ FIND_WINDOW_SCHEMA: Any = vol.Schema(
     }
 )
 
+SLOT_MODES = ("separate", "continuous")
+_PRICE = vol.All(vol.Coerce(Decimal), vol.Range(min=0))
+FIND_CHEAPEST_SLOTS_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required(ATTR_ENTRY): cv.string,
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
+        vol.Required("duration"): vol.All(cv.time_period, vol.Range(min=timedelta(minutes=1))),
+        vol.Optional("mode", default="separate"): vol.In(SLOT_MODES),
+        vol.Optional("flow", default="import"): vol.In(FLOWS),
+        vol.Optional("highest", default=False): cv.boolean,
+        vol.Optional("prefer_latest", default=False): cv.boolean,
+        vol.Optional("min_price"): _PRICE,
+        vol.Optional("max_price"): _PRICE,
+        vol.Optional("power_kw", default=1.0): vol.All(vol.Coerce(float), vol.Range(min=0.001)),
+        vol.Optional("earliest_start"): cv.datetime,
+        vol.Optional("latest_end"): cv.datetime,
+    }
+)
+
+CHECK_BILL_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required(ATTR_ENTRY): cv.string,
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
+        vol.Required("first_day"): cv.date,
+        vol.Required("last_day"): cv.date,
+        vol.Required("amount"): vol.All(vol.Coerce(Decimal), vol.Range(min=0)),
+        vol.Optional("kwh"): vol.All(vol.Coerce(Decimal), vol.Range(min=0)),
+        vol.Optional("threshold_percent", default=10): vol.All(
+            vol.Coerce(float), vol.Range(min=0, max=1000)
+        ),
+        vol.Optional("notify", default=False): cv.boolean,
+    }
+)
+
 GET_PRICES_SCHEMA: Any = vol.Schema(
     {
         vol.Required(ATTR_ENTRY): cv.string,
@@ -78,6 +129,19 @@ BILL_SUMMARY_SCHEMA: Any = vol.Schema(
         vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
         vol.Optional(ATTR_UTILITY): cv.string,
     }
+)
+
+IMPORT_USAGE_SCHEMA: Any = vol.All(
+    vol.Schema(
+        {
+            vol.Required(ATTR_ENTRY): cv.string,
+            vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+            vol.Optional(ATTR_UTILITY): cv.string,
+            vol.Optional("csv"): cv.string,
+            vol.Optional("file"): cv.string,
+        }
+    ),
+    cv.has_at_least_one_key("csv", "file"),
 )
 
 BACKFILL_SCHEMA: Any = vol.Schema(
@@ -208,6 +272,95 @@ async def _find_window(call: ServiceCall) -> ServiceResponse:
     }
 
 
+async def _find_cheapest_slots(call: ServiceCall) -> ServiceResponse:
+    """The cheapest slots that add up to the duration, together or apart."""
+    data = _coordinator(call).data
+    search = SlotSearch(
+        duration=call.data["duration"],
+        mode=call.data["mode"],
+        flow=call.data["flow"],
+        highest=call.data["highest"],
+        latest=call.data["prefer_latest"],
+        min_price=call.data.get("min_price"),
+        max_price=call.data.get("max_price"),
+        earliest_start=_aware(call.data.get("earliest_start")) or dt_util.now(),
+        latest_end=_aware(call.data.get("latest_end")) or end_of_tomorrow(data, dt_util.now()),
+    )
+    found = await call.hass.async_add_executor_job(select_slots, data.slots, search)
+    if found is None:
+        return {"found": False}
+    power = Decimal(str(call.data["power_kw"]))
+    return {
+        "found": True,
+        "complete": found.complete,
+        "start": found.picks[0].start.isoformat(),
+        "end": found.picks[-1].end.isoformat(),
+        "minutes": int(found.duration.total_seconds() // 60),
+        "average_price": float(found.average_price),
+        "cost": float(found.cost * power),
+        "runs": [{"start": a.isoformat(), "end": b.isoformat()} for a, b in found.runs],
+        "slots": [
+            {"start": p.start.isoformat(), "end": p.end.isoformat(), "price": float(p.price)}
+            for p in found.picks
+        ],
+        "currency": data.definition.currency,
+    }
+
+
+async def _check_bill(call: ServiceCall) -> ServiceResponse:
+    """A supplier's bill against what the meters recorded over the same days."""
+    coordinator = _coordinator(call)
+    accountant = coordinator.accountant
+    if accountant is None:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter")
+    first, last = call.data["first_day"], call.data["last_day"]
+    if last < first:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="end_before_start")
+    data = coordinator.data
+    found = await call.hass.async_add_executor_job(
+        check_period,
+        accountant.store.history,
+        data,
+        coordinator.fuel.options,
+        DateRange(first, last),
+    )
+    reply: dict[str, Any] = {
+        "matched": found.matched,
+        "coverage": round(found.coverage, 3),
+        "currency": data.definition.currency,
+    }
+    if not found.matched or found.metered_total is None or found.metered_kwh is None:
+        return reply
+    amount = call.data["amount"]
+    gap, percent = difference(amount, found.metered_total)
+    over = percent is not None and abs(percent) > Decimal(str(call.data["threshold_percent"]))
+    reply.update(
+        billed=float(amount),
+        metered=float(found.metered_total),
+        difference=float(gap),
+        difference_percent=None if percent is None else float(percent),
+        metered_kwh=float(found.metered_kwh),
+        exceeds_threshold=over,
+    )
+    if "kwh" in call.data:
+        reply["billed_kwh"] = float(call.data["kwh"])
+        reply["kwh_difference"] = float(call.data["kwh"] - found.metered_kwh)
+    if over and call.data["notify"]:
+        _notify_gap(call.hass, reply, first, last)
+    return reply
+
+
+def _notify_gap(hass: HomeAssistant, reply: dict[str, Any], first: date, last: date) -> None:
+    persistent_notification.async_create(
+        hass,
+        f"The bill for {first} to {last} is {reply['billed']:.2f} {reply['currency']}. "
+        f"Your meters priced the same days at {reply['metered']:.2f} "
+        f"({reply['difference_percent']:+.1f}%).",
+        title="Bill differs from your meters",
+        notification_id=f"{DOMAIN}_bill_check_{first}_{last}",
+    )
+
+
 async def _get_prices(call: ServiceCall) -> ServiceResponse:
     """The held prices that overlap the range, cut to it. Defaults to the next 24 hours."""
     data = _coordinator(call).data
@@ -276,6 +429,59 @@ async def _backfill(call: ServiceCall) -> ServiceResponse:
         "first_day": None if result.first is None else result.first.isoformat(),
         "last_day": None if result.last is None else result.last.isoformat(),
     }
+
+
+async def _import_usage(call: ServiceCall) -> ServiceResponse:
+    """Fill half hours from usage rows in a CSV, where no live reading or statistic did."""
+    coordinator = _coordinator(call)
+    accountant = coordinator.accountant
+    if accountant is None:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter_history")
+    hass = call.hass
+    text: str | None = call.data.get("csv")
+    if text is None:
+        text = await hass.async_add_executor_job(_read_allowed, hass, call.data["file"])
+    history = accountant.store.history
+    try:
+        totals = usage_totals(parse_usage(text or "", history.tz), history.tz)
+    except UsageError as err:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="usage_unreadable",
+            translation_placeholders={"error": str(err)},
+        ) from err
+    filler = Filler(history, accountant.store.backfilled, METER_TARGETS, CONF_IMPORT_ENERGY)
+    result = filler.fill(totals)
+    if result.slots:
+        accountant.store.schedule_save()
+        coordinator.async_update_listeners()
+        if coordinator.cost_stats is not None:
+            await coordinator.cost_stats.async_rebuild()
+    return {
+        "half_hours_filled": result.slots,
+        "first_day": None if result.first is None else result.first.isoformat(),
+        "last_day": None if result.last is None else result.last.isoformat(),
+    }
+
+
+def _read_allowed(hass: HomeAssistant, name: str) -> str:
+    """The text of a file in a folder Home Assistant allows, such as the configuration folder."""
+    path = hass.config.path(name)
+    if not hass.config.is_allowed_path(path):
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="file_not_allowed",
+            translation_placeholders={"file": name},
+        )
+    try:
+        with open(path, encoding="utf-8-sig") as handle:  # noqa: PTH123
+            return handle.read()
+    except OSError as err:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="usage_unreadable",
+            translation_placeholders={"error": f"{name}: {err.strerror}"},
+        ) from err
 
 
 async def _rebuild_prices(call: ServiceCall) -> ServiceResponse:
@@ -359,6 +565,20 @@ def async_register_services(hass: HomeAssistant) -> None:
     )
     hass.services.async_register(
         DOMAIN,
+        SERVICE_FIND_CHEAPEST_SLOTS,
+        _find_cheapest_slots,
+        schema=FIND_CHEAPEST_SLOTS_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_CHECK_BILL,
+        _check_bill,
+        schema=CHECK_BILL_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
         SERVICE_GET_PRICES,
         _get_prices,
         schema=GET_PRICES_SCHEMA,
@@ -376,6 +596,13 @@ def async_register_services(hass: HomeAssistant) -> None:
         SERVICE_BACKFILL,
         _backfill,
         schema=BACKFILL_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_IMPORT_USAGE,
+        _import_usage,
+        schema=IMPORT_USAGE_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
     hass.services.async_register(

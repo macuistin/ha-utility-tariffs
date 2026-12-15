@@ -1145,6 +1145,106 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Znajdź najtańsze przedziały",
+      "description": "Znajduje najtańsze (lub najdroższe) przedziały, które razem dają podany czas, w cenach z najbliższych dwóch dni. Mogą tworzyć jeden ciągły blok albo osobne przedziały, na przykład trzy najtańsze godziny nocy.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Jak długo pracuje odbiornik."
+        },
+        "mode": {
+          "name": "Przedziały",
+          "description": "Osobne wybiera najtańsze przedziały, gdziekolwiek są. Ciągłe wybiera jeden nieprzerwany blok."
+        },
+        "flow": {
+          "name": "Kierunek",
+          "description": "Import to to, co płacisz, eksport to to, co otrzymujesz."
+        },
+        "highest": {
+          "name": "Najdroższe",
+          "description": "Znajdź najdroższe okno zamiast najtańszego."
+        },
+        "prefer_latest": {
+          "name": "Preferuj późniejsze",
+          "description": "Przy tej samej cenie wybiera późniejsze przedziały. W przeciwnym razie wcześniejsze."
+        },
+        "min_price": {
+          "name": "Cena minimalna",
+          "description": "Nigdy nie używa przedziału poniżej tej ceny, za kWh."
+        },
+        "max_price": {
+          "name": "Cena maksymalna",
+          "description": "Nigdy nie używa przedziału powyżej tej ceny, za kWh. Nic nie zostanie znalezione, jeśli pozostałe przedziały dają mniej niż podany czas."
+        },
+        "power_kw": {
+          "name": "Moc",
+          "description": "Moc odbiornika w kilowatach. Koszt dotyczy odbiornika o tej mocy."
+        },
+        "earliest_start": {
+          "name": "Najwcześniejszy początek",
+          "description": "Okno nie może zacząć się wcześniej. Domyślnie teraz."
+        },
+        "latest_end": {
+          "name": "Najpóźniejszy koniec",
+          "description": "Okno musi skończyć się do tej godziny."
+        }
+      }
+    },
+    "check_bill": {
+      "name": "Sprawdź rachunek",
+      "description": "Zestawia rachunek dostawcy z tym, co zarejestrowały liczniki w tych samych dniach, po cenach planu. Rachunek, którego historia liczników nie obejmuje w całości, pozostaje niedopasowany i nigdy nie jest dzielony na oko.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Pierwszy dzień",
+          "description": "Pierwszy dzień rachunku."
+        },
+        "last_day": {
+          "name": "Ostatni dzień",
+          "description": "Ostatni dzień rachunku, włącznie."
+        },
+        "amount": {
+          "name": "Kwota",
+          "description": "Suma na rachunku w walucie planu."
+        },
+        "kwh": {
+          "name": "Energia",
+          "description": "kWh podane na rachunku. Opcjonalnie."
+        },
+        "threshold_percent": {
+          "name": "Próg",
+          "description": "O ile rachunek może się różnić od liczników, w procentach, zanim zostanie oznaczony."
+        },
+        "notify": {
+          "name": "Powiadom",
+          "description": "Utwórz powiadomienie, gdy rachunek różni się o więcej niż próg."
+        }
+      }
+    },
     "get_prices": {
       "name": "Pobierz ceny",
       "description": "Zwraca cenę importu i eksportu każdego odcinka czasu w zakresie, we wszystkich wersjach, jakie zawiera magazyn. Dla taryfy opartej na kanale cen kończy się tam, gdzie ceny są publikowane, i informuje o tym.",
@@ -1208,6 +1308,32 @@
         "utility": {
           "name": "Utility name",
           "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "import_usage": {
+      "name": "Importuj zużycie",
+      "description": "Wypełnia półgodziny historii z pliku CSV ze zużytą energią, na przykład z pobrania zużycia od dostawcy lub z kilku rachunków. Każdy wiersz jest rozdzielany równo na półgodziny, które obejmuje. Półgodzin zapisanych na żywo przez licznik nigdy się nie rusza, a późniejszy import zastępuje wcześniejszy.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa, której historię uzupełnić."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej czy gazu. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Wiersze start,end,kwh, z pierwszym wierszem nazywającym kolumny, oraz opcjonalnie flow (import lub export). Sama data zaczyna się o północy, a koniec nie jest wliczany. Użyj tego lub Pliku."
+        },
+        "file": {
+          "name": "Plik",
+          "description": "Plik CSV w folderze dozwolonym przez Home Assistant, na przykład w folderze www konfiguracji. Użyj tego lub CSV."
         }
       }
     },
@@ -1430,6 +1556,12 @@
         "month": "Month",
         "year": "Year"
       }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Osobne przedziały",
+        "continuous": "Jeden blok"
+      }
     }
   },
   "exceptions": {
@@ -1480,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Tych stawek nie można użyć. Sprawdź wartości."
+    },
+    "usage_unreadable": {
+      "message": "Nie udało się odczytać zużycia. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant nie może odczytać {file}. Umieść go w folderze www lub media konfiguracji albo dodaj jego folder do allowlist_external_dirs."
     }
   },
   "issues": {

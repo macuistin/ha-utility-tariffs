@@ -1145,6 +1145,106 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Trouver les créneaux les moins chers",
+      "description": "Trouve les créneaux les moins chers (ou les plus chers) qui totalisent une durée donnée dans les deux prochains jours de prix. Ils peuvent former un seul bloc ou des créneaux séparés, par exemple les trois heures les moins chères de la nuit.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif à explorer."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité ou gaz. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de fonctionnement de la charge."
+        },
+        "mode": {
+          "name": "Créneaux",
+          "description": "Séparés prend les créneaux les moins chers où qu'ils soient. Continu prend un seul bloc ininterrompu."
+        },
+        "flow": {
+          "name": "Sens",
+          "description": "Achat : ce que vous payez. Rachat : ce que vous recevez."
+        },
+        "highest": {
+          "name": "Plus chère",
+          "description": "Trouver la période la plus chère au lieu de la moins chère."
+        },
+        "prefer_latest": {
+          "name": "Préférer le plus tard",
+          "description": "À prix égal, choisit les créneaux les plus tardifs. Sinon, les plus tôt."
+        },
+        "min_price": {
+          "name": "Prix minimum",
+          "description": "N'utilise jamais un créneau en dessous de ce prix, par kWh."
+        },
+        "max_price": {
+          "name": "Prix maximum",
+          "description": "N'utilise jamais un créneau au-dessus de ce prix, par kWh. Rien n'est trouvé si les créneaux restants totalisent moins que la durée."
+        },
+        "power_kw": {
+          "name": "Puissance",
+          "description": "La charge en kilowatts. Le coût est celui d'une charge de cette taille."
+        },
+        "earliest_start": {
+          "name": "Début au plus tôt",
+          "description": "La période ne peut pas commencer avant. Par défaut, maintenant."
+        },
+        "latest_end": {
+          "name": "Fin au plus tard",
+          "description": "La période doit se terminer avant cette heure."
+        }
+      }
+    },
+    "check_bill": {
+      "name": "Vérifier la facture",
+      "description": "Compare la facture d'un fournisseur à ce que vos compteurs ont enregistré sur les mêmes jours, au prix de votre offre. Une facture que l'historique des compteurs ne couvre pas entièrement reste non rapprochée, jamais découpée au jugé.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif à explorer."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité ou gaz. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Premier jour",
+          "description": "Le premier jour de la facture."
+        },
+        "last_day": {
+          "name": "Dernier jour",
+          "description": "Le dernier jour de la facture, inclus."
+        },
+        "amount": {
+          "name": "Montant",
+          "description": "Le total de la facture, dans la devise de l'offre."
+        },
+        "kwh": {
+          "name": "Énergie",
+          "description": "Les kWh que la facture indique. Facultatif."
+        },
+        "threshold_percent": {
+          "name": "Seuil",
+          "description": "L'écart autorisé entre la facture et les compteurs, en pourcentage, avant d'être signalé."
+        },
+        "notify": {
+          "name": "Notifier",
+          "description": "Crée une notification quand la facture s'écarte de plus que le seuil."
+        }
+      }
+    },
     "get_prices": {
       "name": "Obtenir les prix",
       "description": "Renvoie le prix d'achat et de rachat de chaque période dans une plage, sur toutes les révisions que contient la base. Pour un tarif sur un flux de prix, elle s'arrête là où les prix sont publiés, et le signale.",
@@ -1208,6 +1308,32 @@
         "utility": {
           "name": "Utility name",
           "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "import_usage": {
+      "name": "Importer la consommation",
+      "description": "Remplit des demi-heures de l'historique à partir d'un CSV d'énergie consommée, comme un relevé du fournisseur ou quelques factures. Chaque ligne est répartie à parts égales sur les demi-heures qu'elle couvre. Les demi-heures relevées en direct par le compteur ne sont jamais modifiées, et un import ultérieur remplace le précédent.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif dont il faut remplir l'historique."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité ou gaz. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Des lignes start,end,kwh avec une première ligne nommant les colonnes, et flow (import ou export) si vous voulez. Une date seule commence à minuit et la fin n'est pas incluse. Utilisez ceci ou Fichier."
+        },
+        "file": {
+          "name": "Fichier",
+          "description": "Un fichier CSV dans un dossier autorisé par Home Assistant, comme le dossier www de votre configuration. Utilisez ceci ou CSV."
         }
       }
     },
@@ -1430,6 +1556,12 @@
         "month": "Month",
         "year": "Year"
       }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Créneaux séparés",
+        "continuous": "Un seul bloc"
+      }
     }
   },
   "exceptions": {
@@ -1480,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Ces tarifs ne peuvent pas être utilisés. Vérifiez les valeurs."
+    },
+    "usage_unreadable": {
+      "message": "La consommation n'a pas pu être lue. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant ne peut pas lire {file}. Placez-le dans le dossier www ou media de votre configuration, ou ajoutez son dossier à allowlist_external_dirs."
     }
   },
   "issues": {

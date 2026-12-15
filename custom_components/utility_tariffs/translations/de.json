@@ -1145,6 +1145,106 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Günstigste Zeitfenster finden",
+      "description": "Findet die günstigsten (oder teuersten) Zeitfenster, die zusammen eine bestimmte Dauer ergeben, in den Preisen der nächsten zwei Tage. Sie können ein durchgehender Block oder einzelne Zeitfenster sein, zum Beispiel die drei günstigsten Stunden der Nacht.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Last läuft."
+        },
+        "mode": {
+          "name": "Zeitfenster",
+          "description": "Einzeln nimmt die günstigsten Zeitfenster, wo immer sie liegen. Durchgehend nimmt einen einzigen unterbrechungsfreien Block."
+        },
+        "flow": {
+          "name": "Richtung",
+          "description": "Bezug nutzt die Preise, die du zahlst, Einspeisung die, die du erhältst."
+        },
+        "highest": {
+          "name": "Teuerstes",
+          "description": "Das teuerste Zeitfenster statt des günstigsten suchen."
+        },
+        "prefer_latest": {
+          "name": "Spätere bevorzugen",
+          "description": "Bei gleichem Preis werden die späteren Zeitfenster gewählt. Sonst die früheren."
+        },
+        "min_price": {
+          "name": "Mindestpreis",
+          "description": "Nutzt nie ein Zeitfenster unter diesem Preis, pro kWh."
+        },
+        "max_price": {
+          "name": "Höchstpreis",
+          "description": "Nutzt nie ein Zeitfenster über diesem Preis, pro kWh. Es wird nichts gefunden, wenn die übrigen Zeitfenster weniger als die Dauer ergeben."
+        },
+        "power_kw": {
+          "name": "Leistung",
+          "description": "Die Last in Kilowatt. Die Kosten gelten für eine Last dieser Größe."
+        },
+        "earliest_start": {
+          "name": "Frühester Beginn",
+          "description": "Das Zeitfenster darf nicht vor diesem Zeitpunkt beginnen. Standard ist jetzt."
+        },
+        "latest_end": {
+          "name": "Spätestes Ende",
+          "description": "Das Zeitfenster muss bis zu diesem Zeitpunkt enden."
+        }
+      }
+    },
+    "check_bill": {
+      "name": "Rechnung prüfen",
+      "description": "Stellt die Rechnung eines Anbieters dem gegenüber, was Ihre Zähler an denselben Tagen erfasst haben, zu den Preisen Ihres Tarifs. Eine Rechnung, die der Zählerverlauf nicht ganz abdeckt, bleibt ungeprüft und wird nie nach Schätzung aufgeteilt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "Erster Tag",
+          "description": "Der erste Tag der Rechnung."
+        },
+        "last_day": {
+          "name": "Letzter Tag",
+          "description": "Der letzte Tag der Rechnung, eingeschlossen."
+        },
+        "amount": {
+          "name": "Betrag",
+          "description": "Der Rechnungsbetrag in der Währung des Tarifs."
+        },
+        "kwh": {
+          "name": "Energie",
+          "description": "Die kWh, die die Rechnung nennt. Optional."
+        },
+        "threshold_percent": {
+          "name": "Schwelle",
+          "description": "Wie weit die Rechnung von den Zählern abweichen darf, in Prozent, bevor sie markiert wird."
+        },
+        "notify": {
+          "name": "Benachrichtigen",
+          "description": "Erstellt eine Benachrichtigung, wenn die Rechnung mehr als die Schwelle abweicht."
+        }
+      }
+    },
     "get_prices": {
       "name": "Preise abrufen",
       "description": "Liefert den Bezugs- und Einspeisepreis jedes Zeitabschnitts in einem Bereich, über alle im Tarifspeicher vorhandenen Fassungen. Bei einem Tarif mit Preis-Feed endet die Ausgabe dort, wo die Preise veröffentlicht sind, und weist darauf hin.",
@@ -1208,6 +1308,32 @@
         "utility": {
           "name": "Utility name",
           "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "import_usage": {
+      "name": "Verbrauch importieren",
+      "description": "Füllt halbe Stunden des Verlaufs aus einer CSV mit verbrauchter Energie, etwa dem Verbrauchsexport eines Anbieters oder einigen Rechnungen. Jede Zeile wird gleichmäßig auf die halben Stunden verteilt, die sie abdeckt. Halbe Stunden, die Ihr Zähler live erfasst hat, werden nie angetastet, und ein späterer Import ersetzt einen früheren.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, dessen Verlauf aufgefüllt werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Zeilen start,end,kwh, wobei die erste Zeile die Spalten benennt, und auf Wunsch flow (import oder export). Ein Datum allein beginnt um Mitternacht, das Ende zählt nicht mit. Dies oder Datei verwenden."
+        },
+        "file": {
+          "name": "Datei",
+          "description": "Eine CSV-Datei in einem von Home Assistant erlaubten Ordner, etwa dem Ordner www Ihrer Konfiguration. Dies oder CSV verwenden."
         }
       }
     },
@@ -1430,6 +1556,12 @@
         "month": "Month",
         "year": "Year"
       }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Einzelne Zeitfenster",
+        "continuous": "Ein Block"
+      }
     }
   },
   "exceptions": {
@@ -1480,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "Diese Preise können nicht verwendet werden. Prüfen Sie die Werte."
+    },
+    "usage_unreadable": {
+      "message": "Der Verbrauch konnte nicht gelesen werden. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant darf {file} nicht lesen. Legen Sie sie in den Ordner www oder media Ihrer Konfiguration oder fügen Sie ihren Ordner zu allowlist_external_dirs hinzu."
     }
   },
   "issues": {

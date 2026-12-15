@@ -1,0 +1,62 @@
+blueprint:
+  name: "Utility Tariffs: high price alert"
+  description: >-
+    Runs your actions when the price of electricity rises to a high rating, so you can pause a load or send a notification.
+  domain: automation
+  source_url: https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/high_price.yaml
+  input:
+    rating_sensor:
+      name: Import price rating
+      description: The Import price rating sensor of your tariff.
+      selector:
+        entity:
+          filter:
+            - integration: utility_tariffs
+              domain: sensor
+    price_sensor:
+      name: Import price
+      description: >-
+        The Import price sensor of the same tariff. Only used to put the price
+        in the message.
+      selector:
+        entity:
+          filter:
+            - integration: utility_tariffs
+              domain: sensor
+    levels:
+      name: Act on these ratings
+      description: The automation runs when the rating becomes one of these.
+      default: [very_high]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: High
+              value: high
+            - label: Very high
+              value: very_high
+    actions:
+      name: Actions
+      description: >-
+        What to do. The variables `rating`, `price` and `message` are available,
+        for example a notification with `{{ message }}`.
+      default: []
+      selector:
+        action: {}
+
+mode: single
+variables:
+  rating_sensor: !input rating_sensor
+  price_sensor: !input price_sensor
+triggers:
+  - trigger: state
+    entity_id: !input rating_sensor
+    to: !input levels
+actions:
+  - variables:
+      rating: "{{ states(rating_sensor) }}"
+      price: "{{ states(price_sensor) }}"
+      message: >-
+        Electricity is dear now: the price is {{ price }} ({{ rating | replace('_', ' ') }}).
+  - choose: []
+    default: !input actions

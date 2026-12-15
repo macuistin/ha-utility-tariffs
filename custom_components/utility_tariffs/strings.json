@@ -1145,6 +1145,106 @@
         }
       }
     },
+    "find_cheapest_slots": {
+      "name": "Find cheapest slots",
+      "description": "Finds the cheapest (or dearest) slots that add up to a length of time in the next two days of prices. They can be one unbroken stretch or separate slots, such as the cheapest three hours of the night.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff to search."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How much time in total the load needs."
+        },
+        "mode": {
+          "name": "Slots",
+          "description": "Separate takes the cheapest slots wherever they fall. Continuous takes one unbroken stretch."
+        },
+        "flow": {
+          "name": "Direction",
+          "description": "Import prices what you pay, export what you are paid."
+        },
+        "highest": {
+          "name": "Dearest",
+          "description": "Pick the dearest slots instead of the cheapest."
+        },
+        "prefer_latest": {
+          "name": "Prefer latest",
+          "description": "When slots cost the same, pick the later ones. The earlier ones are picked when this is off."
+        },
+        "min_price": {
+          "name": "Minimum price",
+          "description": "Never use a slot priced below this, per kWh."
+        },
+        "max_price": {
+          "name": "Maximum price",
+          "description": "Never use a slot priced above this, per kWh. Nothing is found when the slots left add up to less than the duration."
+        },
+        "power_kw": {
+          "name": "Power",
+          "description": "The load in kilowatts. The cost is for a load of this size."
+        },
+        "earliest_start": {
+          "name": "Earliest start",
+          "description": "Nothing before this time is used. Defaults to now."
+        },
+        "latest_end": {
+          "name": "Latest end",
+          "description": "Nothing after this time is used."
+        }
+      }
+    },
+    "check_bill": {
+      "name": "Check bill",
+      "description": "Sets a supplier's bill against what your meters recorded over the same days, priced at your plan's prices. A bill the meter history does not fully cover is left unmatched, never split by a guess.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff to search."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "first_day": {
+          "name": "First day",
+          "description": "The first day of the bill."
+        },
+        "last_day": {
+          "name": "Last day",
+          "description": "The last day of the bill, included."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "The total on the bill, in the plan's currency."
+        },
+        "kwh": {
+          "name": "Energy",
+          "description": "The kWh the bill says you used. Optional."
+        },
+        "threshold_percent": {
+          "name": "Threshold",
+          "description": "How far the bill may differ from the meters, in percent, before it is flagged."
+        },
+        "notify": {
+          "name": "Notify",
+          "description": "Create a notification when the bill differs by more than the threshold."
+        }
+      }
+    },
     "get_prices": {
       "name": "Get prices",
       "description": "Returns the import and export price of every stretch of time in a range, over every revision the store holds. For a tariff on a price feed it stops where the prices are published, and says so.",
@@ -1208,6 +1308,32 @@
         "utility": {
           "name": "Utility name",
           "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "import_usage": {
+      "name": "Import usage",
+      "description": "Fills half hours of your history from a CSV of energy used, such as a supplier's usage download or a few bills. Each row is spread evenly over the half hours it covers. Half hours your meter booked live are never touched, and a later import replaces an earlier one.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff whose history to fill."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "csv": {
+          "name": "CSV",
+          "description": "Lines of start,end,kwh with a first line naming the columns, and flow (import or export) if you like. A date alone starts at midnight and the end is not included. Use this or File."
+        },
+        "file": {
+          "name": "File",
+          "description": "A CSV file in a folder Home Assistant allows, such as the www folder of your configuration. Use this or CSV."
         }
       }
     },
@@ -1430,6 +1556,12 @@
         "month": "Month",
         "year": "Year"
       }
+    },
+    "slot_mode": {
+      "options": {
+        "separate": "Separate slots",
+        "continuous": "One stretch"
+      }
     }
   },
   "exceptions": {
@@ -1480,6 +1612,12 @@
     },
     "invalid_tariff": {
       "message": "These rates cannot be used. Check the values."
+    },
+    "usage_unreadable": {
+      "message": "The usage could not be read. {error}"
+    },
+    "file_not_allowed": {
+      "message": "Home Assistant may not read {file}. Put it in the www or media folder of your configuration, or add its folder to allowlist_external_dirs."
     }
   },
   "issues": {

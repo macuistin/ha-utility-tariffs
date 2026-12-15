@@ -5,6 +5,13 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Import usage from a CSV file.** The `import_usage` action fills half hours of your history from rows of `start,end,kwh` (and `flow`, import or export), such as a supplier's usage download or a few bills. Each row is spread evenly over the half hours it covers. A date alone starts at midnight and the end is not included, so one bill is `2026-10-01` to `2026-11-01`. Give the text as `csv`, or a `file` in a folder Home Assistant allows, such as `www`. Half hours the meter booked live are never touched, and a second import replaces the first. It needs an import meter set in the options.
+- **Price alert blueprints.** A low price alert and a high price alert, for the automation editor. Pick the rating sensor, the ratings to act on and your own actions, with the price and a ready message to use in a notification. They are in `blueprints/automation/utility_tariffs/` and imported by address (see the features page).
+- **Cheapest hours that need not touch.** The `find_cheapest_slots` action finds the cheapest (or dearest) slots that add up to a length of time in the next two days of prices. `mode: separate` takes the cheapest slots wherever they fall, such as the cheapest three hours of the night for a pool pump. `mode: continuous` takes one unbroken stretch. A minimum or maximum price, a latest end and a tie rule are optional. The answer lists each run to switch on and off, with the cost and average price. Translations are a first translation without a native reviewer.
+- **Check a bill against your meters.** The `check_bill` action takes a bill's first day, last day and total (and the kWh it states, if you like) and prices the same days from your meters at your plan's prices, with the standing charge shared by those days. It returns both totals, the difference in money and percent, the difference in kWh and whether it is over the threshold you set (10% by default). With `notify` it also creates a notification. A bill the meter history covers by less than 95% of its time is returned unmatched with no figures, so a part month is never scaled by a guess. It prices under the plan you follow now.
+
 ## 1.10.0
 
 This release shows where your bill is on a tier table, prices the Energy dashboard cost by tier step, adds dated price changes for a utility of your own, and bills a network plan and a supply plan together. Tell us if a bill, a saving or a price looks wrong.
