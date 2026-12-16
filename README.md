@@ -24,6 +24,9 @@
   store. Rates update themselves each night.
 - **Are you on the right plan?** Your last bill is priced again under every other plan, and you see
   what the cheapest would have saved.
+- **Dynamic tariffs, half hour by half hour:** a plan on a half-hourly price feed, such as Agile
+  Octopus, is priced from the published prices. You get the cheapest window, a price rating and
+  low and high price alerts, and tomorrow's prices as soon as they are published.
 - **Your own tariff if yours is not listed:** type in your own rates, or add any utility priced per kWh, cubic
   metre, litre or kilogram, with price changes from the day you set.
 
@@ -118,7 +121,7 @@ standing charge.
 | | |
 | --- | --- |
 | **Prices** | Import and export price now, rate band, next change, rating from very low to very high |
-| **Dynamic tariffs** | Plans on a half-hourly price feed are priced from the published prices, with a price spike sensor |
+| **Dynamic tariffs** | Plans on a half-hourly price feed, such as Agile Octopus, are priced from the published prices, with a price spike sensor and the cheapest window |
 | **Windows** | Cheapest and dearest stretch of a length you choose, and a `find_window` action for a load of a given power |
 | **Forecast** | Prices known for the next 48 hours, upcoming revisions, low and high price alerts |
 | **Bill** | The bill so far from your own meters, lined up with your supplier's bill dates, line by line, and an HTML bill summary |
