@@ -59,6 +59,7 @@ from .savings_sensor import (
     SavingsShareSensor,
     SolarSavingsSensor,
 )
+from .standing import standing_attributes
 from .tier import tier_attributes
 from .units import daily_unit, price_unit
 from .windows import current_window
@@ -412,6 +413,8 @@ class TariffSensor(TariffEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any] | None:
         """The day lists for other tools, on the two sensors that hold the price now."""
         key = self.entity_description.key
+        if key == "standing_charge":
+            return standing_attributes(self.coordinator.data.definition)
         if key not in ("import_price", "export_price"):
             return None
         flow: Literal["import", "export"] = "import" if key == "import_price" else "export"
