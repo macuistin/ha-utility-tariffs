@@ -204,6 +204,19 @@ async def test_the_standing_charge_is_shown_a_day(
     assert state.attributes["unit_of_measurement"] == "EUR/d"
 
 
+async def test_the_standing_charge_also_shows_what_a_bill_period_carries(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
+) -> None:
+    freezer.move_to(NOON)
+    await setup_fuel(hass, _data("three"))
+
+    state = hass.states.get("sensor.electricity_tariff_standing_charge")
+
+    assert state is not None
+    months = state.attributes["billing_period_months"]
+    assert state.attributes["per_billing_period"] == pytest.approx(30.0 * months)
+
+
 async def test_a_plan_with_no_standing_charge_shows_zero(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, store: None
 ) -> None:
