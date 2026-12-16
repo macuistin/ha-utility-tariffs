@@ -21,7 +21,7 @@ from utility_tariffs_lib.tariff import RevisedBill
 
 from .bill import switch_saving
 from .bill_days import DayRows, with_projection
-from .bill_lines import LastBill, bill_rows, projected_total, revised_lines
+from .bill_lines import LastBill, band_split, bill_rows, projected_total, revised_lines
 from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
@@ -83,7 +83,7 @@ class BillSensor(TariffEntity, SensorEntity):
 
     entity_description: BillSensorDescription
     # The lines change every minute and are not worth keeping in the history.
-    _unrecorded_attributes = frozenset({"lines", "rows", "days", "plans"})
+    _unrecorded_attributes = frozenset({"lines", "bands", "rows", "days", "plans"})
 
     def __init__(self, coordinator: TariffCoordinator, description: BillSensorDescription) -> None:
         super().__init__(coordinator, description.key)
@@ -124,6 +124,7 @@ class BillSensor(TariffEntity, SensorEntity):
             "days_left": left,
             "projected_bill": self._projection(bill),
             "lines": lines,
+            "bands": band_split([piece for _, piece in bill.pieces]),
             "rows": bill_rows(lines, self._last(), self.coordinator.labels),
             "days": rows,
             "plans": self._plans(bill),

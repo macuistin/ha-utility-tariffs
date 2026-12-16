@@ -63,6 +63,34 @@ def revised_lines(bills: Sequence[PeriodBill]) -> list[dict[str, Any]]:
     return list(merged.values())
 
 
+def _band_costs(line: Any) -> dict[str, Decimal]:
+    """The cost of each band, from the first energy-by-band line found in the bill tree."""
+    if line.kind == "energy_by_band":
+        return {name: child.amount for name, child in line.children.items()}
+    for child in line.children.values():
+        if found := _band_costs(child):
+            return found
+    return {}
+
+
+def band_split(bills: Sequence[PeriodBill]) -> list[dict[str, Any]]:
+    """The energy imported and what it cost in each band, over every piece of a bill.
+
+    Cost is the energy line of the band, before any tax or saving the bill adds elsewhere. A band
+    that was used but has no energy line (a tier table) shows its energy and no cost."""
+    kwh: dict[str, Decimal] = {}
+    cost: dict[str, Decimal] = {}
+    for bill in bills:
+        for band, used in bill.import_kwh_by_band.items():
+            kwh[band] = kwh.get(band, Decimal(0)) + used
+        for band, amount in _band_costs(bill.priced.root).items():
+            cost[band] = cost.get(band, Decimal(0)) + amount
+    return [
+        {"band": band, "kwh": float(used), "cost": float(cost[band]) if band in cost else None}
+        for band, used in kwh.items()
+    ]
+
+
 def compared_lines(saving: DefinitionSavings) -> list[dict[str, Any]]:
     """Each line paid and the same line had the whole house load come from the grid.
 

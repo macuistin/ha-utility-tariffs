@@ -209,6 +209,24 @@ async def test_without_set_dates_the_tariffs_own_apply(
     assert attributes["next_period_start"] == "2026-12-01"
 
 
+async def test_the_bill_splits_the_energy_and_its_cost_by_band(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    entry, accountant = await import_meter_setup(hass, freezer)
+    book_import(accountant, 2.0, 10, day=13)
+    book_import(accountant, 3.0, 3, day=13)
+    coordinator_of(entry).async_update_listeners()
+    await hass.async_block_till_done()
+
+    attributes = hass.states.get("sensor.electricity_tariff_bill_so_far").attributes
+
+    bands = attributes["bands"]
+    assert [row["band"] for row in bands]
+    assert all(set(row) == {"band", "kwh", "cost"} for row in bands)
+    assert sum(row["kwh"] for row in bands) > 0
+    assert all(row["cost"] is not None for row in bands)
+
+
 async def test_a_jump_no_supply_could_deliver_is_not_billed_and_is_reported(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
