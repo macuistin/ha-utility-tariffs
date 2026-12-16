@@ -102,7 +102,7 @@ without the saving is zero.
 ### The bill line by line, and day by day
 
 The bill and savings sensors hold the detail as attributes, so a card needs no template engine
-beyond reading them. **Bill so far** has `lines`, a list of `line`, `paid` and `included`. It also has `rows`, the same bill as a table that adds up beside the last bill: each line that is not part of another with `paid`, `projected`, `last` (the line on the last bill) and `change` (projected less last), a line only the last bill had, then a row with `total` true. `last` is empty without a last bill, and `change` is empty until every line has a projection.
+beyond reading them. **Bill so far** has `bands`, the energy imported and what it cost in each band (`band`, `kwh` and `cost`; `cost` is empty for a tier table, which has no band lines). **Bill so far** has `lines`, a list of `line`, `paid` and `included`. It also has `rows`, the same bill as a table that adds up beside the last bill: each line that is not part of another with `paid`, `projected`, `last` (the line on the last bill) and `change` (projected less last), a line only the last bill had, then a row with `total` true. `last` is empty without a last bill, and `change` is empty until every line has a projection.
 **Savings this bill period** has `lines` (each with `paid`, `would_have_paid` and `saved`),
 `rows` (the same lines as a table that adds up: the lines that are not part of another, a row for
 the energy held in the battery and one for its wear when there is any, then a row with `total`

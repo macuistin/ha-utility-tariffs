@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **Energy and cost by band on the bill.** Bill so far has a `bands` attribute: the kWh imported and the energy cost in each band (for example peak, day and night), added over every part of the bill. A plan with a tier table shows the kWh and no cost.
 - **Standing charge in the plan's own period.** The Standing charge sensor keeps its daily figure and now has `billing_period_months` and `per_billing_period`, the amount a full bill period carries. A plan billed monthly shows its monthly charge, a plan billed every two months shows the two-month charge.
 - **Import usage from a CSV file.** The `import_usage` action fills half hours of your history from rows of `start,end,kwh` (and `flow`, import or export), such as a supplier's usage download or a few bills. Each row is spread evenly over the half hours it covers. A date alone starts at midnight and the end is not included, so one bill is `2026-10-01` to `2026-11-01`. Give the text as `csv`, or a `file` in a folder Home Assistant allows, such as `www`. Half hours the meter booked live are never touched, and a second import replaces the first. It needs an import meter set in the options.
 - **Price alert blueprints.** A low price alert and a high price alert, for the automation editor. Pick the rating sensor, the ratings to act on and your own actions, with the price and a ready message to use in a notification. They are in `blueprints/automation/utility_tariffs/` and imported by address (see the features page).
