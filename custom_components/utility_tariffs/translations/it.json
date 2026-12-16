@@ -482,6 +482,12 @@
       "next_tariff_change": {
         "name": "Prossimo cambio di tariffa"
       },
+      "day_class_today": {
+        "name": "Tipo di giorno oggi"
+      },
+      "day_class_tomorrow": {
+        "name": "Tipo di giorno domani"
+      },
       "next_low_price": {
         "name": "Prossimo prezzo basso"
       },

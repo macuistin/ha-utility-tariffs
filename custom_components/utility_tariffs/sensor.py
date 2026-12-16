@@ -36,6 +36,7 @@ from .const import (
     SERVICE_ELECTRICITY,
 )
 from .coordinator import TariffConfigEntry, TariffCoordinator, TariffData
+from .day_class_sensor import day_class_sensors
 from .entity import AddEntities, TariffEntity, per_fuel
 from .estimate_sensor import estimate_sensors
 from .forecast import band_prices
@@ -336,6 +337,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         if coordinator.service == SERVICE_ELECTRICITY or not _is_export(description.key)
     )
     add(info_sensors(coordinator))
+    add(day_class_sensors(coordinator))
     async_setup_band_sensors(coordinator, add)
     add(estimate_sensors(coordinator))
     add([

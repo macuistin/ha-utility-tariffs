@@ -482,6 +482,12 @@
       "next_tariff_change": {
         "name": "Næste tarifændring"
       },
+      "day_class_today": {
+        "name": "Dagtype i dag"
+      },
+      "day_class_tomorrow": {
+        "name": "Dagtype i morgen"
+      },
       "next_low_price": {
         "name": "Næste lave pris"
       },
