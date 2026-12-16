@@ -55,6 +55,7 @@ from .const import (
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
 )
+from .day_classes import DayClasses, EventCalendar, class_lists, classes_on
 from .discounts import DiscountEnd, discount_end, with_discounts
 from .freshness import STATUS_CURRENT, STATUS_ENDED, plan_status
 from .fuel import Fuel
@@ -123,6 +124,7 @@ class TariffData:
     pair: SupplyPlan | None = None  # the supply plan of a pair, the network plan being
     # `definition`. The slots then hold the two prices added
     own_revisions: tuple[Revision, ...] = ()  # every set of own rates by its first day, else none
+    day_classes: DayClasses | None = None  # today's and tomorrow's class, if the plan has them
 
     @property
     def paired(self) -> bool:
@@ -415,6 +417,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                 price_timeline, revisions, start, end, runs, no_holidays
             )
         pair, slots = await self._with_supply(today, (start, end), is_holiday, slots)
+        classes = await self._day_classes(definition, is_holiday, today)
         return TariffData(
             definition, slots, holidays_known, is_holiday, tuple(revisions),
             tuple(feed_of(name) for name in names), end, self._read_time(), availability, reason,
@@ -423,7 +426,22 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             await self.reader.past_plans(self.hass.config.currency),
             pair,
             self._own_revisions(entry),
+            classes,
         )
+
+    async def _day_classes(
+        self, definition: TariffDefinition, calendar: Callable[[date], bool], today: date
+    ) -> DayClasses | None:
+        """The class of today and tomorrow for a store plan that prices by day class, else None."""
+        entry = self.fuel.data
+        lists = class_lists(definition)
+        if CONF_MANUAL in entry or not lists:
+            return None
+        try:
+            cover = await self._access.async_event_cover(entry[CONF_COUNTRY], lists)
+        except STORE_ERRORS:
+            cover = {}
+        return classes_on(definition, calendar, cover, today)
 
     def _own_revisions(self, entry: Mapping[str, Any]) -> tuple[Revision, ...]:
         """Every set of the household's own rates, so a closed bill is priced under the set in
@@ -460,8 +478,13 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             area=entry[CONF_AREA],
         )
         try:
-            is_holiday = await self._access.async_is_holiday(
-                entry[CONF_COUNTRY], definition.region
+            await self._access.async_is_holiday(entry[CONF_COUNTRY], definition.region)
+        except StoreError:
+            holidays_known = False
+        try:  # the calendar also answers for a band that follows announced events or day classes
+            calendar = await self._access.async_calendar(entry[CONF_COUNTRY], definition.region)
+            is_holiday: Callable[[date], bool] = EventCalendar(
+                calendar, holidays_known=holidays_known
             )
         except StoreError:
             is_holiday, holidays_known = no_holidays, False

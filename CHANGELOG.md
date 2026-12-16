@@ -7,12 +7,17 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **Day class sensors.** A plan whose prices depend on a class the supplier announces for each day (a colour, a critical-peak day) has Day class today and Day class tomorrow. They show the class, `standard` for a day with none, and unknown until the day is announced.
 - **Energy and cost by band on the bill.** Bill so far has a `bands` attribute: the kWh imported and the energy cost in each band (for example peak, day and night), added over every part of the bill. A plan with a tier table shows the kWh and no cost.
 - **Standing charge in the plan's own period.** The Standing charge sensor keeps its daily figure and now has `billing_period_months` and `per_billing_period`, the amount a full bill period carries. A plan billed monthly shows its monthly charge, a plan billed every two months shows the two-month charge.
 - **Import usage from a CSV file.** The `import_usage` action fills half hours of your history from rows of `start,end,kwh` (and `flow`, import or export), such as a supplier's usage download or a few bills. Each row is spread evenly over the half hours it covers. A date alone starts at midnight and the end is not included, so one bill is `2026-10-01` to `2026-11-01`. Give the text as `csv`, or a `file` in a folder Home Assistant allows, such as `www`. Half hours the meter booked live are never touched, and a second import replaces the first. It needs an import meter set in the options.
 - **Price alert blueprints.** A low price alert and a high price alert, for the automation editor. Pick the rating sensor, the ratings to act on and your own actions, with the price and a ready message to use in a notification. They are in `blueprints/automation/utility_tariffs/` and imported by address (see the features page).
 - **Cheapest hours that need not touch.** The `find_cheapest_slots` action finds the cheapest (or dearest) slots that add up to a length of time in the next two days of prices. `mode: separate` takes the cheapest slots wherever they fall, such as the cheapest three hours of the night for a pool pump. `mode: continuous` takes one unbroken stretch. A minimum or maximum price, a latest end and a tie rule are optional. The answer lists each run to switch on and off, with the cost and average price. Translations are a first translation without a native reviewer.
 - **Check a bill against your meters.** The `check_bill` action takes a bill's first day, last day and total (and the kWh it states, if you like) and prices the same days from your meters at your plan's prices, with the standing charge shared by those days. It returns both totals, the difference in money and percent, the difference in kWh and whether it is over the threshold you set (10% by default). With `notify` it also creates a notification. A bill the meter history covers by less than 95% of its time is returned unmatched with no figures, so a part month is never scaled by a guess. It prices under the plan you follow now.
+
+**Fixes**
+
+- **Plans priced by announced events or day classes.** A band that applies only during announced events was priced as an ordinary day. The prices and the bill now follow the store's announced events, so an event or a coloured day is priced at its own rate.
 
 ## 1.10.0
 

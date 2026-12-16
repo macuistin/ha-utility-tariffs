@@ -482,6 +482,12 @@
       "next_tariff_change": {
         "name": "An chéad athrú taraife eile"
       },
+      "day_class_today": {
+        "name": "Cineál lae inniu"
+      },
+      "day_class_tomorrow": {
+        "name": "Cineál lae amárach"
+      },
       "next_low_price": {
         "name": "An chéad phraghas íseal eile"
       },

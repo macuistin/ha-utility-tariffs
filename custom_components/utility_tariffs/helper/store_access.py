@@ -22,7 +22,7 @@ import asyncio
 import logging
 import shutil
 import weakref
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Iterable
 from datetime import date
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Self, TypeVar
@@ -39,6 +39,7 @@ from utility_tariffs_lib.tariffstore.schema import vat_on
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
+    from utility_tariffs_lib.tariffstore.core import Calendar
 
 _LOG = logging.getLogger(__name__)
 _T = TypeVar("_T")
@@ -203,6 +204,28 @@ class TariffStoreAccess:
     ) -> Callable[[date], bool]:
         """Whether a day is a public holiday there. Raises StoreError when none are held."""
         return await self._run(lambda: self._store.is_holiday(country, region))
+
+    async def async_calendar(self, country: str, region: str | None = None) -> Calendar:
+        """The country's public holidays and announced event lists as one callable for the engine.
+
+        Pass it where `async_is_holiday`'s answer goes: it answers a holiday question the same way
+        and has `in_event`, which a band that follows announced events needs. It does not refuse a
+        country that holds no holidays until a holiday is asked about."""
+        return await self._run(lambda: self._store.calendar(country, region))
+
+    async def async_event_cover(
+        self, country: str, names: Iterable[str]
+    ) -> dict[str, tuple[date, date]]:
+        """The first and last day each named event list is complete for.
+
+        A list the country does not hold is left out."""
+        block = await self._run(lambda: self._store.country(country))
+        held = block.get("events", {})
+        return {
+            name: (date.fromisoformat(held[name]["from"]), date.fromisoformat(held[name]["to"]))
+            for name in names
+            if name in held
+        }
 
     async def async_revision_starts(  # noqa: PLR0913
         self, country: str, provider: str, tariff: str, on: date, until: date
