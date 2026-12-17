@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.10.1
+
+This release prices a seasonal plan by the month of the bill where the utility bills that way, and follows announced events and day classes. It also adds day class sensors, energy and cost by band on the bill, a bill check against your meters, usage import from a CSV file and two price alert blueprints. Restart Home Assistant after the upgrade, with internet access once, so it installs the new tariff library.
+
 **Added**
 
 - **Day class sensors.** A plan whose prices depend on a class the supplier announces for each day (a colour, a critical-peak day) has Day class today and Day class tomorrow. They show the class, `standard` for a day with none, and unknown until the day is announced.
