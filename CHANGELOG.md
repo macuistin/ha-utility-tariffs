@@ -17,6 +17,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
+- **A seasonal price set by the month of the bill.** Some utilities charge a season's price on a whole bill by the month the bill is for, so a bill read in early December pays the winter price on its November days too. A plan the store marks this way is now priced like that in Bill so far, Last bill and the price of the next kWh on a tier table. Before, each day was priced by its own month, and a bill that crossed into the season came out lower than the utility's. The price now and the price charts still go by the day. Needs the tariff library 0.14.0, which Home Assistant installs with this update.
 - **Plans priced by announced events or day classes.** A band that applies only during announced events was priced as an ordinary day. The prices and the bill now follow the store's announced events, so an event or a coloured day is priced at its own rate.
 
 ## 1.10.0
