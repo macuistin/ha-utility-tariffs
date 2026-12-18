@@ -17,13 +17,14 @@ from utility_tariffs_lib.tariff import price_steps, priced_by_usage
 
 from .bill import bill_so_far, last_bill, next_kwh_price_now, revised_bill_so_far
 from .bill_period import period_rules
+from .rolling import WindowFigure, cost_over, saving_over, window_span
 from .savings import battery_saving, saving_so_far
 from .tier import TierPosition, tier_position
 
 _LOGGER = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
-    from utility_tariffs_lib.tariff import DefinitionSavings, PeriodBill, RevisedBill
+    from utility_tariffs_lib.tariff import DateRange, DefinitionSavings, PeriodBill, RevisedBill
 
     from .coordinator import TariffCoordinator
 
@@ -127,3 +128,31 @@ def battery_saving_now(coordinator: TariffCoordinator) -> Decimal | None:
     return coordinator.once(
         "battery_saving", lambda: battery_saving(history, coordinator.data, options, saving)
     )
+
+
+def cost_window_now(coordinator: TariffCoordinator, days: int) -> WindowFigure | None:
+    """The cost of the last *days* days, or None with no meter."""
+    accountant = coordinator.accountant
+    if accountant is None:
+        return None
+    history, options = accountant.store.history, coordinator.fuel.options
+    return coordinator.once(
+        f"cost_{days}",
+        lambda: cost_over(history, coordinator.data, options, _window(coordinator, days)),
+    )
+
+
+def saving_window_now(coordinator: TariffCoordinator, days: int) -> WindowFigure | None:
+    """The saving over the last *days* days, or None with no house meter or no house load."""
+    accountant = coordinator.accountant
+    if accountant is None:
+        return None
+    history, options = accountant.store.history, coordinator.fuel.options
+    return coordinator.once(
+        f"saving_{days}",
+        lambda: saving_over(history, coordinator.data, options, _window(coordinator, days)),
+    )
+
+
+def _window(coordinator: TariffCoordinator, days: int) -> DateRange:
+    return window_span(coordinator.data, dt_util.now(), days)

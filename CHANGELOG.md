@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
+- **Cost and saving over 30 days, 365 days and today.** New sensors price the recorded history over a window of days, with `days_covered` and `coverage` so a short history is never passed off as a full year. The 30-day cost and saving are on by default. The others are off until you enable them. Nothing changes in your setup.
 - **Listed under Energy prices and Meters and monitoring.** The integration now says which categories it belongs to, so it is easier to find in the Home Assistant integration list and the Marketplace. Nothing changes in your setup.
 
 ## 1.10.1

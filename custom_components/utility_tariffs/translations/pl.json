@@ -717,6 +717,24 @@
       },
       "estimated_bill": {
         "name": "Estimated bill"
+      },
+      "cost_today": {
+        "name": "Koszt, dziś"
+      },
+      "cost_30_days": {
+        "name": "Koszt, ostatnie 30 dni"
+      },
+      "cost_365_days": {
+        "name": "Koszt, ostatnie 365 dni"
+      },
+      "saving_today": {
+        "name": "Oszczędność, dziś"
+      },
+      "saving_30_days": {
+        "name": "Oszczędność, ostatnie 30 dni"
+      },
+      "saving_365_days": {
+        "name": "Oszczędność, ostatnie 365 dni"
       }
     },
     "binary_sensor": {

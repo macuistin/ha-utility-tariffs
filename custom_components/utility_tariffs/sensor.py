@@ -54,6 +54,7 @@ from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import band_price_parts, price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
 from .priced import import_price_now, tier_now
+from .rolling_sensor import cost_window_sensors, saving_window_sensors
 from .savings_sensor import (
     BatterySavingsSensor,
     SavingsSensor,
@@ -356,6 +357,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
             return  # the rest compares store plans, or reads the meter as power
         add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
         add([CostRateSensor(coordinator)])
+        add(cost_window_sensors(coordinator))
         if coordinator.fuel.options.get(CONF_EXPORT_ENERGY):
             add([ExportCreditSensor(coordinator)])
         add(CheapShareSensor(coordinator, description) for description in CHEAP_SHARE_SENSORS)
@@ -363,6 +365,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         if coordinator.fuel.options.get(CONF_HOUSE_ENERGY):
             add([SavingsSensor(coordinator), SavingsShareSensor(coordinator)])
             add([UnitCostSensor(coordinator)])
+            add(saving_window_sensors(coordinator))
             if coordinator.fuel.options.get(CONF_BATTERY_DISCHARGE_ENERGY) and (
                 coordinator.fuel.options.get(CONF_BATTERY_CHARGE_ENERGY)
             ):
