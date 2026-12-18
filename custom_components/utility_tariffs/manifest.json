@@ -1,10 +1,6 @@
 {
   "domain": "utility_tariffs",
   "name": "Utility Tariffs",
-  "categories": [
-    "energy.energy_prices",
-    "energy.meters_monitoring"
-  ],
   "after_dependencies": [
     "energy",
     "frontend",
@@ -12,6 +8,10 @@
     "lovelace",
     "recorder",
     "websocket_api"
+  ],
+  "categories": [
+    "energy.energy_prices",
+    "energy.meters_monitoring"
   ],
   "codeowners": [
     "@macuistin"
