@@ -1,6 +1,10 @@
 {
   "domain": "utility_tariffs",
   "name": "Utility Tariffs",
+  "categories": [
+    "energy.energy_prices",
+    "energy.meters_monitoring"
+  ],
   "after_dependencies": [
     "energy",
     "frontend",

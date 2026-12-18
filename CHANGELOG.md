@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Listed under Energy prices and Meters and monitoring.** The integration now says which categories it belongs to, so it is easier to find in the Home Assistant integration list and the Marketplace. Nothing changes in your setup.
+
 ## 1.10.1
 
 This release prices a seasonal plan by the month of the bill where the utility bills that way, and follows announced events and day classes. It also adds day class sensors, energy and cost by band on the bill, a bill check against your meters, usage import from a CSV file and two price alert blueprints. Restart Home Assistant after the upgrade, with internet access once, so it installs the new tariff library.
