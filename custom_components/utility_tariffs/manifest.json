@@ -9,6 +9,10 @@
     "recorder",
     "websocket_api"
   ],
+  "categories": [
+    "energy.energy_prices",
+    "energy.meters_monitoring"
+  ],
   "codeowners": [
     "@macuistin"
   ],
