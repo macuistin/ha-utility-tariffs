@@ -717,6 +717,24 @@
       },
       "estimated_bill": {
         "name": "Estimated bill"
+      },
+      "cost_today": {
+        "name": "Costas, inniu"
+      },
+      "cost_30_days": {
+        "name": "Costas, na 30 lá seo caite"
+      },
+      "cost_365_days": {
+        "name": "Costas, na 365 lá seo caite"
+      },
+      "saving_today": {
+        "name": "Sábháil, inniu"
+      },
+      "saving_30_days": {
+        "name": "Sábháil, na 30 lá seo caite"
+      },
+      "saving_365_days": {
+        "name": "Sábháil, na 365 lá seo caite"
       }
     },
     "binary_sensor": {
