@@ -205,6 +205,8 @@ tariff. Sync jobs keep the rates current, but suppliers change their pages and a
 
 **Gas:** Australia, Canada, Croatia, Denmark, Hong Kong SAR China, Ireland, Mexico, Poland, Portugal, Singapore, Spain, United Kingdom.
 
+<a href="https://powercompare.org"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/powercompare-logo-dark.png"><img src="docs/images/powercompare-logo.png" alt="powercompare" height="32"></picture></a>
+
 To see what is available before you install, browse the same data on
 [powercompare.org](https://powercompare.org), a separate site, country by country.
 

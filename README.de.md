@@ -213,6 +213,8 @@ ihre Seiten, und eine Quelle kann ausfallen.
 
 **Gas:** Australien, Dänemark, Irland, Kanada, Kroatien, Mexiko, Polen, Portugal, Singapur, Sonderverwaltungsregion Hongkong, Spanien, Vereinigtes Königreich.
 
+<a href="https://powercompare.org"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/powercompare-logo-dark.png"><img src="docs/images/powercompare-logo.png" alt="powercompare" height="32"></picture></a>
+
 Um vor der Installation zu sehen, was verfügbar ist, durchstöbere dieselben Daten auf
 [powercompare.org](https://powercompare.org), einer eigenen Seite, Land für Land.
 
