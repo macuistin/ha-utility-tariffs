@@ -27,5 +27,5 @@
     "utility-tariffs-lib>=0.15.0,<1.0"
   ],
   "single_config_entry": true,
-  "version": "1.10.1"
+  "version": "1.11.0b1"
 }
