@@ -10,6 +10,10 @@ Each release has a section here. The release workflow publishes the section for 
 - **Cost and saving over 30 days, 365 days and today.** New sensors price the recorded history over a window of days, with `days_covered` and `coverage` so a short history is never passed off as a full year. The 30-day cost and saving are on by default. The others are off until you enable them. Nothing changes in your setup.
 - **Listed under Energy prices and Meters and monitoring.** The integration now says which categories it belongs to, so it is easier to find in the Home Assistant integration list and the Marketplace. Nothing changes in your setup.
 
+**Changed**
+
+- **New icon and logo.** The integration has a new mark: an open ring with a house in its opening, on teal. A second logo with white lettering is used on dark themes. Nothing changes in your setup.
+
 ## 1.10.1
 
 This release prices a seasonal plan by the month of the bill where the utility bills that way, and follows announced events and day classes. It also adds day class sensors, energy and cost by band on the bill, a bill check against your meters, usage import from a CSV file and two price alert blueprints. Restart Home Assistant after the upgrade, with internet access once, so it installs the new tariff library.
