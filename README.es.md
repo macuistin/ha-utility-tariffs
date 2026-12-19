@@ -209,6 +209,8 @@ cambian sus páginas y una fuente puede romperse.
 
 **Gas:** Australia, Canadá, Croacia, Dinamarca, España, Irlanda, México, Polonia, Portugal, RAE de Hong Kong (China), Reino Unido, Singapur.
 
+<a href="https://powercompare.org"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/powercompare-logo-dark.png"><img src="docs/images/powercompare-logo.png" alt="powercompare" height="32"></picture></a>
+
 Para ver qué hay antes de instalar, consulta los mismos datos en
 [powercompare.org](https://powercompare.org), un sitio aparte, país por país.
 
