@@ -37,5 +37,4 @@ number example.
 - Backwards compatibility is a high priority. An existing install must keep working after any change. A change that would break one needs a new major version, and stored data and published formats stay readable by installs that never update.
 - Actions minutes cost money. Do not start a workflow run, or ask for one, without local proof that the change works. Say which local checks you ran.
 - Never write a Claude or AI footer, a session link, "Generated with" text or a `Co-Authored-By` line in a commit, pull request, issue or comment, and add no attribution line or hidden marker that this repository does not already ask for. A tool or server may add one on its own posts: tell the maintainer, who removes it.
-- This repository is public. Do not name other comparison sites, competing integrations or where an idea came from in code, docs, issues, pull requests or commits. Keep strategy and investigation notes out of it.
 - Prices must be recent: a plan with old prices must not show as current. Push typed price data only when you are highly confident in it and name its source. Ask when unsure.
