@@ -8,7 +8,10 @@
 > etwas falsch oder seltsam klingt, [sag uns Bescheid](https://github.com/macuistin/ha-utility-tariffs/issues/new).
 > Bei Abweichungen gilt die [englische Fassung](README.md). Die übrige Dokumentation gibt es nur auf Englisch.
 
-![Utility-Tariffs-Logo](custom_components/utility_tariffs/brand/logo.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/utility_tariffs/brand/dark_logo.png">
+  <img src="custom_components/utility_tariffs/brand/logo.png" alt="Utility-Tariffs-Logo" width="238">
+</picture>
 
 [![Marketplace][hacs-badge]](https://github.com/hacs/integration)
 ![Installationen][analytics-badge]
@@ -41,7 +44,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/images/bill-dashboard-light.png">
-  <img src="docs/images/bill-dashboard.png" alt="Das Rechnungs-Dashboard: die Rechnung bisher, der aktuelle Preis und eine Kachel für jede Seite">
+  <img src="docs/images/bill-dashboard.png" alt="Das Rechnungs-Dashboard: die Rechnung bisher, der aktuelle Preis und eine Kachel für jede Seite" width="640">
 </picture>
 
 Das ist das [Rechnungs-Dashboard](#das-rechnungs-dashboard), das zur Integration gehört. Die Bilder

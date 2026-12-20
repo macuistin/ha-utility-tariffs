@@ -8,7 +8,10 @@
 > [avísanos](https://github.com/macuistin/ha-utility-tariffs/issues/new). Si hay alguna diferencia,
 > vale la [versión en inglés](README.md). El resto de la documentación está solo en inglés.
 
-![Logotipo de Utility Tariffs](custom_components/utility_tariffs/brand/logo.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/utility_tariffs/brand/dark_logo.png">
+  <img src="custom_components/utility_tariffs/brand/logo.png" alt="Logotipo de Utility Tariffs" width="238">
+</picture>
 
 [![Marketplace][hacs-badge]](https://github.com/hacs/integration)
 ![Instalaciones][analytics-badge]
@@ -41,7 +44,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/images/bill-dashboard-light.png">
-  <img src="docs/images/bill-dashboard.png" alt="El panel de la factura: la factura hasta ahora, el precio ahora mismo y un mosaico para cada página">
+  <img src="docs/images/bill-dashboard.png" alt="El panel de la factura: la factura hasta ahora, el precio ahora mismo y un mosaico para cada página" width="640">
 </picture>
 
 Este es el [panel de la factura](#el-panel-de-la-factura) que viene con la integración. Las imágenes
