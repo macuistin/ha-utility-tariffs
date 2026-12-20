@@ -4,7 +4,10 @@
 
 **English** · [Deutsch](README.de.md) · [Español](README.es.md)
 
-![Utility Tariffs logo](custom_components/utility_tariffs/brand/logo.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/utility_tariffs/brand/dark_logo.png">
+  <img src="custom_components/utility_tariffs/brand/logo.png" alt="Utility Tariffs logo" width="238">
+</picture>
 
 [![Marketplace][hacs-badge]](https://github.com/hacs/integration)
 ![Installs][analytics-badge]
@@ -39,7 +42,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/images/bill-dashboard-light.png">
-  <img src="docs/images/bill-dashboard.png" alt="The bill dashboard: the bill so far, the price right now and a tile for each page">
+  <img src="docs/images/bill-dashboard.png" alt="The bill dashboard: the bill so far, the price right now and a tile for each page" width="640">
 </picture>
 
 This is the [bill dashboard](#the-bill-dashboard) that comes with the integration. The pictures on
