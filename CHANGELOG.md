@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.11.0b1
+
+This beta adds cost and saving sensors over 30 days, 365 days and today, a new icon and logo, and a few Home Assistant listing changes. Tell us if a cost or saving over a window looks wrong, or if a short history is shown as a full one.
+
 **Added**
 
 - **Cost and saving over 30 days, 365 days and today.** New sensors price the recorded history over a window of days, with `days_covered` and `coverage` so a short history is never passed off as a full year. The 30-day cost and saving are on by default. The others are off until you enable them. Nothing changes in your setup.
@@ -12,6 +16,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Changed**
 
+- **One entry only.** The integration now declares `single_config_entry`, so Home Assistant offers it once. Extra utilities are still added as subentries inside that entry. An install that already has one entry is not changed.
 - **New icon and logo.** The integration has a new mark: an open ring with a house in its opening, on teal. A second logo with white lettering is used on dark themes. Nothing changes in your setup.
 
 ## 1.10.1
