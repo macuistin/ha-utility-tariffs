@@ -20,6 +20,10 @@ midnight, and held on disk so prices keep working with no network. Sensors move 
 without another read. A tariff on a half-hourly price feed is read every half hour from 16:00 until
 tomorrow's prices are held. Energy meters are read every minute, and only when you set them.
 
+The nightly read is spread over the first hour after midnight on an installation that reads through
+the maintained service. After it, files nobody has needed for a month are deleted once the saved folder
+is over 100 MB. What is sent to the service is on the [privacy page](privacy.md).
+
 ## When the store corrects a tariff
 
 A price change is a new revision that starts today or later. A correction is different: the store

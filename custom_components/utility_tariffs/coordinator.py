@@ -13,6 +13,7 @@ again every half hour until they are held. Nothing is guessed for the part not y
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -59,6 +60,7 @@ from .day_classes import DayClasses, EventCalendar, class_lists, classes_on
 from .discounts import DiscountEnd, discount_end, with_discounts
 from .freshness import STATUS_CURRENT, STATUS_ENDED, plan_status
 from .fuel import Fuel
+from .helper.service_access import refresh_delay_for
 from .labels import Labels, async_labels
 from .manual import changes_of, revisions_of, uses_holidays
 from .pair import merge_slots
@@ -280,7 +282,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         @callback
         def nightly(_now: datetime) -> None:
             self.fuel.async_create_background_task(
-                self.hass, self.async_request_refresh(), "utility_tariffs nightly read"
+                self.hass, self._nightly_read(), "utility_tariffs nightly read"
             )
 
         self.fuel.async_on_unload(
@@ -303,6 +305,14 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                 minute=(2, 32), second=0,
             )
         )
+
+    async def _nightly_read(self) -> None:
+        """Read the store, then trim the saved files. Installs that read through the service wait
+        a fixed part of an hour first, so they do not all arrive at five past midnight."""
+        if delay := refresh_delay_for(self.hass):
+            await asyncio.sleep(delay)
+        await self.async_request_refresh()
+        await self._access.async_trim_cache()
 
     def tomorrow_known(self, now: datetime) -> bool:
         """Whether the held prices reach the end of tomorrow, local time."""

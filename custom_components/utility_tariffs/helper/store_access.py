@@ -12,7 +12,9 @@ it reads through, so nothing here blocks the event loop and no thread is involve
 - Calls take turns, one at a time per install, because the daily update check, the plan ranking
   and a setup screen can ask for the same file together and share one cache folder.
 
-Only static file paths are requested. Nothing about the install, its place or its usage is sent.
+Only static file paths are requested from the store, and nothing about the install, its place or
+its usage is sent there. The service (`service_access.py`) is asked first when one is set: it is
+sent an anonymous id of this install and the versions in use (see docs/privacy.md).
 Home Assistant imports are lazy, so the unit tests do not need them.
 """
 
@@ -36,6 +38,8 @@ from utility_tariffs_lib.tariffstore import (
     session_reader,
 )
 from utility_tariffs_lib.tariffstore.schema import vat_on
+
+from .service_access import ServiceLink, reader_through
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -84,18 +88,44 @@ class TariffStoreAccess:
     """The store as the screens use it: awaitable calls that never block the event loop."""
 
     def __init__(
-        self, hass: HomeAssistant, store: AsyncStore, folder: Path | None = None
+        self,
+        hass: HomeAssistant,
+        store: AsyncStore,
+        folder: Path | None = None,
+        cache: AsyncFolderCache | None = None,
     ) -> None:
         self._hass = hass
         self._store = store
         self._folder = folder
+        self._cache = cache
 
     @classmethod
-    def for_home_assistant(cls, hass: HomeAssistant, base_url: str, cache_folder: str) -> Self:
-        """The store at *base_url*, cached in a folder of that name under `.storage`."""
+    def for_home_assistant(  # noqa: PLR0913
+        cls,
+        hass: HomeAssistant,
+        base_url: str,
+        cache_folder: str,
+        service: ServiceLink | None = None,
+        service_name: str = "electricity",
+    ) -> Self:
+        """The store at *base_url*, cached in a folder of that name under `.storage`.
+
+        With a *service* link, files are asked of the service first and of the store when the
+        service cannot give them. *service_name* is the store's folder, such as `electricity`."""
         folder = Path(hass.config.path(".storage", cache_folder))
-        store = AsyncStore(_reader(hass, base_url), AsyncFolderCache(folder))
-        return cls(hass, store, folder)
+        read = _reader(hass, base_url)
+        if service is not None:
+            read = reader_through(hass, service, service_name, read)
+        cache = AsyncFolderCache(folder)
+        return cls(hass, AsyncStore(read, cache), folder, cache)
+
+    async def async_trim_cache(self) -> int:
+        """Delete the oldest files nobody has needed for a month once the folder is over its limit.
+        Returns the bytes freed. A deleted file is read again if it is asked for."""
+        if self._cache is None:
+            return 0
+        async with _lock_of(self._hass):
+            return await self._cache.trim()
 
     @property
     def offline(self) -> bool:

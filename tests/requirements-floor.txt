@@ -8,4 +8,4 @@ pytest-homeassistant-custom-component==0.13.329
 # The plugin patches habluetooth.util.recover_adapter, which habluetooth 10 renamed. Drop this once the plugin follows.
 habluetooth<10
 # The tariff libraries, at the commit the manifest pins.
-utility-tariffs-lib==0.15.0
+utility-tariffs-lib==0.16.0
