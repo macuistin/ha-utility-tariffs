@@ -5,6 +5,8 @@
 # plugin to move Home Assistant. The minimum in hacs.json runs from tests/requirements-floor.txt.
 # Home Assistant needs Python 3.14.2 or newer. The plugin pins pytest and pytest-asyncio.
 pytest-homeassistant-custom-component==0.13.375
+# The plugin patches habluetooth.util.recover_adapter, which habluetooth 10 renamed. Drop this once the plugin follows.
+habluetooth<10
 bandit>=1.9.4,<2
 ruff>=0.17.4,<0.18
 mypy>=2.4.1,<3
