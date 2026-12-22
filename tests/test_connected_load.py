@@ -15,6 +15,7 @@ from custom_components.utility_tariffs import coordinator, plan_steps
 from custom_components.utility_tariffs.bill_period import period_rules
 from custom_components.utility_tariffs.const import (
     CONF_CONNECTED_LOAD,
+    CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
     LOAD_NAME,
 )
@@ -24,6 +25,7 @@ from tests.options_support import configure
 from tests.support.building import build_store
 from tests.support.fixtures import flat, write_store
 from tests.support.fuel import NOON, options_of, setup_fuel, state_of
+from tests.support.meters import HOUSE, pass_minute, set_meter
 
 METER = "sensor.meter_in"
 DATA = {
@@ -92,6 +94,25 @@ async def test_there_is_no_bill_until_the_load_is_set(
     await setup_fuel(hass, data=DATA, options={CONF_IMPORT_ENERGY: METER})
 
     assert state_of(hass, "bill_so_far") == "unknown"
+
+
+async def test_no_sensor_fails_while_the_load_is_unset(
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    load_store: Path,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    freezer.move_to(NOON)
+    set_meter(hass, METER, 100.0)
+    set_meter(hass, HOUSE, 50.0)
+    options = {CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE}
+    await setup_fuel(hass, data=DATA, options=options)
+    set_meter(hass, METER, 100.5)
+    set_meter(hass, HOUSE, 51.0)
+    await pass_minute(hass, freezer)
+
+    assert state_of(hass, "cost_last_30_days") == "unknown"
+    assert "Traceback" not in caplog.text
 
 
 async def test_the_options_keep_the_connected_load(
