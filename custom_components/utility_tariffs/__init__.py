@@ -12,6 +12,7 @@ from homeassistant.core import callback
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.event import async_track_time_change
+from homeassistant.loader import async_get_integration
 from homeassistant.util import dt as dt_util
 
 from .accountant import EnergyAccountant, MeterSetup
@@ -26,12 +27,15 @@ from .const import (
     FUEL_TITLES,
     METER_TARGETS,
     SERVICE_CUSTOM,
+    SERVICE_FILES_URL,
+    SERVICE_URL,
     hub_identifier,
 )
 from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
 from .cost_statistics import CostStatistics
 from .energy_store import EnergyStore
 from .fuel import Fuel
+from .helper.service_access import async_prepare
 from .migrate import async_merge_entries
 from .plan_ranker import PlanRanker
 from .services import async_register_services
@@ -56,6 +60,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: TariffConfigEntry) -> bool:
     _async_tidy(hass, entry)
+    if SERVICE_URL and SERVICE_FILES_URL:
+        integration = await async_get_integration(hass, DOMAIN)
+        await async_prepare(hass, str(integration.version))
     coordinators = Coordinators()
     for subentry_id in entry.subentries:
         coordinator = TariffCoordinator(hass, entry, subentry_id)

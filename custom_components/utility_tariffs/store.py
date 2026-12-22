@@ -9,8 +9,11 @@ from .const import (
     PRICE_CACHE_FOLDER,
     PRICE_STORE_URL,
     SERVICE_ELECTRICITY,
+    SERVICE_FILES_URL,
+    SERVICE_URL,
     STORE_URLS,
 )
+from .helper.service_access import link_for
 from .helper.store_access import PriceStoreAccess, TariffStoreAccess
 
 if TYPE_CHECKING:
@@ -20,7 +23,11 @@ if TYPE_CHECKING:
 def store_access(hass: HomeAssistant, service: str = SERVICE_ELECTRICITY) -> TariffStoreAccess:
     """A reader of the tariff store with its cache under `.storage`. Tests replace this."""
     return TariffStoreAccess.for_home_assistant(
-        hass, STORE_URLS[service], CACHE_FOLDERS[service]
+        hass,
+        STORE_URLS[service],
+        CACHE_FOLDERS[service],
+        link_for(hass, SERVICE_URL, SERVICE_FILES_URL),
+        service,
     )
 
 

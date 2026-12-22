@@ -52,6 +52,11 @@ CACHE_FOLDERS = {
     SERVICE_ELECTRICITY: CACHE_FOLDER,
     SERVICE_GAS: f"{CACHE_FOLDER}_{SERVICE_GAS}",
 }
+# The service in front of the store, and where it serves the files from. Both are https addresses.
+# The files are asked of the service first, and of the store when the service cannot give them.
+# With either left empty the integration reads the store alone.
+SERVICE_URL = "https://ha.powercompare.org"
+SERVICE_FILES_URL = "https://ha-files.powercompare.org"
 # The half-hourly prices of a dynamic tariff, from the store's `prices` branch.
 PRICE_STORE_URL = "https://raw.githubusercontent.com/macuistin/utility-tariff-data/prices"
 PRICE_CACHE_FOLDER = f"{DOMAIN}_prices"
