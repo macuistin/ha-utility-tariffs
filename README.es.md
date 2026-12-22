@@ -8,10 +8,7 @@
 > [avísanos](https://github.com/macuistin/ha-utility-tariffs/issues/new). Si hay alguna diferencia,
 > vale la [versión en inglés](README.md). El resto de la documentación está solo en inglés.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="custom_components/utility_tariffs/brand/dark_logo.png">
-  <img src="custom_components/utility_tariffs/brand/logo.png" alt="Logotipo de Utility Tariffs" width="238">
-</picture>
+<img src="docs/images/readme-logo.png" alt="Logotipo de Utility Tariffs" width="252">
 
 [![Marketplace][hacs-badge]](https://github.com/hacs/integration)
 ![Instalaciones][analytics-badge]
@@ -212,7 +209,7 @@ cambian sus páginas y una fuente puede romperse.
 
 **Gas:** Australia, Canadá, Croacia, Dinamarca, España, Irlanda, México, Polonia, Portugal, RAE de Hong Kong (China), Reino Unido, Singapur.
 
-<a href="https://powercompare.org"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/powercompare-logo-dark.png"><img src="docs/images/powercompare-logo.png" alt="powercompare" height="32"></picture></a>
+<a href="https://powercompare.org"><img src="docs/images/powercompare-logo-card.png" alt="powercompare" height="44"></a>
 
 Para ver qué hay antes de instalar, consulta los mismos datos en
 [powercompare.org](https://powercompare.org), un sitio aparte, país por país.

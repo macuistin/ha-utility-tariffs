@@ -4,10 +4,7 @@
 
 **English** · [Deutsch](README.de.md) · [Español](README.es.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="custom_components/utility_tariffs/brand/dark_logo.png">
-  <img src="custom_components/utility_tariffs/brand/logo.png" alt="Utility Tariffs logo" width="238">
-</picture>
+<img src="docs/images/readme-logo.png" alt="Utility Tariffs logo" width="252">
 
 [![Marketplace][hacs-badge]](https://github.com/hacs/integration)
 ![Installs][analytics-badge]
@@ -208,7 +205,7 @@ tariff. Sync jobs keep the rates current, but suppliers change their pages and a
 
 **Gas:** Australia, Canada, Croatia, Denmark, Hong Kong SAR China, Ireland, Mexico, Poland, Portugal, Singapore, Spain, United Kingdom.
 
-<a href="https://powercompare.org"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/powercompare-logo-dark.png"><img src="docs/images/powercompare-logo.png" alt="powercompare" height="32"></picture></a>
+<a href="https://powercompare.org"><img src="docs/images/powercompare-logo-card.png" alt="powercompare" height="44"></a>
 
 To see what is available before you install, browse the same data on
 [powercompare.org](https://powercompare.org), a separate site, country by country.
