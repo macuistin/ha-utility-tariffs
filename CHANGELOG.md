@@ -5,9 +5,13 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.11.0b2
+
+This beta reads tariffs through a maintained service, with the store behind it. Tell us if a plan or a price stops updating.
+
 **Added**
 
-- **Reads tariffs through the maintained service when one is set.** The files come from the service first and from the store when the service cannot give them, so a service that is down changes nothing. Each read sends an anonymous id for your installation and the integration and library versions, so we can count active installations. Nothing about your home or your use is sent. The [privacy page](docs/privacy.md) has the detail. This needs the tariff library 0.16.0, which Home Assistant installs on the next restart.
+- **Reads tariffs through a maintained service.** The files come from the service first and from the store when the service cannot give them, so a service that is down changes nothing. Each read sends an anonymous id for your installation and the integration and library versions, so we can count active installations. Nothing about your home or your use is sent. The [privacy page](docs/privacy.md) has the detail. This needs the tariff library 0.16.0, which Home Assistant installs on the next restart.
 - **Spreads the nightly read over an hour from five past midnight** for an installation that reads through the service, so installations do not all ask at five past midnight.
 - **Keeps the saved tariff files small.** After the nightly read, files nobody has needed for a month go once the saved folder is over 100 MB. A deleted file is read again if it is asked for.
 

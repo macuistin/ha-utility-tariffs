@@ -14,7 +14,8 @@ from utility_tariffs_lib.tariffstore import (
     folder_reader,
 )
 
-from custom_components.utility_tariffs import coordinator, plan_steps
+import custom_components.utility_tariffs as integration
+from custom_components.utility_tariffs import coordinator, plan_steps, store
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
 from tests.helpers import async_reader
 from tests.support.building import build_store
@@ -24,6 +25,14 @@ from tests.support.fixtures import flat, tariff, write_store
 @pytest.fixture(autouse=True)
 def _enable_custom_integrations(enable_custom_integrations: None) -> None:
     """Let Home Assistant load `custom_components/utility_tariffs`."""
+
+
+@pytest.fixture(autouse=True)
+def _no_live_service(monkeypatch: pytest.MonkeyPatch) -> None:
+    """No test asks the maintained service: with no address the integration reads the store alone."""
+    for module in (integration, store):
+        monkeypatch.setattr(module, "SERVICE_URL", "")
+        monkeypatch.setattr(module, "SERVICE_FILES_URL", "")
 
 
 @pytest.fixture
