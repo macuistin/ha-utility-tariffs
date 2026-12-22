@@ -58,7 +58,8 @@ async def async_prepare(hass: HomeAssistant, integration: str) -> Who:
     if hass not in _WHO:
         _WHO[hass] = Who(
             install=install_id(await instance_id.async_get(hass)),
-            lib=library_version(),
+            # Reading a package's version reads folders, so it is not done on the event loop.
+            lib=await hass.async_add_executor_job(library_version),
             integration=integration,
         )
     return _WHO[hass]

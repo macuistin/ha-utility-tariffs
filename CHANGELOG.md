@@ -5,6 +5,12 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- **Changing to a plan in another time zone and back keeps the energy history.** The days saved under one zone were dropped when a plan in another read them. They are now kept and come back with the zone.
+- **The 30-day, 365-day and today costs show unknown, not an error, for a plan with a connected load charge and no load set.**
+- **Home Assistant no longer warns about a blocking call at start-up** from reading the tariff library's version.
+
 ## 1.11.0b2
 
 This beta reads tariffs through a maintained service, with the store behind it. Tell us if a plan or a price stops updating.

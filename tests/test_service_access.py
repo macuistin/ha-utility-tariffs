@@ -10,6 +10,7 @@ import hashlib
 import hmac
 import json
 import os
+import threading
 import time
 from collections.abc import Callable
 from datetime import date
@@ -177,6 +178,19 @@ async def test_who_is_made_once_from_the_instance_id_and_names_no_one(hass: Home
 
     assert who.install != await instance_id.async_get(hass)
     assert await service_access.async_prepare(hass, "1.11.0") is who
+
+
+async def test_the_library_version_is_read_off_the_event_loop(
+    hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    read_on: list[int] = []
+    monkeypatch.setattr(
+        service_access, "library_version", lambda: str(read_on.append(threading.get_ident()))
+    )
+
+    await service_access.async_prepare(hass, "1.11.0")
+
+    assert read_on and read_on[0] != threading.get_ident()
 
 
 async def test_a_link_needs_both_addresses_and_a_prepared_install(hass: HomeAssistant) -> None:

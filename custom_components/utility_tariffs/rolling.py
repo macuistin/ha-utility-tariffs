@@ -15,6 +15,7 @@ from typing import Any
 
 from utility_tariffs_lib.tariff import (
     DateRange,
+    MissingLoad,
     SavingsOptions,
     SlotHistory,
     price_range,
@@ -58,13 +59,17 @@ def _views(data: TariffData) -> list[TariffData]:
 
 def cost_over(
     history: SlotHistory, data: TariffData, options: Mapping[str, Any], span: DateRange
-) -> WindowFigure:
-    """What the recorded use over *span* costs under the plan followed now."""
+) -> WindowFigure | None:
+    """What the recorded use over *span* costs under the plan followed now, or None for a
+    connected load charge with no load set, as for the bill."""
     shared = in_step(data, options) if data.pair is not None else options
-    bills = [
-        price_range(history, view.definition, span, period_rules(shared, data.is_holiday))
-        for view in _views(data)
-    ]
+    try:
+        bills = [
+            price_range(history, view.definition, span, period_rules(shared, data.is_holiday))
+            for view in _views(data)
+        ]
+    except MissingLoad:
+        return None
     return WindowFigure(
         sum((b.total for b in bills), Decimal(0)), None, span.days,
         bills[0].days_recorded, min(b.coverage for b in bills),
