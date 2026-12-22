@@ -13,8 +13,7 @@ it reads through, so nothing here blocks the event loop and no thread is involve
   and a setup screen can ask for the same file together and share one cache folder.
 
 Only static file paths are requested from the store, and nothing about the install, its place or
-its usage is sent there. The service (`service_access.py`) is asked first when one is set: it is
-sent an anonymous id of this install and the versions in use (see docs/privacy.md).
+its usage is sent there. The service (`service_access.py`) is asked first when one is set.
 Home Assistant imports are lazy, so the unit tests do not need them.
 """
 

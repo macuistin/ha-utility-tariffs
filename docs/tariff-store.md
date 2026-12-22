@@ -20,9 +20,11 @@ midnight, and held on disk so prices keep working with no network. Sensors move 
 without another read. A tariff on a half-hourly price feed is read every half hour from 16:00 until
 tomorrow's prices are held. Energy meters are read every minute, and only when you set them.
 
-The nightly read is spread over the first hour after midnight on an installation that reads through
-the maintained service. After it, files nobody has needed for a month are deleted once the saved folder
-is over 100 MB. What is sent to the service is on the [privacy page](privacy.md).
+Tariffs come from the maintained service, with the store behind it. Requests include an anonymous
+install ID, used for download limits and install counts.
+
+The nightly read is spread over the first hour after midnight. After it, files nobody has needed for a
+month are deleted once the saved folder is over 100 MB.
 
 ## When the store corrects a tariff
 

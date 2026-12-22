@@ -4,9 +4,8 @@ Skipped unless ACCEPT_LIVE_SERVICE is 1, so a normal run and CI never touch the 
 behind the service is replaced by a reader that fails, so a pass means the service itself gave every
 file.
 
-It sends no install id, so it is never counted as an installation. Once the service's limits are
-enforced a request with no id gets no keys: set ACCEPT_UPLOAD_TOKEN, and it names itself the
-acceptance test, which the service leaves out of its install figures.
+It sends no install id. Once the service's limits are enforced a request with no id gets no keys:
+set ACCEPT_UPLOAD_TOKEN, and it names itself the acceptance test.
 """
 
 from __future__ import annotations
