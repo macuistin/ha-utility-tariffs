@@ -243,7 +243,6 @@ own rates.
 | [Voice and AI assistants](docs/voice.md) | Ask Assist about the bill, savings and cheapest plan |
 | [Example dashboard](docs/examples/README.md) | The bill on one page with a page behind each figure, to paste in, using standard cards |
 | [The tariff store](docs/tariff-store.md) | Where prices come from, how tariffs are kept current, the file format |
-| [Privacy](docs/privacy.md) | What the integration sends when it reads the store, and what it never sends |
 | [Troubleshooting](docs/troubleshooting.md) | Common problems, known limitations, reporting a bug |
 
 ## How it is built
