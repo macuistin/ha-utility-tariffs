@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.11.0b3
+
+This beta fixes three faults found in 1.11.0b2. Tell us if a bill or the history looks wrong after changing plan.
+
 **Fixes**
 
 - **Changing to a plan in another time zone and back keeps the energy history.** The days saved under one zone were dropped when a plan in another read them. They are now kept and come back with the zone.
