@@ -13,5 +13,4 @@ The [project README](../README.md) is the short version. These pages hold the de
 | [Example dashboard](examples/README.md) | A bill, savings and cheapest plans view to paste in |
 | [Voice and AI assistants](voice.md) | Ask Assist about the bill, savings and cheapest plan, and where the data goes |
 | [The tariff store](tariff-store.md) | Where prices come from, the file format and how tariffs are kept current |
-| [Privacy](privacy.md) | What the integration sends when it reads the store, and what it never sends |
 | [Troubleshooting](troubleshooting.md) | Fix common problems, known limitations, report a bug |
