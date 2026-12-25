@@ -5,6 +5,14 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.11.0b4
+
+This beta updates the tariff library. Nothing you see should change. Tell us if a price or a bill does.
+
+**Changed**
+
+- **Needs the tariff library 0.17.0**, which Home Assistant installs on the next restart. The library can now price by consumption tiers. The integration does not offer them yet.
+
 ## 1.11.0b3
 
 This beta fixes three faults found in 1.11.0b2. Tell us if a bill or the history looks wrong after changing plan.
