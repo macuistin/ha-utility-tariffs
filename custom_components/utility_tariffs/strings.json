@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Choose a service",
-        "description": "Step 1. Choose the first service to follow. You can add the other one afterwards, from Configure.",
+        "description": "Step 1. Choose the first service to follow. You can add the others afterwards, from Configure.",
         "data": {
           "service": "Service"
         },
@@ -200,6 +200,32 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "options_water": {
+        "title": "Your water meter and bill",
+        "description": "Both are optional and can be changed later in the options. A meter is a sensor in m³ or litres that only ever rises, such as your water meter's total. A water meter from your Energy dashboard is suggested when it counts in m³ or litres. Without a meter you see prices only.",
+        "data": {
+          "import_energy_entity": "Water used",
+          "history_start": "Start of history",
+          "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
+          "bill_months": "Months in one bill",
+          "bill_start_month": "A month a bill starts in",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Needed for the bill. A sensor in m³ or litres that only rises. Read every minute.",
+          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
+          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
+          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "reconfigure": {
         "title": "Choose a tariff",
         "description": "Which tariff should follow a different plan?",
@@ -351,7 +377,7 @@
     "abort": {
       "cannot_connect": "The tariff store could not be read. Check the connection and try again.",
       "no_tariffs": "This supplier has no plan with prices in force today.",
-      "single_instance_allowed": "Utility Tariffs is already set up. Open Configure to add gas or electricity, or change a plan.",
+      "single_instance_allowed": "Utility Tariffs is already set up. Open Configure to add gas, water or electricity, or change a plan.",
       "already_configured": "This plan is already set up.",
       "reconfigure_successful": "The plan was changed. The sensors keep their names and history.",
       "no_tariff": "No tariff is followed yet.",
@@ -735,6 +761,60 @@
       },
       "saving_365_days": {
         "name": "Saving, last 365 days"
+      },
+      "water_import_price": {
+        "name": "Water price"
+      },
+      "water_import_band": {
+        "name": "Water rate band"
+      },
+      "water_next_import_price": {
+        "name": "Next water price"
+      },
+      "water_previous_import_price": {
+        "name": "Previous water price"
+      },
+      "water_import_price_rating": {
+        "name": "Water price rating"
+      },
+      "water_lowest_import_price_today": {
+        "name": "Lowest water price today"
+      },
+      "water_highest_import_price_today": {
+        "name": "Highest water price today"
+      },
+      "water_average_import_price_today": {
+        "name": "Average water price today"
+      },
+      "water_period_import": {
+        "name": "Water used this bill period"
+      },
+      "water_import_band_price": {
+        "name": "Water price: {band}"
+      },
+      "water_lowest_import_price_tomorrow": {
+        "name": "Lowest water price tomorrow"
+      },
+      "water_highest_import_price_tomorrow": {
+        "name": "Highest water price tomorrow"
+      },
+      "water_average_import_price_tomorrow": {
+        "name": "Average water price tomorrow"
+      },
+      "water_lowest_price_time_today": {
+        "name": "Lowest water price time today"
+      },
+      "water_lowest_price_time_tomorrow": {
+        "name": "Lowest water price time tomorrow"
+      },
+      "water_highest_price_time_today": {
+        "name": "Highest water price time today"
+      },
+      "water_highest_price_time_tomorrow": {
+        "name": "Highest water price time tomorrow"
+      },
+      "water_import_price_percent_of_highest": {
+        "name": "Water price as a share of today's highest"
       }
     },
     "binary_sensor": {
@@ -777,8 +857,10 @@
         "menu_options": {
           "tariff_electricity": "Electricity tariff",
           "tariff_gas": "Gas tariff",
+          "tariff_water": "Water tariff",
           "meters": "Energy meters",
           "meters_gas": "Gas meter",
+          "meters_water": "Water meter",
           "battery": "Battery",
           "store": "Tariff store",
           "done": "Done"
@@ -786,8 +868,10 @@
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
+          "tariff_water": "{water_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
+          "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
           "store": "{store_summary}",
           "done": "Close Configure. Everything shown here is already saved."
@@ -835,6 +919,24 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
+          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
+          "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "meters_water": {
+        "title": "Water meter",
+        "description": "A meter is a sensor in m³ or litres that only ever rises, such as your water meter's total. Leave it empty to show prices only.",
+        "data": {
+          "import_energy_entity": "Water used",
+          "history_start": "Start of history",
+          "backfill_now": "Fill history now",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Needed for the bill. A sensor in m³ or litres that only rises. Read every minute.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1091,6 +1193,32 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "new_options_water": {
+        "title": "Water meter and bill for the new tariff",
+        "description": "Both are optional and can be changed later. A water meter from your Energy dashboard is suggested when it counts in m³ or litres.",
+        "data": {
+          "import_energy_entity": "Water used",
+          "history_start": "Start of history",
+          "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
+          "bill_months": "Months in one bill",
+          "bill_start_month": "A month a bill starts in",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Needed for the bill. A sensor in m³ or litres that only rises. Read every minute.",
+          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
+          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
+          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "plan_bills": {
         "title": "Bills for this tariff",
         "description": "Where a bill starts and how long it runs, for the plan you just chose. They are on your supplier's bill. Left empty, the tariff's own dates apply.",
@@ -1137,7 +1265,7 @@
         },
         "service": {
           "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
         },
         "duration": {
           "name": "Duration",
@@ -1179,7 +1307,7 @@
         },
         "service": {
           "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
         },
         "utility": {
           "name": "Utility name",
@@ -1237,7 +1365,7 @@
         },
         "service": {
           "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
         },
         "utility": {
           "name": "Utility name",
@@ -1279,7 +1407,7 @@
         },
         "service": {
           "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
         },
         "start": {
           "name": "Start",
@@ -1305,7 +1433,7 @@
         },
         "service": {
           "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
         },
         "utility": {
           "name": "Utility name",
@@ -1323,7 +1451,7 @@
         },
         "service": {
           "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
         },
         "start": {
           "name": "First day",
@@ -1345,7 +1473,7 @@
         },
         "service": {
           "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
         },
         "utility": {
           "name": "Utility name",
@@ -1371,7 +1499,7 @@
         },
         "service": {
           "name": "Service",
-          "description": "Which tariff to use: electricity or gas. Electricity when left out."
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
         },
         "start": {
           "name": "First day",
@@ -1502,6 +1630,7 @@
       "options": {
         "electricity": "Electricity",
         "gas": "Gas",
+        "water": "Water",
         "custom": "Your own utility"
       }
     },

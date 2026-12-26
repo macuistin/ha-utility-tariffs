@@ -29,6 +29,7 @@ from .const import (
     SERVICE_CUSTOM,
     SERVICE_FILES_URL,
     SERVICE_URL,
+    SERVICE_WATER,
     hub_identifier,
 )
 from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
@@ -147,7 +148,7 @@ async def _async_start_accounting(
     entry.async_on_unload(store.save_on_stop())
     entry.async_on_unload(accountant.clear_issue)
     coordinator.accountant = accountant
-    if fuel.service != SERVICE_CUSTOM:  # no store plans to rank, and no Energy dashboard costs
+    if fuel.service != SERVICE_CUSTOM:  # no store plans, and no Energy dashboard costs
         _async_keep_comparisons(hass, entry, coordinator)
     entry.async_create_background_task(
         hass, _async_backfill(coordinator, accountant), "utility_tariffs backfill"
@@ -157,9 +158,13 @@ async def _async_start_accounting(
 def _async_keep_comparisons(
     hass: HomeAssistant, entry: TariffConfigEntry, coordinator: TariffCoordinator
 ) -> None:
-    """Rank the store's plans over the use, and write the Energy dashboard's costs."""
-    coordinator.ranker = PlanRanker(coordinator)
-    coordinator.ranker.async_start()
+    """Rank the store's plans over the use, and write the Energy dashboard's costs.
+
+    Water is not ranked: a home cannot choose who supplies it.
+    """
+    if coordinator.service != SERVICE_WATER:
+        coordinator.ranker = PlanRanker(coordinator)
+        coordinator.ranker.async_start()
     coordinator.cost_stats = CostStatistics(hass, coordinator)
     entry.async_on_unload(_async_keep_cost_statistics(hass, coordinator.cost_stats))
 

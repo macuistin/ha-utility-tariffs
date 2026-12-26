@@ -23,6 +23,8 @@ DATA = {
 
 GAS = {**DATA, "service": "gas", "tariff": "flat", "area": "all", "name": "Gas Flat",
        "entity_key": "gas/IE/p/flat/all"}
+WATER = {**DATA, "service": "water", "tariff": "flat", "area": "all", "name": "Water Flat",
+         "entity_key": "water/IE/p/flat/all"}
 
 
 def _subentry(data: dict[str, str], options: dict[str, str] | None) -> ConfigSubentryData:

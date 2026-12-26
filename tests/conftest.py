@@ -58,12 +58,12 @@ def use_store(
 
 @pytest.fixture
 def stores(hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[str]:
-    """An electricity store and a gas store at different prices. Lists the services asked for."""
+    """An electricity, a gas and a water store at different prices. Lists the services asked for."""
     asked: list[str] = []
     accesses = {}
-    for service, price in (("electricity", "0.25"), ("gas", "0.07")):
-        # A gas tariff file says so, and the library only accepts that from the release that added gas.
-        extra = {"service": "gas"} if service == "gas" else {}
+    for service, price in (("electricity", "0.25"), ("gas", "0.07"), ("water", "2.0")):
+        # A tariff file of another service says which one it is.
+        extra = {} if service == "electricity" else {"service": service}
         folder = write_store(tmp_path / service, {"p/flat/1.json": flat(price, **extra)})
         build_store(folder)
         store = AsyncStore(async_reader(folder_reader(folder)), AsyncMemoryCache())

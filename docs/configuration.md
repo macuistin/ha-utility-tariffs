@@ -10,8 +10,8 @@ with a line saying what is set now. Open a page, change it and you come back to 
 
 | Page | What is on it |
 | --- | --- |
-| Electricity tariff, Gas tariff | **Choose a different plan** with the same pages as setup: country, supplier and plan, area, or your own rates. A Bills page follows, for the day a bill starts, how long it runs and, for electricity, the connected load. The same page, and the window length and cheap rule, can also be opened from the tariff page without changing the plan, because they belong to that fuel's tariff. The sensors keep their entity IDs and history. Either fuel is changed from this one Configure. A fuel that is not followed yet shows "not followed yet" and is added when you come back to the list |
-| Energy meters (Gas meter for gas) | The import, export and whole-home sensors, the start of history and the largest rise a meter can show. **Fill history now** reads the meters' statistics and fills the half hours nothing was booked for when you save. It is the same as the `backfill` action |
+| Electricity tariff, Gas tariff, Water tariff | **Choose a different plan** with the same pages as setup: country, supplier and plan, area, or your own rates. A Bills page follows, for the day a bill starts, how long it runs and, for electricity, the connected load. The same page, and the window length and cheap rule, can also be opened from the tariff page without changing the plan, because they belong to that fuel's tariff. The sensors keep their entity IDs and history. Each service is changed from this one Configure. A fuel that is not followed yet shows "not followed yet" and is added when you come back to the list |
+| Energy meters (Gas meter for gas, Water meter for water) | The import, export and whole-home sensors, the start of history and the largest rise a meter can show. **Fill history now** reads the meters' statistics and fills the half hours nothing was booked for when you save. It is the same as the `backfill` action |
 | Battery | The battery's discharge and charge meters, charge level, size and wear. Electricity only |
 | Tariff store | Read the store again, or delete the saved files. Both happen when you save |
 
@@ -133,9 +133,21 @@ that day. `get_rates` answers with `rates` (the first prices with `from` empty, 
 earliest first), `in_force` and `maximum`. `set_rates` and `remove_rates` answer with `rebuilt`,
 `first_day` and `hours_written`.
 
-## A typical use for gas
+## Water
 
-With no gas meter, give a typical use on the Gas meter page. The **Estimated bill** sensor then
+A water tariff is added like gas: choose **Water** at setup, or **Water tariff** in Configure. The
+meter is a sensor in m³ or litres that only rises. Prices are per m³.
+
+Some suppliers bill every two months or longer and price the steps over that span. Set **Months in
+one bill** and **A month a bill starts in** on the Bills page so your bills line up with theirs. For
+example, two months starting in February gives bills for February and March, April and May, and so
+on.
+
+A home cannot choose its water supplier, so water has no plan ranking or saving against other plans.
+
+## A typical use for gas or water
+
+With no gas or water meter, give a typical use on the Gas meter or Water meter page. The **Estimated bill** sensor then
 says what this bill period would cost. The use is spread evenly over the period, so it is an
 estimate, marked by its `estimate` attribute. A tariff that needs a connected load, a measured
 peak or published prices has no figure, and the `cannot_estimate` attribute says why. With a

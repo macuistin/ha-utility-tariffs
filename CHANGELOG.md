@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Water tariffs.** Pick water as a service, then your country, supplier and plan from the tariff store. It has its own device, one meter in m³ or litres, and a tab on the bundled dashboard. Stepped prices and bills of two months or longer are followed. Set the month a two-month bill starts in on the Bills page. Water plans are not ranked against each other, and the Assist tools answer for electricity and gas only.
+
 ## 1.11.0b4
 
 This beta updates the tariff library. Nothing you see should change. Tell us if a price or a bill does.

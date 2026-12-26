@@ -27,6 +27,7 @@ from .const import (
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
     SERVICE_GAS,
+    SERVICE_WATER,
 )
 from .dashboard_text import read_phrases, translated
 from .meter_candidates import candidates
@@ -116,11 +117,16 @@ ELECTRICITY_TAB = TabKind(
 GAS_TAB = TabKind(
     SERVICE_GAS, GAS_TEMPLATE, "gas_tariff", GAS_ENTITIES, "Gas", "gas", "mdi:fire"
 )
+# Water has one meter like a utility of your own, so it uses the same example under its own name.
+WATER_TAB = TabKind(
+    SERVICE_WATER, CUSTOM_TEMPLATE, "custom_utility", CUSTOM_ENTITIES,
+    "Water", "water", "mdi:water",
+)
 CUSTOM_TAB = TabKind(
     SERVICE_CUSTOM, CUSTOM_TEMPLATE, "custom_utility", CUSTOM_ENTITIES,
     "Utility", "custom", "mdi:counter",
 )
-TABS = (ELECTRICITY_TAB, GAS_TAB, CUSTOM_TAB)  # in the order the tabs show
+TABS = (ELECTRICITY_TAB, GAS_TAB, WATER_TAB, CUSTOM_TAB)  # in the order the tabs show
 # Stands in for a sensor the tariff does not have. No entity has such an id.
 _MISSING = "sensor.utility_tariffs_not_set_up_"
 # The pictures are images, which cannot read the theme. Their text is drawn in this grey, which
@@ -345,6 +351,8 @@ def _tab(
     ids = entity_ids(hass, coordinator.fuel.key, kind)
     details = _hint_details(hass, coordinator)
     views: list[dict[str, Any]] = dashboard_from(texts[kind.template], ids, details)["views"]
+    if kind.service == SERVICE_WATER:
+        views[0].update(_water_front(kind, texts))
     currency = coordinator.data.definition.currency
     if currency != hass.config.currency:
         note = yaml.safe_load(texts[NOTES])["currency"]
@@ -369,10 +377,18 @@ def _utility_tab(
     return views
 
 
+def _water_front(kind: TabKind, texts: dict[Path, str]) -> dict[str, str]:
+    """The name, icon and path of the water tab, whose example is that of a utility of your own."""
+    title = yaml.safe_load(texts[NOTES])["water"]["title"]
+    return {"title": title, "icon": kind.icon, "path": kind.path}
+
+
 def _gone_view(kind: TabKind, texts: dict[Path, str]) -> dict[str, Any]:
     """The tab of a tariff whose plan the store no longer offers: its name and what to do."""
     front = yaml.safe_load(texts[kind.template])["views"][0]
     note = yaml.safe_load(texts[NOTES])["gone"]
+    if kind.service == SERVICE_WATER:
+        front = {**front, **_water_front(kind, texts)}
     return {
         **{key: front[key] for key in ("title", "path", "icon", "type", "max_columns")},
         "sections": [_full_width(note)],

@@ -200,6 +200,32 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "options_water": {
+        "title": "Je watermeter en rekening",
+        "description": "Beide zijn optioneel en kunnen later in de opties worden gewijzigd. Een meter is een sensor in m³ of liters die alleen maar oploopt, zoals het totaal van je watermeter. Een watermeter uit je Energiedashboard wordt voorgesteld als hij in m³ of liters telt. Zonder meter zie je alleen prijzen.",
+        "data": {
+          "import_energy_entity": "Verbruikt water",
+          "history_start": "Begin van de geschiedenis",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Een sensor in m³ of liters die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "reconfigure": {
         "title": "Kies een tarief",
         "description": "Welk tarief moet een ander contract volgen?",
@@ -351,7 +377,7 @@
     "abort": {
       "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",
       "no_tariffs": "Deze leverancier heeft geen contract met prijzen die vandaag gelden.",
-      "single_instance_allowed": "Utility Tariffs is al ingesteld. Open Configureren om gas of stroom toe te voegen of een contract te wijzigen.",
+      "single_instance_allowed": "Utility Tariffs is al ingesteld. Open Configureren om gas, water of stroom toe te voegen of een contract te wijzigen.",
       "already_configured": "Dit contract is al ingesteld.",
       "reconfigure_successful": "Het contract is gewijzigd. De sensoren behouden hun namen en geschiedenis.",
       "no_tariff": "Er wordt nog geen tarief gevolgd.",
@@ -735,6 +761,60 @@
       },
       "saving_365_days": {
         "name": "Besparing, laatste 365 dagen"
+      },
+      "water_import_price": {
+        "name": "Waterprijs"
+      },
+      "water_import_band": {
+        "name": "Watertariefband"
+      },
+      "water_next_import_price": {
+        "name": "Volgende waterprijs"
+      },
+      "water_previous_import_price": {
+        "name": "Vorige waterprijs"
+      },
+      "water_import_price_rating": {
+        "name": "Beoordeling waterprijs"
+      },
+      "water_lowest_import_price_today": {
+        "name": "Laagste waterprijs vandaag"
+      },
+      "water_highest_import_price_today": {
+        "name": "Hoogste waterprijs vandaag"
+      },
+      "water_average_import_price_today": {
+        "name": "Gemiddelde waterprijs vandaag"
+      },
+      "water_period_import": {
+        "name": "Water verbruikt deze factuurperiode"
+      },
+      "water_import_band_price": {
+        "name": "Waterprijs: {band}"
+      },
+      "water_lowest_import_price_tomorrow": {
+        "name": "Laagste waterprijs morgen"
+      },
+      "water_highest_import_price_tomorrow": {
+        "name": "Hoogste waterprijs morgen"
+      },
+      "water_average_import_price_tomorrow": {
+        "name": "Gemiddelde waterprijs morgen"
+      },
+      "water_lowest_price_time_today": {
+        "name": "Tijdstip laagste waterprijs vandaag"
+      },
+      "water_lowest_price_time_tomorrow": {
+        "name": "Tijdstip laagste waterprijs morgen"
+      },
+      "water_highest_price_time_today": {
+        "name": "Tijdstip hoogste waterprijs vandaag"
+      },
+      "water_highest_price_time_tomorrow": {
+        "name": "Tijdstip hoogste waterprijs morgen"
+      },
+      "water_import_price_percent_of_highest": {
+        "name": "Waterprijs als aandeel van de hoogste van vandaag"
       }
     },
     "binary_sensor": {
@@ -777,8 +857,10 @@
         "menu_options": {
           "tariff_electricity": "Stroomtarief",
           "tariff_gas": "Gastarief",
+          "tariff_water": "Watertarief",
           "meters": "Energiemeters",
           "meters_gas": "Gasmeter",
+          "meters_water": "Watermeter",
           "battery": "Batterij",
           "store": "Tarievenarchief",
           "done": "Klaar"
@@ -786,8 +868,10 @@
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
+          "tariff_water": "{water_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
+          "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
           "store": "{store_summary}",
           "done": "Sluit Configureren. Alles wat hier staat, is al opgeslagen."
@@ -835,6 +919,24 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "meters_water": {
+        "title": "Watermeter",
+        "description": "Een meter is een sensor in m³ of liters die alleen maar oploopt, zoals het totaal van je watermeter. Laat hem leeg om alleen prijzen te tonen.",
+        "data": {
+          "import_energy_entity": "Verbruikt water",
+          "history_start": "Begin van de geschiedenis",
+          "backfill_now": "Geschiedenis nu vullen",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Een sensor in m³ of liters die alleen maar oploopt. Wordt elke minuut gelezen.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1091,6 +1193,32 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "new_options_water": {
+        "title": "Watermeter en rekening voor het nieuwe tarief",
+        "description": "Beide zijn optioneel en kunnen later worden gewijzigd. Een watermeter uit je Energiedashboard wordt voorgesteld als hij in m³ of liters telt.",
+        "data": {
+          "import_energy_entity": "Verbruikt water",
+          "history_start": "Begin van de geschiedenis",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Een sensor in m³ of liters die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "plan_bills": {
         "title": "Rekeningen voor dit tarief",
         "description": "Wanneer een rekening begint en hoe lang hij loopt, voor het contract dat je net hebt gekozen. Ze staan op de rekening van je leverancier. Als je dit leeg laat, gelden de eigen data van het tarief.",
@@ -1137,7 +1265,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
         },
         "duration": {
           "name": "Duur",
@@ -1179,7 +1307,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
         },
         "utility": {
           "name": "Utility name",
@@ -1237,7 +1365,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
         },
         "utility": {
           "name": "Utility name",
@@ -1279,7 +1407,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
         },
         "start": {
           "name": "Begin",
@@ -1305,7 +1433,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
         },
         "utility": {
           "name": "Utility name",
@@ -1323,7 +1451,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
         },
         "start": {
           "name": "Eerste dag",
@@ -1345,7 +1473,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
         },
         "utility": {
           "name": "Utility name",
@@ -1371,7 +1499,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welk tarief je gebruikt: stroom of gas. Stroom als je niets opgeeft."
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
         },
         "start": {
           "name": "Eerste dag",
@@ -1502,6 +1630,7 @@
       "options": {
         "electricity": "Stroom",
         "gas": "Gas",
+        "water": "Water",
         "custom": "Your own utility"
       }
     },

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Escolher um serviço",
-        "description": "Passo 1. Escolha o primeiro serviço a seguir. Pode adicionar o outro depois, em Configurar.",
+        "description": "Passo 1. Escolha o primeiro serviço a seguir. Pode adicionar os outros depois, em Configurar.",
         "data": {
           "service": "Serviço"
         },
@@ -200,6 +200,32 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "options_water": {
+        "title": "O seu contador de água e a fatura",
+        "description": "Ambos são opcionais e podem ser alterados mais tarde nas opções. Um contador é um sensor em m³ ou litros que só aumenta, como o total do seu contador de água. É sugerido um contador de água do seu painel Energia quando conta em m³ ou litros. Sem contador, vê apenas os preços.",
+        "data": {
+          "import_energy_entity": "Água consumida",
+          "history_start": "Início do histórico",
+          "bill_start_day": "Dia do mês em que começa uma fatura",
+          "signed_up_on": "Aderiu em",
+          "conditions": "O que tem ou faz",
+          "bill_months": "Meses por fatura",
+          "bill_start_month": "Um mês em que começa uma fatura",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessário para a fatura. Um sensor em m³ ou litros que só aumenta. Lido a cada minuto.",
+          "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
+          "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
+          "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
+          "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "reconfigure": {
         "title": "Escolher um tarifário",
         "description": "Qual tarifário deve seguir um plano diferente?",
@@ -351,7 +377,7 @@
     "abort": {
       "cannot_connect": "Não foi possível ler o repositório de tarifários. Verifique a ligação e tente de novo.",
       "no_tariffs": "Este fornecedor não tem nenhum plano com preços em vigor hoje.",
-      "single_instance_allowed": "Só se pode seguir um tarifário. Use Reconfigurar para mudar de plano.",
+      "single_instance_allowed": "O Utility Tariffs já está configurado. Abra Configurar para adicionar gás, água ou eletricidade, ou para mudar de plano.",
       "already_configured": "Este plano já está configurado.",
       "reconfigure_successful": "O plano foi alterado. Os sensores mantêm os nomes e o histórico.",
       "no_tariff": "Ainda não é seguido nenhum tarifário.",
@@ -735,6 +761,60 @@
       },
       "saving_365_days": {
         "name": "Poupança, últimos 365 dias"
+      },
+      "water_import_price": {
+        "name": "Preço da água"
+      },
+      "water_import_band": {
+        "name": "Escalão tarifário da água"
+      },
+      "water_next_import_price": {
+        "name": "Próximo preço da água"
+      },
+      "water_previous_import_price": {
+        "name": "Preço da água anterior"
+      },
+      "water_import_price_rating": {
+        "name": "Avaliação do preço da água"
+      },
+      "water_lowest_import_price_today": {
+        "name": "Preço da água mais baixo hoje"
+      },
+      "water_highest_import_price_today": {
+        "name": "Preço da água mais alto hoje"
+      },
+      "water_average_import_price_today": {
+        "name": "Preço médio da água hoje"
+      },
+      "water_period_import": {
+        "name": "Água consumida neste período de faturação"
+      },
+      "water_import_band_price": {
+        "name": "Preço da água: {band}"
+      },
+      "water_lowest_import_price_tomorrow": {
+        "name": "Preço da água mais baixo amanhã"
+      },
+      "water_highest_import_price_tomorrow": {
+        "name": "Preço da água mais alto amanhã"
+      },
+      "water_average_import_price_tomorrow": {
+        "name": "Preço médio da água amanhã"
+      },
+      "water_lowest_price_time_today": {
+        "name": "Hora do preço da água mais baixo hoje"
+      },
+      "water_lowest_price_time_tomorrow": {
+        "name": "Hora do preço da água mais baixo amanhã"
+      },
+      "water_highest_price_time_today": {
+        "name": "Hora do preço da água mais alto hoje"
+      },
+      "water_highest_price_time_tomorrow": {
+        "name": "Hora do preço da água mais alto amanhã"
+      },
+      "water_import_price_percent_of_highest": {
+        "name": "Preço da água como parte do mais alto de hoje"
       }
     },
     "binary_sensor": {
@@ -777,8 +857,10 @@
         "menu_options": {
           "tariff_electricity": "Tarifário de eletricidade",
           "tariff_gas": "Tarifário de gás",
+          "tariff_water": "Tarifário de água",
           "meters": "Contadores de energia",
           "meters_gas": "Contador de gás",
+          "meters_water": "Contador de água",
           "battery": "Bateria",
           "store": "Repositório de tarifários",
           "done": "Concluído"
@@ -786,8 +868,10 @@
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
+          "tariff_water": "{water_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
+          "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
           "store": "{store_summary}",
           "done": "Fechar Configurar. Tudo o que é mostrado aqui já está guardado."
@@ -835,6 +919,24 @@
         },
         "data_description": {
           "import_energy_entity": "Necessário para a fatura. Um sensor em kWh que só aumenta. Lido a cada minuto.",
+          "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano.",
+          "backfill_now": "Lê as estatísticas dos seus contadores e preenche as meias horas sem registo, desde o início do histórico ou, se não, o último ano. Acontece ao guardar. Requer o contador de importação.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "meters_water": {
+        "title": "Contador de água",
+        "description": "Um contador é um sensor em m³ ou litros que só aumenta, como o total do seu contador de água. Deixe-o vazio para mostrar apenas os preços.",
+        "data": {
+          "import_energy_entity": "Água consumida",
+          "history_start": "Início do histórico",
+          "backfill_now": "Preencher o histórico agora",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessário para a fatura. Um sensor em m³ ou litros que só aumenta. Lido a cada minuto.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano.",
           "backfill_now": "Lê as estatísticas dos seus contadores e preenche as meias horas sem registo, desde o início do histórico ou, se não, o último ano. Acontece ao guardar. Requer o contador de importação.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1091,6 +1193,32 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "new_options_water": {
+        "title": "Contador de água e fatura para o novo tarifário",
+        "description": "Ambos são opcionais e podem ser alterados mais tarde. É sugerido um contador de água do seu painel Energia quando conta em m³ ou litros.",
+        "data": {
+          "import_energy_entity": "Água consumida",
+          "history_start": "Início do histórico",
+          "bill_start_day": "Dia do mês em que começa uma fatura",
+          "signed_up_on": "Aderiu em",
+          "conditions": "O que tem ou faz",
+          "bill_months": "Meses por fatura",
+          "bill_start_month": "Um mês em que começa uma fatura",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessário para a fatura. Um sensor em m³ ou litros que só aumenta. Lido a cada minuto.",
+          "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
+          "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
+          "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
+          "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
+          "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "plan_bills": {
         "title": "Faturas deste tarifário",
         "description": "Quando uma fatura começa e quanto tempo dura, para o plano que acabou de escolher. Constam da fatura do seu fornecedor. Se ficar vazio, aplicam-se as datas do próprio tarifário.",
@@ -1137,7 +1265,7 @@
         },
         "service": {
           "name": "Serviço",
-          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
         },
         "duration": {
           "name": "Duração",
@@ -1179,7 +1307,7 @@
         },
         "service": {
           "name": "Serviço",
-          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
         },
         "utility": {
           "name": "Utility name",
@@ -1237,7 +1365,7 @@
         },
         "service": {
           "name": "Serviço",
-          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
         },
         "utility": {
           "name": "Utility name",
@@ -1279,7 +1407,7 @@
         },
         "service": {
           "name": "Serviço",
-          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
         },
         "start": {
           "name": "Início",
@@ -1305,7 +1433,7 @@
         },
         "service": {
           "name": "Serviço",
-          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
         },
         "utility": {
           "name": "Utility name",
@@ -1323,7 +1451,7 @@
         },
         "service": {
           "name": "Serviço",
-          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
         },
         "start": {
           "name": "Primeiro dia",
@@ -1345,7 +1473,7 @@
         },
         "service": {
           "name": "Serviço",
-          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
         },
         "utility": {
           "name": "Utility name",
@@ -1371,7 +1499,7 @@
         },
         "service": {
           "name": "Serviço",
-          "description": "Que tarifário usar: eletricidade ou gás. Eletricidade se for omitido."
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
         },
         "start": {
           "name": "Primeiro dia",
@@ -1502,6 +1630,7 @@
       "options": {
         "electricity": "Eletricidade",
         "gas": "Gás",
+        "water": "Água",
         "custom": "Your own utility"
       }
     },

@@ -9,8 +9,12 @@ DOMAIN = "utility_tariffs"
 CONF_SERVICE = "service"
 SERVICE_ELECTRICITY = "electricity"
 SERVICE_GAS = "gas"
+SERVICE_WATER = "water"
 SERVICE_CUSTOM = "custom"  # a utility the household describes itself: LPG, water and so on
-SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS)  # the services the tariff store holds
+# The services the tariff store holds.
+SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS, SERVICE_WATER)
+# Followed from one meter of what the home used: no export, no battery and no whole-home meter.
+ONE_METER_SERVICES = (SERVICE_GAS, SERVICE_WATER)
 ALL_SERVICES = (*SERVICES, SERVICE_CUSTOM)
 
 # The units a custom utility can count in, as the tariff library names them.
@@ -25,8 +29,9 @@ TYPICAL_PER = ("day", "month", "year")
 DEFAULT_TYPICAL_PER = "month"
 
 # What each fuel's device and its row on the integration page are called. The device name is part
-# of the entity ids (sensor.electricity_tariff_<thing>), and gas has its own so they never clash.
-FUEL_TITLES = {SERVICE_ELECTRICITY: "Electricity tariff", SERVICE_GAS: "Gas tariff"}
+# of the entity ids (sensor.electricity_tariff_<thing>), and each has its own so they never clash.
+FUEL_TITLES = {SERVICE_ELECTRICITY: "Electricity tariff", SERVICE_GAS: "Gas tariff",
+               SERVICE_WATER: "Water tariff"}
 
 
 
@@ -47,10 +52,12 @@ CACHE_FOLDER = f"{DOMAIN}_store"
 STORE_URLS = {
     SERVICE_ELECTRICITY: DEFAULT_STORE_URL,
     SERVICE_GAS: f"{STORE_ROOT_URL}/{SERVICE_GAS}",
+    SERVICE_WATER: f"{STORE_ROOT_URL}/{SERVICE_WATER}",
 }
 CACHE_FOLDERS = {
     SERVICE_ELECTRICITY: CACHE_FOLDER,
     SERVICE_GAS: f"{CACHE_FOLDER}_{SERVICE_GAS}",
+    SERVICE_WATER: f"{CACHE_FOLDER}_{SERVICE_WATER}",
 }
 # The service in front of the store, and where it serves the files from. Both are https addresses.
 # The files are asked of the service first, and of the store when the service cannot give them.

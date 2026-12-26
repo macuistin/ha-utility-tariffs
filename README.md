@@ -63,7 +63,7 @@ this page show sample meter readings priced on published tariffs.
 ## The bill dashboard
 
 Add a dashboard, choose **Utility Tariffs** under Community dashboards, and it is there. Nothing is
-pasted and no card needs installing. There is a tab for each tariff you add, electricity or gas.
+pasted and no card needs installing. There is a tab for each tariff you add.
 A tab shows the bill so far with where it is heading, the price right now, and a tile for each page
 behind it. The pages below are the electricity ones; the gas tab has those that apply to gas.
 
@@ -128,6 +128,7 @@ standing charge.
 | **Savings** | What solar and a battery saved this bill period |
 | **Cheaper plans** | Your last bill re-priced under every other plan in your country and area |
 | **Gas** | One gas plan beside your electricity plan, with its own price, bill and device |
+| **Water** | One water plan, with stepped prices, a meter in m³ or litres and bills of two months or longer |
 | **Energy dashboard** | Price entities, and cost and compensation statistics with the standing charge in them |
 | **Your own tariffs** | Flat, day and night, peak and timed rates typed in for a plan the store does not hold, and utilities of your own priced per kWh, cubic metre, litre, kilogram or item, each with its own dated price changes, bill and dashboard tab |
 | **Works offline** | Tariffs and prices are held on disk, so sensors keep moving when the store cannot be reached |
@@ -180,7 +181,7 @@ has more.
 1. In the Marketplace, search for **Utility Tariffs**, download it and restart Home
    Assistant.
 2. Open Settings, Devices & services, Add integration, and choose **Utility Tariffs**.
-3. Pick electricity or gas, then your country, supplier and plan, or type in your own rates.
+3. Pick electricity, gas or water, then your country, supplier and plan, or type in your own rates.
 4. Optional: choose your energy meters, for the bill, the savings and the plan ranking.
 
 Shortcuts, if you prefer a button:
