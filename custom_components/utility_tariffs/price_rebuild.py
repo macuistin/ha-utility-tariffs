@@ -37,6 +37,7 @@ from .const import (
     DOMAIN,
 )
 from .correction import DEFAULT_MODE, MODE_AUTO, MODE_NEVER, detect, snapshot
+from .export_plan import export_of
 from .manual import revisions_between, revisions_of
 from .price_history import hourly_prices
 
@@ -197,7 +198,9 @@ async def revisions_since(
         entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], entry[CONF_AREA]
     )
     where = (country, provider, tariff)
-    found = [Revision(first_day, await access.async_definition(*where, first_day, area=area))]
-    for day, _number in await access.async_revision_starts(*where, first_day, today):
-        found.append(Revision(day, await access.async_definition(*where, day, area=area)))
-    return found
+    export = None if plan else export_of(entry)
+    starts = await access.async_revision_starts(*where, first_day, today)
+    return [
+        Revision(day, await access.async_definition(*where, day, area=area, export=export))
+        for day in (first_day, *(day for day, _number in starts))
+    ]

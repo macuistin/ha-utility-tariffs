@@ -26,7 +26,7 @@ from homeassistant.helpers.llm import (
 from homeassistant.util import dt as dt_util
 
 from .bill_lines import day_bill, projected_total
-from .const import DOMAIN, SERVICE_ELECTRICITY, SERVICES
+from .const import DOMAIN, SERVICE_ELECTRICITY, SERVICE_GAS
 from .insight_sensor import recent
 from .insights import savings_of
 from .plan_search import summary
@@ -39,6 +39,8 @@ if TYPE_CHECKING:
 READ_ONLY = ToolAnnotations(read_only=True, destructive=False, idempotent=True, open_world=False)
 FUEL = probatio.Optional("fuel", description="electricity or gas. Electricity when left out.")
 DEFAULT_MINUTES = 120
+# Water is left out: the answers speak of energy and kWh.
+ENERGY_FUELS = (SERVICE_ELECTRICITY, SERVICE_GAS)
 
 
 def _coordinator(hass: HomeAssistant, args: dict[str, Any]) -> TariffCoordinator | None:
@@ -62,7 +64,7 @@ class _TariffTool(Tool):
 
     integration = DOMAIN
     annotations = READ_ONLY
-    parameters = probatio.Schema({FUEL: probatio.In(SERVICES)})
+    parameters = probatio.Schema({FUEL: probatio.In(ENERGY_FUELS)})
 
     async def async_call(
         self, hass: HomeAssistant, tool_input: ToolInput, llm_context: LLMContext
@@ -184,7 +186,7 @@ class BestTimeTool(_TariffTool):
     missing = "No window was found in the prices held."
     parameters = probatio.Schema(
         {
-            FUEL: probatio.In(SERVICES),
+            FUEL: probatio.In(ENERGY_FUELS),
             probatio.Optional(
                 "minutes", description="How long the job runs, in minutes. 120 when left out."
             ): probatio.All(probatio.Coerce(int), probatio.Range(min=30, max=720)),
@@ -221,7 +223,7 @@ class CostTool(_TariffTool):
     )
     parameters = probatio.Schema(
         {
-            FUEL: probatio.In(SERVICES),
+            FUEL: probatio.In(ENERGY_FUELS),
             probatio.Optional("day", description="today or yesterday. Today when left out."): (
                 probatio.In(("today", "yesterday"))
             ),

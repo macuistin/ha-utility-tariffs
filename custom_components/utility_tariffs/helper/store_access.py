@@ -172,6 +172,20 @@ class TariffStoreAccess:
             )
         )
 
+    async def async_export_tariffs(self, country: str, on: date) -> dict[str, str]:
+        """The export tariffs in force on a day, as `provider/tariff` to a readable name."""
+        found: dict[str, str] = {}
+        for provider, provider_name in (await self.async_providers(country)).items():
+            sold = await self._export_tariffs_of(country, provider, on)
+            for tariff, name in sold.items():
+                found[f"{provider}/{tariff}"] = f"{provider_name} \u2013 {name}"
+        return found
+
+    async def _export_tariffs_of(self, country: str, provider: str, on: date) -> dict[str, str]:
+        return await self._run(
+            lambda: self._store.tariffs(country, provider, direction="export", on=on)
+        )
+
     async def async_regions(self, country: str) -> dict[str, str]:
         """The regions plans are sold by in a country, as code to name. Empty when it has none."""
         block = await self._run(lambda: self._store.country(country))
@@ -273,12 +287,24 @@ class TariffStoreAccess:
         area: str = "all",
         export: str | None = None,
     ) -> TariffDefinition:
-        """The checked, parsed definition of one area of a tariff on a day."""
-        document = await self._run(
-            lambda: self._store.definition(
-                country, provider, tariff, on, area=area, export=export
+        """The checked, parsed definition of one area of a tariff on a day.
+
+        A named export tariff with no prices for the day leaves the plan's own pairing."""
+
+        async def read(sells: str | None) -> Any:
+            return await self._run(
+                lambda: self._store.definition(
+                    country, provider, tariff, on, area=area, export=sells
+                )
             )
-        )
+
+        try:
+            document = await read(export)
+        except StoreError:
+            if export is None:
+                raise
+            document = await read(None)
+            _LOG.warning("The export tariff %s could not be read for %s", export, on)
         return parse_definition(document)
 
 

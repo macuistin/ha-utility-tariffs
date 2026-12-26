@@ -21,13 +21,16 @@ from typing import Any
 import voluptuous as vol
 from homeassistant.config_entries import ConfigFlowResult, ConfigSubentry, OptionsFlow
 from homeassistant.helpers.selector import (
+    DateSelector,
     EntitySelector,
     EntitySelectorConfig,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
+    SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
+    SelectSelectorMode,
 )
 
 from .backfill import async_fill_history
@@ -48,7 +51,10 @@ from .const import (
     CONF_CONDITIONS,
     CONF_CONNECTED_LOAD,
     CONF_CORRECTIONS,
+    CONF_COUNTRY,
     CONF_EXPORT_ENERGY,
+    CONF_EXPORT_SINCE,
+    CONF_EXPORT_TARIFF,
     CONF_HISTORY_START,
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
@@ -56,6 +62,7 @@ from .const import (
     CONF_MAX_METER_KW,
     CONF_REFRESH_NOW,
     CONF_SIGNED_UP_ON,
+    CONF_SUPPLY_TARIFF,
     CONF_TYPICAL_AMOUNT,
     CONF_TYPICAL_PER,
     CONF_WINDOW_MINUTES,
@@ -63,18 +70,20 @@ from .const import (
     FUEL_TITLES,
     MAX_WINDOW_MINUTES,
     MIN_WINDOW_MINUTES,
+    ONE_METER_SERVICES,
     SERVICE_ELECTRICITY,
     SERVICE_GAS,
+    SERVICE_WATER,
     WINDOW_STEP_MINUTES,
 )
 from .correction import DEFAULT_MODE, MODES
-from .energy_suggest import energy_dashboard_meters, gas_dashboard_meter
+from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
 from .fuel import Fuel
 from .meter_check import reused_meter
 from .option_fields import (
     _bill_fields,
-    _gas_meter_fields,
     _meter_fields,
+    _one_meter_fields,
     _saved_setup,
 )
 from .options_summary import (
@@ -94,7 +103,7 @@ _FLOATS = (
 )
 
 _METER_KEYS = (CONF_IMPORT_ENERGY, CONF_EXPORT_ENERGY, CONF_HOUSE_ENERGY, CONF_HISTORY_START)
-_GAS_METER_KEYS = (
+_ONE_METER_KEYS = (
     CONF_IMPORT_ENERGY, CONF_HISTORY_START, CONF_TYPICAL_AMOUNT, CONF_TYPICAL_PER
 )
 _BATTERY_KEYS = (
@@ -145,6 +154,11 @@ def _number(unit: str | None = None) -> Any:
     return NumberSelector(config)
 
 
+def _export_selector(choices: dict[str, str]) -> Any:
+    items = [SelectOptionDict(value=value, label=name) for value, name in choices.items()]
+    return SelectSelector(SelectSelectorConfig(options=items, mode=SelectSelectorMode.DROPDOWN))
+
+
 def _suggest(key: str, options: Any) -> Any:
     return vol.Optional(key, description={"suggested_value": options.get(key)})
 
@@ -175,7 +189,7 @@ def _battery_page_fields(options: dict[str, Any]) -> dict[Any, Any]:
 
 
 class TariffOptionsFlow(PlanSteps, OptionsFlow):
-    """The pages for both fuels. Each return to the menu saves, and reloads the entry once."""
+    """The pages for every service. Each return to the menu saves, and reloads the entry once."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -256,11 +270,13 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         self._service = SERVICE_ELECTRICITY
-        pages = ["tariff_electricity", "tariff_gas"]
+        pages = ["tariff_electricity", "tariff_gas", "tariff_water"]
         if self._sub(SERVICE_ELECTRICITY):
             pages += ["meters", "battery"]
         if self._sub(SERVICE_GAS):
             pages.append("meters_gas")
+        if self._sub(SERVICE_WATER):
+            pages.append("meters_water")
         if self._has_store():
             pages.append("store")
         saved = await self._apply() if self._dirty() else False
@@ -272,6 +288,8 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
                 "saved": "Your changes are saved.\n\n" if saved else "",
                 "electricity_summary": self._tariff_line(SERVICE_ELECTRICITY),
                 "gas_summary": self._tariff_line(SERVICE_GAS),
+                "water_summary": self._tariff_line(SERVICE_WATER),
+                "meters_water_summary": self._meters_line(SERVICE_WATER),
                 "meters_summary": self._meters_line(SERVICE_ELECTRICITY),
                 "meters_gas_summary": self._meters_line(SERVICE_GAS),
                 "battery_summary": battery_line(self._options_of(SERVICE_ELECTRICITY)),
@@ -302,6 +320,11 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
     ) -> ConfigFlowResult:
         return await self._tariff_of(SERVICE_GAS)
 
+    async def async_step_tariff_water(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._tariff_of(SERVICE_WATER)
+
     async def _tariff_of(self, service: str) -> ConfigFlowResult:
         """Choose the plan of one fuel, with the setup pages. A fuel not followed yet is added."""
         self._service = service
@@ -314,15 +337,42 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Choose a different plan, or go back. The sensors keep their names and history."""
+        pages = ["country", "bills", "windows"]
+        if await self._export_choices():
+            pages.append("export")
         return self.async_show_menu(
             step_id="tariff",
-            menu_options=["country", "bills", "windows", "init"],
+            menu_options=[*pages, "init"],
             description_placeholders={
                 "tariff_summary": self._tariff_line(self._service),
                 "bills_summary": bills_line(self._options_of(self._service)),
                 "windows_summary": windows_line(self._options_of(self._service)),
             },
         )
+
+    async def _export_choices(self) -> dict[str, str]:
+        """The export tariffs the followed electricity plan can be paired with, as
+        `country/provider/tariff` to a name. None for another fuel, own rates, a plan of two
+        parts, or a store that cannot be read."""
+        sub = self._sub(SERVICE_ELECTRICITY)
+        if self._service != SERVICE_ELECTRICITY or sub is None:
+            return {}
+        if CONF_MANUAL in sub.data or CONF_SUPPLY_TARIFF in sub.data:
+            return {}
+        country = str(sub.data[CONF_COUNTRY])
+        return await self._export_plans(country)
+
+    async def async_step_export(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """What the household is paid for exported power, and since when."""
+        options = self._options_of(SERVICE_ELECTRICITY)
+        fields = {
+            _suggest(CONF_EXPORT_TARIFF, options): _export_selector(await self._export_choices()),
+            _suggest(CONF_EXPORT_SINCE, options): DateSelector(),
+        }
+        keys = (CONF_EXPORT_TARIFF, CONF_EXPORT_SINCE)
+        return await self._page("export", fields, keys, user_input)
 
     async def _plan_ready(
         self, unique: str, title: str, plan: dict[str, Any]
@@ -361,14 +411,14 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
     async def _bills_page(
         self, step_id: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
-        keys = _BILL_KEYS[:5] if self._service == SERVICE_GAS else _BILL_KEYS
+        keys = _BILL_KEYS[:5] if self._service in ONE_METER_SERVICES else _BILL_KEYS
         fields = self._bill_fields_for(self._service)
         return await self._page(step_id, fields, keys, user_input)
 
     def _bill_fields_for(self, service: str) -> dict[Any, Any]:
         options = self._options_of(service)
         fields = _bill_fields(options)
-        if service != SERVICE_GAS:
+        if service not in ONE_METER_SERVICES:
             fields[_suggest(CONF_CONNECTED_LOAD, options)] = _number("kW")
         return fields
 
@@ -414,9 +464,19 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
     async def async_step_meters_gas(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        self._service = SERVICE_GAS
-        fields = _gas_meter_fields(self._options_of(SERVICE_GAS))
-        return await self._meters_page("meters_gas", fields, _GAS_METER_KEYS, user_input)
+        return await self._one_meter_page(SERVICE_GAS, user_input)
+
+    async def async_step_meters_water(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._one_meter_page(SERVICE_WATER, user_input)
+
+    async def _one_meter_page(
+        self, service: str, user_input: dict[str, Any] | None
+    ) -> ConfigFlowResult:
+        self._service = service
+        fields = _one_meter_fields(self._options_of(service), service)
+        return await self._meters_page(f"meters_{service}", fields, _ONE_METER_KEYS, user_input)
 
     async def _meters_page(
         self,
@@ -515,23 +575,27 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
     ) -> ConfigFlowResult:
         return await self._new_options_page(user_input)
 
+    async def async_step_new_options_water(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._new_options_page(user_input)
+
     async def _new_options_page(self, user_input: dict[str, Any] | None) -> ConfigFlowResult:
         """The new fuel's meters and bill dates, suggested from the Energy dashboard."""
         fuel = self._new_fuel
         assert fuel is not None  # noqa: S101  set by _plan_ready before this page
-        gas = fuel.service == SERVICE_GAS
+        one_meter = fuel.service in ONE_METER_SERVICES
         if user_input is not None:
             fuel.options = _saved_setup(user_input)
             return await self.async_step_init()
-        if gas:
-            suggested = await gas_dashboard_meter(self.hass)
-            fields = {**_gas_meter_fields(suggested), **_bill_fields(suggested)}
+        if one_meter:
+            suggested = await one_meter_dashboard_meter(self.hass, fuel.service)
+            fields = {**_one_meter_fields(suggested, fuel.service), **_bill_fields(suggested)}
         else:
             suggested = await energy_dashboard_meters(self.hass)
             fields = {**_meter_fields(suggested), **_bill_fields(suggested)}
-        return self.async_show_form(
-            step_id="new_options_gas" if gas else "new_options", data_schema=_schema(fields)
-        )
+        step_id = f"new_options_{fuel.service}" if one_meter else "new_options"
+        return self.async_show_form(step_id=step_id, data_schema=_schema(fields))
 
     # -- save ------------------------------------------------------------------------------------
 

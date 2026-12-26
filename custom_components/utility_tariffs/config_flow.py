@@ -38,14 +38,14 @@ from .const import (
     DOMAIN,
     FUEL_TITLES,
     HUB_NAME,
+    ONE_METER_SERVICES,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
-    SERVICE_GAS,
     SERVICES,
 )
-from .energy_suggest import energy_dashboard_meters, gas_dashboard_meter
+from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
 from .migrate import ENTRY_VERSION
-from .option_fields import _bill_fields, _gas_meter_fields, _meter_fields, _saved_setup
+from .option_fields import _bill_fields, _meter_fields, _one_meter_fields, _saved_setup
 from .options_flow import TariffOptionsFlow
 from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, service_data
 from .utility_flow import CustomUtilityFlow
@@ -102,7 +102,7 @@ class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAI
         return country if isinstance(country, str) else None
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Step 1: the first fuel to follow. The other is added later, in Configure."""
+        """Step 1: the first fuel to follow. Others are added later, in Configure."""
         await self.async_set_unique_id(DOMAIN, raise_on_progress=False)
         if self._async_current_entries():
             return self.async_abort(reason="single_instance_allowed")
@@ -176,14 +176,20 @@ class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAI
         """The same page for gas: one meter and the bill dates, with gas wording."""
         return await self._options_page("options_gas", user_input)
 
+    async def async_step_options_water(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The same page for water."""
+        return await self._options_page("options_water", user_input)
+
     async def _options_page(
         self, step_id: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
         if user_input is not None:
             return self._save(*self._pending, options=_saved_setup(user_input))
-        if self._service == SERVICE_GAS:
-            suggested = await gas_dashboard_meter(self.hass)
-            fields = {**_gas_meter_fields(suggested), **_bill_fields(suggested)}
+        if self._service in ONE_METER_SERVICES:
+            suggested = await one_meter_dashboard_meter(self.hass, self._service)
+            fields = {**_one_meter_fields(suggested, self._service), **_bill_fields(suggested)}
         else:
             suggested = await energy_dashboard_meters(self.hass)
             fields = {**_meter_fields(suggested), **_bill_fields(suggested)}
@@ -206,8 +212,8 @@ class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAI
                 return self._save(unique, title, plan)
             return await self.async_step_switch_day()
         self._pending = (unique, title, plan)
-        if self._service == SERVICE_GAS:
-            return await self.async_step_options_gas()
+        if self._service in ONE_METER_SERVICES:
+            return await self._options_page(f"options_{self._service}", None)
         return await self.async_step_options()
 
     async def async_step_switch_day(

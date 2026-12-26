@@ -11,6 +11,8 @@ from .const import (
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_EXPORT_ENERGY,
     CONF_IMPORT_ENERGY,
+    SERVICE_GAS,
+    SERVICE_WATER,
 )
 
 
@@ -32,12 +34,16 @@ async def energy_dashboard_meters(hass: HomeAssistant) -> dict[str, str]:
     return {key: value for key, value in found.items() if value}
 
 
-async def gas_dashboard_meter(hass: HomeAssistant) -> dict[str, str]:
-    """The Energy dashboard's gas meter, when it counts in kWh as the bill reads it."""
+# The units the bill can read of each one-meter service, as a sensor names them.
+_UNITS = {SERVICE_GAS: ("kWh",), SERVICE_WATER: ("m\u00b3", "L")}
+
+
+async def one_meter_dashboard_meter(hass: HomeAssistant, service: str) -> dict[str, str]:
+    """The Energy dashboard's gas or water meter, when it counts in a unit the bill reads."""
     for source in await _sources(hass):
-        entity = source.get("stat_energy_from", "") if source.get("type") == "gas" else ""
+        entity = source.get("stat_energy_from", "") if source.get("type") == service else ""
         state = hass.states.get(entity) if entity else None
-        if state is not None and state.attributes.get("unit_of_measurement") == "kWh":
+        if state is not None and state.attributes.get("unit_of_measurement") in _UNITS[service]:
             return {CONF_IMPORT_ENERGY: entity}
     return {}
 

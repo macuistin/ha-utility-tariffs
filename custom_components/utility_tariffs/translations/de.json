@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Dienst wählen",
-        "description": "Schritt 1. Wähle den ersten Dienst, den du verfolgen willst. Den anderen kannst du danach unter Konfigurieren hinzufügen.",
+        "description": "Schritt 1. Wähle den ersten Dienst, den du verfolgen willst. Die anderen kannst du danach unter Konfigurieren hinzufügen.",
         "data": {
           "service": "Dienst"
         },
@@ -200,6 +200,32 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "options_water": {
+        "title": "Dein Wasserzähler und deine Rechnung",
+        "description": "Beides ist optional und kann später in den Optionen geändert werden. Ein Zähler ist ein Sensor in m³ oder Litern, der nur steigt, etwa der Gesamtstand deines Wasserzählers. Ein Wasserzähler aus deinem Energie-Dashboard wird vorgeschlagen, wenn er in m³ oder Litern zählt. Ohne Zähler siehst du nur Preise.",
+        "data": {
+          "import_energy_entity": "Verbrauchtes Wasser",
+          "history_start": "Beginn des Verlaufs",
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "signed_up_on": "Angemeldet am",
+          "conditions": "Was Sie haben oder tun",
+          "bill_months": "Monate pro Abrechnung",
+          "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in m³ oder Litern, der nur steigt. Wird jede Minute gelesen.",
+          "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
+          "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
+          "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "reconfigure": {
         "title": "Tarif wählen",
         "description": "Welcher Tarif soll einem anderen Tarifangebot folgen?",
@@ -351,7 +377,7 @@
     "abort": {
       "cannot_connect": "Der Tarifspeicher konnte nicht gelesen werden. Prüfe die Verbindung und versuche es erneut.",
       "no_tariffs": "Dieser Anbieter hat keinen Tarif mit heute gültigen Preisen.",
-      "single_instance_allowed": "Utility Tariffs ist bereits eingerichtet. Öffne Konfigurieren, um Gas oder Strom hinzuzufügen oder einen Tarif zu ändern.",
+      "single_instance_allowed": "Utility Tariffs ist bereits eingerichtet. Öffne Konfigurieren, um Gas, Wasser oder Strom hinzuzufügen oder einen Tarif zu ändern.",
       "already_configured": "Dieser Tarif ist bereits eingerichtet.",
       "reconfigure_successful": "Der Tarif wurde geändert. Die Sensoren behalten ihre Namen und ihren Verlauf.",
       "no_tariff": "Es wird noch kein Tarif verfolgt.",
@@ -735,6 +761,60 @@
       },
       "saving_365_days": {
         "name": "Ersparnis, letzte 365 Tage"
+      },
+      "water_import_price": {
+        "name": "Wasserpreis"
+      },
+      "water_import_band": {
+        "name": "Wassertarifstufe"
+      },
+      "water_next_import_price": {
+        "name": "Nächster Wasserpreis"
+      },
+      "water_previous_import_price": {
+        "name": "Vorheriger Wasserpreis"
+      },
+      "water_import_price_rating": {
+        "name": "Bewertung des Wasserpreises"
+      },
+      "water_lowest_import_price_today": {
+        "name": "Niedrigster Wasserpreis heute"
+      },
+      "water_highest_import_price_today": {
+        "name": "Höchster Wasserpreis heute"
+      },
+      "water_average_import_price_today": {
+        "name": "Durchschnittlicher Wasserpreis heute"
+      },
+      "water_period_import": {
+        "name": "Wasserverbrauch in diesem Abrechnungszeitraum"
+      },
+      "water_import_band_price": {
+        "name": "Wasserpreis: {band}"
+      },
+      "water_lowest_import_price_tomorrow": {
+        "name": "Niedrigster Wasserpreis morgen"
+      },
+      "water_highest_import_price_tomorrow": {
+        "name": "Höchster Wasserpreis morgen"
+      },
+      "water_average_import_price_tomorrow": {
+        "name": "Durchschnittlicher Wasserpreis morgen"
+      },
+      "water_lowest_price_time_today": {
+        "name": "Zeitpunkt des niedrigsten Wasserpreises heute"
+      },
+      "water_lowest_price_time_tomorrow": {
+        "name": "Zeitpunkt des niedrigsten Wasserpreises morgen"
+      },
+      "water_highest_price_time_today": {
+        "name": "Zeitpunkt des höchsten Wasserpreises heute"
+      },
+      "water_highest_price_time_tomorrow": {
+        "name": "Zeitpunkt des höchsten Wasserpreises morgen"
+      },
+      "water_import_price_percent_of_highest": {
+        "name": "Wasserpreis als Anteil des heutigen Höchstpreises"
       }
     },
     "binary_sensor": {
@@ -777,8 +857,10 @@
         "menu_options": {
           "tariff_electricity": "Stromtarif",
           "tariff_gas": "Gastarif",
+          "tariff_water": "Wassertarif",
           "meters": "Energiezähler",
           "meters_gas": "Gaszähler",
+          "meters_water": "Wasserzähler",
           "battery": "Batterie",
           "store": "Tarifspeicher",
           "done": "Fertig"
@@ -786,8 +868,10 @@
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
+          "tariff_water": "{water_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
+          "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
           "store": "{store_summary}",
           "done": "Konfigurieren schließen. Alles, was hier angezeigt wird, ist bereits gespeichert."
@@ -800,7 +884,8 @@
           "country": "Anderen Tarif wählen",
           "bills": "Abrechnungen",
           "windows": "Günstige und teure Zeitfenster",
-          "init": "Zurück"
+          "init": "Zurück",
+          "export": "Verkaufspreis (Einspeisetarif)"
         }
       },
       "meters": {
@@ -835,6 +920,24 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh, der nur steigt. Wird jede Minute gelesen.",
+          "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
+          "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "meters_water": {
+        "title": "Wasserzähler",
+        "description": "Ein Zähler ist ein Sensor in m³ oder Litern, der nur steigt, etwa der Gesamtstand deines Wasserzählers. Lass ihn leer, um nur Preise anzuzeigen.",
+        "data": {
+          "import_energy_entity": "Verbrauchtes Wasser",
+          "history_start": "Beginn des Verlaufs",
+          "backfill_now": "Verlauf jetzt auffüllen",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in m³ oder Litern, der nur steigt. Wird jede Minute gelesen.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1091,6 +1194,32 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "new_options_water": {
+        "title": "Wasserzähler und Rechnung für den neuen Tarif",
+        "description": "Beides ist optional und kann später geändert werden. Ein Wasserzähler aus deinem Energie-Dashboard wird vorgeschlagen, wenn er in m³ oder Litern zählt.",
+        "data": {
+          "import_energy_entity": "Verbrauchtes Wasser",
+          "history_start": "Beginn des Verlaufs",
+          "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
+          "signed_up_on": "Angemeldet am",
+          "conditions": "Was Sie haben oder tun",
+          "bill_months": "Monate pro Abrechnung",
+          "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in m³ oder Litern, der nur steigt. Wird jede Minute gelesen.",
+          "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
+          "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
+          "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
+          "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "plan_bills": {
         "title": "Abrechnungen für diesen Tarif",
         "description": "Wann eine Abrechnung beginnt und wie lange sie dauert, für den soeben gewählten Tarif. Du findest die Angaben auf der Rechnung deines Anbieters. Bleibt das Feld leer, gelten die Angaben des Tarifs.",
@@ -1109,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
+        }
+      },
+      "export": {
+        "title": "Verkaufspreis",
+        "description": "Wählen Sie, was Sie für ins Netz eingespeisten Strom erhalten. Leer lassen, um den Tarif des Plans zu behalten.",
+        "data": {
+          "export_tariff": "Einspeisetarif",
+          "export_started_on": "Vertragsbeginn"
+        },
+        "data_description": {
+          "export_started_on": "Nur nötig, wenn sich der Preis mit dem Alter des Vertrags ändert. Ohne Datum gilt der erste Preis."
         }
       }
     },
@@ -1137,7 +1277,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
         },
         "duration": {
           "name": "Dauer",
@@ -1179,7 +1319,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
         },
         "utility": {
           "name": "Utility name",
@@ -1237,7 +1377,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
         },
         "utility": {
           "name": "Utility name",
@@ -1279,7 +1419,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
         },
         "start": {
           "name": "Beginn",
@@ -1305,7 +1445,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
         },
         "utility": {
           "name": "Utility name",
@@ -1323,7 +1463,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
         },
         "start": {
           "name": "Erster Tag",
@@ -1345,7 +1485,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
         },
         "utility": {
           "name": "Utility name",
@@ -1371,7 +1511,7 @@
         },
         "service": {
           "name": "Dienst",
-          "description": "Welcher Tarif verwendet wird: Strom oder Gas. Strom, wenn nicht angegeben."
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
         },
         "start": {
           "name": "Erster Tag",
@@ -1502,6 +1642,7 @@
       "options": {
         "electricity": "Strom",
         "gas": "Gas",
+        "water": "Wasser",
         "custom": "Your own utility"
       }
     },

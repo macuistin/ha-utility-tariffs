@@ -24,6 +24,7 @@ from utility_tariffs_lib.tariff import (
 )
 
 from .const import CONF_CONDITIONS, CONF_SIGNED_UP_ON
+from .export_plan import with_export_terms
 from .units import price_unit
 
 
@@ -47,11 +48,13 @@ def with_discounts(revisions: Sequence[Revision], options: Mapping[str, Any]) ->
     held = conditions_of(options)
     start = signed_up_on(options)
     if start is None:
-        return [
+        priced = [
             Revision(r.first_day, discount_revisions(r.definition, r.first_day, held)[0].definition)
             for r in revisions
         ]
-    return list(apply_discounts(revisions, start, held))
+    else:
+        priced = list(apply_discounts(revisions, start, held))
+    return with_export_terms(priced, revisions, options)
 
 
 ENDING_DAYS = 14  # a discount ending this soon is raised, as a plan that is about to end is
@@ -78,9 +81,16 @@ def discount_end(
     months = {m for revision in revisions for m in terms_of(revision.definition)}
     for day in sorted(add_months(start, m) for m in months):
         standard = next((r for r in revisions if r.first_day == day), None)
-        if day > today and standard is not None:
+        if day > today and standard is not None and _import_changes(revisions, standard):
             return DiscountEnd(day, standard)
     return None
+
+
+def _import_changes(revisions: Sequence[Revision], standard: Revision) -> bool:
+    """Whether the bill changes on this day, so a step in the export price is not called the end of
+    a discount."""
+    before = [r for r in revisions if r.first_day < standard.first_day]
+    return not before or before[-1].definition.total != standard.definition.total
 
 
 def ends_soon(end: DiscountEnd | None, today: date) -> bool:

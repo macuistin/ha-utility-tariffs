@@ -8,7 +8,7 @@ theme, with a published plan as the example.
 ```mermaid
 flowchart TD
     A[Settings, Devices & services,<br/>Add integration] --> B[Choose Utility Tariffs]
-    B --> C[Electricity or gas]
+    B --> C[Electricity, gas or water]
     C --> D[Country]
     D --> F[Supplier and plan,<br/>or Type in my own rates]
     F -->|A plan| G{Prices differ<br/>by area?}
@@ -24,7 +24,7 @@ flowchart TD
 
    ![Add integration](images/setup-1-add-integration.png)
 
-2. Choose the first service to follow, electricity or gas. The other one can be added afterwards
+2. Choose the first service to follow: electricity, gas, water or a utility of your own. Others can be added afterwards
    from Configure.
 
    ![Choose a service](images/setup-2-service.png)

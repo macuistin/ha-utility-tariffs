@@ -41,6 +41,8 @@ from .const import (
     CONF_TYPICAL_PER,
     DEFAULT_TYPICAL_PER,
     MAX_BILL_START_DAY,
+    SERVICE_GAS,
+    SERVICE_WATER,
     TYPICAL_PER,
 )
 
@@ -59,9 +61,14 @@ _NUMBERS = {
 }
 
 
-def _gas_meter_fields(options: Any) -> dict[Any, Any]:
-    """Gas has one meter, what the home used, and no battery."""
-    meter = EntitySelector(EntitySelectorConfig(domain="sensor", device_class="energy"))
+# What the meter of a one-meter service is, and what a typical use of it is counted in.
+_ONE_METER = {SERVICE_GAS: ("energy", "kWh"), SERVICE_WATER: ("water", "m\u00b3")}
+
+
+def _one_meter_fields(options: Any, service: str) -> dict[Any, Any]:
+    """Gas and water have one meter, what the home used, and no battery."""
+    device_class, unit = _ONE_METER[service]
+    meter = EntitySelector(EntitySelectorConfig(domain="sensor", device_class=device_class))
     return {
         vol.Optional(
             CONF_IMPORT_ENERGY, description={"suggested_value": options.get(CONF_IMPORT_ENERGY)}
@@ -69,7 +76,7 @@ def _gas_meter_fields(options: Any) -> dict[Any, Any]:
         vol.Optional(
             CONF_HISTORY_START, description={"suggested_value": options.get(CONF_HISTORY_START)}
         ): DateSelector(),
-        **typical_fields(options, "kWh"),
+        **typical_fields(options, unit),
     }
 
 

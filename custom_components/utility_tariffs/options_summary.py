@@ -21,7 +21,7 @@ from .const import (
     CONF_MANUAL,
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
-    SERVICE_GAS,
+    ONE_METER_SERVICES,
 )
 
 NOT_SET = "not set"
@@ -40,7 +40,7 @@ def tariff_line(title: str, data: Mapping[str, Any], staged: str | None) -> str:
 def meters_line(options: Mapping[str, Any], service: str) -> str:
     keys = (
         (("import", CONF_IMPORT_ENERGY),)
-        if service == SERVICE_GAS
+        if service in ONE_METER_SERVICES
         else (
             ("import", CONF_IMPORT_ENERGY),
             ("export", CONF_EXPORT_ENERGY),

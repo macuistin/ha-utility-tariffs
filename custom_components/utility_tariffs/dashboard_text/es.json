@@ -200,5 +200,6 @@
   "{{ tail }} a month</text>": "{{ tail }} al mes</text>",
   "{{ way.dear_kwh }} kWh a month is bought at the dear rate. Moving {{ way.moved_kwh }} kWh of it saves this much.": "Se compran {{ way.dear_kwh }} kWh al mes en el tramo caro. Mover {{ way.moved_kwh }} kWh de ellos ahorra esta cantidad.",
   "}} saved each day": "}} ahorrado cada día",
-  "}} to {{ b.strftime('%H:%M')": "}} a {{ b.strftime('%H:%M')"
+  "}} to {{ b.strftime('%H:%M')": "}} a {{ b.strftime('%H:%M')",
+  "Water": "Agua"
 }

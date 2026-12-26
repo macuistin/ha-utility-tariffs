@@ -200,5 +200,6 @@
   "{{ tail }} a month</text>": "{{ tail }} om måneden</text>",
   "{{ way.dear_kwh }} kWh a month is bought at the dear rate. Moving {{ way.moved_kwh }} kWh of it saves this much.": "{{ way.dear_kwh }} kWh om måneden købes til den dyre sats. At flytte {{ way.moved_kwh }} kWh af det sparer så meget.",
   "}} saved each day": "}} sparet hver dag",
-  "}} to {{ b.strftime('%H:%M')": "}} til {{ b.strftime('%H:%M')"
+  "}} to {{ b.strftime('%H:%M')": "}} til {{ b.strftime('%H:%M')",
+  "Water": "Vand"
 }

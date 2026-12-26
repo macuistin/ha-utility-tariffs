@@ -12,6 +12,7 @@ find_window:
           options:
             - electricity
             - gas
+            - water
             - custom
           translation_key: service
     utility:
@@ -64,6 +65,7 @@ find_cheapest_slots:
           options:
             - electricity
             - gas
+            - water
             - custom
           translation_key: service
     utility:
@@ -140,6 +142,7 @@ check_bill:
           options:
             - electricity
             - gas
+            - water
             - custom
           translation_key: service
     utility:
@@ -195,6 +198,7 @@ get_prices:
           options:
             - electricity
             - gas
+            - water
             - custom
           translation_key: service
     utility:
@@ -222,6 +226,7 @@ bill_summary:
           options:
             - electricity
             - gas
+            - water
             - custom
           translation_key: service
     utility:
@@ -243,6 +248,7 @@ backfill:
           options:
             - electricity
             - gas
+            - water
             - custom
           translation_key: service
     utility:
@@ -267,6 +273,7 @@ import_usage:
           options:
             - electricity
             - gas
+            - water
             - custom
           translation_key: service
     utility:
@@ -297,6 +304,7 @@ rebuild_prices:
           options:
             - electricity
             - gas
+            - water
             - custom
           translation_key: service
     utility:
