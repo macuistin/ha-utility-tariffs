@@ -120,6 +120,8 @@ MAX_LOW_PERCENTILE = 49
 MIN_HIGH_PERCENTILE = 51
 
 CONF_IMPORT_ENERGY = "import_energy_entity"  # the user's meter: kWh imported, only ever rising
+CONF_EXPORT_TARIFF = "export_tariff"  # "country/provider/tariff" picked to sell power
+CONF_EXPORT_SINCE = "export_started_on"  # the day the sell contract began
 CONF_EXPORT_ENERGY = "export_energy_entity"  # the user's meter: kWh exported, only ever rising
 CONF_HOUSE_ENERGY = "house_energy_entity"  # the whole home's energy use, kWh only ever rising
 CONF_BATTERY_DISCHARGE_ENERGY = "battery_discharge_energy_entity"  # kWh taken out of the battery

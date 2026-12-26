@@ -129,6 +129,7 @@ standing charge.
 | **Cheaper plans** | Your last bill re-priced under every other plan in your country and area |
 | **Gas** | One gas plan beside your electricity plan, with its own price, bill and device |
 | **Water** | One water plan, with stepped prices, a meter in m³ or litres and bills of two months or longer |
+| **Selling price** | Pick the export tariff you sell with, and the day that contract started, where the store holds export tariffs |
 | **Energy dashboard** | Price entities, and cost and compensation statistics with the standing charge in them |
 | **Your own tariffs** | Flat, day and night, peak and timed rates typed in for a plan the store does not hold, and utilities of your own priced per kWh, cubic metre, litre, kilogram or item, each with its own dated price changes, bill and dashboard tab |
 | **Works offline** | Tariffs and prices are held on disk, so sensors keep moving when the store cannot be reached |

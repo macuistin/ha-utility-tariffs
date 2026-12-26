@@ -884,7 +884,8 @@
           "country": "Choisir une autre offre",
           "bills": "Factures",
           "windows": "Périodes bon marché et chères",
-          "init": "Retour"
+          "init": "Retour",
+          "export": "Prix de vente (tarif d'injection)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite). Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
+        }
+      },
+      "export": {
+        "title": "Prix de vente",
+        "description": "Choisissez ce qui vous est payé pour l'électricité injectée sur le réseau. Laissez vide pour garder celui de l'offre.",
+        "data": {
+          "export_tariff": "Tarif d'injection",
+          "export_started_on": "Début du contrat"
+        },
+        "data_description": {
+          "export_started_on": "Utile seulement si le prix change avec l'ancienneté du contrat. Sans date, le premier prix est utilisé."
         }
       }
     },

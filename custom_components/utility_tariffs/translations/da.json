@@ -884,7 +884,8 @@
           "country": "Vælg en anden plan",
           "bills": "Regninger",
           "windows": "Billige og dyre tidsrum",
-          "init": "Tilbage"
+          "init": "Tilbage",
+          "export": "Salgspris (eksporttarif)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
+        }
+      },
+      "export": {
+        "title": "Salgspris",
+        "description": "Vælg, hvad du får for strøm, du sender til elnettet. Lad feltet stå tomt for at beholde planens.",
+        "data": {
+          "export_tariff": "Eksporttarif",
+          "export_started_on": "Aftalens start"
+        },
+        "data_description": {
+          "export_started_on": "Kun nødvendig, når prisen ændrer sig med aftalens alder. Uden dato bruges den første pris."
         }
       }
     },

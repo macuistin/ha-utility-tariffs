@@ -884,7 +884,8 @@
           "country": "Anderen Tarif wählen",
           "bills": "Abrechnungen",
           "windows": "Günstige und teure Zeitfenster",
-          "init": "Zurück"
+          "init": "Zurück",
+          "export": "Verkaufspreis (Einspeisetarif)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
+        }
+      },
+      "export": {
+        "title": "Verkaufspreis",
+        "description": "Wählen Sie, was Sie für ins Netz eingespeisten Strom erhalten. Leer lassen, um den Tarif des Plans zu behalten.",
+        "data": {
+          "export_tariff": "Einspeisetarif",
+          "export_started_on": "Vertragsbeginn"
+        },
+        "data_description": {
+          "export_started_on": "Nur nötig, wenn sich der Preis mit dem Alter des Vertrags ändert. Ohne Datum gilt der erste Preis."
         }
       }
     },

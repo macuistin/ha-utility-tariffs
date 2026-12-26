@@ -35,7 +35,8 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from .fuel import Fuel
-    from .helper.store_access import PriceStoreAccess, TariffStoreAccess
+from .export_plan import export_of
+from .helper.store_access import PriceStoreAccess, TariffStoreAccess
 
 _LOGGER = logging.getLogger(__name__)
 FEED_PAST_DAYS = 28  # what a high and a low price look like is read from this many past days
@@ -94,7 +95,9 @@ class PlanReader:
             )]
             for day in dict.fromkeys(starts):
                 found.append(
-                    Revision(day, await self._access.async_definition(*where, day, area=area))
+                    Revision(day, await self._access.async_definition(
+                        *where, day, area=area, export=export_of(self._fuel.data)
+                    ))
                 )
         except STORE_ERRORS as err:
             _LOGGER.warning("The tariff's earlier prices could not be read: %s", err)
@@ -145,6 +148,7 @@ class PlanReader:
             for first_day, _number in starts:
                 later = await self._access.async_definition(
                     country, provider, tariff, first_day, area=area,
+                    export=None if plan else export_of(entry),
                 )
                 found.append(Revision(first_day, later))
         except STORE_ERRORS as err:

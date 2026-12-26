@@ -884,7 +884,8 @@
           "country": "Choose a different plan",
           "bills": "Bills",
           "windows": "Cheap and dear windows",
-          "init": "Back"
+          "init": "Back",
+          "export": "Selling price (export tariff)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
+        }
+      },
+      "export": {
+        "title": "Selling price",
+        "description": "Pick what you are paid for power you send to the grid. Leave it empty to keep the plan's own.",
+        "data": {
+          "export_tariff": "Export tariff",
+          "export_started_on": "Contract started"
+        },
+        "data_description": {
+          "export_started_on": "Only needed where the price changes with the age of the contract. Without it, the first price is used."
         }
       }
     },

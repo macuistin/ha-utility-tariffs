@@ -884,7 +884,8 @@
           "country": "Kies een ander contract",
           "bills": "Rekeningen",
           "windows": "Goedkope en dure vensters",
-          "init": "Terug"
+          "init": "Terug",
+          "export": "Verkoopprijs (terugleveringstarief)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
+        }
+      },
+      "export": {
+        "title": "Verkoopprijs",
+        "description": "Kies wat u krijgt voor stroom die u aan het net levert. Laat leeg om dat van het contract te houden.",
+        "data": {
+          "export_tariff": "Terugleveringstarief",
+          "export_started_on": "Begin van het contract"
+        },
+        "data_description": {
+          "export_started_on": "Alleen nodig als de prijs verandert met de ouderdom van het contract. Zonder datum geldt de eerste prijs."
         }
       }
     },

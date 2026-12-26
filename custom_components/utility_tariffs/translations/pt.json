@@ -884,7 +884,8 @@
           "country": "Escolher outro plano",
           "bills": "Faturas",
           "windows": "Janelas baratas e caras",
-          "init": "Voltar"
+          "init": "Voltar",
+          "export": "Preço de venda (tarifa de exportação)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada). Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
+        }
+      },
+      "export": {
+        "title": "Preço de venda",
+        "description": "Escolha o que recebe pela energia que envia para a rede. Deixe vazio para manter a do plano.",
+        "data": {
+          "export_tariff": "Tarifa de exportação",
+          "export_started_on": "Início do contrato"
+        },
+        "data_description": {
+          "export_started_on": "Só é preciso quando o preço muda com a idade do contrato. Sem data, usa-se o primeiro preço."
         }
       }
     },

@@ -884,7 +884,8 @@
           "country": "Scegli un'altra offerta",
           "bills": "Bollette",
           "windows": "Finestre economiche e care",
-          "init": "Indietro"
+          "init": "Indietro",
+          "export": "Prezzo di vendita (tariffa di immissione)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
+        }
+      },
+      "export": {
+        "title": "Prezzo di vendita",
+        "description": "Scegli quanto ti viene pagata l'energia immessa in rete. Lascia vuoto per mantenere quella del piano.",
+        "data": {
+          "export_tariff": "Tariffa di immissione",
+          "export_started_on": "Inizio del contratto"
+        },
+        "data_description": {
+          "export_started_on": "Serve solo se il prezzo cambia con l'età del contratto. Senza data si usa il primo prezzo."
         }
       }
     },

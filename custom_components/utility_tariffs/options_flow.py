@@ -21,13 +21,16 @@ from typing import Any
 import voluptuous as vol
 from homeassistant.config_entries import ConfigFlowResult, ConfigSubentry, OptionsFlow
 from homeassistant.helpers.selector import (
+    DateSelector,
     EntitySelector,
     EntitySelectorConfig,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
+    SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
+    SelectSelectorMode,
 )
 
 from .backfill import async_fill_history
@@ -48,7 +51,10 @@ from .const import (
     CONF_CONDITIONS,
     CONF_CONNECTED_LOAD,
     CONF_CORRECTIONS,
+    CONF_COUNTRY,
     CONF_EXPORT_ENERGY,
+    CONF_EXPORT_SINCE,
+    CONF_EXPORT_TARIFF,
     CONF_HISTORY_START,
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
@@ -56,6 +62,7 @@ from .const import (
     CONF_MAX_METER_KW,
     CONF_REFRESH_NOW,
     CONF_SIGNED_UP_ON,
+    CONF_SUPPLY_TARIFF,
     CONF_TYPICAL_AMOUNT,
     CONF_TYPICAL_PER,
     CONF_WINDOW_MINUTES,
@@ -145,6 +152,11 @@ def _number(unit: str | None = None) -> Any:
     if unit:
         config["unit_of_measurement"] = unit
     return NumberSelector(config)
+
+
+def _export_selector(choices: dict[str, str]) -> Any:
+    items = [SelectOptionDict(value=value, label=name) for value, name in choices.items()]
+    return SelectSelector(SelectSelectorConfig(options=items, mode=SelectSelectorMode.DROPDOWN))
 
 
 def _suggest(key: str, options: Any) -> Any:
@@ -325,15 +337,42 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Choose a different plan, or go back. The sensors keep their names and history."""
+        pages = ["country", "bills", "windows"]
+        if await self._export_choices():
+            pages.append("export")
         return self.async_show_menu(
             step_id="tariff",
-            menu_options=["country", "bills", "windows", "init"],
+            menu_options=[*pages, "init"],
             description_placeholders={
                 "tariff_summary": self._tariff_line(self._service),
                 "bills_summary": bills_line(self._options_of(self._service)),
                 "windows_summary": windows_line(self._options_of(self._service)),
             },
         )
+
+    async def _export_choices(self) -> dict[str, str]:
+        """The export tariffs the followed electricity plan can be paired with, as
+        `country/provider/tariff` to a name. None for another fuel, own rates, a plan of two
+        parts, or a store that cannot be read."""
+        sub = self._sub(SERVICE_ELECTRICITY)
+        if self._service != SERVICE_ELECTRICITY or sub is None:
+            return {}
+        if CONF_MANUAL in sub.data or CONF_SUPPLY_TARIFF in sub.data:
+            return {}
+        country = str(sub.data[CONF_COUNTRY])
+        return await self._export_plans(country)
+
+    async def async_step_export(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """What the household is paid for exported power, and since when."""
+        options = self._options_of(SERVICE_ELECTRICITY)
+        fields = {
+            _suggest(CONF_EXPORT_TARIFF, options): _export_selector(await self._export_choices()),
+            _suggest(CONF_EXPORT_SINCE, options): DateSelector(),
+        }
+        keys = (CONF_EXPORT_TARIFF, CONF_EXPORT_SINCE)
+        return await self._page("export", fields, keys, user_input)
 
     async def _plan_ready(
         self, unique: str, title: str, plan: dict[str, Any]

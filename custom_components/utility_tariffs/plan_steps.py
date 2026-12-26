@@ -151,6 +151,17 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         _LOGGER.warning("The tariff store could not be read for %s: %r", self._service, err)
         return self.async_abort(reason="cannot_connect")
 
+    async def _export_plans(self, country: str) -> dict[str, str]:
+        """The export tariffs sold in a country today, as `country/provider/tariff` to a name.
+        None when the store cannot be read, so the rest of the menu still works."""
+        access = store_access(self.hass, SERVICE_ELECTRICITY)
+        try:
+            sold = await access.async_export_tariffs(country, dt_util.now().date())
+        except STORE_ERRORS as err:
+            _LOGGER.warning("The export tariffs could not be read: %r", err)
+            return {}
+        return {f"{country}/{target}": name for target, name in sold.items()}
+
     async def async_step_country(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:

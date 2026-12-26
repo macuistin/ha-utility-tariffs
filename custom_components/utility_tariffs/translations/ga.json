@@ -884,7 +884,8 @@
           "country": "Roghnaigh plean difriúil",
           "bills": "Billí",
           "windows": "Fuinneoga saora agus daora",
-          "init": "Ar ais"
+          "init": "Ar ais",
+          "export": "Praghas díola (taraif easpórtála)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
+        }
+      },
+      "export": {
+        "title": "Praghas díola",
+        "description": "Roghnaigh an méid a íoctar leat as cumhacht a sheolann tú chuig an ngreille. Fág folamh é chun ceann an phlean a choinneáil.",
+        "data": {
+          "export_tariff": "Taraif easpórtála",
+          "export_started_on": "Tús an chonartha"
+        },
+        "data_description": {
+          "export_started_on": "Níl sé ag teastáil ach nuair a athraíonn an praghas le haois an chonartha. Gan é, úsáidtear an chéad phraghas."
         }
       }
     },

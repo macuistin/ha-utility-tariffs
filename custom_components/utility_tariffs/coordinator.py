@@ -58,6 +58,7 @@ from .const import (
 )
 from .day_classes import DayClasses, EventCalendar, class_lists, classes_on
 from .discounts import DiscountEnd, discount_end, with_discounts
+from .export_plan import export_of
 from .freshness import STATUS_CURRENT, STATUS_ENDED, plan_status
 from .fuel import Fuel
 from .helper.service_access import refresh_delay_for
@@ -485,7 +486,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         holidays_known = True
         definition = await self._access.async_definition(
             entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], today,
-            area=entry[CONF_AREA],
+            area=entry[CONF_AREA], export=export_of(entry),
         )
         try:
             await self._access.async_is_holiday(entry[CONF_COUNTRY], definition.region)

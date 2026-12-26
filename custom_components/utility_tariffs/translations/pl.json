@@ -884,7 +884,8 @@
           "country": "Wybierz inny plan",
           "bills": "Rachunki",
           "windows": "Tanie i drogie okna",
-          "init": "Wstecz"
+          "init": "Wstecz",
+          "export": "Cena sprzedaży (taryfa eksportowa)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej). Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
+        }
+      },
+      "export": {
+        "title": "Cena sprzedaży",
+        "description": "Wybierz, ile dostajesz za prąd oddany do sieci. Zostaw puste, aby zachować taryfę z planu.",
+        "data": {
+          "export_tariff": "Taryfa eksportowa",
+          "export_started_on": "Początek umowy"
+        },
+        "data_description": {
+          "export_started_on": "Potrzebne tylko, gdy cena zmienia się z wiekiem umowy. Bez daty stosowana jest pierwsza cena."
         }
       }
     },

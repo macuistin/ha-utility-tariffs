@@ -28,6 +28,14 @@ with a line saying what is set now. Open a page, change it and you come back to 
 Two tick boxes on the Tariff store page act once and are not saved: **Read the tariff store again now** and
 **Delete the saved tariff files first**. See [how the tariffs are kept current](tariff-store.md).
 
+## Selling price
+
+Where the store holds export tariffs for your country, **Electricity tariff** in Configure has a **Selling price** page. Choose what you are paid for the power you send to the grid. Left empty, the plan's own export price applies.
+
+**Contract started** is the day your agreement to sell began, which is often not the day you joined your supplier. It is only needed where the price changes with the age of the contract, for example 20 a kWh for four years and 7 after that. Without it, the first price is used. Following such a change needs a tariff library that holds it, which this version does not require yet.
+
+The page is not offered for your own rates, which have their own export price, or for a plan made of a network and a supply part.
+
 ## Bill dates
 
 In the integration's options you can set the day of the month a bill starts (1 to 28) and how many

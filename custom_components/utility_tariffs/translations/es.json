@@ -884,7 +884,8 @@
           "country": "Elegir otro plan",
           "bills": "Facturas",
           "windows": "Franjas baratas y caras",
-          "init": "Atrás"
+          "init": "Atrás",
+          "export": "Precio de venta (tarifa de exportación)"
         }
       },
       "meters": {
@@ -1237,6 +1238,17 @@
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "connected_load_kw": "Solo para una tarifa que cobra por kW de potencia contratada (autorizada). La encuentras en tu factura o en el contrato de suministro. Sin ella, esa tarifa no muestra factura."
+        }
+      },
+      "export": {
+        "title": "Precio de venta",
+        "description": "Elige lo que te pagan por la energía que envías a la red. Déjalo vacío para mantener la del plan.",
+        "data": {
+          "export_tariff": "Tarifa de exportación",
+          "export_started_on": "Inicio del contrato"
+        },
+        "data_description": {
+          "export_started_on": "Solo hace falta si el precio cambia con la antigüedad del contrato. Sin fecha se usa el primer precio."
         }
       }
     },
