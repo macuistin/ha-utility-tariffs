@@ -158,11 +158,11 @@ meter, the real bill replaces the estimate.
 Open the integration, choose the three dots, then **Reconfigure** (or use the Electricity tariff or
 Gas tariff page in Configure), and pick another country, supplier, plan or area. The sensors keep their entity IDs, history and place in the Energy
 dashboard and your automations, and the saved energy history is priced again under the new plan.
-## One integration, two tariffs
+## One integration, a tariff for each service
 
 Utility Tariffs is one integration entry. Under it sit the tariffs you follow: an **Electricity
-tariff** and a **Gas tariff**, each with its own device. The device row shows the supplier and plan.
-Add the second fuel from Configure. Removing a tariff from the integration page removes its
+tariff**, a **Gas tariff** and a **Water tariff**, each with its own device. The device row shows the supplier and plan.
+Add another service from Configure. Removing a tariff from the integration page removes its
 device, sensors and saved history. One tariff of each service is followed.
 
 The electricity device is always called Electricity tariff and the gas device Gas tariff, whatever
