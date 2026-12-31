@@ -118,7 +118,9 @@ async def test_the_hours_of_a_shape_can_be_changed(
     hass: HomeAssistant, use_store: Callable[..., Path]
 ) -> None:
     result = await _to_shape(hass, "peak_offpeak")
-    shown = {str(key): key.default() for key in result["data_schema"].schema}
+    shown = {
+        str(key): key.default() for key in result["data_schema"].schema if callable(key.default)
+    }
     assert (shown["timed_start"], shown["timed_end"]) == ("17:00:00", "19:00:00")
 
     peak = {"timed_rate": 0.37, "timed_start": "16:00:00", "timed_end": "23:00:00"}

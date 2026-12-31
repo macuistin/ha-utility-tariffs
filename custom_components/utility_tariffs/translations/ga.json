@@ -89,6 +89,7 @@
         "data": {
           "name": "Ainm",
           "country": "Tír",
+          "market_area": "Leanann sé an margadh lá-roimh-ré i",
           "base_rate_name": "Ainm an phríomhráta",
           "base_rate": "Príomhráta",
           "export_rate": "Ráta easpórtála",
@@ -106,6 +107,7 @@
         "data_description": {
           "name": "Ainm don taraif, a thaispeántar mar theideal an lánpháirtithe.",
           "country": "Tír an tsoláthair.",
+          "market_area": "Má leanann do phraghas an margadh lá-roimh-ré, roghnaigh do cheantar. Is iad na rátaí thíos ansin a íocann tú sa bhreis ar an bpraghas sin ar gach kWh, amhail táille an tsoláthraí, an muirear líonra agus cáin. Fág folamh é mura leanann do phraghas an margadh.",
           "base_rate_name": "An t-ainm a thaispeántar don ráta a bhaineann nuair nach mbaineann aon ráta ama.",
           "base_rate": "Praghas aon kWh amháin ag an bpríomhráta, mar atá ar do bhille. Mar shampla 0.30.",
           "export_rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear. Má athraíonn sé de réir an ama, scríobh an praghas don chuid eile den lá anseo agus cuir na cinn eile leis faoi Praghsanna easpórtála ama. Fág ag 0 mura n-íoctar aon rud leat.",
@@ -543,7 +545,9 @@
       "gas_figure_not_started": "Is féidir leis an bhfuinneamh in 1 m³ de ghás tosú inniu nó níos luaithe, ní níos déanaí.",
       "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte.",
       "meter_and_history": "Roghnaigh an braiteoir nó an stair don mhéadar seo, ní iad araon.",
-      "history_unreadable": "Ní féidir an stair seo a léamh mar mhéadar. Roghnaigh ceann a mhéadaíonn le himeacht ama, in aonad a mbaineann an praghas leis."
+      "history_unreadable": "Ní féidir an stair seo a léamh mar mhéadar. Roghnaigh ceann a mhéadaíonn le himeacht ama, in aonad a mbaineann an praghas leis.",
+      "no_market_prices": "Níorbh fhéidir praghas margaidh an cheantair seo a léamh faoi láthair. Bain triail eile as ar ball, nó fág an ceantar folamh.",
+      "market_area_country": "Níl an ceantar sin sa tír a roghnaíodh. Roghnaigh ceantar sa tír sin, nó fág folamh é."
     }
   },
   "entity": {
@@ -1389,6 +1393,7 @@
         "data": {
           "name": "Ainm",
           "country": "Tír",
+          "market_area": "Leanann sé an margadh lá-roimh-ré i",
           "base_rate_name": "Ainm an phríomhráta",
           "base_rate": "Príomhráta",
           "export_rate": "Ráta easpórtála",
@@ -1406,6 +1411,7 @@
         "data_description": {
           "name": "Ainm don taraif, a thaispeántar mar theideal an lánpháirtithe.",
           "country": "Tír an tsoláthair.",
+          "market_area": "Má leanann do phraghas an margadh lá-roimh-ré, roghnaigh do cheantar. Is iad na rátaí thíos ansin a íocann tú sa bhreis ar an bpraghas sin ar gach kWh, amhail táille an tsoláthraí, an muirear líonra agus cáin. Fág folamh é mura leanann do phraghas an margadh.",
           "base_rate_name": "An t-ainm a thaispeántar don ráta a bhaineann nuair nach mbaineann aon ráta ama.",
           "base_rate": "Praghas aon kWh amháin ag an bpríomhráta, mar atá ar do bhille. Mar shampla 0.30.",
           "export_rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear. Má athraíonn sé de réir an ama, scríobh an praghas don chuid eile den lá anseo agus cuir na cinn eile leis faoi Praghsanna easpórtála ama. Fág ag 0 mura n-íoctar aon rud leat.",
@@ -1692,7 +1698,9 @@
       "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte.",
       "meter_and_history": "Roghnaigh an braiteoir nó an stair don mhéadar seo, ní iad araon.",
       "history_unreadable": "Ní féidir an stair seo a léamh mar mhéadar. Roghnaigh ceann a mhéadaíonn le himeacht ama, in aonad a mbaineann an praghas leis.",
-      "bill_from_needed": "Tabhair an chéad lá de cheann de do bhillí, ionas gur féidir na cinn eile a chomhaireamh uaidh."
+      "bill_from_needed": "Tabhair an chéad lá de cheann de do bhillí, ionas gur féidir na cinn eile a chomhaireamh uaidh.",
+      "no_market_prices": "Níorbh fhéidir praghas margaidh an cheantair seo a léamh faoi láthair. Bain triail eile as ar ball, nó fág an ceantar folamh.",
+      "market_area_country": "Níl an ceantar sin sa tír a roghnaíodh. Roghnaigh ceantar sa tír sin, nó fág folamh é."
     },
     "abort": {
       "cannot_connect": "Níorbh fhéidir an stór taraifí a léamh. Seiceáil an nasc agus bain triail eile as.",

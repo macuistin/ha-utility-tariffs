@@ -22,9 +22,14 @@ from utility_tariffs_lib.tariff import (
     TariffDefinition,
     definition_from_config,
 )
+from utility_tariffs_lib.tariffstore.day_ahead import DayAheadArea, day_ahead_areas
 
 from .const import (
+    CONF_AREA,
+    CONF_COUNTRY,
     CONF_MANUAL,
+    CONF_MARKET_AREA,
+    CONF_MARKET_SERIES,
     CONF_QUANTITY_UNIT,
     CONF_RATE_CHANGES,
     CONF_SERVICE,
@@ -41,6 +46,7 @@ class CountryDefaults:
     country: str
     currency: str
     vat_percent: float = 0.0
+    areas: tuple[DayAheadArea, ...] = ()  # the day-ahead areas the form offers
 
 
 WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
@@ -56,6 +62,19 @@ def priced_in(data: Mapping[str, Any]) -> str:
         return str(typed)
     # Water is sold by volume. Own water rates saved before the unit was kept are per m3.
     return "m3" if data.get(CONF_SERVICE) == SERVICE_WATER else "kWh"
+
+
+def market_areas(country: str, currency: str) -> tuple[DayAheadArea, ...]:
+    """The day-ahead price areas of *country* that are in the home's *currency*. Rates typed on
+    top of a price in another currency could not be added to it."""
+    return tuple(a for a in day_ahead_areas(country) if a.currency == currency)
+
+
+def feed_place(data: Mapping[str, Any]) -> tuple[str, str]:
+    """The country and area whose price feeds a saved tariff or plan reads."""
+    if rates := data.get(CONF_MANUAL):
+        return rates["country"], rates[CONF_MARKET_AREA]
+    return data[CONF_COUNTRY], data[CONF_AREA]
 
 
 def _time(text: str) -> time:
@@ -137,6 +156,7 @@ def config_from(rates: dict[str, Any]) -> TariffConfig:
         bill_start_day=int(rates.get("bill_start_day", 1)),
         vat_included=bool(rates.get("vat_included", False)),
         tiers=tiers_of(rates),
+        market_series=rates.get(CONF_MARKET_SERIES, ""),
     )
 
 

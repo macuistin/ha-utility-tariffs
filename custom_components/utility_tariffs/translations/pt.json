@@ -89,6 +89,7 @@
         "data": {
           "name": "Nome",
           "country": "País",
+          "market_area": "Segue o mercado diário de",
           "base_rate_name": "Nome do preço principal",
           "base_rate": "Preço principal",
           "export_rate": "Preço de exportação",
@@ -106,6 +107,7 @@
         "data_description": {
           "name": "Um nome para o tarifário, mostrado como título da integração.",
           "country": "O país do fornecimento.",
+          "market_area": "Se o seu preço segue o mercado diário, escolha a sua zona. As tarifas abaixo são então o que paga além desse preço por cada kWh, como a margem do comercializador, a rede e os impostos. Deixe vazio se o seu preço não segue o mercado.",
           "base_rate_name": "O nome mostrado para o preço que se aplica quando nenhum preço por horário se aplica.",
           "base_rate": "O preço de um kWh ao preço principal, tal como consta da sua fatura. Por exemplo, 0,30.",
           "export_rate": "O que lhe pagam por um kWh exportado. Se mudar com a hora, escreva aqui o preço do resto do dia e adicione os outros em Preços de exportação por horário. Deixe 0 se não lhe pagam nada.",
@@ -543,7 +545,9 @@
       "gas_figure_not_started": "A energia em 1 m³ de gás pode aplicar-se a partir de hoje ou antes, não depois.",
       "gas_needs_volume": "O seu preço é por m³, por isso escolha um contador que meça o gás em volume.",
       "meter_and_history": "Escolha o sensor ou o histórico para este contador, não ambos.",
-      "history_unreadable": "Este histórico não pode ser lido como um contador. Escolha um que se acumule ao longo do tempo, numa unidade a que o preço se aplica."
+      "history_unreadable": "Este histórico não pode ser lido como um contador. Escolha um que se acumule ao longo do tempo, numa unidade a que o preço se aplica.",
+      "no_market_prices": "Não foi possível ler agora o preço de mercado desta zona. Tente mais tarde ou deixe a zona vazia.",
+      "market_area_country": "Essa zona não fica no país escolhido. Escolha uma zona desse país ou deixe vazio."
     }
   },
   "entity": {
@@ -1389,6 +1393,7 @@
         "data": {
           "name": "Nome",
           "country": "País",
+          "market_area": "Segue o mercado diário de",
           "base_rate_name": "Nome do preço principal",
           "base_rate": "Preço principal",
           "export_rate": "Preço de exportação",
@@ -1406,6 +1411,7 @@
         "data_description": {
           "name": "Um nome para o tarifário, mostrado como título da integração.",
           "country": "O país do fornecimento.",
+          "market_area": "Se o seu preço segue o mercado diário, escolha a sua zona. As tarifas abaixo são então o que paga além desse preço por cada kWh, como a margem do comercializador, a rede e os impostos. Deixe vazio se o seu preço não segue o mercado.",
           "base_rate_name": "O nome mostrado para o preço que se aplica quando nenhum preço por horário se aplica.",
           "base_rate": "O preço de um kWh ao preço principal, tal como consta da sua fatura. Por exemplo, 0,30.",
           "export_rate": "O que lhe pagam por um kWh exportado. Se mudar com a hora, escreva aqui o preço do resto do dia e adicione os outros em Preços de exportação por horário. Deixe 0 se não lhe pagam nada.",
@@ -1692,7 +1698,9 @@
       "gas_needs_volume": "O seu preço é por m³, por isso escolha um contador que meça o gás em volume.",
       "meter_and_history": "Escolha o sensor ou o histórico para este contador, não ambos.",
       "history_unreadable": "Este histórico não pode ser lido como um contador. Escolha um que se acumule ao longo do tempo, numa unidade a que o preço se aplica.",
-      "bill_from_needed": "Indique o primeiro dia de uma das suas faturas, para contar as outras a partir dele."
+      "bill_from_needed": "Indique o primeiro dia de uma das suas faturas, para contar as outras a partir dele.",
+      "no_market_prices": "Não foi possível ler agora o preço de mercado desta zona. Tente mais tarde ou deixe a zona vazia.",
+      "market_area_country": "Essa zona não fica no país escolhido. Escolha uma zona desse país ou deixe vazio."
     },
     "abort": {
       "cannot_connect": "Não foi possível ler o repositório de tarifários. Verifique a ligação e tente novamente.",

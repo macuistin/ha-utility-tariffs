@@ -89,6 +89,7 @@
         "data": {
           "name": "Naam",
           "country": "Land",
+          "market_area": "Volgt de day-aheadmarkt van",
           "base_rate_name": "Naam van het hoofdtarief",
           "base_rate": "Hoofdtarief",
           "export_rate": "Terugleververgoeding",
@@ -106,6 +107,7 @@
         "data_description": {
           "name": "Een naam voor het tarief, getoond als titel van de integratie.",
           "country": "Het land van de levering.",
+          "market_area": "Volgt uw prijs de day-aheadmarkt, kies dan uw gebied. De tarieven hieronder zijn dan wat u per kWh bovenop die prijs betaalt, zoals de opslag van de leverancier, netkosten en belasting. Laat leeg als uw prijs de markt niet volgt.",
           "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
           "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
           "export_rate": "Wat u krijgt voor één teruggeleverde kWh. Verandert dat met het tijdstip, vul hier dan de prijs voor de rest van de dag in en voeg de andere toe onder Tijdgebonden terugleverprijzen. Laat op 0 staan als u niets krijgt.",
@@ -543,7 +545,9 @@
       "gas_figure_not_started": "De energie in 1 m³ gas kan vandaag of eerder ingaan, niet later.",
       "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt.",
       "meter_and_history": "Kies voor deze meter de sensor of de geschiedenis, niet allebei.",
-      "history_unreadable": "Deze geschiedenis kan niet als meter worden gelezen. Kies er een die in de tijd optelt, in een eenheid waarvoor de prijs geldt."
+      "history_unreadable": "Deze geschiedenis kan niet als meter worden gelezen. Kies er een die in de tijd optelt, in een eenheid waarvoor de prijs geldt.",
+      "no_market_prices": "De marktprijs voor dit gebied kon nu niet worden gelezen. Probeer het later opnieuw, of laat het gebied leeg.",
+      "market_area_country": "Dat gebied ligt niet in het gekozen land. Kies een gebied in dat land, of laat het leeg."
     }
   },
   "entity": {
@@ -1389,6 +1393,7 @@
         "data": {
           "name": "Naam",
           "country": "Land",
+          "market_area": "Volgt de day-aheadmarkt van",
           "base_rate_name": "Naam van het hoofdtarief",
           "base_rate": "Hoofdtarief",
           "export_rate": "Terugleververgoeding",
@@ -1406,6 +1411,7 @@
         "data_description": {
           "name": "Een naam voor het tarief, getoond als titel van de integratie.",
           "country": "Het land van de levering.",
+          "market_area": "Volgt uw prijs de day-aheadmarkt, kies dan uw gebied. De tarieven hieronder zijn dan wat u per kWh bovenop die prijs betaalt, zoals de opslag van de leverancier, netkosten en belasting. Laat leeg als uw prijs de markt niet volgt.",
           "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
           "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
           "export_rate": "Wat u krijgt voor één teruggeleverde kWh. Verandert dat met het tijdstip, vul hier dan de prijs voor de rest van de dag in en voeg de andere toe onder Tijdgebonden terugleverprijzen. Laat op 0 staan als u niets krijgt.",
@@ -1692,7 +1698,9 @@
       "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt.",
       "meter_and_history": "Kies voor deze meter de sensor of de geschiedenis, niet allebei.",
       "history_unreadable": "Deze geschiedenis kan niet als meter worden gelezen. Kies er een die in de tijd optelt, in een eenheid waarvoor de prijs geldt.",
-      "bill_from_needed": "Vul de eerste dag van een van je rekeningen in, zodat de andere vanaf die dag geteld kunnen worden."
+      "bill_from_needed": "Vul de eerste dag van een van je rekeningen in, zodat de andere vanaf die dag geteld kunnen worden.",
+      "no_market_prices": "De marktprijs voor dit gebied kon nu niet worden gelezen. Probeer het later opnieuw, of laat het gebied leeg.",
+      "market_area_country": "Dat gebied ligt niet in het gekozen land. Kies een gebied in dat land, of laat het leeg."
     },
     "abort": {
       "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",

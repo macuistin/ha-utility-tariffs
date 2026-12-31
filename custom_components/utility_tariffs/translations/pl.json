@@ -89,6 +89,7 @@
         "data": {
           "name": "Nazwa",
           "country": "Kraj",
+          "market_area": "Podąża za rynkiem dnia następnego w",
           "base_rate_name": "Nazwa stawki głównej",
           "base_rate": "Stawka główna",
           "export_rate": "Stawka za eksport",
@@ -106,6 +107,7 @@
         "data_description": {
           "name": "Nazwa taryfy, wyświetlana jako tytuł integracji.",
           "country": "Kraj, w którym jest zasilanie.",
+          "market_area": "Jeśli Twoja cena podąża za rynkiem dnia następnego, wybierz swój obszar. Stawki poniżej to wtedy to, co płacisz ponad tę cenę za każdą kWh, np. marża sprzedawcy, opłata sieciowa i podatki. Zostaw puste, jeśli Twoja cena nie zależy od rynku.",
           "base_rate_name": "Nazwa stawki, która obowiązuje, gdy nie obowiązuje żadna stawka czasowa.",
           "base_rate": "Cena jednej kWh w stawce głównej, tak jak jest podana na rachunku. Na przykład 0.30.",
           "export_rate": "Ile otrzymujesz za jedną oddaną kWh. Jeśli zależy to od pory dnia, wpisz tu stawkę na resztę doby, a pozostałe dodaj w sekcji Czasowe stawki za eksport. Zostaw 0, jeśli nic nie otrzymujesz.",
@@ -543,7 +545,9 @@
       "gas_figure_not_started": "Energia w 1 m³ gazu może obowiązywać od dziś lub wcześniej, nie później.",
       "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo.",
       "meter_and_history": "Wybierz dla tego licznika czujnik albo historię, nie oba.",
-      "history_unreadable": "Tej historii nie można odczytać jako licznika. Wybierz taką, która sumuje się w czasie, w jednostce, której dotyczy cena."
+      "history_unreadable": "Tej historii nie można odczytać jako licznika. Wybierz taką, która sumuje się w czasie, w jednostce, której dotyczy cena.",
+      "no_market_prices": "Nie udało się teraz odczytać ceny rynkowej dla tego obszaru. Spróbuj później lub zostaw obszar pusty.",
+      "market_area_country": "Ten obszar nie leży w wybranym kraju. Wybierz obszar w tym kraju lub zostaw pole puste."
     }
   },
   "entity": {
@@ -1389,6 +1393,7 @@
         "data": {
           "name": "Nazwa",
           "country": "Kraj",
+          "market_area": "Podąża za rynkiem dnia następnego w",
           "base_rate_name": "Nazwa stawki głównej",
           "base_rate": "Stawka główna",
           "export_rate": "Stawka za eksport",
@@ -1406,6 +1411,7 @@
         "data_description": {
           "name": "Nazwa taryfy, wyświetlana jako tytuł integracji.",
           "country": "Kraj, w którym jest zasilanie.",
+          "market_area": "Jeśli Twoja cena podąża za rynkiem dnia następnego, wybierz swój obszar. Stawki poniżej to wtedy to, co płacisz ponad tę cenę za każdą kWh, np. marża sprzedawcy, opłata sieciowa i podatki. Zostaw puste, jeśli Twoja cena nie zależy od rynku.",
           "base_rate_name": "Nazwa stawki, która obowiązuje, gdy nie obowiązuje żadna stawka czasowa.",
           "base_rate": "Cena jednej kWh w stawce głównej, tak jak jest podana na rachunku. Na przykład 0.30.",
           "export_rate": "Ile otrzymujesz za jedną oddaną kWh. Jeśli zależy to od pory dnia, wpisz tu stawkę na resztę doby, a pozostałe dodaj w sekcji Czasowe stawki za eksport. Zostaw 0, jeśli nic nie otrzymujesz.",
@@ -1692,7 +1698,9 @@
       "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo.",
       "meter_and_history": "Wybierz dla tego licznika czujnik albo historię, nie oba.",
       "history_unreadable": "Tej historii nie można odczytać jako licznika. Wybierz taką, która sumuje się w czasie, w jednostce, której dotyczy cena.",
-      "bill_from_needed": "Podaj pierwszy dzień jednego z rachunków, aby można było od niego policzyć pozostałe."
+      "bill_from_needed": "Podaj pierwszy dzień jednego z rachunków, aby można było od niego policzyć pozostałe.",
+      "no_market_prices": "Nie udało się teraz odczytać ceny rynkowej dla tego obszaru. Spróbuj później lub zostaw obszar pusty.",
+      "market_area_country": "Ten obszar nie leży w wybranym kraju. Wybierz obszar w tym kraju lub zostaw pole puste."
     },
     "abort": {
       "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",

@@ -89,6 +89,7 @@
         "data": {
           "name": "Nome",
           "country": "Paese",
+          "market_area": "Segue il mercato del giorno prima di",
           "base_rate_name": "Nome del prezzo principale",
           "base_rate": "Prezzo principale",
           "export_rate": "Prezzo di immissione",
@@ -106,6 +107,7 @@
         "data_description": {
           "name": "Un nome per la tariffa, mostrato come titolo dell'integrazione.",
           "country": "Il paese della fornitura.",
+          "market_area": "Se il suo prezzo segue il mercato del giorno prima, scelga la sua zona. Le tariffe qui sotto sono allora quanto paga in più rispetto a quel prezzo per ogni kWh, come il margine del fornitore, la rete e le imposte. Lasci vuoto se il suo prezzo non segue il mercato.",
           "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
           "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
           "export_rate": "Quanto ti pagano per un kWh immesso. Se cambia con l'ora, scrivi qui il prezzo del resto della giornata e aggiungi gli altri in Prezzi di immissione a fasce orarie. Lascia 0 se non ti pagano nulla.",
@@ -543,7 +545,9 @@
       "gas_figure_not_started": "L'energia in 1 m³ di gas può valere da oggi o da prima, non da dopo.",
       "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume.",
       "meter_and_history": "Scegli il sensore o lo storico per questo contatore, non entrambi.",
-      "history_unreadable": "Questo storico non può essere letto come un contatore. Scegline uno che si accumula nel tempo, in un'unità a cui si applica il prezzo."
+      "history_unreadable": "Questo storico non può essere letto come un contatore. Scegline uno che si accumula nel tempo, in un'unità a cui si applica il prezzo.",
+      "no_market_prices": "Al momento non è stato possibile leggere il prezzo di mercato di questa zona. Riprovi più tardi o lasci vuota la zona.",
+      "market_area_country": "Quella zona non è nel paese scelto. Scelga una zona di quel paese o lasci vuoto."
     }
   },
   "entity": {
@@ -1389,6 +1393,7 @@
         "data": {
           "name": "Nome",
           "country": "Paese",
+          "market_area": "Segue il mercato del giorno prima di",
           "base_rate_name": "Nome del prezzo principale",
           "base_rate": "Prezzo principale",
           "export_rate": "Prezzo di immissione",
@@ -1406,6 +1411,7 @@
         "data_description": {
           "name": "Un nome per la tariffa, mostrato come titolo dell'integrazione.",
           "country": "Il paese della fornitura.",
+          "market_area": "Se il suo prezzo segue il mercato del giorno prima, scelga la sua zona. Le tariffe qui sotto sono allora quanto paga in più rispetto a quel prezzo per ogni kWh, come il margine del fornitore, la rete e le imposte. Lasci vuoto se il suo prezzo non segue il mercato.",
           "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
           "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
           "export_rate": "Quanto ti pagano per un kWh immesso. Se cambia con l'ora, scrivi qui il prezzo del resto della giornata e aggiungi gli altri in Prezzi di immissione a fasce orarie. Lascia 0 se non ti pagano nulla.",
@@ -1692,7 +1698,9 @@
       "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume.",
       "meter_and_history": "Scegli il sensore o lo storico per questo contatore, non entrambi.",
       "history_unreadable": "Questo storico non può essere letto come un contatore. Scegline uno che si accumula nel tempo, in un'unità a cui si applica il prezzo.",
-      "bill_from_needed": "Indica il primo giorno di una delle tue bollette, così le altre si contano da lì."
+      "bill_from_needed": "Indica il primo giorno di una delle tue bollette, così le altre si contano da lì.",
+      "no_market_prices": "Al momento non è stato possibile leggere il prezzo di mercato di questa zona. Riprovi più tardi o lasci vuota la zona.",
+      "market_area_country": "Quella zona non è nel paese scelto. Scelga una zona di quel paese o lasci vuoto."
     },
     "abort": {
       "cannot_connect": "Impossibile leggere l'archivio delle tariffe. Controlla la connessione e riprova.",

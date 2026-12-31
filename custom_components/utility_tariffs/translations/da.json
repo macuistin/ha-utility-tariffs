@@ -89,6 +89,7 @@
         "data": {
           "name": "Navn",
           "country": "Land",
+          "market_area": "Følger day-ahead-markedet i",
           "base_rate_name": "Navn på hovedprisen",
           "base_rate": "Hovedpris",
           "export_rate": "Eksportpris",
@@ -106,6 +107,7 @@
         "data_description": {
           "name": "Et navn til tariffen, som vises som integrationens titel.",
           "country": "Forsyningens land.",
+          "market_area": "Hvis din pris følger day-ahead-markedet, så vælg dit område. Priserne nedenfor er så det, du betaler oven i markedsprisen for hver kWh, fx leverandørens tillæg, nettarif og afgifter. Lad feltet stå tomt, hvis din pris ikke følger markedet.",
           "base_rate_name": "Det navn, der vises for den pris, der gælder, når ingen tidsstyret pris gælder.",
           "base_rate": "Prisen for én kWh til hovedprisen, som den står på din regning. Fx 0,30.",
           "export_rate": "Det, du får betalt for én eksporteret kWh. Hvis prisen skifter i løbet af døgnet, så skriv prisen for resten af døgnet her og tilføj de andre under Tidsstyrede eksportpriser. Lad stå på 0, hvis du ikke får noget.",
@@ -543,7 +545,9 @@
       "gas_figure_not_started": "Energien i 1 m³ gas kan gælde fra i dag eller tidligere, ikke senere.",
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen.",
       "meter_and_history": "Vælg sensoren eller historikken til denne måler, ikke begge.",
-      "history_unreadable": "Denne historik kan ikke læses som en måler. Vælg en, der tæller op over tid, i en enhed, som prisen gælder for."
+      "history_unreadable": "Denne historik kan ikke læses som en måler. Vælg en, der tæller op over tid, i en enhed, som prisen gælder for.",
+      "no_market_prices": "Markedsprisen for dette område kunne ikke læses lige nu. Prøv igen senere, eller lad området stå tomt.",
+      "market_area_country": "Området ligger ikke i det valgte land. Vælg et område i det land, eller lad feltet stå tomt."
     }
   },
   "entity": {
@@ -1389,6 +1393,7 @@
         "data": {
           "name": "Navn",
           "country": "Land",
+          "market_area": "Følger day-ahead-markedet i",
           "base_rate_name": "Navn på hovedprisen",
           "base_rate": "Hovedpris",
           "export_rate": "Eksportpris",
@@ -1406,6 +1411,7 @@
         "data_description": {
           "name": "Et navn til tariffen, som vises som integrationens titel.",
           "country": "Forsyningens land.",
+          "market_area": "Hvis din pris følger day-ahead-markedet, så vælg dit område. Priserne nedenfor er så det, du betaler oven i markedsprisen for hver kWh, fx leverandørens tillæg, nettarif og afgifter. Lad feltet stå tomt, hvis din pris ikke følger markedet.",
           "base_rate_name": "Det navn, der vises for den pris, der gælder, når ingen tidsstyret pris gælder.",
           "base_rate": "Prisen for én kWh til hovedprisen, som den står på din regning. Fx 0,30.",
           "export_rate": "Det, du får betalt for én eksporteret kWh. Hvis prisen skifter i løbet af døgnet, så skriv prisen for resten af døgnet her og tilføj de andre under Tidsstyrede eksportpriser. Lad stå på 0, hvis du ikke får noget.",
@@ -1692,7 +1698,9 @@
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen.",
       "meter_and_history": "Vælg sensoren eller historikken til denne måler, ikke begge.",
       "history_unreadable": "Denne historik kan ikke læses som en måler. Vælg en, der tæller op over tid, i en enhed, som prisen gælder for.",
-      "bill_from_needed": "Angiv den første dag i en af dine regninger, så de andre kan tælles derfra."
+      "bill_from_needed": "Angiv den første dag i en af dine regninger, så de andre kan tælles derfra.",
+      "no_market_prices": "Markedsprisen for dette område kunne ikke læses lige nu. Prøv igen senere, eller lad området stå tomt.",
+      "market_area_country": "Området ligger ikke i det valgte land. Vælg et område i det land, eller lad feltet stå tomt."
     },
     "abort": {
       "cannot_connect": "Tarifdatabasen kunne ikke læses. Tjek forbindelsen, og prøv igen.",

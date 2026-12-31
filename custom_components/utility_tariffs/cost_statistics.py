@@ -43,7 +43,7 @@ from utility_tariffs_lib.tariffstore import StoreError
 
 from .bill import in_step
 from .bill_period import bill_bounds, period_rules
-from .const import CONF_AREA, CONF_COUNTRY, DOMAIN
+from .const import DOMAIN
 from .cost_hours import (
     CostBasis,
     HourCost,
@@ -53,6 +53,7 @@ from .cost_hours import (
     running_sum,
     unpriced_kwh,
 )
+from .manual import feed_place
 from .pair import merge_slots
 from .plan_reader import feed_names
 from .price_rebuild import first_priced_day, plans_followed, revisions_since
@@ -267,8 +268,7 @@ class CostStatistics:
         try:
             for plan in plans_followed(coordinator):
                 revisions = await revisions_since(coordinator, first, today, plan)
-                area = plan[3] if plan else coordinator.fuel.data[CONF_AREA]
-                runs, gaps = await self._published(revisions, area, (first, today))
+                runs, gaps = await self._published(revisions, plan, (first, today))
                 missing |= gaps
                 plans.append(revisions)
                 slots.append(await self._timeline(revisions, runs, (first, today)))
@@ -279,16 +279,16 @@ class CostStatistics:
         return both, sorted(missing), plans
 
     async def _published(
-        self, revisions: list[Revision], area: str, days: tuple[date, date]
+        self, revisions: list[Revision], plan: tuple[str, str, str, str] | None,
+        days: tuple[date, date],
     ) -> tuple[dict[str, Any], set[date]]:
         """The published prices of each series the revisions read, and the days with no file."""
         coordinator = self._coordinator
         runs: dict[str, Any] = {}
         missing: set[date] = set()
         for name in feed_names([r.definition for r in revisions]):
-            docs, gaps = await coordinator.prices.async_days(
-                coordinator.fuel.data[CONF_COUNTRY], feed_of(name), area, *days
-            )
+            country, area = (plan[0], plan[3]) if plan else feed_place(coordinator.fuel.data)
+            docs, gaps = await coordinator.prices.async_days(country, feed_of(name), area, *days)
             missing.update(gaps)
             runs[name] = series_runs(docs)
         return runs, missing

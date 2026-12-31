@@ -89,6 +89,7 @@
         "data": {
           "name": "Name",
           "country": "Land",
+          "market_area": "Folgt dem Day-Ahead-Markt in",
           "base_rate_name": "Name des Haupttarifs",
           "base_rate": "Arbeitspreis (Haupttarif)",
           "export_rate": "Einspeisevergütung",
@@ -106,6 +107,7 @@
         "data_description": {
           "name": "Ein Name für den Tarif, der als Titel der Integration angezeigt wird.",
           "country": "Das Land der Versorgung.",
+          "market_area": "Wenn Ihr Preis dem Day-Ahead-Markt folgt, wählen Sie Ihr Gebiet. Die Preise unten sind dann das, was Sie je kWh zusätzlich zum Börsenpreis zahlen, etwa Aufschlag des Anbieters, Netzentgelt und Steuern. Lassen Sie das Feld leer, wenn Ihr Preis nicht dem Markt folgt.",
           "base_rate_name": "Der Name des Preises, der gilt, wenn kein zeitabhängiger Preis greift.",
           "base_rate": "Der Preis einer kWh im Haupttarif (Arbeitspreis), so wie er auf deiner Rechnung steht. Zum Beispiel 0.30.",
           "export_rate": "Was Sie für eine eingespeiste kWh erhalten. Wenn sich der Betrag mit der Tageszeit ändert, geben Sie hier den Preis für den Rest des Tages ein und fügen Sie die anderen unter Zeitabhängige Einspeisepreise hinzu. Bei 0 belassen, wenn Sie nichts erhalten.",
@@ -543,7 +545,9 @@
       "gas_figure_not_started": "Die Energie in 1 m³ Gas kann ab heute oder früher gelten, nicht später.",
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt.",
       "meter_and_history": "Wähle für diesen Zähler den Sensor oder den Verlauf, nicht beides.",
-      "history_unreadable": "Dieser Verlauf kann nicht als Zähler gelesen werden. Wähle einen, der über die Zeit aufsummiert, in einer Einheit, für die der Preis gilt."
+      "history_unreadable": "Dieser Verlauf kann nicht als Zähler gelesen werden. Wähle einen, der über die Zeit aufsummiert, in einer Einheit, für die der Preis gilt.",
+      "no_market_prices": "Für dieses Gebiet konnte gerade kein Börsenpreis gelesen werden. Versuchen Sie es später erneut oder lassen Sie das Gebiet leer.",
+      "market_area_country": "Dieses Gebiet liegt nicht im gewählten Land. Wählen Sie ein Gebiet dieses Landes oder lassen Sie das Feld leer."
     }
   },
   "entity": {
@@ -1389,6 +1393,7 @@
         "data": {
           "name": "Name",
           "country": "Land",
+          "market_area": "Folgt dem Day-Ahead-Markt in",
           "base_rate_name": "Name des Haupttarifs",
           "base_rate": "Arbeitspreis (Haupttarif)",
           "export_rate": "Einspeisevergütung",
@@ -1406,6 +1411,7 @@
         "data_description": {
           "name": "Ein Name für den Tarif, der als Titel der Integration angezeigt wird.",
           "country": "Das Land der Versorgung.",
+          "market_area": "Wenn Ihr Preis dem Day-Ahead-Markt folgt, wählen Sie Ihr Gebiet. Die Preise unten sind dann das, was Sie je kWh zusätzlich zum Börsenpreis zahlen, etwa Aufschlag des Anbieters, Netzentgelt und Steuern. Lassen Sie das Feld leer, wenn Ihr Preis nicht dem Markt folgt.",
           "base_rate_name": "Der Name des Preises, der gilt, wenn kein zeitabhängiger Preis greift.",
           "base_rate": "Der Preis einer kWh im Haupttarif (Arbeitspreis), so wie er auf deiner Rechnung steht. Zum Beispiel 0.30.",
           "export_rate": "Was Sie für eine eingespeiste kWh erhalten. Wenn sich der Betrag mit der Tageszeit ändert, geben Sie hier den Preis für den Rest des Tages ein und fügen Sie die anderen unter Zeitabhängige Einspeisepreise hinzu. Bei 0 belassen, wenn Sie nichts erhalten.",
@@ -1692,7 +1698,9 @@
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt.",
       "meter_and_history": "Wähle für diesen Zähler den Sensor oder den Verlauf, nicht beides.",
       "history_unreadable": "Dieser Verlauf kann nicht als Zähler gelesen werden. Wähle einen, der über die Zeit aufsummiert, in einer Einheit, für die der Preis gilt.",
-      "bill_from_needed": "Gib den ersten Tag einer deiner Abrechnungen an, damit die anderen von ihm aus gezählt werden können."
+      "bill_from_needed": "Gib den ersten Tag einer deiner Abrechnungen an, damit die anderen von ihm aus gezählt werden können.",
+      "no_market_prices": "Für dieses Gebiet konnte gerade kein Börsenpreis gelesen werden. Versuchen Sie es später erneut oder lassen Sie das Gebiet leer.",
+      "market_area_country": "Dieses Gebiet liegt nicht im gewählten Land. Wählen Sie ein Gebiet dieses Landes oder lassen Sie das Feld leer."
     },
     "abort": {
       "cannot_connect": "Der Tarifspeicher konnte nicht gelesen werden. Prüfe die Verbindung und versuche es erneut.",

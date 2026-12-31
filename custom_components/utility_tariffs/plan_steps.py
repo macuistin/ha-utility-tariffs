@@ -24,12 +24,15 @@ from homeassistant.helpers.selector import (
 from homeassistant.helpers.translation import async_get_translations
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariffstore import StoreError
+from utility_tariffs_lib.tariffstore.day_ahead import DayAheadArea
 
 from .const import (
     CONF_AREA,
     CONF_COUNTRY,
     CONF_ENTITY_KEY,
     CONF_MANUAL,
+    CONF_MARKET_AREA,
+    CONF_MARKET_SERIES,
     CONF_NAME,
     CONF_PRICE_UNIT,
     CONF_PROVIDER,
@@ -50,9 +53,9 @@ from .const import (
 from .country_reason import PAIRED, reason_for
 from .helper.store_access import TariffStoreAccess
 from .labels import async_labels
-from .manual import CountryDefaults, priced_in, problem_with
+from .manual import CountryDefaults, market_areas, priced_in, problem_with
 from .manual_templates import BLANK, TEMPLATES, Template, timed_period, typed_shape
-from .store import store_access
+from .store import price_access, store_access
 from .timed_rate_steps import TimedRateSteps
 from .typed_unit import as_saved, as_typed
 from .units import shown_unit
@@ -479,19 +482,48 @@ class PlanSteps(TimedRateSteps):
                 rates[CONF_TYPED_UNIT] = "MJ"
             elif self._price_unit != "kWh":
                 rates[CONF_QUANTITY_UNIT] = self._price_unit
-            errors = self._rates_problem(rates)
+            errors = await self._market_problem(rates) or self._rates_problem(rates)
             if not errors:
                 self._manual = rates
                 return await self.async_step_manual_more()
         return self.async_show_form(
             step_id="manual",
             data_schema=_manual_schema(
-                user_input or self._prefill, self._template, self._defaults,
+                user_input or self._prefill, self._template,
+                replace(self._defaults, areas=self._market_areas(self._defaults.country)),
                 shown_unit(self._price_unit),
             ),
             errors=errors,
             last_step=False,
         )
+
+    def _market_areas(self, country: str) -> tuple[DayAheadArea, ...]:
+        """The day-ahead areas typed rates can follow. Only electricity is sold that way."""
+        if self._service != SERVICE_ELECTRICITY:
+            return ()
+        return market_areas(country, self.hass.config.currency)
+
+    async def _market_problem(self, rates: dict[str, Any]) -> dict[str, str]:
+        """Why the rates cannot follow the chosen day-ahead area, as errors for the form. Puts
+        the area's price series in *rates* when they can."""
+        chosen = rates.get(CONF_MARKET_AREA)
+        if not chosen:
+            return {}
+        country = rates["country"]
+        area = next((a for a in self._market_areas(country) if a.area == chosen), None)
+        if area is None:
+            return {CONF_MARKET_AREA: "market_area_country"}
+        today = dt_util.now().date()
+        try:
+            docs, _missing = await price_access(self.hass).async_days(
+                country, area.feed, area.area, today, today
+            )
+        except STORE_ERRORS:
+            docs = []
+        if not docs:
+            return {CONF_MARKET_AREA: "no_market_prices"}
+        rates[CONF_MARKET_SERIES] = area.series
+        return {}
 
     def _rates_problem(self, rates: dict[str, Any]) -> dict[str, str]:
         """Why the base rates cannot be kept with the timed ones, as errors for the form."""
@@ -556,6 +588,7 @@ def _manual_schema(
             field(CONF_NAME, "My tariff"): str,
             field("country", defaults.country): CountrySelector(),
             field("base_rate_name", template.base_name): str,
+            **_market_field(defaults.areas, given),
             field("base_rate", 0.0): amount(f"per {per}"),
             **_timed_field(template, given, amount, per),
             field("export_rate", 0.0): amount(f"per {per}"),
@@ -572,6 +605,20 @@ def _manual_schema(
             ),
         }
     )
+
+
+def _market_field(
+    areas: tuple[DayAheadArea, ...], given: dict[str, Any]
+) -> dict[Any, Any]:
+    """The day-ahead area the rates are paid on top of. Left empty, the rates are the price."""
+    if not areas:
+        return {}
+    choice = SelectSelectorConfig(
+        options=[SelectOptionDict(value=a.area, label=a.name) for a in areas],
+        mode=SelectSelectorMode.DROPDOWN,
+    )
+    held = {"suggested_value": given.get(CONF_MARKET_AREA)}
+    return {vol.Optional(CONF_MARKET_AREA, description=held): SelectSelector(choice)}
 
 
 def _timed_field(

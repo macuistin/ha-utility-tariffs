@@ -89,6 +89,7 @@
         "data": {
           "name": "Name",
           "country": "Country",
+          "market_area": "Follows the day-ahead market in",
           "base_rate_name": "Name of the main rate",
           "base_rate": "Main rate",
           "export_rate": "Export rate",
@@ -106,6 +107,7 @@
         "data_description": {
           "name": "A name for the tariff, shown as the integration's title.",
           "country": "The country of the supply.",
+          "market_area": "If your price follows the day-ahead market, choose your area. The rates below are then what you pay on top of that price for each kWh, such as the supplier's fee, the network charge and tax. Leave empty if your price does not follow the market.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
           "export_rate": "What you are paid for one kWh exported. If it changes with the time of day, type the price for the rest of the day here and add the others under Timed export prices. Leave at 0 if you are paid nothing.",
@@ -543,7 +545,9 @@
       "gas_figure_not_started": "The energy in 1 m³ of gas can start today or earlier, not later.",
       "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume.",
       "meter_and_history": "Choose the sensor or the history for this meter, not both.",
-      "history_unreadable": "This history cannot be read as a meter. Choose one that adds up over time, in a unit this price is for."
+      "history_unreadable": "This history cannot be read as a meter. Choose one that adds up over time, in a unit this price is for.",
+      "no_market_prices": "No market price for this area could be read just now. Try again later, or leave the area empty.",
+      "market_area_country": "That area is not in the country chosen. Choose an area of that country, or leave it empty."
     }
   },
   "entity": {
@@ -1389,6 +1393,7 @@
         "data": {
           "name": "Name",
           "country": "Country",
+          "market_area": "Follows the day-ahead market in",
           "base_rate_name": "Name of the main rate",
           "base_rate": "Main rate",
           "export_rate": "Export rate",
@@ -1406,6 +1411,7 @@
         "data_description": {
           "name": "A name for the tariff, shown as the integration's title.",
           "country": "The country of the supply.",
+          "market_area": "If your price follows the day-ahead market, choose your area. The rates below are then what you pay on top of that price for each kWh, such as the supplier's fee, the network charge and tax. Leave empty if your price does not follow the market.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
           "export_rate": "What you are paid for one kWh exported. If it changes with the time of day, type the price for the rest of the day here and add the others under Timed export prices. Leave at 0 if you are paid nothing.",
@@ -1692,7 +1698,9 @@
       "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume.",
       "meter_and_history": "Choose the sensor or the history for this meter, not both.",
       "history_unreadable": "This history cannot be read as a meter. Choose one that adds up over time, in a unit this price is for.",
-      "bill_from_needed": "Give the first day of one of your bills, so the others can be counted from it."
+      "bill_from_needed": "Give the first day of one of your bills, so the others can be counted from it.",
+      "no_market_prices": "No market price for this area could be read just now. Try again later, or leave the area empty.",
+      "market_area_country": "That area is not in the country chosen. Choose an area of that country, or leave it empty."
     },
     "abort": {
       "cannot_connect": "The tariff store could not be read. Check the connection and try again.",

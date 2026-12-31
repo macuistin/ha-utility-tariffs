@@ -25,7 +25,9 @@ FORM = dict(BASE)
 
 
 def _defaults(result: Any) -> dict[str, Any]:
-    return {str(key): key.default() for key in result["data_schema"].schema}
+    return {
+        str(key): key.default() for key in result["data_schema"].schema if callable(key.default)
+    }
 
 
 async def _setup(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> Any:

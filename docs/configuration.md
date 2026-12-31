@@ -103,6 +103,13 @@ cheapest applies. Rates are entered as they appear on your bill, before VAT unle
 prices include it. They are kept in your own Home Assistant and are never sent to the store.
 Public holidays are not applied.
 
+If your supplier charges the wholesale day-ahead price plus a fee, choose your area under **Follows
+the day-ahead market in**. The rates you type are then what you pay on top of that price for each
+kWh, such as the supplier's fee, the network charge and energy tax. Timed rates work the same way, so
+a night network charge can be its own rate. VAT is added to the market price at the rate you enter.
+The field is offered for electricity where the area is priced in your home's currency, and it needs
+prices for today in the store.
+
 If you are paid a different price for export at certain hours, enter the price for the rest of the
 day as the export rate. Then choose **Timed export prices** in the **Timed rates** menu and add each
 of the others with its hours. For example 0.01 as the export rate and 0.05 from 16:00 to 21:00. Where

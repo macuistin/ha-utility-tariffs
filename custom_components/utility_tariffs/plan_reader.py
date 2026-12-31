@@ -25,6 +25,7 @@ from .const import (
     CONF_AREA,
     CONF_COUNTRY,
     CONF_MANUAL,
+    CONF_MARKET_AREA,
     CONF_NAME,
     CONF_PAST_PLANS,
     CONF_PROVIDER,
@@ -37,7 +38,7 @@ from .const import (
     CONF_TARIFF,
 )
 from .country_reason import CountryStatus, status_of
-from .manual import definition_from, priced_in
+from .manual import definition_from, feed_place, priced_in
 from .plan_memory import PastPlan
 
 if TYPE_CHECKING:
@@ -78,7 +79,8 @@ class PlanReader:
             until = date.fromisoformat(row[CONF_SWITCH_DAY])
             try:
                 plan = await self._plan_of(row, until, currency)
-                where = None if CONF_MANUAL in row else (row[CONF_COUNTRY], row[CONF_AREA])
+                on_market = row.get(CONF_MANUAL, {}).get(CONF_MARKET_AREA)
+                where = None if CONF_MANUAL in row and not on_market else feed_place(row)
                 found.append(PastPlan(until, row[CONF_NAME], plan, where))
             except STORE_ERRORS as err:
                 _LOGGER.warning("The plan followed until %s could not be read: %s", until, err)
@@ -201,10 +203,9 @@ class PlanReader:
     ) -> dict[str, list[dict[str, Any]]]:
         """The day files held, from the first day of *span* to the last, for each series a tariff
         reads. *where* is the country and the area, else those of the followed plan."""
-        if not names:  # own rates have no country to read a feed for
+        if not names:
             return {}
-        entry = self._fuel.data
-        country, area = where or (entry[CONF_COUNTRY], entry[CONF_AREA])
+        country, area = where or feed_place(self._fuel.data)
         return {
             name: await self._day_files((country, feed_of(name), area), span) for name in names
         }
