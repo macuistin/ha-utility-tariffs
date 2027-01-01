@@ -2,7 +2,7 @@
    the battery, live and as today is played back, and the icon of each page. Power comes from the
    meters' own 5-minute statistics and the battery's level from its recorded history. A price is the
    one the integration gives for that moment: nothing about a tariff is worked out here. */
-import { WORDS, HOUR, NAVY, Voice, esc, num, stopsOf, store } from "./utility-tariffs-tile.js";
+import { WORDS, HOUR, NAVY, Voice, esc, num, stopsOf, store, watts } from "./utility-tariffs-tile.js";
 import { known, wattsOf } from "./utility-tariffs-devices.js";
 
 const STEP = 300000;
@@ -357,8 +357,6 @@ function powerPill(x, y, label, value, colour, k, w = 96) {
   return `<g transform="translate(${x},${y}) scale(${k})"><rect x="${-w / 2}" y="-20" width="${w}" height="40" rx="10" fill="#07101f" fill-opacity=".74"/><text y="-4" text-anchor="middle" font-size="13" fill="#c3cee0">${esc(label)}</text><text y="13" text-anchor="middle" font-size="16" font-weight="700" fill="${colour}">${esc(value)}</text></g>`;
 }
 
-const watts = (voice, kw) => (Math.abs(kw) < 0.995 ? `${Math.round(Math.abs(kw) * 100) * 10} W` : voice.kw(Math.abs(kw)));
-
 function homeDrawn(day, solar) {
   const glass = day ? "#7fb0d6" : "#ffd479";
   return `<rect x="230" y="128" width="150" height="100" fill="${day ? "#f4efe6" : "#d9d3c8"}"/><path d="M214 132L305 62L396 132Z" fill="#7a5646"/>${solar ? '<path d="M258 108L305 72L352 108Z" fill="#1d4f8f" stroke="#bcd6f5" stroke-width="2"/><path d="M282 90H328M305 72V108" stroke="#bcd6f5" stroke-width="1.5"/>' : ""}<rect x="246" y="148" width="34" height="30" fill="${glass}"/><rect x="330" y="148" width="34" height="30" fill="${glass}"/><rect x="291" y="180" width="28" height="48" fill="#3b5169"/>`;
@@ -462,5 +460,9 @@ const POWER_CSS = `
 .phone .hero{position:relative;inset:auto;min-height:344px;flex-direction:column;align-items:stretch}.phone .hero .words{left:0;top:0;padding:14px 18px 0}.phone .home{width:100%;margin-top:auto}
 .phone .hero .big{font-size:44px;line-height:1.08}.phone .hero .flowrow{font-size:15px;line-height:21px;max-width:none}.phone .hero .until{font-size:14.5px;line-height:19px}
 @media (prefers-reduced-motion:reduce){.wire{animation:none}}`;
+
+// The tile and its breakdown draw this picture too, and cannot import a script that imports them.
+store.picture = { SKIES, POWER_CSS, moment, momentsOf, powerPicture, record };
+store.tell();
 
 export { STEP, SKIES, POWER_CSS, PAGE_ICONS, balance, dayOf, levelsOf, lightAt, midnightOf, moment, momentsOf, pageIcon, powerPicture, powerSteps, record, runs, sunHours };
