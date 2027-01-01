@@ -71,7 +71,7 @@ const WORDS = {
     saved_both: "Solar and the battery saved you {amount} today.", saved_solar: "Solar saved you {amount} today.",
     bill_day: "This bill, day {day} of {days}", this_bill: "This bill", so_far: "{amount} so far",
     heading_for: "heading for {amount}", last_was: "Last bill {amount}", total: "Total",
-    line_standing: "Standing charge", line_levy: "Monthly charge", line_vat: "VAT", line_saving: "Saving", line_export: "Export",
+    line_standing: "Standing charge", line_levy: "Monthly charge", line_vat: "VAT", line_saving: "Saving", line_export: "Export", line_export_rate: "Export {rate}",
     bill_less: "Heading for {amount}, {gap} less than your last bill.",
     bill_more: "Heading for {amount}, {gap} more than your last bill.",
     period_saved: "Solar and the battery have saved {amount} on this bill.",
@@ -114,8 +114,8 @@ class Voice {
     // Selling by time of day has a line for each rate: "Export " and the rate's own name.
     // The rate for all other times is itself named Export, so that line says the word once.
     if (!name.startsWith("Export ")) return name;
-    const rate = name.slice(7), word = this.say("line_export");
-    return rate === "Export" ? word : `${word} ${rate}`;
+    const rate = name.slice(7);
+    return rate === "Export" ? this.say("line_export") : this.say("line_export_rate", { rate });
   }
 
   money(amount, digits = 2) {
