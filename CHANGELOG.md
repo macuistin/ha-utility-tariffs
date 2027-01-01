@@ -3,6 +3,16 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.2b1
+
+A test version with fixes to the tile and its popup.
+
+**Fixes**
+
+- **The popup's close button can be reached on a phone.** It no longer sits under the status bar.
+- **The popup stays still while today is played back.** It no longer jumps or scrolls back to the top.
+- **You can see when your battery is powering the home.** The tile and the popup say how much it gives and its share of what you use, and the popup shows the moving picture from the dashboard.
+
 ## 1.12.1
 
 This release fixes bills that stayed empty on plans with contracted power, a Spanish bill that came out too high, a picture that went quiet after a restart, and device readings that picked the wrong sensor.
