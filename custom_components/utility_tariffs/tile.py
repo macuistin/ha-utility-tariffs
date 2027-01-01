@@ -37,7 +37,9 @@ from .const import (
 )
 from .cost_statistics import statistic_id
 from .dashboard import TABS
+from .device_looks import pictured
 from .forecast import percents_of, window_points
+from .live_power import live_power
 from .price_windows import rows_ahead, usual
 from .priced import cost_window_now, saving_window_now
 from .solar_answer import job_times, solar_answer
@@ -302,10 +304,14 @@ async def build_tiles(hass: HomeAssistant) -> dict[str, Any]:
         if coordinator.data is not None
     ]
     coordinators.sort(key=lambda c: order.index(c.service))
-    return {
-        "dashboard": await dashboard_url(hass),
-        "tiles": [tile_of(hass, coordinator) for coordinator in coordinators],
-    }
+    tiles = []
+    for coordinator in coordinators:
+        tile = tile_of(hass, coordinator)
+        if coordinator.service == SERVICE_ELECTRICITY:  # what the picture of the home draws
+            tile["drawn"] = await pictured(hass)
+            tile["power_sensors"] = await live_power(hass, coordinator)
+        tiles.append(tile)
+    return {"dashboard": await dashboard_url(hass), "tiles": tiles}
 
 
 def register_command(hass: HomeAssistant) -> None:
