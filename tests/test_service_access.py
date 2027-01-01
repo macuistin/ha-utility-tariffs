@@ -27,6 +27,7 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClien
 from utility_tariffs_lib.tariffstore import AsyncFolderCache, Endpoints, Who, folder_reader
 
 from custom_components.utility_tariffs import coordinator, lifecycle
+from custom_components.utility_tariffs.const import SERVICE_APP_KEY
 from custom_components.utility_tariffs.helper import service_access, store_access
 from custom_components.utility_tariffs.helper.service_access import ServiceLink
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
@@ -188,7 +189,7 @@ async def test_setting_up_names_this_app_to_the_service(
     monkeypatch.setattr(lifecycle, "SERVICE_FILES_URL", AT.files)
     await setup_fuel(hass, DATA)
     link = service_access.link_for(hass, AT.service, AT.files)
-    assert link is not None and link.who.key == "app_ha-utility-tariffs"
+    assert link is not None and link.who.key == SERVICE_APP_KEY
 
 
 async def test_the_library_version_is_read_off_the_event_loop(

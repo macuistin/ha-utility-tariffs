@@ -24,7 +24,7 @@ earlier bills can be priced. They are kept in memory, so a day is read once. Ene
 
 Tariffs come from the maintained service, with the store behind it. Requests include an anonymous
 install ID, used for download limits and install counts, and a public key that says the request is from
-this integration. The key is the same in every home.
+this integration. The key is the same in every home on one version, and changes with each version.
 
 Half-hourly prices come from the store, with a copy on the maintained service behind it. The copy is asked
 only for a file the store cannot give, and that request carries no install ID.

@@ -11,7 +11,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Changed**
 
-- **Requests to the tariff service now say they come from this integration.** They carry a public key that is the same in every home, so it says nothing about you. See [the tariff store page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/tariff-store.md#data-updates).
+- **Requests to the tariff service now say they come from this integration.** They carry a public key that is the same in every home on one version, so it says nothing about you. See [the tariff store page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/tariff-store.md#data-updates).
 
 ## 1.12.1
 
