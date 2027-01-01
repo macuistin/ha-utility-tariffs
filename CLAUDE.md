@@ -24,6 +24,13 @@ one. To move the floor, change `X.Y.Z` in `manifest.json` and the `==X.Y.Z` line
 checks they match). Home
 Assistant glue (cache files, timers, repairs, storage, entities) is written here.
 
+Device tracking is shared with the GivEnergy integration, so it also comes from packages of
+`utility-tariffs`, each with its own range and floor: `utility_devices_lib` (the arithmetic) and
+`utility_ha_lib` (the device list, grouping, readings, weather, the Energy dashboard's settings and
+loading the dashboard script). `device_{costs,runs,types,advice,cars,groups,looks,weather,prefs}.py`
+and `energy_prefs.py` only re-export them, adding what belongs to this integration. Change the
+code in the library.
+
 ## Layout
 
 | Path | Role |
@@ -62,7 +69,6 @@ Assistant glue (cache files, timers, repairs, storage, entities) is written here
 | `custom_components/utility_tariffs/plan_saved.py` | The last ranking of plans, saved for each tariff so a restart does not lose it. It is given back only for the same settings and the same last bill. A field added to `PlanRanking` needs a default, or the saved one is dropped once |
 | `custom_components/utility_tariffs/pair_sensor.py` | The band and price of each plan of a pair, from `network_slots` and `pair.slots` |
 | `CHANGELOG.md`, `scripts/release_notes.py`, `.github/workflows/release.yml` | The maintainer runs the Release workflow from main (Actions > Release > Run workflow). It tags `vX.Y.Z` from the `manifest.json` version, uses that version's `CHANGELOG.md` section as the notes and refuses a rerun or a red commit. Raise the version in `manifest.json` and `pyproject.toml` and add the section in a PR first. Never run it or push a tag yourself |
-| `shared/`, `.github/workflows/release-ha-lib.yml` | The package `utility-ha-lib`: Home Assistant code the GivEnergy integration shares (the device list, grouping, readings, weather and dashboard loading). It has no domain or constants of this integration. HACS does not ship it. The integration moves onto it once it is on PyPI, and until then a change goes to both copies. The maintainer runs the release workflow |
 | `tests/` | Unit tests. `tests/support/` holds what tests share: `fixtures.py` and `building.py` (a small store on disk), `fuel.py` (follow a fuel, read its options, coordinator and states), `meters.py` (set a meter, pass a minute, book energy) and `manual.py` (the typed-in tariff pages). A test file never imports from another test file: put a shared helper in `tests/support/`, a shared fixture in `conftest.py`. The library's own tests run in its repository |
 | `.github/workflows/` | `tests.yml`, `hassfest.yml`, `hacs.yml` |
 
