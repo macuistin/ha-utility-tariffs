@@ -53,6 +53,8 @@ async def test_a_tariff_with_no_meter_is_told_its_prices_and_no_money(
     assert tile["meters"] == {}
     assert tile["entities"]["import_price"] == "sensor.electricity_tariff_import_price"
     assert "cost_rate" not in tile["entities"]  # no meter, so no sensor to read
+    assert tile["drawn"] == []  # what the picture of the home in the popup draws
+    assert tile["power_sensors"] is None
 
 
 async def test_the_prices_run_from_the_start_of_today_and_the_cheapest_band_is_low(
