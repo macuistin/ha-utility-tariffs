@@ -1415,7 +1415,7 @@
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
           "bill_from": "Va bene una bolletta qualsiasi. Le altre si contano da quella, prima e dopo.",
-          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
+          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata), come la potenza termica addebitata all'abitazione. La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
         },
         "submit": "Salva e torna indietro"
       },
@@ -1772,7 +1772,7 @@
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
           "bill_from": "Va bene una bolletta qualsiasi. Le altre si contano da quella, prima e dopo.",
-          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
+          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata), come la potenza termica addebitata all'abitazione. La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
         }
       },
       "export": {

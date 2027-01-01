@@ -3,6 +3,12 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## Unreleased
+
+**Added**
+
+- **A district heating plan can charge for each kW you are connected for.** Heating now has **Connected load (kW)** on its Bills page, as electricity does. Set it from your bill, or that plan shows prices and no bill.
+
 ## 1.12.2b2
 
 **Fixes**
