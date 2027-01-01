@@ -138,7 +138,7 @@ async def test_a_store_that_cannot_be_read_keeps_the_last_ranking(
     async def down(*args, **kwargs):
         raise StoreError("down")
 
-    monkeypatch.setattr("custom_components.utility_tariffs.plan_ranker.gather", down)
+    monkeypatch.setattr("custom_components.utility_tariffs.plan_ranker.find_plans", down)
     again = await coordinator.ranker.async_refresh(TODAY)
 
     assert kept is not None
