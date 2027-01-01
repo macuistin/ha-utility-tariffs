@@ -22,7 +22,7 @@ const SERVICES = {
 };
 
 // The lines a bill names in English whatever the language: those of a tariff with typed-in rates.
-const LINE_WORDS = { Standing: "line_standing", Levy: "line_levy", VAT: "line_vat", Saving: "line_saving", Export: "line_export", Credit: "line_credit" };
+const LINE_WORDS = { Standing: "line_standing", Levy: "line_levy", VAT: "line_vat", Saving: "line_saving", Export: "line_export", Credit: "line_export" };
 
 // Every word the tile shows. The other languages are the files in words/, read for the user's
 // language when the page opens. A word one of them lacks is shown in English.
@@ -71,7 +71,7 @@ const WORDS = {
     saved_both: "Solar and the battery saved you {amount} today.", saved_solar: "Solar saved you {amount} today.",
     bill_day: "This bill, day {day} of {days}", this_bill: "This bill", so_far: "{amount} so far",
     heading_for: "heading for {amount}", last_was: "Last bill {amount}", total: "Total",
-    line_standing: "Standing charge", line_levy: "Monthly charge", line_vat: "VAT", line_saving: "Saving", line_export: "Export", line_credit: "Credit",
+    line_standing: "Standing charge", line_levy: "Monthly charge", line_vat: "VAT", line_saving: "Saving", line_export: "Export",
     bill_less: "Heading for {amount}, {gap} less than your last bill.",
     bill_more: "Heading for {amount}, {gap} more than your last bill.",
     period_saved: "Solar and the battery have saved {amount} on this bill.",
@@ -112,7 +112,10 @@ class Voice {
   line(name) {
     if (Object.hasOwn(LINE_WORDS, name)) return this.say(LINE_WORDS[name]);
     // Selling by time of day has a line for each rate: "Export " and the rate's own name.
-    return name.startsWith("Export ") ? `${this.say("line_export")} ${name.slice(7)}` : name;
+    // The rate for all other times is itself named Export, so that line says the word once.
+    if (!name.startsWith("Export ")) return name;
+    const rate = name.slice(7), word = this.say("line_export");
+    return rate === "Export" ? word : `${word} ${rate}`;
   }
 
   money(amount, digits = 2) {

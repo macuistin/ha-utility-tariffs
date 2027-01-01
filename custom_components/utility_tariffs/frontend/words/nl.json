@@ -110,7 +110,6 @@
   "line_vat": "Btw",
   "line_saving": "Korting",
   "line_export": "Verkoop",
-  "line_credit": "Verkoop",
   "bill_less": "Verwacht {amount}, {gap} minder dan uw laatste rekening.",
   "bill_more": "Verwacht {amount}, {gap} meer dan uw laatste rekening.",
   "period_saved": "De zon en de batterij hebben {amount} bespaard op deze rekening.",

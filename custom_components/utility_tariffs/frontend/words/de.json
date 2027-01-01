@@ -110,7 +110,6 @@
   "line_vat": "Mehrwertsteuer",
   "line_saving": "Rabatt",
   "line_export": "Einspeisung",
-  "line_credit": "Einspeisung",
   "bill_less": "Voraussichtlich {amount}, {gap} weniger als Ihre letzte Rechnung.",
   "bill_more": "Voraussichtlich {amount}, {gap} mehr als Ihre letzte Rechnung.",
   "period_saved": "Solar und Batterie haben bei dieser Rechnung {amount} gespart.",

@@ -110,7 +110,6 @@
   "line_vat": "TVA",
   "line_saving": "Remise",
   "line_export": "Vente",
-  "line_credit": "Vente",
   "bill_less": "Prévision {amount}, {gap} de moins que votre dernière facture.",
   "bill_more": "Prévision {amount}, {gap} de plus que votre dernière facture.",
   "period_saved": "Le solaire et la batterie ont économisé {amount} sur cette facture.",
