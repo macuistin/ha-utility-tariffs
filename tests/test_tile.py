@@ -279,7 +279,7 @@ console.log(JSON.stringify({
   old: told(story({ ...tile, out_of_date: "2026-11-14" }, hass)), gas: told(story(gas, hass)),
   next: nextChange(slotsOf(tile), now).s === midnight + 24 * HOUR,
   usual: usualDay(days, now, voice), hour, tiles: store.tiles,
-  lines: ["Standing", "Levy", "VAT", "Saving", "Export", "Day", "constructor"].map((name) => voice.line(name)),
+  lines: ["Standing", "Levy", "VAT", "Saving", "Export", "Credit", "Export Night", "Day", "constructor"].map((name) => voice.line(name)),
   lastBars: lastTab(story(tile, hass), { ...hass, states: { ...hass.states, "sensor.last": state(100, {
     period_end: "2026-10-31", bills: [{ period_end: "2026-09-30", total: 80 }, { period_end: "2026-10-31", total: 100 }] }) } }).match(/data-tip="[^"]+"/g),
 }));
@@ -301,7 +301,8 @@ def card_run(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
 
 def test_a_line_the_bill_names_by_its_key_is_said_in_words(card_run: dict[str, Any]) -> None:
     assert card_run["lines"] == [
-        "Standing charge", "Monthly charge", "VAT", "Saving", "Export", "Day", "constructor"
+        "Standing charge", "Monthly charge", "VAT", "Saving", "Export", "Credit", "Export Night",
+        "Day", "constructor",
     ]
 
 

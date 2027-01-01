@@ -110,6 +110,7 @@
   "line_vat": "VAT",
   "line_saving": "Rabat",
   "line_export": "Sprzedaż",
+  "line_credit": "Sprzedaż",
   "bill_less": "Prognoza {amount}, o {gap} mniej niż ostatni rachunek.",
   "bill_more": "Prognoza {amount}, o {gap} więcej niż ostatni rachunek.",
   "period_saved": "Słońce i akumulator oszczędziły {amount} na tym rachunku.",

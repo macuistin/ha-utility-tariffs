@@ -110,6 +110,7 @@
   "line_vat": "Moms",
   "line_saving": "Rabat",
   "line_export": "Salg",
+  "line_credit": "Salg",
   "bill_less": "Forventet {amount}, {gap} mindre end din sidste regning.",
   "bill_more": "Forventet {amount}, {gap} mere end din sidste regning.",
   "period_saved": "Solen og batteriet har sparet {amount} på denne regning.",
