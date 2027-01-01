@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
@@ -13,7 +14,7 @@ from utility_tariffs_lib.tariffstore import folder_reader
 
 from custom_components.utility_tariffs.const import DOMAIN
 from tests.support.building import build_store
-from tests.support.fixtures import flat, tariff, write_store
+from tests.support.fixtures import country, flat, tariff, write_store
 from tests.support.fuel import DATA, NOON, coordinator_of, setup_fuel, subentry_id
 
 PROMO = {**DATA, "tariff": "promo", "area": "all", "name": "P Energy Promo",
@@ -32,8 +33,8 @@ class Swap:
         return folder_reader(self.folder)(path)
 
 
-def _store(root: Path, name: str, files: dict[str, dict]) -> Path:
-    folder = write_store(root / name, files)
+def _store(root: Path, name: str, files: dict[str, dict], block: dict | None = None) -> Path:
+    folder = write_store(root / name, files, block)
     build_store(folder)
     return folder
 
@@ -105,4 +106,34 @@ async def test_a_plan_whose_successor_has_no_certain_area_is_left_ended(
     assert coordinator_of(entry).fuel.data["tariff"] == "plan"
     assert _issue(hass, "plan_ended", entry) is not None
     assert _issue(hass, "plan_replaced", entry) is None
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_the_region_of_the_area_followed_picks_the_area_of_the_plan_that_took_over(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path],
+    tmp_path: Path,
+) -> None:
+    def split(**changes: Any) -> dict[str, Any]:
+        doc = tariff(**changes)
+        doc["areas"]["urban"]["subdivision"] = "IE-L"
+        doc["areas"]["rural"]["subdivision"] = "IE-C"
+        return doc
+
+    block = {**country(), "regions": {"IE-C": {"name": "Connacht"}, "IE-L": {"name": "Leinster"}}}
+    open_ = _store(tmp_path, "open", {"p/plan/1.json": split()}, block)
+    ended = _store(tmp_path, "ended", {
+        "p/plan/1.json": split(effective_to="2026-11-16", replaced_by="p/next"),
+        "p/next/1.json": split(name="Next", effective_from="2026-11-16", replaces="p/plan"),
+    }, block)
+    swap = Swap(open_)
+    use_store(swap)
+    freezer.move_to(NOON)
+    entry = await setup_fuel(hass)
+    before = coordinator_of(entry).fuel.data["area"]
+
+    await _end_the_plan(hass, freezer, entry, swap, ended)
+
+    data = coordinator_of(entry).fuel.data
+    assert (data["tariff"], data["area"]) == ("next", before)
+    assert data["name"] == f"P Energy Next ({before.title()})"
     await hass.config_entries.async_unload(entry.entry_id)
