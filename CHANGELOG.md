@@ -3,7 +3,22 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## 1.13.0b1
+## 1.12.1
+
+This release fixes bills that stayed empty on plans with contracted power, a Spanish bill that came out too high, a picture that went quiet after a restart, and device readings that picked the wrong sensor.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Fixes**
+
+- **Plans that charge for your contracted power now show a bill.** In Spain, Italy, Andorra, Greece, Lithuania and a few other countries, the connected load you typed did not reach the plan, so the bill, the saving and the plan comparison stayed empty. Check that **Connected load (kW)** in your bill settings is the power on your contract.
+- **Solar export in Spain, on a bill where the price changed part of the way through.** The limit on what your export can earn is now shared by the whole bill. Each part used to have its own limit, so a sunny part could lose credit and the bill came out too high. Thank you to Hemaniaco, whose work on their own bills led me to this one.
+- **The picture no longer says 0 W after a restart.** When power is worked out from your energy meters, it is now unknown until a meter has moved twice, for up to 30 minutes. It used to show 0 W and **Your home is quiet**. **Cost rate** is unknown for the same time.
+- **Each socket of a power strip shows its own power.** They all showed the power of the first one.
+- **A plug's status is the plug**, not its child lock or its status light.
+- **The distance a car drove comes from its real odometer.** Another distance sensor on the car could be used, which left out the cost for each 100 km.
 
 **Added**
 
