@@ -174,17 +174,45 @@ def test_devices_that_seem_to_use_more_than_the_home_share_what_it_paid() -> Non
     assert result.rest.use.total_cost == pytest.approx(0.0)
 
 
-def test_with_no_meter_for_the_home_every_kwh_costs_the_grids_price() -> None:
+def test_with_no_meter_for_the_home_what_no_device_counted_is_the_rest_of_the_home() -> None:
+    # 4 kWh bought from 12:00 to 13:00 and 1 kWh at 20:00, when no device ran.
+    kit = Kit(house=False)
+    day = _day(**{"import": {24: 2.0, 25: 2.0, 40: 1.0}})
+    found = _priced(day, _flat(day), kit)
+
+    result = split(_cells(found), {"tv": {_at(12): 2.0}}, kit)
+
+    assert result.devices["tv"].use.total_cost == pytest.approx(0.6)
+    assert (result.rest.use.total_kwh, result.rest.use.total_cost) == pytest.approx((3.0, 0.9))
+    assert result.home.total_cost == pytest.approx(1.5)
+
+
+def test_with_no_meter_for_the_home_what_was_not_bought_is_free() -> None:
+    # 12:00 to 13:00: 0.5 kWh bought and 2 kWh used. At 20:00 nothing was bought.
     kit = Kit(house=False)
     day = _day(**{"import": {24: 0.5}})
     found = _priced(day, _flat(day), kit)
 
     result = split(_cells(found), {"tv": {_at(12): 2.0, _at(20): 1.0}}, kit)
 
-    assert result.devices["tv"].use.total_cost == pytest.approx(0.9)
-    assert result.home.total_cost == pytest.approx(0.9)
-    assert result.rest.use.total_kwh == 0.0
-    assert sum(bar.devices["tv"] for bar in result.bars) == pytest.approx(0.9)
+    use = result.devices["tv"].use
+    assert use.total_cost == pytest.approx(0.15)
+    assert (use.kwh[GRID_CHEAP], use.kwh[SOLAR]) == pytest.approx((0.5, 2.5))
+    assert use.without == pytest.approx(0.9)
+    assert result.home.total_cost == pytest.approx(0.15)
+    assert sum(bar.devices["tv"] for bar in result.bars) == pytest.approx(0.15)
+
+
+def test_with_no_meter_for_the_home_devices_share_what_was_bought() -> None:
+    kit = Kit(house=False)
+    day = _day(**{"import": {24: 1.0}})
+    found = _priced(day, _flat(day), kit)
+
+    result = split(_cells(found), {"a": {_at(12): 3.0}, "b": {_at(12): 1.0}}, kit)
+
+    costs = [tally.use.total_cost for tally in result.devices.values()]
+    assert costs == pytest.approx([0.225, 0.075])
+    assert result.bars[-1].devices == pytest.approx({"a": 0.225, "b": 0.075})
 
 
 def test_a_day_that_waits_for_a_price_is_left_out() -> None:

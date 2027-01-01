@@ -3,6 +3,12 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.2b1
+
+**Fixes**
+
+- **Devices no longer cost more than the energy you bought.** With no meter for the whole home, each device was priced as if all its energy came from the grid, so one that ran on your solar panels still had a cost. The devices now share the energy bought in each hour, and what they used beyond it is free. What no device counted shows as **Rest of the home**, and **How this adds up** goes on to the bill, as with a meter for the whole home.
+
 ## 1.12.1
 
 This release fixes bills that stayed empty on plans with contracted power, a Spanish bill that came out too high, a picture that went quiet after a restart, and device readings that picked the wrong sensor.

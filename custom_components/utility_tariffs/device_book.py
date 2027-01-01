@@ -279,7 +279,7 @@ def answer(days: Sequence[HomeDay], span: Range, found: Split, kit: Kit) -> dict
     """The range as the card shows it. The money is rounded so that what is listed adds up."""
     costs = {name: round(tally.use.total_cost, 2) for name, tally in found.devices.items()}
     listed = round(sum(costs.values()), 2)
-    total = round(found.home.total_cost, 2) if kit.house else listed
+    total = round(found.home.total_cost, 2)
     count = max(len(days), 1)
     return {
         "first": span.first.isoformat(), "last": span.last.isoformat(), "slots": span.slots,
@@ -290,7 +290,7 @@ def answer(days: Sequence[HomeDay], span: Range, found: Split, kit: Kit) -> dict
             {"id": name, **_tally(tally, costs[name], count)}
             for name, tally in found.devices.items()
         ],
-        "rest": _tally(found.rest, round(total - listed, 2), count) if kit.house else None,
+        "rest": _tally(found.rest, round(total - listed, 2), count),
         "bars": [
             {
                 "name": bar.name, "at": bar.at, "cost": round(bar.home.total_cost, 4),
@@ -298,7 +298,7 @@ def answer(days: Sequence[HomeDay], span: Range, found: Split, kit: Kit) -> dict
             }
             for bar in found.bars
         ],
-        "bill": _bill(days, span, total) if kit.house else None,
+        "bill": _bill(days, span, total),
     }
 
 
@@ -388,7 +388,7 @@ async def _add_cars(
     every = [car for cars in fleets.values() for car in cars]
     levels = await levels_of(coordinator, [car.id for car in every], span, "hour")
     went = await driven(coordinator, [car.odometer for car in every if car.odometer], span)
-    rates = hour_rates(cells, hours, kit)
+    rates = hour_rates(cells, hours)
     for row in result["devices"]:
         cars = fleets.get(row["id"], ())
         mine = {car.id: levels.get(car.id, []) for car in cars}
@@ -452,7 +452,7 @@ async def traces_of(
     shown, inside = _shown(devices)
     steps = apart(await _steps(coordinator, shown, (since, now), "5minute"), inside)
     cells = [cell for day in days for cell in day.cells if cell.hour >= since]
-    rates = hour_rates(cells, {name: _by_hour(found) for name, found in steps.items()}, book.kit)
+    rates = hour_rates(cells, {name: _by_hour(found) for name, found in steps.items()})
     return Traces(steps, rates, now)
 
 
@@ -470,7 +470,7 @@ async def past_hours(
         for device, found in apart(read, inside).items()
     }
     cells = [cell for day in days for cell in day.cells if cell.hour >= since]
-    return hours, hour_rates(cells, hours, book.kit)
+    return hours, hour_rates(cells, hours)
 
 
 async def levels_of(

@@ -599,8 +599,9 @@ as unavailable, and one you remove from the Energy dashboard loses its sensors.
 - What no device counted is the **Rest of the home**.
 - The standing charge and other fixed charges are not shared out between devices. They have their own
   line under **How this adds up**.
-- With no meter for the whole home, each device is priced as if all its energy came from the grid,
-  and there is no rest of the home.
+- With no meter for the whole home, the devices share the energy bought in each hour. What they used
+  beyond it was not bought, so it is free and shows as solar. What was bought and no device counted
+  is the **Rest of the home**, so **How this adds up** still reaches the bill.
 
 Costs go back as far as both your meters' history and the device's long-term statistics do. Home
 Assistant keeps those by the hour, so where a price changes on the half hour, a device's hour is
