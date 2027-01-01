@@ -32,6 +32,9 @@ heading and the last bill. The picture is the sky of the hour, the home, the gri
 way energy is moving. Solar panels show when a home use meter is set, and a battery when its
 meters are.
 
+While the battery is giving power, the tile says how much, and what share of the home's use that
+is, such as "Battery gives 2.0 kW, all you use". A small tile says "Battery 2.0 kW · 100%".
+
 On a price feed the rate is a label, Low, Mid, High or Below zero, with the time it ends. The
 labels use the low and high percentiles set in the options.
 
@@ -42,6 +45,10 @@ meter chosen, a tile shows the price of a unit and asks for a meter. When the pr
 are out of date the tile turns grey and the money figures are paused.
 
 ## What a tap opens
+
+With an import meter, the popup shows the same moving picture as the bundled dashboard, with the
+power of the grid, the home, solar and the battery on it. The figures are the same as the words
+beside them.
 
 ![The Now tab: the home's power by source, the prices of today and tomorrow, and the best time to run something](images/tile-now.png)
 
@@ -54,7 +61,8 @@ are out of date the tile turns grey and the money figures are paused.
 
 ![The This bill tab: the bill so far, where it is heading, and each line of it](images/tile-this-bill.png)
 
-The bar under the picture replays today hour by hour. **All tariffs** lists every tariff and opens
+The bar under the picture replays today every five minutes, or hour by hour with no record of
+them. **All tariffs** lists every tariff and opens
 any of them. **Dashboard** opens the tariff's tab. A line marked **Needs you** appears when the
 cheapest plan would have cost less over the range set by **Compare plans over**, which is the longest
 your history holds unless you change it.

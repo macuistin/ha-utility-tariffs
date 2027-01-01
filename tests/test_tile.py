@@ -53,6 +53,8 @@ async def test_a_tariff_with_no_meter_is_told_its_prices_and_no_money(
     assert tile["meters"] == {}
     assert tile["entities"]["import_price"] == "sensor.electricity_tariff_import_price"
     assert "cost_rate" not in tile["entities"]  # no meter, so no sensor to read
+    assert tile["drawn"] == []  # what the picture of the home in the popup draws
+    assert tile["power_sensors"] is None
 
 
 async def test_the_prices_run_from_the_start_of_today_and_the_cheapest_band_is_low(
@@ -277,6 +279,7 @@ console.log(JSON.stringify({
   old: told(story({ ...tile, out_of_date: "2026-11-14" }, hass)), gas: told(story(gas, hass)),
   next: nextChange(slotsOf(tile), now).s === midnight + 24 * HOUR,
   usual: usualDay(days, now, voice), hour, tiles: store.tiles,
+  lines: ["Standing", "Levy", "VAT", "Saving", "Export", "Day", "constructor"].map((name) => voice.line(name)),
   lastBars: lastTab(story(tile, hass), { ...hass, states: { ...hass.states, "sensor.last": state(100, {
     period_end: "2026-10-31", bills: [{ period_end: "2026-09-30", total: 80 }, { period_end: "2026-10-31", total: 100 }] }) } }).match(/data-tip="[^"]+"/g),
 }));
@@ -294,6 +297,12 @@ def card_run(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         [node, str(harness), TILE_FILE.as_uri()], capture_output=True, text=True, check=True
     )
     return json.loads(done.stdout.strip().splitlines()[-1])
+
+
+def test_a_line_the_bill_names_by_its_key_is_said_in_words(card_run: dict[str, Any]) -> None:
+    assert card_run["lines"] == [
+        "Standing charge", "Monthly charge", "VAT", "Saving", "Export", "Day", "constructor"
+    ]
 
 
 def test_the_card_leads_with_what_buying_costs_an_hour(card_run: dict[str, Any]) -> None:

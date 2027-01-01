@@ -21,6 +21,9 @@ const SERVICES = {
   custom: { colour: "#c9b6f5", d: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2" },
 };
 
+// The lines a bill names in English whatever the language: those of a tariff with typed-in rates.
+const LINE_WORDS = { Standing: "line_standing", Levy: "line_levy", VAT: "line_vat", Saving: "line_saving", Export: "line_export" };
+
 // Every word the tile shows. The other languages are the files in words/, read for the user's
 // language when the page opens. A word one of them lacks is shown in English.
 const WORDS = {
@@ -50,6 +53,8 @@ const WORDS = {
     from_grid: "{kw} from the grid", selling_rest: "Selling the other {kw}", money_hour: "{amount} an hour",
     buying_grid: "Buying from the grid", selling_grid: "Selling to the grid",
     kw_at: "{kw} at {price} per kWh",
+    battery_all: "Battery gives {kw}, all you use", battery_share: "Battery gives {kw}, {share} of use",
+    battery_gives: "Battery gives {kw}", battery_short: "Battery {kw}",
     prices_two: "Prices today and tomorrow, per {unit}", prices_one: "Prices today, per {unit}",
     tomorrow: "Tomorrow", tomorrow_later: "Tomorrow’s prices are not published yet.",
     best: "Best time to run something", best_note: "Saving compared with starting now.",
@@ -66,6 +71,7 @@ const WORDS = {
     saved_both: "Solar and the battery saved you {amount} today.", saved_solar: "Solar saved you {amount} today.",
     bill_day: "This bill, day {day} of {days}", this_bill: "This bill", so_far: "{amount} so far",
     heading_for: "heading for {amount}", last_was: "Last bill {amount}", total: "Total",
+    line_standing: "Standing charge", line_levy: "Monthly charge", line_vat: "VAT", line_saving: "Saving", line_export: "Export",
     bill_less: "Heading for {amount}, {gap} less than your last bill.",
     bill_more: "Heading for {amount}, {gap} more than your last bill.",
     period_saved: "Solar and the battery have saved {amount} on this bill.",
@@ -83,6 +89,8 @@ const WORDS = {
 const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const r1 = (n) => Math.round(n * 10) / 10;
 const num = (value) => { const n = Number.parseFloat(value); return Number.isFinite(n) ? n : null; };
+/* A power as the picture of the home labels it, so the words beside it give the same figure. */
+const watts = (voice, kw) => (Math.abs(kw) < 0.995 ? `${Math.round(Math.abs(kw) * 100) * 10} W` : voice.kw(Math.abs(kw)));
 
 /* What a card needs from Home Assistant to put a figure into words. */
 class Voice {
@@ -100,6 +108,11 @@ class Voice {
     return text.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
   }
 
+  /* A bill line by its name in the user's language. A line the bill names itself is left as it is. */
+  line(name) {
+    return Object.hasOwn(LINE_WORDS, name) ? this.say(LINE_WORDS[name]) : name;
+  }
+
   money(amount, digits = 2) {
     try {
       return new Intl.NumberFormat(this.lang, { style: "currency", currency: this.currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount).replace("-", "−");
@@ -112,6 +125,8 @@ class Voice {
   price(amount) { return this.money(amount, Math.abs(amount) < 1 ? 3 : 2); }
 
   kw(power) { return `${new Intl.NumberFormat(this.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(power)} kW`; }
+
+  share(value) { return new Intl.NumberFormat(this.lang, { style: "percent", maximumFractionDigits: 0 }).format(value); }
 
   number(value) { return new Intl.NumberFormat(this.lang, { maximumFractionDigits: value < 10 ? 2 : 1 }).format(value); }
 
@@ -137,6 +152,7 @@ class Voice {
 
 /* One copy of what the integration says, shared by every tile on the page. */
 const store = {
+  picture: null, // the picture of the home with its power, which its own script puts here
   hass: null, tiles: null, dashboard: null, hours: {}, used: {}, failed: false, listeners: new Set(), asked: 0, askedHours: 0,
 
   watch(listener) { this.listeners.add(listener); return () => this.listeners.delete(listener); },
@@ -323,6 +339,40 @@ function other(base, say) {
     flow: { long: amount === null ? "" : price === null ? say("used", { amount }) : say("used_at", { amount, price: voice.price(price), unit }), short: amount === null ? "" : say("used", { amount }), d: "", colour } };
 }
 
+/* The story with the power of the home in it, as the dashboard tells it, once that script is here. */
+function told(tile, hass, at = null) {
+  const st = story(tile, hass, at), { picture } = store;
+  if (!picture || !st.electricity || !st.metered) return st;
+  const found = picture.moment(st, hass, picture.record.of(tile, st.voice), tile.drawn ?? [], tile.power_sensors ?? null);
+  return st.waiting && found.waiting === false ? { ...found, until: "", untilShort: "" } : found; // its power is known after all
+}
+
+/* The entities whose change the card and the breakdown are drawn again for. */
+const heard = (tile) => [...Object.values(tile.entities), tile.battery_soc, ...Object.values(tile.power_sensors ?? {}).flat(), ...(tile.drawn ?? []).map((one) => one.look.shows.power)].filter(Boolean);
+
+/* What the battery is giving the home now, in kW, and the share of the home's use that is. */
+function batteryUse(st) {
+  if (!st.electricity || !st.known || !st.battery) return null;
+  const meters = st.tile.powers ?? {};
+  const power = st.power ?? (st.at === null ? { battery: (meters.battery_charge ?? 0) - (meters.battery_discharge ?? 0), home: meters.house ?? null } : null);
+  const kw = -(power?.battery ?? 0);
+  return kw >= 0.05 ? { kw, share: power.home > 0 ? Math.min(kw / power.home, 1) : null } : null;
+}
+
+/* The lines under the headline: what the grid does and what the battery gives. Without room for
+   two lines they share one, and the battery takes it alone while nothing is bought or sold. */
+function flowLines(st, { long, two }) {
+  const own = long ? st.flow.long : st.flow.short, cell = batteryUse(st);
+  if (!cell) return flowRow(st, own, "flowrow");
+  const { voice } = st, values = { kw: watts(voice, cell.kw), share: cell.share === null ? "" : voice.share(cell.share) };
+  const brief = [voice.say("battery_short", values), values.share].filter(Boolean).join(" · "); // beside the house there is no room for a sentence
+  const full = !long || !two ? brief : voice.say(cell.share === null ? "battery_gives" : cell.share >= 0.995 ? "battery_all" : "battery_share", values);
+  const line = (text) => flowRow({ flow: { d: "M3 5h10v9H3zM6 2.5h4", colour: EARN } }, text, "flowrow battery");
+  if (!(st.buy > 0 || st.sell > 0)) return line(full);
+  if (two) return flowRow(st, own, "flowrow") + line(full);
+  return flowRow(st, [st.flow.short, voice.say("battery_short", values)].filter(Boolean).join(" · "), "flowrow");
+}
+
 let pictures = 0;
 /* The picture: the sky of the hour, the home with what it has, and the way energy is moving. */
 function scene(st, { w, h, s, low = 0, east = 0.52 }) {
@@ -349,11 +399,12 @@ function scene(st, { w, h, s, low = 0, east = 0.52 }) {
   const glow = phase === "dawn" || phase === "dusk" ? `<circle cx="${r1(w * 0.8)}" cy="${ground}" r="${r1(h * 0.7)}" fill="url(#${id}g)"/>` : "";
   const cw = r1(Math.max(1.4, 1.5 * s));
   const grid = st.electricity
-    ? `<g fill="none" stroke-linecap="round"><path d="M${r1(poleX)} ${ground + 2}V${r1(top)}M${r1(poleX - 8 * s)} ${r1(top + 3 * s)}h${r1(16 * s)}" stroke="#a9bdcc" stroke-width="${r1(2.6 * s)}"/><path d="M${r1(poleX)} ${r1(top + 3 * s)}Q${r1(poleX + 14 * s)} ${r1(top + 9 * s)} ${w + 4} ${r1(top + 2 * s)}" stroke="#a9bdcc" stroke-width="${cw}"/><path d="${cable}" stroke="#d5e4ee" stroke-width="${cw}"/>${way === "still" ? "" : `<path class="flow ${way}" d="${cable}" pathLength="100" stroke="${colour}" stroke-width="${r1(Math.max(3, 3.6 * s))}" stroke-dasharray="0.1 9.9"/>`}</g>${way === "still" ? "" : `<g transform="translate(${r1(at.x)} ${r1(at.y)}) rotate(${r1(way === "in" ? slope : slope + 180)}) scale(${Math.max(0.62, s * 0.72).toFixed(2)})"><path d="M-6-7 4 0-6 7" fill="none" stroke="${colour}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>`}`
+    ? `<g fill="none" stroke-linecap="round"><path d="M${r1(poleX)} ${ground + 2}V${r1(top)}M${r1(poleX - 8 * s)} ${r1(top + 3 * s)}h${r1(16 * s)}" stroke="#a9bdcc" stroke-width="${r1(2.6 * s)}"/><path d="M${r1(poleX)} ${r1(top + 3 * s)}Q${r1(poleX + 14 * s)} ${r1(top + 9 * s)} ${w + 4} ${r1(top + 2 * s)}" stroke="#a9bdcc" stroke-width="${cw}"/><path d="${cable}" stroke="#d5e4ee" stroke-width="${cw}"/>${way === "still" ? "" : `<path class="flow ${way}" style="animation-delay:-${Math.round(Date.now() % 1600)}ms" d="${cable}" pathLength="100" stroke="${colour}" stroke-width="${r1(Math.max(3, 3.6 * s))}" stroke-dasharray="0.1 9.9"/>`}</g>${way === "still" ? "" : `<g transform="translate(${r1(at.x)} ${r1(at.y)}) rotate(${r1(way === "in" ? slope : slope + 180)}) scale(${Math.max(0.62, s * 0.72).toFixed(2)})"><path d="M-6-7 4 0-6 7" fill="none" stroke="${colour}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>`}`
     : `<g fill="none"><path d="M${w + 4} ${r1(ground - 2 * s)}H${r1(houseX + 56 * s)}" stroke="${service.colour}" stroke-width="${r1(Math.max(3, 4.5 * s))}" stroke-linecap="round"/><path d="M${r1(poleX - 14 * s)} ${r1(ground - 19 * s)}V${r1(ground - 2 * s)}" stroke="${service.colour}" stroke-width="${r1(Math.max(3, 4.5 * s))}"/><circle cx="${r1(poleX - 14 * s)}" cy="${r1(ground - 34 * s)}" r="${r1(15 * s)}" fill="${NAVY}" stroke="${service.colour}" stroke-width="2"/><g transform="translate(${r1(poleX - 14 * s - 11.4 * s)} ${r1(ground - 34 * s - 11.4 * s)}) scale(${(s * 0.95).toFixed(2)})"><path d="${service.d}" stroke="${service.colour}" stroke-width="2" stroke-linejoin="round"/></g></g>`;
   const solar = st.solar ? `<path d="M10.5 25 18.5 9h29l8 16z" fill="#1f5fae" stroke="#e6f1fa" stroke-width="1.5" stroke-linejoin="round"/><path d="M14.5 17h37M25.7 9l-3.9 16M33 9v16M40.3 9l3.9 16" stroke="#e6f1fa" stroke-width="1.1"/>` : "";
   const battery = st.battery ? `<path d="M58 50h8" stroke="#d5e4ee" stroke-width="2"/><rect x="65" y="36" width="14" height="24" rx="2.5" fill="#fff"/><rect x="68.5" y="33.5" width="7" height="3" rx="1" fill="#fff"/><rect x="67.5" y="40" width="9" height="17" rx="1" fill="#c9d5de"/><rect x="67.5" y="${r1(57 - 17 * charge)}" width="9" height="${r1(17 * charge)}" rx="1" fill="#17a673"/>` : "";
-  const svg = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" class="pic${st.old ? " old" : ""}"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="${id}g"><stop offset="0" stop-color="#ffa568" stop-opacity=".75"/><stop offset="1" stop-color="#ffa568" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>${glow}<path d="${stars}" stroke="#fff" stroke-opacity=".75" stroke-width="1.7" stroke-linecap="round"/>${sun}${moon}<path d="${hill(4, 16 * s + h * 0.08, 0.62, 2.6)}" fill="${land[0]}"/><path d="${hill(0, 7 * s + h * 0.03, 0.95, 0.4)}" fill="${land[1]}"/>${grid}<g transform="translate(${r1(houseX)} ${r1(ground + 2 - 60 * s)}) scale(${s.toFixed(3)})"><path d="M59.5 0h3v22h-3z" fill="#d5e4ee"/><path d="M8 26h50v34H8z" fill="#f4ead9"/><path d="M8 26h50v4H8z" fill="#d9cbb3"/><path d="M1 28 13 6h40l12 22z" fill="#a8523d"/><path d="M29 41h9v19h-9z" fill="#2c4a63"/><path d="M14 36h10v11H14zM43 36h10v11H43z" fill="${phase === "day" ? "#8fb9d3" : "#ffd76a"}"/><path d="M19 36v11M48 36v11M14 41.5h10M43 41.5h10" stroke="#f4ead9" stroke-width="1.2"/>${solar}${battery}</g></svg>`;
+  const giving = batteryUse(st) ? `<rect x="62" y="31" width="20" height="32" rx="4" fill="none" stroke="${EARN}" stroke-width="2.5"/><path class="gives" d="M63 50H50m5-5-5 5 5 5" fill="none" stroke="${EARN}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>` : "";
+  const svg = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" class="pic${st.old ? " old" : ""}"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="${id}g"><stop offset="0" stop-color="#ffa568" stop-opacity=".75"/><stop offset="1" stop-color="#ffa568" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>${glow}<path d="${stars}" stroke="#fff" stroke-opacity=".75" stroke-width="1.7" stroke-linecap="round"/>${sun}${moon}<path d="${hill(4, 16 * s + h * 0.08, 0.62, 2.6)}" fill="${land[0]}"/><path d="${hill(0, 7 * s + h * 0.03, 0.95, 0.4)}" fill="${land[1]}"/>${grid}<g transform="translate(${r1(houseX)} ${r1(ground + 2 - 60 * s)}) scale(${s.toFixed(3)})"><path d="M59.5 0h3v22h-3z" fill="#d5e4ee"/><path d="M8 26h50v34H8z" fill="#f4ead9"/><path d="M8 26h50v4H8z" fill="#d9cbb3"/><path d="M1 28 13 6h40l12 22z" fill="#a8523d"/><path d="M29 41h9v19h-9z" fill="#2c4a63"/><path d="M14 36h10v11H14zM43 36h10v11H43z" fill="${phase === "day" ? "#8fb9d3" : "#ffd76a"}"/><path d="M19 36v11M48 36v11M14 41.5h10M43 41.5h10" stroke="#f4ead9" stroke-width="1.2"/>${solar}${battery}${giving}</g></svg>`;
   return { svg, way, tagFlow: `left:${r1(at.x)}px;top:${r1(Math.min(from.y, mast.y) - 30)}px;transform:translateX(-50%)`, tagBattery: `left:${r1(houseX + 83 * s)}px;top:${r1(ground - 12 * s - 10)}px` };
 }
 
@@ -389,7 +440,8 @@ const TILE_CSS = `
 .plain{display:grid;place-items:center;padding:0 16px;text-align:center;font-size:15px;cursor:default}
 .flow{animation:flow 1.6s linear infinite}.flow.out{animation-direction:reverse}
 @keyframes flow{to{stroke-dashoffset:-10}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}}`;
+.gives{animation:gives 1.2s ease-in-out infinite alternate}@keyframes gives{to{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.flow,.gives{animation:none}}`;
 
 class TariffTile extends HTMLElement {
   static getStubConfig() { return { tariff: "electricity" }; }
@@ -419,8 +471,9 @@ class TariffTile extends HTMLElement {
     this._hass = hass;
     store.refresh(hass);
     const tile = this.tile();
-    const ids = tile ? [...Object.values(tile.entities), tile.battery_soc] : [];
-    if (!before || ids.some((id) => id && before.states[id] !== hass.states[id])) this.draw();
+    const ids = tile ? heard(tile) : [];
+    if (tile) store.picture?.record.refresh(hass, tile, tile.drawn ?? []);
+    if (!before || ids.some((id) => before.states[id] !== hass.states[id])) this.draw();
     if (this.sheet) this.sheet.hass = hass;
   }
 
@@ -464,16 +517,17 @@ class TariffTile extends HTMLElement {
       this.shadowRoot.innerHTML = `<style>${TILE_CSS}</style><div class="tile plain" style="height:${h}px">${esc(voice.say(text))}</div>`;
       return;
     }
-    const st = story(tile, this._hass);
+    const st = told(tile, this._hass);
     const wide = w >= 340, tall = h >= 180, narrow = w < 200;
     const stats = tall ? statsOf(st, narrow).slice(st.electricity ? 0 : 0, wide ? 3 : 2) : [];
     const foot = stats.length ? (wide ? 58 : 52) : 0;
     const s = wide ? (w >= 440 ? (tall ? 1.2 : 0.95) : 0.85) : narrow ? 0.45 : 0.55;
     const pic = scene(st, { w, h: h - foot, s });
-    const flow = narrow ? "" : wide ? st.flow.long : st.flow.short;
+    const flow = narrow ? "" : flowLines(st, { long: wide, two: wide && tall });
     const until = wide && tall && (st.until || st.pill) ? `<span class="until">${pillOf(st)}${esc(st.until)}</span>` : "";
-    const aria = [`${st.lead} ${st.big} ${st.unit}`, st.flow.long, ...stats.map((x) => `${x.label} ${x.value}`), st.voice.say("open")].filter(Boolean).join(". ");
-    this.shadowRoot.innerHTML = `<style>${TILE_CSS}</style><button type="button" class="tile${wide ? "" : " small"}${tall ? " tall" : ""}" style="height:${h}px" aria-label="${esc(aria)}">${pic.svg}<span class="words"><span class="lead">${esc(st.lead)}</span><span class="big">${esc(st.big)}<span class="unit">${esc(st.unit)}</span></span>${flowRow(st, flow, "flowrow")}${until}</span>${foot ? `<span class="foot${st.old ? " old" : ""}" style="height:${foot}px;grid-template-columns:repeat(${stats.length},1fr)">${stats.map((x) => `<span><span class="l">${esc(x.label)}</span><span class="v">${esc(x.value)}</span></span>`).join("")}</span>` : ""}</button>`;
+    const cell = batteryUse(st);
+    const aria = [`${st.lead} ${st.big} ${st.unit}`, st.flow.long, cell && st.voice.say("battery_gives", { kw: watts(st.voice, cell.kw) }), ...stats.map((x) => `${x.label} ${x.value}`), st.voice.say("open")].filter(Boolean).join(". ");
+    this.shadowRoot.innerHTML = `<style>${TILE_CSS}</style><button type="button" class="tile${wide ? "" : " small"}${tall ? " tall" : ""}" style="height:${h}px" aria-label="${esc(aria)}">${pic.svg}<span class="words"><span class="lead">${esc(st.lead)}</span><span class="big">${esc(st.big)}<span class="unit">${esc(st.unit)}</span></span>${flow}${until}</span>${foot ? `<span class="foot${st.old ? " old" : ""}" style="height:${foot}px;grid-template-columns:repeat(${stats.length},1fr)">${stats.map((x) => `<span><span class="l">${esc(x.label)}</span><span class="v">${esc(x.value)}</span></span>`).join("")}</span>` : ""}</button>`;
     this.shadowRoot.querySelector("button").addEventListener("click", () => this.tapped(tile));
   }
 
@@ -640,17 +694,17 @@ function priceChart(st, bare = false) {
 
 function sourcesBar(st) {
   const { voice, tile } = st, say = (key, values) => voice.say(key, values);
-  if (st.waiting) return "";
-  const p = tile.powers || {};
+  if (st.waiting || (st.at !== null && !st.power)) return ""; // an hour with no record of its power
+  const p = (st.at === null ? tile.powers : { house: st.power.home ?? undefined }) || {};
   const rate = st.rate === null ? "" : `<span class="v">${esc(say("money_hour", { amount: voice.money(Math.abs(st.rate)) }))}</span>`;
   if (p.house === undefined) {
     const row = st.buy > 0 ? [say("buying_grid"), say("kw_at", { kw: voice.kw(st.buy), price: voice.price(st.price ?? 0) })]
       : st.sell > 0 ? [say("selling_grid"), say("kw_at", { kw: voice.kw(st.sell), price: voice.price(st.sold ?? 0) })] : [say("idle"), ""];
     return `<div class="row"><span><b>${esc(row[0])}</b><span class="soft"> ${esc(row[1])}</span></span>${rate}</div>`;
   }
-  const grid = st.buy, battery = p.battery_discharge ?? 0, solar = Math.max(p.house - grid - battery, 0);
+  const cell = batteryUse(st), grid = st.buy, battery = cell?.kw ?? 0, solar = st.power?.solar ?? Math.max(p.house - grid - battery, 0); // the picture's own figure
   const parts = [["from_solar", solar, "#f2b233"], ["from_battery", battery, "#17a673"], ["from_grid", grid, "var(--utt-cost)"]].filter((part) => part[1] >= 0.05);
-  return `<div class="row"><h3>${esc(say("home_using", { kw: voice.kw(p.house) }))}</h3>${rate}</div><div class="src">${parts.map(([, v, colour]) => `<i style="flex:${v} 1 0;background:${colour}"></i>`).join("")}</div><div class="srcwords">${parts.map(([key, v, colour]) => `<span><i style="background:${colour}"></i>${esc(say(key, { kw: voice.kw(v) }))}</span>`).join("")}</div>${st.sell > 0 ? `<p class="note">${esc(say("selling_rest", { kw: voice.kw(st.sell) }))}</p>` : ""}`;
+  return `<div class="row"><h3>${esc(say("home_using", { kw: voice.kw(p.house) }))}</h3>${rate}</div><div class="src">${parts.map(([, v, colour]) => `<i style="flex:${v} 1 0;background:${colour}"></i>`).join("")}</div><div class="srcwords">${parts.map(([key, v, colour]) => `<span><i style="background:${colour}"></i>${esc(key === "from_battery" ? `${say(key, { kw: watts(voice, v) })}${cell.share === null ? "" : ` (${voice.share(cell.share)})`}` : say(key, { kw: watts(voice, v) }))}</span>`).join("")}</div>${st.sell > 0 ? `<p class="note">${esc(say("selling_rest", { kw: voice.kw(st.sell) }))}</p>` : ""}`;
 }
 
 function bestTimes(st, count = 3, bare = false) {
@@ -735,7 +789,7 @@ function billTab(st, hass) {
   const { voice, tile } = st, say = (key, values) => voice.say(key, values);
   const bill = hass.states[tile.entities.bill_so_far], so = num(bill?.state), a = bill?.attributes || {};
   if (so === null) return `<p class="note">${esc(say("no_bill"))}</p>`;
-  const rows = (a.rows || []).map((row) => `<div class="row${row.total ? " total" : ""}"><span>${row.total ? `<b>${esc(say("total"))}</b>` : esc(row.line)}</span><span class="v">${row.total ? "<b>" : ""}${esc(voice.money(row.paid))}${row.total ? "</b>" : ""}</span></div>`).join("");
+  const rows = (a.rows || []).map((row) => `<div class="row${row.total ? " total" : ""}"><span>${row.total ? `<b>${esc(say("total"))}</b>` : esc(voice.line(row.line))}</span><span class="v">${row.total ? "<b>" : ""}${esc(voice.money(row.paid))}${row.total ? "</b>" : ""}</span></div>`).join("");
   const saved = savedNote(st, hass);
   return `<h3>${esc(billTitle(st, a))}</h3>${billBars(st, so)}${rows}${billNote(st)}${saved ? `<p class="note">${esc(saved)}</p>` : ""}`;
 }
@@ -751,7 +805,7 @@ function lastTab(st, hass) {
     const x0 = 40 + i * step + 7, x1 = 40 + (i + 1) * step - 7;
     return `<path d="M${r1(x0)} 150V${r1(Math.min(y(b.v) + 3, 150))}q0-3 3-3H${r1(x1 - 3)}q3 0 3 3V150Z" class="${b.coming ? "coming" : b.last ? "barfill" : "palefill"}" data-tip="${esc(b.coming ? say("coming", { amount: voice.money(b.v) }) : say("bill_to", { day: b.name, amount: voice.money(b.v) }))}"/><text x="${r1((x0 + x1) / 2)}" y="${r1(y(b.v) - 6)}" text-anchor="middle" class="ink${b.last ? " b" : ""}">${esc(voice.money(b.v, 0))}</text><text x="${r1((x0 + x1) / 2)}" y="168" text-anchor="middle" class="soft">${esc(b.name)}</text>`;
   }).join("");
-  const lines = (a.lines || []).filter((line) => !line.included).map((line) => `<div class="row"><span>${esc(line.line)}</span><span class="v">${esc(voice.money(line.paid))}</span></div>`).join("");
+  const lines = (a.lines || []).filter((line) => !line.included).map((line) => `<div class="row"><span>${esc(voice.line(line.line))}</span><span class="v">${esc(voice.money(line.paid))}</span></div>`).join("");
   const days = a.days_in_period || 0;
   const perDay = days ? `<div class="row"><span>${esc(say("a_day"))}<span class="soft"> ${esc(say("days", { n: days }))}</span></span><span class="v">${esc(voice.money(st.last / days))}</span></div>` : "";
   const bought = a.import_kwh ? `<div class="row"><span>${esc(say("bought"))}</span><span class="v">${esc(voice.amount(a.import_kwh, st.electricity ? "kWh" : st.per))}</span></div>` : "";
@@ -771,10 +825,12 @@ function spark(hours) {
   return `<svg width="96" height="28" viewBox="0 0 96 28" aria-hidden="true"><path d="${d}" class="barfill"/></svg>`;
 }
 
+// A phone, upright or on its side: one column that scrolls under a title bar that stays.
+const PHONE = "(max-width:760px),(max-height:560px)";
 const SHEET_CSS = `
-:host{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(8,12,18,.6);color:var(--primary-text-color,#16202b);font-family:var(--ha-font-family-body,var(--paper-font-body1_-_font-family,Roboto,sans-serif));--utt-cost:#d9583a;--utt-earn:#12806b;--utt-bar:#2f78ad;--utt-pale:#bcd6e8;--utt-good:#0b7a55;--utt-soft:var(--secondary-text-color,#55616e);--utt-line:var(--divider-color,#dfe4e9);--utt-track:var(--secondary-background-color,#edf1f4)}
+:host{position:fixed;inset:0;z-index:1000;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;box-sizing:border-box;padding:var(--safe-area-inset-top,env(safe-area-inset-top,0px)) var(--safe-area-inset-right,env(safe-area-inset-right,0px)) var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) var(--safe-area-inset-left,env(safe-area-inset-left,0px));background:rgba(8,12,18,.6);color:var(--primary-text-color,#16202b);font-family:var(--ha-font-family-body,var(--paper-font-body1_-_font-family,Roboto,sans-serif));--utt-cost:#d9583a;--utt-earn:#12806b;--utt-bar:#2f78ad;--utt-pale:#bcd6e8;--utt-good:#0b7a55;--utt-soft:var(--secondary-text-color,#55616e);--utt-line:var(--divider-color,#dfe4e9);--utt-track:var(--secondary-background-color,#edf1f4)}
 :host(.dark){--utt-cost:#ff8a6b;--utt-earn:#4fdcc0;--utt-bar:#5b9fd4;--utt-pale:#34506a;--utt-good:#4fdcc0}
-.sheet{display:flex;flex-direction:column;width:min(1000px,100vw - 40px);height:min(740px,100vh - 40px);border-radius:16px;overflow:hidden;background:var(--card-background-color,#fff);animation:rise .18s ease-out}
+.sheet{display:flex;flex-direction:column;width:min(1000px,100% - 40px);height:min(740px,100% - 40px);border-radius:16px;overflow:hidden;background:var(--card-background-color,#fff);animation:rise .18s ease-out}
 @keyframes rise{from{transform:scale(.94)}}
 .head{display:flex;align-items:center;gap:4px;height:56px;flex:none;padding:0 8px;border-bottom:1px solid var(--utt-line)}
 .head h2{flex:1;margin:0 6px;font-size:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -782,7 +838,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hb{display:flex;align-items:center;gap:6px;min-width:44px;height:44px;padding:0 10px;border:0;border-radius:22px;background:transparent;font-size:15px;font-weight:600;white-space:nowrap}
 .hb:hover,.lrow:hover,.needs:hover{background:rgba(127,140,155,.14)}
 button:focus-visible,input:focus-visible{outline:3px solid #2f8fd6;outline-offset:2px}
-.main{display:flex;flex:1;min-height:0}
+.main{display:flex;flex:1;min-height:0;overflow-anchor:none}
 .left{display:flex;flex-direction:column;flex:none;width:360px}
 .picbox{position:relative;flex:1;min-height:0;overflow:hidden;color:#fff;background:${NAVY}}
 .pic{position:absolute;left:0;top:0;display:block}.pic.old{filter:grayscale(1) brightness(.92)}
@@ -795,6 +851,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f8fd6;outline-offse
 .pill{display:inline-block;margin-right:8px;padding:0 8px;border-radius:10px;font-weight:700;color:${NAVY}}
 .stats{display:flex;flex-direction:column;gap:8px;margin-top:14px}.stats .l{display:block;font-size:14px;line-height:17px;color:#b9cbd9}.stats .v{display:block;text-align:left;font-size:22px;line-height:26px;font-weight:700;font-variant-numeric:tabular-nums}
 .pstats{display:none}
+.picbox.phone{display:flex;flex-direction:column}.picbox.phone .hero{flex:1;height:100%;min-height:0}.picbox.phone .hero .flowrow{white-space:normal}.picbox.phone .stats{display:none}
+.left.live{width:420px}.left.live .pstats{display:grid}
+.pstats{grid-template-columns:repeat(3,1fr);padding:8px 16px;background:${NAVY};color:#fff;border-top:1px solid rgba(255,255,255,.14)}.pstats:empty{display:none!important}.pstats .l{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;line-height:16px;color:#b9cbd9}.pstats .v{display:block;text-align:left;font-size:18px;line-height:23px;font-weight:700}
+.content,.fixed{display:flex;flex-direction:column;gap:12px}.fixed:empty{display:none}.sources{display:flex;flex-direction:column;gap:12px}.sources.full{min-height:104px}
 .tag{position:absolute;padding:1px 8px;border-radius:10px;background:rgba(10,28,48,.78);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
 .replay{display:flex;align-items:center;gap:10px;height:52px;flex:none;padding:0 14px 0 6px;background:${NAVY};color:#fff;font-size:15px}
 .replay button{width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:#fff;display:grid;place-items:center}
@@ -826,8 +886,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f8fd6;outline-offse
 .lrow b{display:block;font-size:18px;line-height:23px}.lrow .sub{display:block;font-size:15px;line-height:20px;color:var(--utt-soft)}.lrow .val{font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .flow{animation:flow 1.6s linear infinite}.flow.out{animation-direction:reverse}
 @keyframes flow{to{stroke-dashoffset:-10}}
-@media (max-width:760px){.sheet{width:100vw;height:100vh;height:100dvh;border-radius:0}.main{flex-direction:column;overflow:auto}.left{width:100%}.picbox{flex:none;height:236px}.big{font-size:48px}.stats{display:none}.chart{font-size:14px}.pstats{display:grid;grid-template-columns:repeat(3,1fr);padding:8px 16px;background:${NAVY};color:#fff;border-top:1px solid rgba(255,255,255,.14)}.pstats:empty{display:none}.pstats .l{display:block;font-size:13px;line-height:16px;color:#b9cbd9}.pstats .v{display:block;text-align:left;font-size:18px;line-height:23px;font-weight:700}.body{overflow:visible;flex:none;padding:14px 16px 24px}.hb .t{display:none}.lrow{grid-template-columns:40px 1fr auto}.lrow svg[width="96"]{display:none}}
-@media (prefers-reduced-motion:reduce){.sheet,.flow{animation:none}}${READ_CSS}`;
+@media ${PHONE}{:host{background:var(--card-background-color,#fff)}.sheet{width:100%;height:100%;border-radius:0;animation:none}.main{flex-direction:column;overflow:auto}.left,.left.live{width:100%}.picbox{flex:none;height:236px}.picbox.phone{height:392px}.big{font-size:48px}.stats{display:none}.chart{font-size:14px}.pstats{display:grid}.body{overflow:visible;flex:none;padding:14px 16px 24px}.hb .t{display:none}.lrow{grid-template-columns:40px 1fr auto}.lrow svg[width="96"]{display:none}}
+@media (max-height:560px) and (min-width:600px){.picbox.phone{height:250px}.picbox.phone .home{position:absolute;right:0;bottom:0;width:56%;height:100%}}
+@media (prefers-reduced-motion:reduce){.sheet,.flow,.gives{animation:none}}
+.gives{animation:gives 1.2s ease-in-out infinite alternate}@keyframes gives{to{transform:translateX(-4px)}}${READ_CSS}`;
 
 const ICONS = {
   close: '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m4 4 12 12M16 4 4 16"/></svg>',
@@ -854,7 +916,9 @@ class TariffSheet extends HTMLElement {
     const before = this._hass;
     this._hass = hass;
     const tile = this.tile();
-    if (tile && Object.values(tile.entities).some((id) => before.states[id] !== hass.states[id])) this.draw();
+    if (!tile) return;
+    store.picture?.record.refresh(hass, tile, tile.drawn ?? []);
+    if (this.at === null && heard(tile).some((id) => before.states[id] !== hass.states[id])) this.draw();
   }
 
   connectedCallback() {
@@ -868,6 +932,8 @@ class TariffSheet extends HTMLElement {
     this.shadowRoot.addEventListener("click", (event) => this.clicked(event));
     this.shadowRoot.addEventListener("input", (event) => this.dragged(event));
     this.read = new Readout(this.shadowRoot);
+    const tile = this.tile();
+    if (tile) store.picture?.record.refresh(this._hass, tile, tile.drawn ?? []);
     this.draw();
     this.shadowRoot.querySelector("[data-do=close]")?.focus();
   }
@@ -886,7 +952,11 @@ class TariffSheet extends HTMLElement {
     this.closed?.();
   }
 
-  stops() { return stopsOf(this._hass); }
+  /* The moments of today the slider stops at: every five minutes recorded, or each whole hour. */
+  stops() {
+    const tile = this.tile(), { picture } = store;
+    return picture && tile ? picture.momentsOf(this._hass, picture.record.of(tile, new Voice(this._hass, tile))) : stopsOf(this._hass);
+  }
 
   clicked(event) {
     const button = event.target.closest?.("[data-do]");
@@ -897,7 +967,7 @@ class TariffSheet extends HTMLElement {
     if (what === "list") this.list = true;
     if (what === "info") this.info = !this.info;
     if (what === "tab") this.tab = button.dataset.tab;
-    if (what === "pick") Object.assign(this, { key: button.dataset.key, list: false, tab: null, at: null, info: false });
+    if (what === "pick") { this.stop(); Object.assign(this, { key: button.dataset.key, list: false, tab: null, at: null, info: false }); }
     if (what === "board" || what === "needs") {
       const board = dashboardOf(this.config, tile);
       if (board) { this.close(); go(what === "needs" && !this.config.dashboard ? `${board}#plan` : board); }
@@ -912,55 +982,92 @@ class TariffSheet extends HTMLElement {
     if (event.target.dataset.do !== "slide") return;
     const stops = this.stops(), i = Number(event.target.value);
     this.at = i >= stops.length ? null : stops[i];
-    this.draw(true);
+    this.draw();
   }
 
+  stop() {
+    clearInterval(this.playing);
+    this.playing = null;
+  }
+
+  /* Play today from its start, or from where it was left. */
   play() {
-    if (this.playing) { clearInterval(this.playing); this.playing = null; return; }
-    const stops = this.stops();
-    let i = 0;
-    this.at = stops[0] ?? null;
+    if (this.playing) return this.stop();
+    const stops = this.stops(), from = this.at ?? 0;
+    this.at = stops.find((stop) => stop >= from) ?? null;
+    if (this.at === null) return null;
     this.playing = setInterval(() => {
-      i += 1;
-      this.at = i >= stops.length ? null : stops[i];
-      if (this.at === null) { clearInterval(this.playing); this.playing = null; }
+      this.at = this.stops().find((stop) => stop > this.at) ?? null;
+      if (this.at === null) this.stop();
       this.draw();
-    }, 600);
+    }, stops.length > 24 ? 100 : 600);
+    return null;
   }
 
-  draw(keepSlider = false) {
+  /* Write a part again only when it says something new, so that a button is never replaced under a
+     finger and the page keeps its place. */
+  fill(selector, html) {
+    const part = this.shadowRoot.querySelector(selector);
+    if (this.written[selector] === html) return;
+    this.written[selector] = html;
+    part.innerHTML = html;
+  }
+
+  draw() {
     const tile = this.tile(), hass = this._hass;
     if (!this.shadowRoot || !hass) return;
     if (!tile) return void this.close();
     this.classList.toggle("dark", !!hass.themes?.darkMode);
     const back = this.read.keep();
-    const st = story(tile, hass, this.at), say = (key, values) => st.voice.say(key, values);
+    const st = told(tile, hass, this.at), say = (key, values) => st.voice.say(key, values);
     const board = dashboardOf(this.config, tile);
-    const head = `<div class="head"><button type="button" class="hb" data-do="close" aria-label="${esc(say("close"))}">${ICONS.close}</button><h2>${esc(this.list ? say("all") : st.name)}</h2>${this.list ? "" : `${store.tiles.length > 1 ? `<button type="button" class="hb" data-do="list">${ICONS.list}<span class="t">${esc(say("all"))}</span></button>` : ""}${board ? `<button type="button" class="hb" data-do="board" aria-label="${esc(say("dashboard"))}">${ICONS.board}<span class="t">${esc(say("dashboard"))}</span></button>` : ""}<button type="button" class="hb" data-do="info" aria-label="${esc(say("about"))}" aria-pressed="${this.info}">${ICONS.info}</button>`}</div>`;
+    const head = `<button type="button" class="hb" data-do="close" aria-label="${esc(say("close"))}">${ICONS.close}</button><h2>${esc(this.list ? say("all") : st.name)}</h2>${this.list ? "" : `${store.tiles.length > 1 ? `<button type="button" class="hb" data-do="list">${ICONS.list}<span class="t">${esc(say("all"))}</span></button>` : ""}${board ? `<button type="button" class="hb" data-do="board" aria-label="${esc(say("dashboard"))}">${ICONS.board}<span class="t">${esc(say("dashboard"))}</span></button>` : ""}<button type="button" class="hb" data-do="info" aria-label="${esc(say("about"))}" aria-pressed="${this.info}">${ICONS.info}</button>`}`;
     if (this.list) {
-      this.shadowRoot.innerHTML = `<style>${SHEET_CSS}</style><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(say("all"))}">${head}${this.listView()}</div>`;
+      this.shape = null;
+      this.shadowRoot.innerHTML = `<style>${SHEET_CSS}</style><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(say("all"))}"><div class="head">${head}</div>${this.listView()}</div>`;
       return;
     }
-    const phone = window.innerWidth <= 760;
-    const replay = st.known && st.electricity && !st.tile.late && this.stops().length > 0;
-    const H = Math.min(740, window.innerHeight - 40) - 56 - (replay ? 52 : 0);
-    const size = phone ? { w: Math.min(window.innerWidth, 760), h: 236, s: 1 } : { w: 360, h: Math.max(H, 240), s: 1.9, low: Math.max(H, 240) * 0.52 };
-    const pic = scene(st, size);
-    const stats = statsOf(st).map((x) => `<span><span class="l">${esc(x.label)}</span><span class="v">${esc(x.value)}</span></span>`).join("");
-    const tags = `${pic.way !== "still" ? `<span class="tag" style="${pic.tagFlow}">${esc(st.voice.kw(pic.way === "in" ? st.buy : st.sell))}</span>` : ""}${st.battery && st.charge !== null ? `<span class="tag" style="${pic.tagBattery}">${Math.round(st.charge)}%</span>` : ""}`;
-    const picbox = `${pic.svg}<div class="words"><span class="lead">${esc(st.lead)}</span><span class="big">${esc(st.big)}<span class="unit">${esc(st.unit)}</span></span>${flowRow(st, st.flow.long, "flowrow")}${st.untilShort || st.pill ? `<span class="until">${pillOf(st)}${esc(st.untilShort)}</span>` : ""}${stats ? `<div class="stats">${stats}</div>` : ""}</div>${tags}`;
-    const body = this.bodyView(st, tile, hass, board);
-    if (keepSlider && this.shadowRoot.querySelector(".picbox")) {
-      this.shadowRoot.querySelector(".picbox").innerHTML = picbox;
-      this.shadowRoot.querySelector(".pstats").innerHTML = stats;
-      this.shadowRoot.querySelector(".body").innerHTML = body;
-      back();
-      return;
+    const phone = window.matchMedia(PHONE).matches;
+    const stops = st.known && st.electricity && !st.tile.late ? this.stops() : [], replay = stops.length > 0;
+    const live = st.power !== undefined && st.power !== null ? true : this.shape?.live ?? false;
+    const stats = statsOf(st, phone).map((x) => `<span><span class="l">${esc(x.label)}</span><span class="v">${esc(x.value)}</span></span>`).join("");
+    const words = `<div class="words"><span class="lead">${esc(st.lead)}</span><span class="big">${esc(st.big)}<span class="unit">${esc(st.unit)}</span></span>${flowLines(st, { long: true, two: true })}${st.untilShort || st.pill ? `<span class="until">${pillOf(st)}${esc(st.untilShort)}</span>` : ""}${stats ? `<div class="stats">${stats}</div>` : ""}</div>`;
+    let picbox;
+    if (live) {
+      picbox = `<div class="hero${st.old ? " old" : ""}" style="background:${store.picture.SKIES[st.light]}">${words}${store.picture.powerPicture(st, true)}</div>`;
+    } else {
+      const H = Math.min(740, window.innerHeight - 40) - 56 - (replay ? 52 : 0);
+      const pic = scene(st, phone ? { w: Math.min(window.innerWidth, 760), h: 236, s: 1 } : { w: 360, h: Math.max(H, 240), s: 1.9, low: Math.max(H, 240) * 0.52 });
+      const tags = `${pic.way !== "still" ? `<span class="tag" style="${pic.tagFlow}">${esc(st.voice.kw(pic.way === "in" ? st.buy : st.sell))}</span>` : ""}${st.battery && st.charge !== null ? `<span class="tag" style="${pic.tagBattery}">${Math.round(st.charge)}%</span>` : ""}`;
+      picbox = `${pic.svg}${words}${tags}`;
     }
-    const stops = this.stops(), index = this.at === null ? stops.length : stops.indexOf(this.at);
-    const bar = replay ? `<div class="replay"><button type="button" data-do="play" aria-label="${esc(say(this.playing ? "pause" : "replay"))}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${esc(say("replay"))}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span>${esc(say("now"))}</span></div>` : "";
-    this.shadowRoot.innerHTML = `<style>${SHEET_CSS}</style><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(st.name)}">${head}<div class="main"><div class="left"><div class="picbox">${picbox}</div><div class="pstats">${stats}</div>${bar}</div><div class="body">${body}</div></div></div>`;
+    const shape = { live, id: [tile.key, replay, live, phone].join() };
+    if (this.shape?.id !== shape.id) {
+      this.written = {};
+      const bar = replay ? `<div class="replay"><button type="button" data-do="play"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path/></svg></button><span class="from"></span><input type="range" data-do="slide" min="0" step="1" aria-label="${esc(say("replay"))}"><span>${esc(say("now"))}</span></div>` : "";
+      this.shadowRoot.innerHTML = `<style>${SHEET_CSS}${live ? store.picture.POWER_CSS : ""}</style><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(st.name)}"><div class="head"></div><div class="main"><div class="left${live ? " live" : ""}"><div class="picbox${live ? " phone" : ""}"></div><div class="pstats"></div>${bar}</div><div class="body"><div class="fixed"></div><div class="content"></div></div></div></div>`;
+    }
+    this.shape = shape;
+    const [fixed, content] = this.bodyView(st, tile, hass, board);
+    this.fill(".head", head);
+    this.fill(".picbox", picbox);
+    this.fill(".pstats", stats);
+    this.fill(".fixed", fixed);
+    this.fill(".content", content);
+    if (replay) this.bar(st, stops);
     back();
+  }
+
+  /* The play button and the slider stay the same elements, so a finger holds on to them. */
+  bar(st, stops) {
+    const root = this.shadowRoot, button = root.querySelector("[data-do=play]"), slider = root.querySelector(".replay input");
+    button.setAttribute("aria-label", st.voice.say(this.playing ? "pause" : "replay"));
+    button.querySelector("path").setAttribute("d", this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z");
+    root.querySelector(".from").textContent = st.voice.clock(stops[0] - (stops.length > 24 ? 0 : HOUR));
+    const index = this.at === null ? stops.length : stops.filter((stop) => stop < this.at).length;
+    slider.max = stops.length;
+    if (Number(slider.value) !== index) slider.value = index;
+    slider.setAttribute("aria-valuetext", `${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`);
   }
 
   bodyView(st, tile, hass, board) {
@@ -970,10 +1077,10 @@ class TariffSheet extends HTMLElement {
     const needs = st.known && tile.cheaper ? `<${board ? 'button type="button" data-do="needs"' : "div"} class="needs">${ICONS.warn}<span><b>${esc(say("needs"))}</b> ${esc(cheaperText(st))}</span></${board ? "button" : "div"}>` : "";
     const info = this.info ? `<p class="info">${esc(say("info", { plan: tile.title }))}</p>` : "";
     const bar = tabs.length > 1 ? `<div class="tabs">${tabs.map((key) => `<button type="button" data-do="tab" data-tab="${key}" aria-pressed="${key === tab}">${esc(say(`tab_${key}`))}</button>`).join("")}</div>` : "";
-    const live = st.at === null && st.known;
-    const content = tab === "now" ? `${live ? sourcesBar(st) : ""}${priceChart(st)}${st.at === null && !st.old ? bestTimes(st) : ""}`
+    const full = st.metered && (st.solar || st.battery);
+    const content = tab === "now" ? `${st.known ? `<div class="sources${full ? " full" : ""}">${sourcesBar(st)}</div>` : ""}${priceChart(st)}${st.old ? "" : bestTimes(st)}`
       : tab === "today" ? todayTab(st) : tab === "bill" ? billTab(st, hass) : tab === "last" ? lastTab(st, hass) : `<p class="note">${esc(st.until)}</p>`;
-    return `${info}${needs}${bar}${content}`;
+    return [`${info}${needs}${bar}`, content];
   }
 
   listView() {
@@ -1008,5 +1115,5 @@ if (typeof document !== "undefined") {
 export {
   story, chart, scale, moneyScale, READ_CSS, Readout, nearest, hoursByDay, usualDay, nextChange, slotsOf, store, TariffTile, TariffSheet,
   WORDS, Voice, SERVICES, ICONS, LEVELS, NAVY, HOUR, esc, num, r1, go, scene, flowRow, pillOf, statsOf, stopsOf, priceChart,
-  dayChart, lastTab, sourcesBar, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText,
+  dayChart, lastTab, sourcesBar, watts, told, batteryUse, flowLines, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText,
 };

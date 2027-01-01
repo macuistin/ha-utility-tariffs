@@ -3,7 +3,39 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## 1.13.0b1
+## 1.12.2b2
+
+**Fixes**
+
+- **Italian: the pages of a utility of your own are translated.** They were still in English, with their sensors and a few fields of the other pages. The standing charge and the monthly charge now have one Italian name each on every page. Thank you to [@drake69](https://github.com/drake69) ([#432](https://github.com/macuistin/ha-utility-tariffs/pull/432)).
+- **The lines of a bill with typed-in rates are in your language.** Standing, Levy, VAT and Saving were shown in English on the tile and the dashboard, whatever the language. The monthly charge is now called that, and no longer Levy. Thank you to [@drake69](https://github.com/drake69) ([#433](https://github.com/macuistin/ha-utility-tariffs/pull/433)).
+
+## 1.12.2b1
+
+A test version with fixes to the tile and its popup.
+
+**Fixes**
+
+- **The popup's close button can be reached on a phone.** It no longer sits under the status bar.
+- **The popup stays still while today is played back.** It no longer jumps or scrolls back to the top.
+- **You can see when your battery is powering the home.** The tile and the popup say how much it gives and its share of what you use, and the popup shows the moving picture from the dashboard.
+
+## 1.12.1
+
+This release fixes bills that stayed empty on plans with contracted power, a Spanish bill that came out too high, a picture that went quiet after a restart, and device readings that picked the wrong sensor.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Fixes**
+
+- **Plans that charge for your contracted power now show a bill.** In Spain, Italy, Andorra, Greece, Lithuania and a few other countries, the connected load you typed did not reach the plan, so the bill, the saving and the plan comparison stayed empty. Check that **Connected load (kW)** in your bill settings is the power on your contract.
+- **Solar export in Spain, on a bill where the price changed part of the way through.** The limit on what your export can earn is now shared by the whole bill. Each part used to have its own limit, so a sunny part could lose credit and the bill came out too high. Thank you to Hemaniaco, whose work on their own bills led me to this one.
+- **The picture no longer says 0 W after a restart.** When power is worked out from your energy meters, it is now unknown until a meter has moved twice, for up to 30 minutes. It used to show 0 W and **Your home is quiet**. **Cost rate** is unknown for the same time.
+- **Each socket of a power strip shows its own power.** They all showed the power of the first one.
+- **A plug's status is the plug**, not its child lock or its status light.
+- **The distance a car drove comes from its real odometer.** Another distance sensor on the car could be used, which left out the cost for each 100 km.
 
 **Added**
 
