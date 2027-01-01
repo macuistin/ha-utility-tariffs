@@ -68,6 +68,9 @@ CACHE_FOLDERS = {
 # With either left empty the integration reads the store alone.
 SERVICE_URL = "https://ha.powercompare.org"
 SERVICE_FILES_URL = "https://ha-files.powercompare.org"
+# Tells the service which app is asking. It is public, not a secret: it opens nothing and
+# changes no limit.
+SERVICE_APP_KEY = "app_ha-utility-tariffs"
 # The half-hourly prices of a dynamic tariff, from the store's `prices` branch.
 PRICE_STORE_URL = "https://raw.githubusercontent.com/macuistin/utility-tariff-data/prices"
 # Where the files host keeps a copy of them, read when the store cannot be.

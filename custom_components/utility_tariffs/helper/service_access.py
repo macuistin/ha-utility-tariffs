@@ -51,8 +51,9 @@ def library_version() -> str:
         return "unknown"
 
 
-async def async_prepare(hass: HomeAssistant, integration: str) -> Who:
-    """Work out who is asking, once. Call it before the first read: it needs the instance id."""
+async def async_prepare(hass: HomeAssistant, integration: str, app_key: str = "") -> Who:
+    """Work out who is asking, once. Call it before the first read: it needs the instance id.
+    `app_key` names the app to the service, and is public."""
     from homeassistant.helpers import instance_id
 
     if hass not in _WHO:
@@ -61,6 +62,7 @@ async def async_prepare(hass: HomeAssistant, integration: str) -> Who:
             # Reading a package's version reads folders, so it is not done on the event loop.
             lib=await hass.async_add_executor_job(library_version),
             integration=integration,
+            key=app_key,
         )
     return _WHO[hass]
 

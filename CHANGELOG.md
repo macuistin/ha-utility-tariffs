@@ -9,6 +9,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 - **A plan that ends is followed on in more places.** When the plan that takes over is sold by area, your area is now found from the one you were on. Before, you stayed on the old prices unless you had picked a region. The name of the new plan no longer says its area twice.
 
+**Changed**
+
+- **Requests to the tariff service now say they come from this integration.** They carry a public key that is the same in every home, so it says nothing about you. See [the tariff store page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/tariff-store.md#data-updates).
+
 ## 1.12.1
 
 This release fixes bills that stayed empty on plans with contracted power, a Spanish bill that came out too high, a picture that went quiet after a restart, and device readings that picked the wrong sensor.

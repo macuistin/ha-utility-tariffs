@@ -23,7 +23,8 @@ meter set, the published prices are read back to the first day your meter histor
 earlier bills can be priced. They are kept in memory, so a day is read once. Energy meters are read every minute, and only when you set them.
 
 Tariffs come from the maintained service, with the store behind it. Requests include an anonymous
-install ID, used for download limits and install counts.
+install ID, used for download limits and install counts, and a public key that says the request is from
+this integration. The key is the same in every home.
 
 Half-hourly prices come from the store, with a copy on the maintained service behind it. The copy is asked
 only for a file the store cannot give, and that request carries no install ID.
