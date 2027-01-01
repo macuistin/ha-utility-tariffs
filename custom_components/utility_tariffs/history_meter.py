@@ -25,7 +25,6 @@ from .const import (
 from .units import GAS_VOLUME_UNITS, meter_factor
 
 if TYPE_CHECKING:
-    from datetime import datetime
 
     from homeassistant.core import HomeAssistant
 
@@ -78,23 +77,3 @@ async def join_history(
             return typed, {field: "history_unreadable"}
         joined[meter] = statistic
     return joined, {}
-
-
-def spans_of(starts: list[datetime]) -> list[timedelta | None]:
-    """How long each figure of a statistic covers: an hour, a day, or None for anything longer.
-
-    A utility that gives one figure a day has one row a day, at its first hour. The next row says
-    how long a row covers. The last row, and one before a gap, covers what the row before it did.
-    A bill's worth of energy in one row says nothing about when it was used, so it is not read.
-    """
-    gaps = [after - before for before, after in zip(starts, starts[1:], strict=False)]
-    spans: list[timedelta | None] = []
-    for index in range(len(starts)):
-        ahead = gaps[index] if index < len(gaps) else None
-        behind = gaps[index - 1] if index else None
-        near = ahead if ahead is not None and ahead <= _LONGEST_DAY else behind
-        if near is None or near > _LONGEST_DAY:
-            spans.append(None)
-        else:
-            spans.append(near if near >= _SHORTEST_DAY else _HOUR)
-    return spans

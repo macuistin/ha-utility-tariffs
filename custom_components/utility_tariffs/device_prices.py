@@ -26,11 +26,11 @@ from utility_tariffs_lib.tariff import (
     paid_steps,
     priced_by_usage,
     series_names,
+    step_cost,
 )
 
 from .bill_period import bill_bounds
 from .coordinator import TariffData
-from .cost_hours import step_cost
 from .device_costs import DayPrices
 from .in_force import in_force
 from .price_windows import timeline_over, windowed

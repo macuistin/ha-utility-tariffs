@@ -14,13 +14,13 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import (
     DateRange,
+    HistoryFiller,
     SlotSearch,
     WindowSearch,
     find_window,
     select_slots,
 )
 
-from .backfill import Filler
 from .bill import bill_so_far
 from .bill_check import check_period, difference
 from .bill_ends import BillEnd, BillEndRefused, async_remove_end, async_save_end
@@ -529,7 +529,7 @@ async def _import_usage(call: ServiceCall) -> ServiceResponse:
             translation_key="usage_unreadable",
             translation_placeholders={"error": str(err)},
         ) from err
-    filler = Filler(history, accountant.store.backfilled, METER_TARGETS, CONF_IMPORT_ENERGY)
+    filler = HistoryFiller(history, accountant.store.backfilled, METER_TARGETS, CONF_IMPORT_ENERGY)
     result = filler.fill(totals)
     if result.slots:
         accountant.store.schedule_save()

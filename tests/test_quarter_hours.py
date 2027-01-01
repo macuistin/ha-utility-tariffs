@@ -11,10 +11,16 @@ from typing import Any
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
-from utility_tariffs_lib.tariff import Revision, SlotEnergy, price_timeline
+from utility_tariffs_lib.tariff import (
+    CostBasis,
+    HourCost,
+    Revision,
+    SlotEnergy,
+    hourly_costs,
+    price_timeline,
+)
 
 from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY, DOMAIN
-from custom_components.utility_tariffs.cost_hours import CostBasis, HourCost, hourly_costs
 from custom_components.utility_tariffs.device_prices import DayPricer
 from custom_components.utility_tariffs.slot_length import half_hours_of
 from tests.support.feed import FEED, Feed
