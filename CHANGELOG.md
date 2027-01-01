@@ -5,7 +5,14 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.2b2
 
+**Added**
+
+- **Set up the Energy dashboard from Configure.** Pick Electricity, Gas or Water, then **Energy dashboard**. It shows what would change and saves it when you say so. With an import meter your grid, gas or water connection takes the cost statistics. Without one it takes the price sensors, and on Home Assistant 2027.1 the standing charge as a fixed cost. See [the guide](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/energy-dashboard.md).
+
 **Fixes**
+
+- **The standing charge can be a fixed cost in Home Assistant 2027.1.** Its unit is now `EUR/day` (your currency), not `EUR/d`, which the Energy dashboard refused. Check any template of your own that reads the unit.
+- **The standing charge sensor holds both plans** of a network plan and a supply plan. It showed the network plan's alone.
 
 - **Italian: the pages of a utility of your own are translated.** They were still in English, with their sensors and a few fields of the other pages. The standing charge and the monthly charge now have one Italian name each on every page. Thank you to [@drake69](https://github.com/drake69) ([#432](https://github.com/macuistin/ha-utility-tariffs/pull/432)).
 - **The lines of a bill with typed-in rates are in your language.** Standing, Levy, VAT and Saving were shown in English on the tile and the dashboard, whatever the language. The monthly charge is now called that, and no longer Levy. Thank you to [@drake69](https://github.com/drake69) ([#433](https://github.com/macuistin/ha-utility-tariffs/pull/433)).

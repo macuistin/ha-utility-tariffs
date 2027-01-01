@@ -1266,6 +1266,7 @@
           "meters_gas": "Méadar gáis",
           "meters_water": "Méadar uisce",
           "meters_heating": "Méadar teasa",
+          "energy": "Deais fuinnimh",
           "init": "Ar ais"
         },
         "menu_option_descriptions": {
@@ -1274,7 +1275,8 @@
           "meters_menu": "{meters_summary}",
           "meters_gas": "{meters_summary}",
           "meters_water": "{meters_summary}",
-          "meters_heating": "{meters_summary}"
+          "meters_heating": "{meters_summary}",
+          "energy": "Úsáid praghsanna agus costais an phlean seo ann"
         }
       },
       "meters": {
@@ -1906,6 +1908,14 @@
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
         }
+      },
+      "energy": {
+        "title": "Deais fuinnimh",
+        "description": "{changes}",
+        "menu_options": {
+          "energy_apply": "Nuashonraigh an deais fuinnimh",
+          "tariff": "Ar ais"
+        }
       }
     },
     "error": {
@@ -2536,7 +2546,22 @@
         "free_hours": "Uaireanta saor in aisce",
         "special_hours": "Praghas speisialta",
         "after_yours": "Nuair a thiocfaidh deireadh leis na lascainí, is é do phlean an ceann is saoire.",
-        "after_other": "Nuair a thiocfaidh deireadh leis na lascainí, is é {plan} an ceann is saoire."
+        "after_other": "Nuair a thiocfaidh deireadh leis na lascainí, is é {plan} an ceann is saoire.",
+        "energy_cost": "Costas iompórtála",
+        "energy_compensation": "Íocaíocht as easpórtáil",
+        "energy_price": "Praghas iompórtála",
+        "energy_export_price": "Praghas easpórtála",
+        "energy_standing": "Muirear seasta",
+        "energy_replaces": "in ionad {old}",
+        "energy_removed": "bainte, tá sé sa chostas iompórtála cheana",
+        "energy_intro": "Athraíonn sé seo do dheais fuinnimh:",
+        "energy_updated": "Tá an deais fuinnimh nuashonraithe.",
+        "energy_current": "Úsáideann an deais fuinnimh an plean seo cheana.",
+        "energy_no_connection": "Níl nasc don mhéadar seo ar an deais fuinnimh fós. Cuir do mhéadar léi ar dtús, faoi Socruithe, Deaiseanna, Fuinneamh.",
+        "energy_external_meter": "Léann an nasc seo stair gan braiteoir, mar sin ní féidir praghas a thabhairt dó. Roghnaigh an stair sin mar mhéadar iompórtála faoi Méadair.",
+        "energy_currency": "Úsáideann Home Assistant {home} agus úsáideann an plean seo {plan}, mar sin ní féidir leis an deais fuinnimh a phraghsanna a úsáid.",
+        "energy_fixed_kept": "Ní chuirtear an muirear seasta leis, mar tá costas seasta ann cheana. Seiceáil go bhfuil do mhuirear seasta ann.",
+        "energy_no_fixed": "Ní áirítear an muirear seasta ansin. Roghnaigh do mhéadar iompórtála faoi Méadair chun é a áireamh."
       }
     },
     "unit": {

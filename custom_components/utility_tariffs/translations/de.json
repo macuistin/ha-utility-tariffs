@@ -1266,6 +1266,7 @@
           "meters_gas": "Gaszähler",
           "meters_water": "Wasserzähler",
           "meters_heating": "Wärmezähler",
+          "energy": "Energie-Dashboard",
           "init": "Zurück"
         },
         "menu_option_descriptions": {
@@ -1274,7 +1275,8 @@
           "meters_menu": "{meters_summary}",
           "meters_gas": "{meters_summary}",
           "meters_water": "{meters_summary}",
-          "meters_heating": "{meters_summary}"
+          "meters_heating": "{meters_summary}",
+          "energy": "Preise und Kosten dieses Tarifs dort verwenden"
         }
       },
       "meters": {
@@ -1906,6 +1908,14 @@
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
         }
+      },
+      "energy": {
+        "title": "Energie-Dashboard",
+        "description": "{changes}",
+        "menu_options": {
+          "energy_apply": "Energie-Dashboard aktualisieren",
+          "tariff": "Zurück"
+        }
       }
     },
     "error": {
@@ -2536,7 +2546,22 @@
         "free_hours": "Kostenlose Stunden",
         "special_hours": "Sonderpreis",
         "after_yours": "Sobald die Rabatte enden, ist Ihr Tarif der günstigste.",
-        "after_other": "Sobald die Rabatte enden, ist {plan} der günstigste."
+        "after_other": "Sobald die Rabatte enden, ist {plan} der günstigste.",
+        "energy_cost": "Bezugskosten",
+        "energy_compensation": "Einspeisevergütung",
+        "energy_price": "Bezugspreis",
+        "energy_export_price": "Einspeisepreis",
+        "energy_standing": "Grundgebühr",
+        "energy_replaces": "anstelle von {old}",
+        "energy_removed": "entfernt, die Bezugskosten enthalten sie bereits",
+        "energy_intro": "Dies ändert dein Energie-Dashboard:",
+        "energy_updated": "Das Energie-Dashboard wurde aktualisiert.",
+        "energy_current": "Das Energie-Dashboard verwendet diesen Tarif bereits.",
+        "energy_no_connection": "Das Energie-Dashboard hat noch keinen Anschluss für diesen Zähler. Füge den Zähler dort zuerst hinzu, unter Einstellungen, Dashboards, Energie.",
+        "energy_external_meter": "Dieser Anschluss liest einen Verlauf ohne Sensor und kann daher keinen Preis annehmen. Wähle diesen Verlauf unter Zähler als Bezugszähler.",
+        "energy_currency": "Home Assistant verwendet {home} und dieser Tarif {plan}, daher kann das Energie-Dashboard die Preise nicht verwenden.",
+        "energy_fixed_kept": "Die Grundgebühr wird nicht hinzugefügt, weil es bereits Fixkosten gibt. Prüfe, ob sie deine Grundgebühr enthalten.",
+        "energy_no_fixed": "Die Grundgebühr wird dort nicht mitgezählt. Wähle unter Zähler deinen Bezugszähler, um sie mitzuzählen."
       }
     },
     "unit": {

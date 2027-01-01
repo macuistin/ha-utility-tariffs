@@ -78,5 +78,5 @@ def price_unit(definition: TariffDefinition) -> str:
 
 
 def daily_unit(definition: TariffDefinition) -> str:
-    """The unit of a charge made each day: the tariff's currency a day."""
-    return f"{definition.currency}/d"
+    """The unit of a charge made each day, as the Energy dashboard's fixed costs need it."""
+    return f"{definition.currency}/day"

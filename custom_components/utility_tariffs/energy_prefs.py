@@ -77,6 +77,14 @@ class EnergyPrefs:
         """The costs charged once a day, month or year. None before 2027.1."""
         return [dict(cost) for cost in self._saved.get("fixed_costs", [])]
 
+    @property
+    def takes_fixed_costs(self) -> bool:
+        """Whether this Home Assistant has fixed costs, from 2027.1."""
+        return self._tagged
+
+    async def save_fixed_costs(self, costs: Sequence[dict[str, Any]]) -> None:
+        await self._save("fixed_costs", costs)
+
     def listen(self, listener: Callable[[], Awaitable[None]]) -> None:
         """Call *listener* each time the settings are saved, until Home Assistant stops."""
         self._manager.async_listen_updates(listener)

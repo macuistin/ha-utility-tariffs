@@ -1266,6 +1266,7 @@
           "meters_gas": "Gasmeter",
           "meters_water": "Watermeter",
           "meters_heating": "Warmtemeter",
+          "energy": "Energiedashboard",
           "init": "Terug"
         },
         "menu_option_descriptions": {
@@ -1274,7 +1275,8 @@
           "meters_menu": "{meters_summary}",
           "meters_gas": "{meters_summary}",
           "meters_water": "{meters_summary}",
-          "meters_heating": "{meters_summary}"
+          "meters_heating": "{meters_summary}",
+          "energy": "Gebruik daar de prijzen en kosten van dit contract"
         }
       },
       "meters": {
@@ -1906,6 +1908,14 @@
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
         }
+      },
+      "energy": {
+        "title": "Energiedashboard",
+        "description": "{changes}",
+        "menu_options": {
+          "energy_apply": "Energiedashboard bijwerken",
+          "tariff": "Terug"
+        }
       }
     },
     "error": {
@@ -2536,7 +2546,22 @@
         "free_hours": "Gratis uren",
         "special_hours": "Speciale prijs",
         "after_yours": "Zodra de kortingen aflopen, is uw contract het goedkoopste.",
-        "after_other": "Zodra de kortingen aflopen, is {plan} het goedkoopste."
+        "after_other": "Zodra de kortingen aflopen, is {plan} het goedkoopste.",
+        "energy_cost": "Afnamekosten",
+        "energy_compensation": "Terugleververgoeding",
+        "energy_price": "Afnameprijs",
+        "energy_export_price": "Terugleverprijs",
+        "energy_standing": "Vaste kosten",
+        "energy_replaces": "in plaats van {old}",
+        "energy_removed": "verwijderd, de afnamekosten bevatten die al",
+        "energy_intro": "Dit wijzigt je energiedashboard:",
+        "energy_updated": "Het energiedashboard is bijgewerkt.",
+        "energy_current": "Het energiedashboard gebruikt dit contract al.",
+        "energy_no_connection": "Het energiedashboard heeft nog geen aansluiting voor deze meter. Voeg je meter daar eerst toe, onder Instellingen, Dashboards, Energie.",
+        "energy_external_meter": "Deze aansluiting leest een geschiedenis zonder sensor en kan dus geen prijs krijgen. Kies die geschiedenis als afnamemeter onder Meters.",
+        "energy_currency": "Home Assistant gebruikt {home} en dit contract {plan}, dus het energiedashboard kan de prijzen niet gebruiken.",
+        "energy_fixed_kept": "De vaste kosten worden niet toegevoegd, omdat er al een vaste kostenpost is. Controleer of die je vaste kosten bevat.",
+        "energy_no_fixed": "De vaste kosten worden daar niet meegeteld. Kies je afnamemeter onder Meters om ze mee te tellen."
       }
     },
     "unit": {
