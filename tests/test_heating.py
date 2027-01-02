@@ -115,3 +115,22 @@ async def test_heating_is_offered_only_where_the_store_has_plans(
 
     (selector,) = page["data_schema"].schema.values()
     assert ("heating" in selector.config["options"]) is offered
+
+
+async def test_the_bills_page_of_heating_asks_for_the_connected_load(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
+) -> None:
+    freezer.move_to(NOON)
+    entry = await setup_fuel(hass, HEATING)
+    configure = hass.config_entries.options.async_configure
+
+    menu = await open_menu(hass, entry.entry_id)
+    tariff = await configure(menu["flow_id"], {"next_step_id": "tariff_heating"})
+    page = await configure(tariff["flow_id"], {"next_step_id": "bills"})
+    assert "connected_load_kw" in {str(key) for key in page["data_schema"].schema}
+    menu = await configure(page["flow_id"], {"connected_load_kw": 7.5})
+    await back_to_menu(hass, menu)
+    await configure(menu["flow_id"], {"next_step_id": "done"})
+    await hass.async_block_till_done()
+
+    assert options_of(entry, "heating")["connected_load_kw"] == 7.5

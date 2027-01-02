@@ -1415,7 +1415,7 @@
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "bill_days": "Só se o seu fornecedor contar dias, por exemplo uma fatura a cada 28 dias. Substitui o dia do mês e os meses acima. Deixe vazio para faturas por meses.",
           "bill_from": "Serve qualquer fatura. As outras são contadas a partir dela, para trás e para a frente.",
-          "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada). Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
+          "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada), como a potência térmica que a casa paga. Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
         },
         "submit": "Guardar e voltar"
       },
@@ -1772,7 +1772,7 @@
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "bill_days": "Só se o seu fornecedor contar dias, por exemplo uma fatura a cada 28 dias. Substitui o dia do mês e os meses acima. Deixe vazio para faturas por meses.",
           "bill_from": "Serve qualquer fatura. As outras são contadas a partir dela, para trás e para a frente.",
-          "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada). Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
+          "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada), como a potência térmica que a casa paga. Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
         }
       },
       "export": {

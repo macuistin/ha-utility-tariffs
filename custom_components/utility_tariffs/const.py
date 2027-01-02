@@ -18,6 +18,8 @@ SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS, SERVICE_WATER, SERVICE_HEATING)
 # Followed from one meter of what the home used: no export, no battery and no whole-home meter.
 ONE_METER_SERVICES = (SERVICE_GAS, SERVICE_WATER, SERVICE_HEATING)
 ALL_SERVICES = (*SERVICES, SERVICE_CUSTOM)
+# Gas and water are sold by what was used. A plan of any other service may charge per kW connected.
+NO_LOAD_SERVICES = (SERVICE_GAS, SERVICE_WATER)
 
 # The units a custom utility can count in, as the tariff library names them.
 CONF_UNIT = "unit"
