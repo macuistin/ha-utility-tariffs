@@ -276,7 +276,9 @@ shared a real bill to check them against
 
 Thank you to [@BluThunder2k](https://github.com/BluThunder2k), who asked for tiered pricing and Duke
 Energy Florida, then checked it against real bills, which led to a fix for how its season is chosen
-([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)).
+([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)). They also found that a price change in
+the middle of a bill gave each side its own price step
+([#443](https://github.com/macuistin/ha-utility-tariffs/issues/443)).
 
 Thank you to [@LKay](https://github.com/LKay), who sent the sources and working for electricity,
 gas, water and solar selling prices in Japan, and compared the results with real bills ([on the

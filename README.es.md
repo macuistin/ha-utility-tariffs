@@ -270,7 +270,9 @@ una factura real para comprobarlos
 
 Gracias a [@BluThunder2k](https://github.com/BluThunder2k), que pidió precios por tramos y Duke
 Energy Florida, y después lo comprobó con facturas reales, lo que llevó a corregir cómo se elige la
-temporada ([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)).
+temporada ([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)). También descubrió que un cambio de precio a mitad de
+una factura daba a cada lado su propio tramo
+([#443](https://github.com/macuistin/ha-utility-tariffs/issues/443)).
 
 Gracias a [@LKay](https://github.com/LKay), que envió las fuentes y los cálculos de electricidad,
 gas, agua y venta de energía solar en Japón, y comparó los resultados con facturas reales ([en el
