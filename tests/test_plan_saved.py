@@ -11,6 +11,7 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
+from utility_tariffs_lib.tariffaccess import find_plans
 from utility_tariffs_lib.tariffstore import StoreError
 
 from custom_components.utility_tariffs.board import BillBook, board_of
@@ -20,13 +21,12 @@ from custom_components.utility_tariffs.const import (
     DOMAIN,
 )
 from custom_components.utility_tariffs.plan_ranker import TRY_AGAIN, PlanRanker
-from custom_components.utility_tariffs.plan_search import gather
 from tests.support.fuel import NOON, coordinator_of, setup_fuel, state_of, subentry_id
 from tests.support.history import fill_october
 from tests.support.meters import METER, set_meter
 
 TODAY = date(2026, 11, 14)
-GATHER = "custom_components.utility_tariffs.plan_ranker.gather"
+GATHER = "custom_components.utility_tariffs.plan_ranker.find_plans"
 
 pytestmark = pytest.mark.usefixtures("use_store")
 
@@ -151,7 +151,7 @@ async def test_plans_that_could_not_be_read_are_tried_again(
         tried.append(1)
         if len(tried) == 1:
             raise StoreError("down")
-        return await gather(*args)
+        return await find_plans(*args)
 
     monkeypatch.setattr(GATHER, down_once)
     await ranker.async_refresh(TODAY)

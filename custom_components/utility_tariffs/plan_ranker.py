@@ -33,6 +33,13 @@ from utility_tariffs_lib.tariff import (
     price_period,
     with_dates_of,
 )
+from utility_tariffs_lib.tariffaccess import (
+    READ_ERRORS,
+    FoundPlans,
+    PlanPlace,
+    PlanSearch,
+    find_plans,
+)
 from utility_tariffs_lib.tariffranking import (
     Candidate,
     DayRange,
@@ -57,16 +64,7 @@ from .const import (
 )
 from .discounts import conditions_of
 from .plan_saved import Compared, SavedComparison
-from .plan_search import (
-    CURRENT,
-    READ_ERRORS,
-    Gathered,
-    PlanRanking,
-    Where,
-    gather,
-    plan_key,
-    summarise,
-)
+from .plan_search import CURRENT, PlanRanking, summarise
 from .plan_terms import Stage, blend, new_plan_stages, stage_candidates, stages
 
 if TYPE_CHECKING:
@@ -170,7 +168,7 @@ class PlanRanker:
         self.rankings, self.range_lines = held.rankings, held.lines
         self.async_range_changed()
 
-    async def _compare(self, found: Gathered, today: date) -> PlanRanking | None:
+    async def _compare(self, found: FoundPlans, today: date) -> PlanRanking | None:
         """Rank the plans found over each range held, and save the result."""
         coordinator = self._coordinator
         if coordinator.accountant is None:
@@ -193,22 +191,22 @@ class PlanRanker:
         await self._saved.async_save(settings, Compared(rankings, lines))
         return self.ranking
 
-    async def _find(self, through: date) -> Gathered | None:
+    async def _find(self, through: date) -> FoundPlans | None:
         """The plans of the store that fit, or None when it could not be read."""
         coordinator = self._coordinator
         held = coordinator.fuel.data
         try:
             await coordinator.access.async_refresh()
-            where = Where(
-                coordinator.data.definition.country, through, held.get(CONF_AREA),
-                _current_key(held), held.get(CONF_REGION),
-            )
-            return await gather(coordinator.access, where)
+            country, region = coordinator.data.definition.country, held.get(CONF_REGION)
+            return await find_plans(coordinator.access, PlanSearch(
+                country, through, held.get(CONF_AREA), _current_plan(country, held),
+                (region,) if region else (),
+            ))
         except READ_ERRORS as err:
             _LOG.debug("The plan ranking could not read the store: %s", err)
             return None
 
-    def _comparison(self, found: Gathered, today: date) -> _Comparison:
+    def _comparison(self, found: FoundPlans, today: date) -> _Comparison:
         """The followed plan and the plans found, each with the price stages of a year ahead."""
         data, options = self._coordinator.data, self._coordinator.fuel.options
         definition = data.definition
@@ -226,7 +224,7 @@ class PlanRanker:
             [Candidate(CURRENT, "Your plan", definition), *others],
             plans,
             self._rules(),
-            (found.other_area + found.unreadable, found.other_kind),
+            (found.other_area + found.unreadable, found.other_component),
         )
 
     def _rules(self) -> PeriodRules:
@@ -395,8 +393,8 @@ def _after_label(results: list[SearchResult]) -> str | None:
     return results[-1].ranked[0].label if len(results) > 1 else None
 
 
-def _current_key(data: Mapping[str, Any]) -> str | None:
-    """The store key of the followed plan, or None for rates the household typed in."""
+def _current_plan(country: str, data: Mapping[str, Any]) -> PlanPlace | None:
+    """Where the followed plan is in the store, or None for rates the household typed in."""
     if CONF_MANUAL in data:
         return None
-    return plan_key(data[CONF_PROVIDER], data[CONF_TARIFF], data[CONF_AREA])
+    return PlanPlace(country, data[CONF_PROVIDER], data[CONF_TARIFF], data[CONF_AREA])
