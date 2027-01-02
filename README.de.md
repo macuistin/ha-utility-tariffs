@@ -277,7 +277,9 @@ Michigan und dazu eine echte Rechnung, um sie zu prüfen
 
 Danke an [@BluThunder2k](https://github.com/BluThunder2k). Von dort kam der Wunsch nach Preisstufen
 und nach Duke Energy Florida, danach die Prüfung mit echten Rechnungen, die zu einer Korrektur bei
-der Wahl der Saison führte ([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)).
+der Wahl der Saison führte ([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)). Von dort kam auch der Hinweis,
+dass bei einem Preiswechsel mitten im Abrechnungszeitraum jede Seite ihre eigene Preisstufe bekam
+([#443](https://github.com/macuistin/ha-utility-tariffs/issues/443)).
 
 Danke an [@LKay](https://github.com/LKay). Von dort kamen die Quellen und Rechenwege für Strom, Gas,
 Wasser und Solar-Verkaufspreise in Japan, samt dem Vergleich mit echten Rechnungen ([im
