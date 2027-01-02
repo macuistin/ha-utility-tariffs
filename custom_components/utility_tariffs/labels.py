@@ -17,6 +17,36 @@ if TYPE_CHECKING:
 
 ENGLISH = {
     "total": "Total",
+    "energy_cost": "Import cost",
+    "energy_compensation": "Export payment",
+    "energy_price": "Import price",
+    "energy_export_price": "Export price",
+    "energy_standing": "Standing charge",
+    "energy_replaces": "in place of {old}",
+    "energy_removed": "removed, the import cost already holds it",
+    "energy_intro": "This changes your Energy dashboard:",
+    "energy_updated": "The Energy dashboard is updated.",
+    "energy_current": "The Energy dashboard already uses this plan.",
+    "energy_no_connection": (
+        "The Energy dashboard has no connection for this meter yet. Add your meter there "
+        "first, in Settings, Dashboards, Energy."
+    ),
+    "energy_external_meter": (
+        "This connection reads a history with no sensor, so it cannot take a price. Choose "
+        "that history as the import meter in Meters."
+    ),
+    "energy_currency": (
+        "Home Assistant uses {home} and this plan uses {plan}, so the Energy dashboard cannot "
+        "use its prices."
+    ),
+    "energy_fixed_kept": (
+        "The standing charge is not added, because there is already a fixed cost. Check that "
+        "it holds your standing charge."
+    ),
+    "energy_no_fixed": (
+        "The standing charge is not counted there. Choose your import meter in Meters to "
+        "count it."
+    ),
     "energy_held": "Energy held in the battery",
     "battery_wear": "Battery wear",
     "cheapest_of": "Cheapest of {count}",

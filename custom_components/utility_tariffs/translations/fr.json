@@ -1266,6 +1266,7 @@
           "meters_gas": "Compteur de gaz",
           "meters_water": "Compteur d'eau",
           "meters_heating": "Compteur de chaleur",
+          "energy": "Tableau de bord Énergie",
           "init": "Retour"
         },
         "menu_option_descriptions": {
@@ -1274,7 +1275,8 @@
           "meters_menu": "{meters_summary}",
           "meters_gas": "{meters_summary}",
           "meters_water": "{meters_summary}",
-          "meters_heating": "{meters_summary}"
+          "meters_heating": "{meters_summary}",
+          "energy": "Y utiliser les prix et les coûts de cette offre"
         }
       },
       "meters": {
@@ -1906,6 +1908,14 @@
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
         }
+      },
+      "energy": {
+        "title": "Tableau de bord Énergie",
+        "description": "{changes}",
+        "menu_options": {
+          "energy_apply": "Mettre à jour le tableau de bord Énergie",
+          "tariff": "Retour"
+        }
       }
     },
     "error": {
@@ -2536,7 +2546,22 @@
         "free_hours": "Heures gratuites",
         "special_hours": "Prix spécial",
         "after_yours": "Une fois les remises terminées, votre offre est la moins chère.",
-        "after_other": "Une fois les remises terminées, {plan} est la moins chère."
+        "after_other": "Une fois les remises terminées, {plan} est la moins chère.",
+        "energy_cost": "Coût d'importation",
+        "energy_compensation": "Rémunération de l'export",
+        "energy_price": "Prix d'importation",
+        "energy_export_price": "Prix d'exportation",
+        "energy_standing": "Abonnement",
+        "energy_replaces": "à la place de {old}",
+        "energy_removed": "retiré, le coût d'importation le contient déjà",
+        "energy_intro": "Ceci modifie votre tableau de bord Énergie :",
+        "energy_updated": "Le tableau de bord Énergie est à jour.",
+        "energy_current": "Le tableau de bord Énergie utilise déjà cette offre.",
+        "energy_no_connection": "Le tableau de bord Énergie n'a pas encore de connexion pour ce compteur. Ajoutez-y d'abord votre compteur, dans Paramètres, Tableaux de bord, Énergie.",
+        "energy_external_meter": "Cette connexion lit un historique sans capteur, elle ne peut donc pas recevoir de prix. Choisissez cet historique comme compteur d'importation dans Compteurs.",
+        "energy_currency": "Home Assistant utilise {home} et cette offre utilise {plan}, le tableau de bord Énergie ne peut donc pas utiliser ses prix.",
+        "energy_fixed_kept": "L'abonnement n'est pas ajouté, car il y a déjà un coût fixe. Vérifiez qu'il comprend votre abonnement.",
+        "energy_no_fixed": "L'abonnement n'y est pas compté. Choisissez votre compteur d'importation dans Compteurs pour le compter."
       }
     },
     "unit": {

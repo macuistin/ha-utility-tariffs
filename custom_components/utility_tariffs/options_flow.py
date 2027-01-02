@@ -103,6 +103,8 @@ from .const import (
     WINDOW_STEP_MINUTES,
 )
 from .correction import DEFAULT_MODE, MODES
+from .energy_setup import SERVICES as ENERGY_SERVICES
+from .energy_setup import EnergySetup
 from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
 from .fuel import Fuel
 from .gas_energy import with_figure
@@ -271,6 +273,7 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         self._clear = False
         self._backfill: set[str] = set()  # fuels whose history is filled when saved
         self._saved_on_the_way = False  # saved going back to a tariff page, not yet said
+        self._energy_saved = False  # the Energy dashboard was just updated
 
     # -- what each fuel is and what would change -------------------------------------------------
 
@@ -443,15 +446,46 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         """One tariff: its plan, its bills and its meters. The same three for every fuel."""
         one_meter = self._service in ONE_METER_SERVICES
         meters = f"meters_{self._service}" if one_meter else "meters_menu"
+        energy = ["energy"] if self._service in ENERGY_SERVICES else []
         return self.async_show_menu(
             step_id="tariff",
-            menu_options=["plan_menu", "bills", meters, "init"],
+            menu_options=["plan_menu", "bills", meters, *energy, "init"],
             description_placeholders={
                 "tariff_summary": self._tariff_line(self._service),
                 "bills_summary": bills_line(self._options_of(self._service)),
                 "meters_summary": self._meters_line(self._service),
             },
         )
+
+    async def async_step_energy(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """What the Energy dashboard would take from this tariff, with a row to do it."""
+        setup = self._energy_setup()
+        saved, self._energy_saved = self._energy_saved, False
+        if setup is None:  # the entry is still reloading after the last save
+            return await self.async_step_tariff()
+        text, pending = await setup.describe(saved=saved)
+        return self.async_show_menu(
+            step_id="energy",
+            menu_options=["energy_apply", "tariff"] if pending else ["tariff"],
+            description_placeholders={"changes": text},
+        )
+
+    async def async_step_energy_apply(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        if setup := self._energy_setup():
+            await setup.save()
+            self._energy_saved = True
+        return await self.async_step_energy()
+
+    def _energy_setup(self) -> EnergySetup | None:
+        sub = self._sub(self._service)
+        coordinator = getattr(self.config_entry, "runtime_data", {}).get(
+            sub.subentry_id if sub else None
+        )
+        return None if coordinator is None else EnergySetup(self.hass, coordinator)
 
     async def async_step_plan_menu(
         self, user_input: dict[str, Any] | None = None

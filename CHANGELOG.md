@@ -3,16 +3,19 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
+## 1.12.2b2
+
+A test version with Energy dashboard setup, district heating and translation fixes.
 
 **Added**
 
 - **A district heating plan can charge for each kW you are connected for.** Heating now has **Connected load (kW)** on its Bills page, as electricity does. Set it from your bill, or that plan shows prices and no bill.
-
-## 1.12.2b2
+- **Set up the Energy dashboard from Configure.** Pick Electricity, Gas or Water, then **Energy dashboard**. It shows what would change and saves it when you say so. With an import meter your grid, gas or water connection takes the cost statistics. Without one it takes the price sensors, and on Home Assistant 2027.1 the standing charge as a fixed cost. See [the guide](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/energy-dashboard.md).
 
 **Fixes**
 
+- **The standing charge can be a fixed cost in Home Assistant 2027.1.** Its unit is now `EUR/day` (your currency), not `EUR/d`, which the Energy dashboard refused. Check any template of your own that reads the unit.
+- **The standing charge sensor holds both plans** of a network plan and a supply plan. It showed the network plan's alone.
 - **Italian: the pages of a utility of your own are translated.** They were still in English, with their sensors and a few fields of the other pages. The standing charge and the monthly charge now have one Italian name each on every page. Thank you to [@drake69](https://github.com/drake69) ([#432](https://github.com/macuistin/ha-utility-tariffs/pull/432)).
 - **The lines of a bill with typed-in rates are in your language.** Standing, Levy, VAT, Saving and the export payment were shown in English on the tile and the dashboard, whatever the language. The monthly charge is now called that, and no longer Levy. The export payment is now called Export, and no longer Credit or Export Export. Thank you to [@drake69](https://github.com/drake69) ([#433](https://github.com/macuistin/ha-utility-tariffs/pull/433)).
 - **A plan that ends is followed on in more places.** When the plan that takes over is sold by area, your area is now found from the one you were on. Before, you stayed on the old prices unless you had picked a region. The name of the new plan no longer says its area twice.
