@@ -114,7 +114,7 @@ async def test_the_gas_options_ask_only_for_gas_things(
     page = await hass.config_entries.options.async_configure(
         menu["flow_id"], {"import_energy_entity": "sensor.gas_kwh"}
     )
-    assert page["menu_options"] == ["plan_menu", "bills", "meters_gas", "init"]
+    assert page["menu_options"] == ["plan_menu", "bills", "meters_gas", "energy", "init"]
     page = await hass.config_entries.options.async_configure(
         page["flow_id"], {"next_step_id": "bills"}
     )

@@ -201,7 +201,7 @@ async def test_the_standing_charge_is_shown_a_day(
 
     assert state is not None
     assert float(state.state) == 1.0
-    assert state.attributes["unit_of_measurement"] == "EUR/d"
+    assert state.attributes["unit_of_measurement"] == "EUR/day"
 
 
 async def test_the_standing_charge_also_shows_what_a_bill_period_carries(
