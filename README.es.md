@@ -1,6 +1,10 @@
 # Utility Tariffs
 
-### Sabe cuánto será tu factura de energía antes de que llegue. En 80 países, con la tarifa real de tu proveedor o con la tuya.
+### Sabe cuánto será tu factura de energía antes de que llegue. En 90 países, con la tarifa real de tu proveedor o con la tuya.
+
+**Yo pongo los datos de las tarifas y el motor de cálculo.** Utility Tariffs incluye más de 4100 tarifas
+actualizadas de 90 países, de electricidad, gas, agua y calefacción urbana, y el motor que las convierte
+en tu factura. [Cómo funciona el repositorio de tarifas](docs/tariff-store.md) (en inglés).
 
 [English](README.md) · [Deutsch](README.de.md) · **Español**
 
@@ -50,7 +54,7 @@ de esta página usan lecturas de contador de ejemplo con tarifas publicadas.
 ## Por qué usarla
 
 - **Sigue tu tarifa real.** Elige país, proveedor y plan en un repositorio de tarifas mantenido, con
-  planes de 80 países. Guarda la estructura del plan, no un único precio: término fijo,
+  planes de 90 países. Guarda la estructura del plan, no un único precio: término fijo,
   tramos, bandas, cargos e impuestos.
 - **Calcula la factura completa.** No un precio mayorista: el precio que pagas, con las fechas de
   facturación de tu proveedor, para que la factura hasta ahora coincida con la que recibirás.
@@ -202,7 +206,7 @@ Home Assistant necesita acceso a internet para leer el repositorio de tarifas. L
 
 ## Cobertura y cómo ayudar
 
-El repositorio tiene planes de 80 países para electricidad y una docena para gas, y sigue
+El repositorio tiene planes de más de 80 países para electricidad y una docena para gas, y sigue
 creciendo. La cobertura es desigual: algunos países tienen todos los proveedores, otros una sola
 tarifa regulada. Los trabajos de sincronización mantienen los precios al día, pero los proveedores
 cambian sus páginas y una fuente puede romperse.

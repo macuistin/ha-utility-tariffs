@@ -1,6 +1,10 @@
 # Utility Tariffs
 
-### Know what your energy bill will be before it arrives. In 80 countries, on your supplier's real tariff, or your own.
+### Know what your energy bill will be before it arrives. In 90 countries, on your supplier's real tariff, or your own.
+
+**I provide the tariff data and the bill engine.** Utility Tariffs comes with more than 4,100 up-to-date
+tariffs from 90 countries, for electricity, gas, water and district heating, and the engine that turns
+them into your bill. [How the tariff store works](docs/tariff-store.md).
 
 **English** · [Deutsch](README.de.md) · [Español](README.es.md)
 
@@ -48,7 +52,7 @@ this page show sample meter readings priced on published tariffs.
 ## Why use it
 
 - **It follows your real tariff.** Pick your country, supplier and plan from a maintained tariff
-  store with plans in 80 countries. It holds the structure of the plan, not one flat
+  store with plans in 90 countries. It holds the structure of the plan, not one flat
   price: standing charge, tiers, bands, levies and taxes.
 - **It prices the whole bill.** Not a wholesale price: the price you pay, with your supplier's bill
   dates, so the bill so far matches the bill you will get.
@@ -208,7 +212,7 @@ shows every step.
 
 ## Coverage, and how to help
 
-The store holds plans in 80 countries for electricity and about a dozen for gas and a
+The store holds plans in more than 80 countries for electricity and about a dozen for gas and a
 few for water, and it is still growing. Coverage is uneven: some countries have every supplier, others one regulated
 tariff. Sync jobs keep the rates current, but suppliers change their pages and a source can break.
 

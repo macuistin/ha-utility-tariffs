@@ -1,6 +1,10 @@
 # Utility Tariffs
 
-### Wisse, was deine Energierechnung sein wird, bevor sie kommt. In 80 Ländern, mit dem echten Tarif deines Anbieters oder deinem eigenen.
+### Wisse, was deine Energierechnung sein wird, bevor sie kommt. In 90 Ländern, mit dem echten Tarif deines Anbieters oder deinem eigenen.
+
+**Die Tarifdaten und die Rechen-Engine kommen von mir.** Utility Tariffs bringt mehr als 4.100 aktuelle
+Tarife aus 90 Ländern für Strom, Gas, Wasser und Fernwärme mit, dazu die Engine, die daraus deine
+Rechnung berechnet. [So funktioniert der Tarifspeicher](docs/tariff-store.md) (Englisch).
 
 [English](README.md) · **Deutsch** · [Español](README.es.md)
 
@@ -50,7 +54,7 @@ auf dieser Seite zeigen Beispiel-Zählerstände, bewertet mit veröffentlichten 
 ## Warum sie nutzen
 
 - **Sie folgt deinem echten Tarif.** Wähle Land, Anbieter und Tarif aus einem gepflegten
-  Tarifspeicher mit Tarifen aus 80 Ländern. Er enthält den Aufbau des Tarifs, nicht einen
+  Tarifspeicher mit Tarifen aus 90 Ländern. Er enthält den Aufbau des Tarifs, nicht einen
   einzigen Preis: Grundpreis, Stufen, Zeitbänder, Abgaben und Steuern.
 - **Sie rechnet die ganze Rechnung.** Kein Börsenpreis, sondern der Preis, den du zahlst, mit den
   Abrechnungsdaten deines Anbieters, damit die Rechnung bisher zu der Rechnung passt, die du bekommst.
@@ -206,7 +210,7 @@ Home Assistant braucht Internetzugang, um den Tarifspeicher zu lesen. Die
 
 ## Abdeckung und wie du helfen kannst
 
-Der Speicher enthält Tarife aus 80 Ländern für Strom und etwa einem Dutzend für Gas und
+Der Speicher enthält Tarife aus mehr als 80 Ländern für Strom und etwa einem Dutzend für Gas und
 wächst weiter. Die Abdeckung ist ungleich: Manche Länder haben jeden Anbieter, andere einen
 einzigen regulierten Tarif. Synchronisierungsjobs halten die Preise aktuell, doch Anbieter ändern
 ihre Seiten, und eine Quelle kann ausfallen.
