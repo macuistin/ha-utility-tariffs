@@ -3,16 +3,13 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
+## 1.12.2b2
+
+A test version with district heating and translation fixes.
 
 **Added**
 
 - **A district heating plan can charge for each kW you are connected for.** Heating now has **Connected load (kW)** on its Bills page, as electricity does. Set it from your bill, or that plan shows prices and no bill.
-
-## 1.12.2b2
-
-**Added**
-
 - **Set up the Energy dashboard from Configure.** Pick Electricity, Gas or Water, then **Energy dashboard**. It shows what would change and saves it when you say so. With an import meter your grid, gas or water connection takes the cost statistics. Without one it takes the price sensors, and on Home Assistant 2027.1 the standing charge as a fixed cost. See [the guide](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/energy-dashboard.md).
 
 **Fixes**
