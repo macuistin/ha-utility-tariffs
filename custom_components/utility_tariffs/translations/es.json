@@ -1266,6 +1266,7 @@
           "meters_gas": "Contador de gas",
           "meters_water": "Contador de agua",
           "meters_heating": "Contador de calor",
+          "energy": "Panel de energía",
           "init": "Atrás"
         },
         "menu_option_descriptions": {
@@ -1274,7 +1275,8 @@
           "meters_menu": "{meters_summary}",
           "meters_gas": "{meters_summary}",
           "meters_water": "{meters_summary}",
-          "meters_heating": "{meters_summary}"
+          "meters_heating": "{meters_summary}",
+          "energy": "Usar allí los precios y costes de esta tarifa"
         }
       },
       "meters": {
@@ -1906,6 +1908,14 @@
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
         }
+      },
+      "energy": {
+        "title": "Panel de energía",
+        "description": "{changes}",
+        "menu_options": {
+          "energy_apply": "Actualizar el panel de energía",
+          "tariff": "Atrás"
+        }
       }
     },
     "error": {
@@ -2536,7 +2546,22 @@
         "free_hours": "Horas gratis",
         "special_hours": "Precio especial",
         "after_yours": "Cuando terminen los descuentos, su tarifa es la más barata.",
-        "after_other": "Cuando terminen los descuentos, {plan} es la más barata."
+        "after_other": "Cuando terminen los descuentos, {plan} es la más barata.",
+        "energy_cost": "Coste de importación",
+        "energy_compensation": "Pago por excedentes",
+        "energy_price": "Precio de importación",
+        "energy_export_price": "Precio de exportación",
+        "energy_standing": "Término fijo",
+        "energy_replaces": "en lugar de {old}",
+        "energy_removed": "eliminado, el coste de importación ya lo incluye",
+        "energy_intro": "Esto cambia tu panel de energía:",
+        "energy_updated": "El panel de energía se ha actualizado.",
+        "energy_current": "El panel de energía ya usa esta tarifa.",
+        "energy_no_connection": "El panel de energía aún no tiene una conexión para este contador. Añade primero tu contador allí, en Ajustes, Paneles de control, Energía.",
+        "energy_external_meter": "Esta conexión lee un historial sin sensor, así que no admite un precio. Elige ese historial como contador de importación en Contadores.",
+        "energy_currency": "Home Assistant usa {home} y esta tarifa usa {plan}, así que el panel de energía no puede usar sus precios.",
+        "energy_fixed_kept": "El término fijo no se añade porque ya hay un coste fijo. Comprueba que incluya tu término fijo.",
+        "energy_no_fixed": "El término fijo no se cuenta allí. Elige tu contador de importación en Contadores para contarlo."
       }
     },
     "unit": {

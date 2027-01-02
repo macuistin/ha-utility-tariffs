@@ -1266,6 +1266,7 @@
           "meters_gas": "Licznik gazu",
           "meters_water": "Wodomierz",
           "meters_heating": "Ciepłomierz",
+          "energy": "Panel Energia",
           "init": "Wstecz"
         },
         "menu_option_descriptions": {
@@ -1274,7 +1275,8 @@
           "meters_menu": "{meters_summary}",
           "meters_gas": "{meters_summary}",
           "meters_water": "{meters_summary}",
-          "meters_heating": "{meters_summary}"
+          "meters_heating": "{meters_summary}",
+          "energy": "Użyj tam cen i kosztów tej taryfy"
         }
       },
       "meters": {
@@ -1906,6 +1908,14 @@
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
         }
+      },
+      "energy": {
+        "title": "Panel Energia",
+        "description": "{changes}",
+        "menu_options": {
+          "energy_apply": "Zaktualizuj panel Energia",
+          "tariff": "Wstecz"
+        }
       }
     },
     "error": {
@@ -2536,7 +2546,22 @@
         "free_hours": "Darmowe godziny",
         "special_hours": "Cena specjalna",
         "after_yours": "Gdy rabaty się skończą, Twój plan będzie najtańszy.",
-        "after_other": "Gdy rabaty się skończą, najtańszy będzie plan {plan}."
+        "after_other": "Gdy rabaty się skończą, najtańszy będzie plan {plan}.",
+        "energy_cost": "Koszt poboru",
+        "energy_compensation": "Zapłata za oddaną energię",
+        "energy_price": "Cena poboru",
+        "energy_export_price": "Cena oddania",
+        "energy_standing": "Opłata stała",
+        "energy_replaces": "zamiast {old}",
+        "energy_removed": "usunięta, koszt poboru już ją zawiera",
+        "energy_intro": "To zmieni panel Energia:",
+        "energy_updated": "Panel Energia został zaktualizowany.",
+        "energy_current": "Panel Energia używa już tej taryfy.",
+        "energy_no_connection": "Panel Energia nie ma jeszcze przyłącza dla tego licznika. Najpierw dodaj tam licznik, w Ustawienia, Panele, Energia.",
+        "energy_external_meter": "To przyłącze czyta historię bez czujnika, więc nie można mu przypisać ceny. Wybierz tę historię jako licznik poboru w sekcji Liczniki.",
+        "energy_currency": "Home Assistant używa waluty {home}, a ta taryfa {plan}, więc panel Energia nie może użyć jej cen.",
+        "energy_fixed_kept": "Opłata stała nie zostanie dodana, bo jest już koszt stały. Sprawdź, czy zawiera Twoją opłatę stałą.",
+        "energy_no_fixed": "Opłata stała nie jest tam liczona. Wybierz licznik poboru w sekcji Liczniki, aby ją uwzględnić."
       }
     },
     "unit": {

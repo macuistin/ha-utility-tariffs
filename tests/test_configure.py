@@ -55,7 +55,7 @@ async def test_the_menu_says_what_each_page_holds_now(
     assert lines["gas_summary"] == "not followed yet, choose a gas plan"
     assert lines["saved"] == ""
     tariff = await open_page(hass, menu["flow_id"], "tariff_electricity")
-    assert tariff["menu_options"] == ["plan_menu", "bills", "meters_menu", "init"]
+    assert tariff["menu_options"] == ["plan_menu", "bills", "meters_menu", "energy", "init"]
     assert tariff["description_placeholders"]["meters_summary"] == "import sensor.grid_in"
     meters = await open_page(hass, menu["flow_id"], "meters_menu")
     assert meters["menu_options"] == ["meters", "battery", "payback", "tariff"]
