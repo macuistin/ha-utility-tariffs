@@ -48,7 +48,7 @@ async def test_the_menu_says_what_each_page_holds_now(
     menu = await open_menu(hass, entry.entry_id)
 
     assert menu["menu_options"] == [
-        "tariff_electricity", "add_gas", "add_water", "store", "done",
+        "tariff_electricity", "add_gas", "add_water", "add_heating", "store", "done",
     ]  # a row for the tariff followed, and one to add each of the others
     lines = menu["description_placeholders"]
     assert lines["electricity_summary"] == "P Energy Plan (Urban) (IE)"

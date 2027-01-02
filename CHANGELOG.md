@@ -3,9 +3,17 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
+## 1.12.2b4
+
+A test version that offers district heating in every home, with two fixes.
+
+**Changed**
+
+- **Heating is offered in every home.** Before, it showed only where your home's country had district heating plans. You pick the country from the ones that have them.
 
 **Fixes**
+
+- **A tariff file replaced on the service no longer leaves the store offline.** The list of files is now read again.
 
 - **A price change in the middle of a bill no longer starts your price steps again.** The kWh before the change now count towards the next step, so a bill on a tiered plan reaches it when it should. Thank you to [@BluThunder2k](https://github.com/BluThunder2k) for finding and reporting it ([#443](https://github.com/macuistin/ha-utility-tariffs/issues/443)).
 

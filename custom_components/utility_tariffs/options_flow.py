@@ -179,7 +179,7 @@ _BACK_TO = {
     "windows": "plan_menu", "export": "plan_menu",
     "meters": "meters_menu", "battery": "meters_menu", "payback": "meters_menu",
 }
-_SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS, SERVICE_WATER)  # heating only where it is offered
+_SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS, SERVICE_WATER)  # heating only if the store has some
 
 
 @dataclass

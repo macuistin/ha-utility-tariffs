@@ -105,16 +105,20 @@ async def test_the_dashboard_has_a_heating_tab(
     assert "sensor.heating_tariff_heat_price" in str(tab)
 
 
-@pytest.mark.parametrize(("country", "offered"), [("IE", True), ("GB", False)])
-async def test_heating_is_offered_only_where_the_store_has_plans(
-    hass: HomeAssistant, stores: list[str], country: str, offered: bool
+@pytest.mark.parametrize("country", ["IE", "GB"])
+async def test_heating_is_offered_in_every_home(
+    hass: HomeAssistant, stores: list[str], country: str
 ) -> None:
     hass.config.country = country
 
     page = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
 
     (selector,) = page["data_schema"].schema.values()
-    assert ("heating" in selector.config["options"]) is offered
+    assert "heating" in selector.config["options"]
+    configure = hass.config_entries.flow.async_configure
+    page = await configure(page["flow_id"], {"service": "heating"})
+    (selector,) = page["data_schema"].schema.values()
+    assert selector.config["countries"] == ["IE"]  # only a country the heating store has plans for
 
 
 async def test_the_bills_page_of_heating_asks_for_the_connected_load(

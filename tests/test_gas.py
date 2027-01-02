@@ -103,7 +103,7 @@ async def test_the_gas_options_ask_only_for_gas_things(
     menu = await open_menu(hass, entry.entry_id)
 
     assert menu["menu_options"] == [
-        "add_electricity", "tariff_gas", "add_water", "store", "done"
+        "add_electricity", "tariff_gas", "add_water", "add_heating", "store", "done"
     ]  # only gas is followed, so only gas opens
     page = await open_page(hass, menu["flow_id"], "meters_gas")
     fields = {str(key) for key in page["data_schema"].schema}

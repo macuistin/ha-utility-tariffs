@@ -135,7 +135,7 @@ standing charge.
 | **Cheaper plans** | Your last bill re-priced under every other plan in your country and area |
 | **Gas** | One gas plan beside your electricity plan, with its own price, bill and device |
 | **Water** | One water plan, with stepped prices, a meter in m³ or litres and bills of two months or longer |
-| **District heating** | Your heat network’s price, where the store has it (Estonia and Latvia so far), with a heat meter and bills |
+| **District heating** | Your heat network’s price, where the store has it (a few countries so far), with a heat meter and bills |
 | **Selling price** | Pick the export tariff you sell with, and the day that contract started, where the store holds export tariffs |
 | **What used your water, gas or oil** | Each water device, heating and hot water apart, days left in the oil tank, and ways to use less |
 | **What each device cost** | Each smart plug or other device meter priced hour by hour, with what powered it, over today, 7 days, any bill or a year. Added, named and hidden from the dashboard |
@@ -191,7 +191,7 @@ has more.
 1. In the Marketplace, search for **Utility Tariffs**, download it and restart Home
    Assistant.
 2. Open Settings, Devices & services, Add integration, and choose **Utility Tariffs**.
-3. Pick electricity, gas, water or, where offered, heating, then your country, supplier and plan, or type in your own rates.
+3. Pick electricity, gas, water or heating, then your country, supplier and plan, or type in your own rates.
 4. Optional: choose your energy meters, for the bill, the savings and the plan ranking.
 
 Shortcuts, if you prefer a button:
