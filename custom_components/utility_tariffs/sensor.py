@@ -17,7 +17,7 @@ from homeassistant.components.sensor import (
 from homeassistant.const import PERCENTAGE
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import price_rating, priced_by_usage, standing_charge_per_day
+from utility_tariffs_lib.tariff import price_rating, priced_by_usage
 from utility_tariffs_lib.tariff.price_stats import RATINGS
 
 from .band_sensor import async_setup_band_sensors
@@ -79,7 +79,7 @@ from .savings_sensor import (
     SolarSavingsSensor,
 )
 from .solar_sensor import async_setup_solar_sensors
-from .standing import standing_attributes
+from .standing import standing_attributes, standing_charge
 from .tier import tier_attributes
 from .units import daily_unit, price_unit
 from .windows import best_export_window, current_window
@@ -128,7 +128,7 @@ def _next(field: str) -> Callable[[TariffData, datetime, int], str | float | dat
 
 
 def _standing(data: TariffData, _now: datetime, _minutes: int) -> float:
-    return float(standing_charge_per_day(data.definition))
+    return float(standing_charge(data))
 
 
 def _previous(data: TariffData, now: datetime, _minutes: int) -> float | None:
@@ -492,7 +492,7 @@ def _next_export_start(data: TariffData) -> dict[str, Any] | None:
 
 
 _ATTRIBUTES: dict[str, Callable[[TariffData], dict[str, Any] | None]] = {
-    "standing_charge": lambda data: standing_attributes(data.definition),
+    "standing_charge": standing_attributes,
     "next_export_price": _next_export_start,
 }
 # Of use only where the export price moves, so off at first where it does not.
