@@ -45,7 +45,6 @@ from utility_tariffs_lib.tariff import (
     priced_by_usage,
     running_sum,
     series_runs,
-    standing_charge_per_day,
     unpriced_kwh,
 )
 from utility_tariffs_lib.tariffstore import StoreError
@@ -57,6 +56,7 @@ from .pair import merge_slots
 from .plan_reader import feed_names
 from .price_rebuild import first_priced_day, plans_followed, revisions_since
 from .price_windows import Timeline, timeline_over, windowed, windows_by_plan
+from .standing import standing_charge
 from .tier import add_steps
 
 if TYPE_CHECKING:
@@ -72,12 +72,6 @@ _EARLIEST = date(2000, 1, 1)
 MAX_HOLD_DAYS = 7
 FLOWS: tuple[Literal["import", "export"], ...] = ("import", "export")
 _NAMES = {"import": "import cost", "export": "export compensation"}
-
-
-def standing_charge(data: TariffData) -> Decimal:
-    """The fixed charge for a day: both plans' of a network plan and a supply plan."""
-    charge = standing_charge_per_day(data.definition)
-    return charge if data.pair is None else charge + standing_charge_per_day(data.pair.definition)
 
 
 @dataclass(frozen=True)

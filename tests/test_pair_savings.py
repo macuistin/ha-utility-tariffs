@@ -78,3 +78,16 @@ async def test_the_fixed_charge_of_the_cost_statistics_is_both_plans(
     own = standing_charge(network_view(data))
 
     assert standing_charge(data) == own + Decimal("0.2")
+
+
+async def test_the_standing_charge_sensor_holds_both_plans(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path],
+    tmp_path: Path,
+) -> None:
+    entry = await _pair(hass, freezer, use_store, tmp_path)
+    data = coordinator_of(entry).data
+
+    state = hass.states.get("sensor.electricity_tariff_standing_charge")
+
+    assert state is not None
+    assert float(state.state) == pytest.approx(float(standing_charge(data)))

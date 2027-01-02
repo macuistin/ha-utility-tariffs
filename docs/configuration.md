@@ -7,7 +7,8 @@ dashboard suggested. Leave it empty to show prices only. The same fields are in 
 
 Open the integration, choose the three dots, then **Configure**. The first page has a row for each
 tariff you follow, saying its plan, and a row to add each service you do not follow yet. Open a
-tariff and you get the same three choices for every service: **Plan**, **Bills** and **Meters**.
+tariff and you get **Plan**, **Bills** and **Meters**, and **Energy dashboard** for electricity, gas
+and water.
 Change a page and choose **Save and go back** to return to where you opened it from, and **Back**
 on a menu to go up one. Going back saves the change and reloads the integration once. Choose
 **Done** to close Configure.
@@ -18,6 +19,7 @@ on a menu to go up one. Going back saves the change and reloads the integration 
 | Plan | **Choose a different plan** with the same pages as setup: country, supplier and plan, area, or your own rates. A Bills page follows. Also here: **Edit my rates** for your own rates, the **Selling price** where the store holds export tariffs, and **Cheap and dear windows** for the window length and cheap rule. The sensors keep their entity IDs and history |
 | Bills | The day a bill starts, how long it runs and, for electricity and heating, the connected load |
 | Meters | For electricity a short menu: **Energy meters** (the import, export and whole-home sensors, the start of history and the largest rise a meter can show), **Battery** (its discharge and charge meters, charge level, size and wear) and **Payback** (what the solar system and the battery cost and the day each was installed). Gas and water have one meter page. **Fill history now** reads the meters' statistics and fills the half hours nothing was booked for when you save. It is the same as the `backfill` action |
+| Energy dashboard | What the Energy dashboard would take from this tariff, and **Update the Energy dashboard** to save it. See [the Energy dashboard](energy-dashboard.md) |
 | Get the latest prices | The Tariff store page: read the store again, or delete the saved files. Both happen when you save |
 
 | Option | Meaning |

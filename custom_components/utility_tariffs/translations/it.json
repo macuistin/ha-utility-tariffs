@@ -1266,6 +1266,7 @@
           "meters_gas": "Contatore del gas",
           "meters_water": "Contatore dell'acqua",
           "meters_heating": "Contatore del calore",
+          "energy": "Dashboard Energia",
           "init": "Indietro"
         },
         "menu_option_descriptions": {
@@ -1274,7 +1275,8 @@
           "meters_menu": "{meters_summary}",
           "meters_gas": "{meters_summary}",
           "meters_water": "{meters_summary}",
-          "meters_heating": "{meters_summary}"
+          "meters_heating": "{meters_summary}",
+          "energy": "Usa lì i prezzi e i costi di questa offerta"
         }
       },
       "meters": {
@@ -1906,6 +1908,14 @@
           "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore.",
           "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         }
+      },
+      "energy": {
+        "title": "Dashboard Energia",
+        "description": "{changes}",
+        "menu_options": {
+          "energy_apply": "Aggiorna la dashboard Energia",
+          "tariff": "Indietro"
+        }
       }
     },
     "error": {
@@ -2536,7 +2546,22 @@
         "free_hours": "Ore gratuite",
         "special_hours": "Prezzo speciale",
         "after_yours": "Quando gli sconti finiscono, la tua offerta è la più economica.",
-        "after_other": "Quando gli sconti finiscono, {plan} è la più economica."
+        "after_other": "Quando gli sconti finiscono, {plan} è la più economica.",
+        "energy_cost": "Costo del prelievo",
+        "energy_compensation": "Compenso per l'immissione",
+        "energy_price": "Prezzo di prelievo",
+        "energy_export_price": "Prezzo di immissione",
+        "energy_standing": "Quota fissa",
+        "energy_replaces": "al posto di {old}",
+        "energy_removed": "rimossa, il costo del prelievo la comprende già",
+        "energy_intro": "Questo modifica la tua dashboard Energia:",
+        "energy_updated": "La dashboard Energia è aggiornata.",
+        "energy_current": "La dashboard Energia usa già questa offerta.",
+        "energy_no_connection": "La dashboard Energia non ha ancora una connessione per questo contatore. Aggiungi prima lì il contatore, in Impostazioni, Plance, Energia.",
+        "energy_external_meter": "Questa connessione legge uno storico senza sensore, quindi non può ricevere un prezzo. Scegli quello storico come contatore di prelievo in Contatori.",
+        "energy_currency": "Home Assistant usa {home} e questa offerta usa {plan}, quindi la dashboard Energia non può usarne i prezzi.",
+        "energy_fixed_kept": "La quota fissa non viene aggiunta perché c'è già un costo fisso. Controlla che comprenda la tua quota fissa.",
+        "energy_no_fixed": "Lì la quota fissa non viene conteggiata. Scegli il contatore di prelievo in Contatori per conteggiarla."
       }
     },
     "unit": {

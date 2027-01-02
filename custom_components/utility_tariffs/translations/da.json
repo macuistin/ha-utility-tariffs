@@ -1266,6 +1266,7 @@
           "meters_gas": "Gasmåler",
           "meters_water": "Vandmåler",
           "meters_heating": "Varmemåler",
+          "energy": "Energidashboard",
           "init": "Tilbage"
         },
         "menu_option_descriptions": {
@@ -1274,7 +1275,8 @@
           "meters_menu": "{meters_summary}",
           "meters_gas": "{meters_summary}",
           "meters_water": "{meters_summary}",
-          "meters_heating": "{meters_summary}"
+          "meters_heating": "{meters_summary}",
+          "energy": "Brug denne aftales priser og omkostninger dér"
         }
       },
       "meters": {
@@ -1906,6 +1908,14 @@
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
         }
+      },
+      "energy": {
+        "title": "Energidashboard",
+        "description": "{changes}",
+        "menu_options": {
+          "energy_apply": "Opdater energidashboardet",
+          "tariff": "Tilbage"
+        }
       }
     },
     "error": {
@@ -2536,7 +2546,22 @@
         "free_hours": "Gratis timer",
         "special_hours": "Særpris",
         "after_yours": "Når rabatterne ophører, er din aftale den billigste.",
-        "after_other": "Når rabatterne ophører, er {plan} den billigste."
+        "after_other": "Når rabatterne ophører, er {plan} den billigste.",
+        "energy_cost": "Importomkostning",
+        "energy_compensation": "Betaling for eksport",
+        "energy_price": "Importpris",
+        "energy_export_price": "Eksportpris",
+        "energy_standing": "Fast afgift",
+        "energy_replaces": "i stedet for {old}",
+        "energy_removed": "fjernet, importomkostningen indeholder den allerede",
+        "energy_intro": "Dette ændrer dit energidashboard:",
+        "energy_updated": "Energidashboardet er opdateret.",
+        "energy_current": "Energidashboardet bruger allerede denne aftale.",
+        "energy_no_connection": "Energidashboardet har endnu ingen tilslutning for denne måler. Tilføj måleren dér først, under Indstillinger, Dashboards, Energi.",
+        "energy_external_meter": "Denne tilslutning læser en historik uden sensor, så den kan ikke få en pris. Vælg den historik som importmåler under Målere.",
+        "energy_currency": "Home Assistant bruger {home}, og denne aftale bruger {plan}, så energidashboardet kan ikke bruge priserne.",
+        "energy_fixed_kept": "Den faste afgift tilføjes ikke, fordi der allerede er en fast omkostning. Tjek, at den indeholder din faste afgift.",
+        "energy_no_fixed": "Den faste afgift tælles ikke med dér. Vælg din importmåler under Målere for at få den med."
       }
     },
     "unit": {
