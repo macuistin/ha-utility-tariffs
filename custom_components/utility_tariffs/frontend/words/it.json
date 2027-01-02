@@ -110,6 +110,7 @@
   "line_vat": "IVA",
   "line_saving": "Sconto",
   "line_export": "Vendita",
+  "line_export_rate": "Vendita ({rate})",
   "bill_less": "Previsto {amount}, {gap} in meno dell’ultima bolletta.",
   "bill_more": "Previsto {amount}, {gap} in più dell’ultima bolletta.",
   "period_saved": "Solare e batteria hanno fatto risparmiare {amount} su questa bolletta.",

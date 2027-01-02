@@ -110,6 +110,7 @@
   "line_vat": "CBL",
   "line_saving": "Lascaine",
   "line_export": "Díol",
+  "line_export_rate": "Díol ({rate})",
   "bill_less": "Measta {amount}, {gap} níos lú ná an bille deireanach.",
   "bill_more": "Measta {amount}, {gap} níos mó ná an bille deireanach.",
   "period_saved": "Shábháil an ghrian agus an ceallra {amount} ar an mbille seo.",

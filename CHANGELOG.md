@@ -14,7 +14,7 @@ Each release has a section here. The release workflow publishes the section for 
 **Fixes**
 
 - **Italian: the pages of a utility of your own are translated.** They were still in English, with their sensors and a few fields of the other pages. The standing charge and the monthly charge now have one Italian name each on every page. Thank you to [@drake69](https://github.com/drake69) ([#432](https://github.com/macuistin/ha-utility-tariffs/pull/432)).
-- **The lines of a bill with typed-in rates are in your language.** Standing, Levy, VAT and Saving were shown in English on the tile and the dashboard, whatever the language. The monthly charge is now called that, and no longer Levy. Thank you to [@drake69](https://github.com/drake69) ([#433](https://github.com/macuistin/ha-utility-tariffs/pull/433)).
+- **The lines of a bill with typed-in rates are in your language.** Standing, Levy, VAT, Saving and the export payment were shown in English on the tile and the dashboard, whatever the language. The monthly charge is now called that, and no longer Levy. The export payment is now called Export, and no longer Credit or Export Export. Thank you to [@drake69](https://github.com/drake69) ([#433](https://github.com/macuistin/ha-utility-tariffs/pull/433)).
 
 ## 1.12.2b1
 

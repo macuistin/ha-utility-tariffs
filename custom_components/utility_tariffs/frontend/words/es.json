@@ -110,6 +110,7 @@
   "line_vat": "IVA",
   "line_saving": "Descuento",
   "line_export": "Venta",
+  "line_export_rate": "Venta ({rate})",
   "bill_less": "Previsto {amount}, {gap} menos que su última factura.",
   "bill_more": "Previsto {amount}, {gap} más que su última factura.",
   "period_saved": "El sol y la batería han ahorrado {amount} en esta factura.",
