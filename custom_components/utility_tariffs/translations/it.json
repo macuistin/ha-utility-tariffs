@@ -92,8 +92,8 @@
           "base_rate_name": "Nome del prezzo principale",
           "base_rate": "Prezzo principale",
           "export_rate": "Prezzo di immissione",
-          "standing_charge": "Quota fissa",
-          "levy": "Onere mensile",
+          "standing_charge": "Quota fissa giornaliera",
+          "levy": "Quota fissa mensile",
           "discount_rate": "Sconto sull'energia",
           "discount_months": "Mesi di durata dello sconto",
           "vat_rate": "IVA",
@@ -261,8 +261,8 @@
           "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh / m³ che può solo aumentare. Letto ogni minuto.",
@@ -279,7 +279,7 @@
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore. In kWh, come sulla bolletta.",
-          "typical_per": "The span the typical use is for."
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         }
       },
       "options_water": {
@@ -296,8 +296,8 @@
           "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in m³ o litri che può solo aumentare. Letto ogni minuto.",
@@ -310,8 +310,8 @@
           "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
+          "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore.",
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         }
       },
       "reconfigure": {
@@ -335,73 +335,73 @@
         }
       },
       "utility": {
-        "title": "Your own utility",
-        "description": "For a utility the store does not hold, such as LPG, heating oil or water. Prices stay in Home Assistant.",
+        "title": "Una fornitura propria",
+        "description": "Per una fornitura che l'archivio non contiene, come GPL, gasolio da riscaldamento o acqua. I prezzi restano in Home Assistant.",
         "data": {
-          "name": "Name",
-          "unit": "Counted in",
-          "icon": "Icon"
+          "name": "Nome",
+          "unit": "Misurata in",
+          "icon": "Icona"
         },
         "data_description": {
-          "name": "Shown as the device name. Each utility needs its own.",
-          "unit": "What one price is for. It cannot be changed later.",
-          "icon": "Optional. Leave empty for the icon of the unit."
+          "name": "Mostrato come nome del dispositivo. Ogni fornitura ha bisogno del proprio.",
+          "unit": "L'unità a cui si riferisce il prezzo. Non si può cambiare in seguito.",
+          "icon": "Facoltativa. Lascia vuoto per usare l'icona dell'unità."
         }
       },
       "utility_rates": {
-        "title": "Prices",
-        "description": "Prices are in the currency Home Assistant is set to.",
+        "title": "Prezzi",
+        "description": "I prezzi sono nella valuta impostata in Home Assistant.",
         "data": {
-          "base_rate_name": "Name of the rate",
-          "base_rate": "Price for one unit",
-          "standing_charge": "Standing charge",
-          "levy": "Monthly charge",
-          "vat_rate": "VAT or sales tax, percent",
-          "vat_included": "The prices already include the tax",
-          "bill_start_day": "Day of the month a bill starts"
+          "base_rate_name": "Nome della tariffa",
+          "base_rate": "Prezzo per unità",
+          "standing_charge": "Quota fissa giornaliera",
+          "levy": "Quota fissa mensile",
+          "vat_rate": "IVA o imposta sulle vendite, in percentuale",
+          "vat_included": "I prezzi includono già l'imposta",
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta"
         }
       },
       "utility_more": {
-        "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
+        "title": "Prezzi a fascia oraria",
+        "description": "La maggior parte delle forniture ha un solo prezzo. Aggiungi un prezzo a fascia oraria solo se il prezzo cambia con l'ora del giorno, oppure uno scaglione di prezzo solo se cambia con il consumo di una bolletta. Un prezzo ha gli uni o gli altri.",
         "menu_options": {
-          "utility_period": "Add a timed rate",
-          "utility_clear": "Remove the timed rates",
-          "utility_tier": "Add a price step",
-          "utility_tier_clear": "Remove the price steps",
-          "utility_usage": "Continue",
+          "utility_period": "Aggiungi un prezzo a fascia oraria",
+          "utility_clear": "Rimuovi i prezzi a fascia oraria",
+          "utility_tier": "Aggiungi uno scaglione di prezzo",
+          "utility_tier_clear": "Rimuovi gli scaglioni di prezzo",
+          "utility_usage": "Continua",
           "rate_add": "Aggiungi una variazione di prezzo successiva"
         }
       },
       "utility_period": {
-        "title": "Timed rate",
+        "title": "Prezzo a fascia oraria",
         "data": {
-          "name": "Name",
-          "rate": "Price for one unit",
-          "start": "Starts",
-          "end": "Ends"
+          "name": "Nome",
+          "rate": "Prezzo per unità",
+          "start": "Inizia",
+          "end": "Finisce"
         }
       },
       "utility_tier": {
-        "title": "Price step",
-        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "title": "Scaglione di prezzo",
+        "description": "Il prezzo base vale per il consumo che precede il primo scaglione. Uno scaglione dà il prezzo da lì in poi.",
         "data": {
-          "after": "Starts after this much is used in the bill",
-          "rate": "Price for one unit"
+          "after": "Inizia dopo questo consumo in bolletta",
+          "rate": "Prezzo per unità"
         }
       },
       "utility_usage": {
-        "title": "How much is used",
-        "description": "Give a usage sensor, a typical use, or both. With no sensor, the bill is an estimate from the typical use.",
+        "title": "Quanto si consuma",
+        "description": "Indica un sensore di consumo, un consumo tipico o entrambi. Senza sensore la bolletta è una stima ricavata dal consumo tipico.",
         "data": {
-          "import_energy_entity": "Usage sensor",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "import_energy_entity": "Sensore di consumo",
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
-          "import_energy_entity": "A sensor that only rises as the utility is used, measured in what the price is for. The bill is read from it.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
+          "import_energy_entity": "Un sensore che può solo crescere man mano che la fornitura viene usata, nell'unità a cui si riferisce il prezzo. La bolletta si ricava da questo sensore.",
+          "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore.",
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         }
       },
       "rate_changes": {
@@ -420,8 +420,8 @@
           "start": "Inizia il",
           "base_rate_name": "Nome della tariffa",
           "base_rate": "Prezzo per unità",
-          "standing_charge": "Quota fissa",
-          "levy": "Costo mensile",
+          "standing_charge": "Quota fissa giornaliera",
+          "levy": "Quota fissa mensile",
           "vat_rate": "IVA o imposta sulle vendite, in percentuale",
           "vat_included": "I prezzi includono già l'imposta",
           "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo",
@@ -441,8 +441,8 @@
           "start": "Inizia il",
           "base_rate_name": "Nome della tariffa",
           "base_rate": "Prezzo per unità",
-          "standing_charge": "Quota fissa",
-          "levy": "Costo mensile",
+          "standing_charge": "Quota fissa giornaliera",
+          "levy": "Quota fissa mensile",
           "vat_rate": "IVA o imposta sulle vendite, in percentuale",
           "vat_included": "I prezzi includono già l'imposta",
           "remove": "Rimuovi questa variazione di prezzo",
@@ -543,8 +543,8 @@
           "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore di energia che può solo aumentare. Letto ogni minuto.",
@@ -557,8 +557,8 @@
           "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
+          "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore.",
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         }
       }
     },
@@ -569,17 +569,17 @@
       "already_configured": "Questa offerta è già configurata.",
       "reconfigure_successful": "L'offerta è stata cambiata. I sensori mantengono nomi e storico.",
       "no_tariff": "Non si segue ancora nessuna tariffa.",
-      "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}"
+      "cannot_estimate": "Non si può stimare una bolletta da un consumo tipico: {reason}"
     },
     "error": {
       "invalid_tariff": "Questi prezzi non possono essere usati. Controlla i valori.",
       "empty_period": "Il prezzo deve iniziare e finire in orari diversi.",
       "rate_name_used": "Un altro di questi prezzi ha questo nome. Dai a questo un nome proprio, o modifica l'altro.",
-      "timed_or_tiers": "A price has timed rates or price steps, not both.",
+      "timed_or_tiers": "Un prezzo ha fasce orarie oppure scaglioni, non entrambi.",
       "unknown_plan": "Scegli un'offerta dall'elenco.",
-      "name_used": "Give a name that no other utility of yours has.",
-      "usage_needed": "Give a usage sensor or a typical use.",
-      "wrong_unit": "This sensor does not measure the unit of the price.",
+      "name_used": "Indica un nome che nessun'altra tua fornitura ha già.",
+      "usage_needed": "Indica un sensore di consumo o un consumo tipico.",
+      "wrong_unit": "Questo sensore non misura l'unità del prezzo.",
       "day_used": "Una variazione di prezzo inizia già in questo giorno. Modifica quella oppure scegli un altro giorno.",
       "too_many": "Hai raggiunto il limite di 100 variazioni di prezzo. Rimuovi prima quelle vecchie.",
       "day_in_future": "Scegli oggi o un giorno precedente.",
@@ -621,7 +621,7 @@
         "name": "Riepilogo della tariffa"
       },
       "standing_charge": {
-        "name": "Quota fissa"
+        "name": "Quota fissa giornaliera"
       },
       "import_price": {
         "name": "Prezzo di prelievo"
@@ -891,73 +891,73 @@
         "name": "Variazioni di prezzo della tariffa"
       },
       "custom_import_price": {
-        "name": "Price"
+        "name": "Prezzo"
       },
       "custom_import_band": {
-        "name": "Rate band"
+        "name": "Fascia di prezzo"
       },
       "custom_next_import_price": {
-        "name": "Next price"
+        "name": "Prezzo successivo"
       },
       "custom_previous_import_price": {
-        "name": "Previous price"
+        "name": "Prezzo precedente"
       },
       "custom_import_price_rating": {
-        "name": "Price rating"
+        "name": "Valutazione del prezzo"
       },
       "custom_lowest_import_price_today": {
-        "name": "Lowest price today"
+        "name": "Prezzo più basso di oggi"
       },
       "custom_highest_import_price_today": {
-        "name": "Highest price today"
+        "name": "Prezzo più alto di oggi"
       },
       "custom_average_import_price_today": {
-        "name": "Average price today"
+        "name": "Prezzo medio di oggi"
       },
       "custom_period_import": {
-        "name": "Used this bill period"
+        "name": "Consumo in questo periodo di fatturazione"
       },
       "custom_import_band_price": {
-        "name": "Price: {band}"
+        "name": "Prezzo: {band}"
       },
       "custom_lowest_import_price_tomorrow": {
-        "name": "Lowest price tomorrow"
+        "name": "Prezzo più basso di domani"
       },
       "custom_highest_import_price_tomorrow": {
-        "name": "Highest price tomorrow"
+        "name": "Prezzo più alto di domani"
       },
       "custom_average_import_price_tomorrow": {
-        "name": "Average price tomorrow"
+        "name": "Prezzo medio di domani"
       },
       "custom_cheap_share_today": {
-        "name": "Cheap use today"
+        "name": "Consumo economico di oggi"
       },
       "custom_cheap_share_period": {
-        "name": "Cheap use this bill period"
+        "name": "Consumo economico in questo periodo di fatturazione"
       },
       "custom_cheap_share_30_days": {
-        "name": "Cheap use, last 30 days"
+        "name": "Consumo economico, ultimi 30 giorni"
       },
       "custom_cheap_use_rating": {
-        "name": "Cheap use rating today"
+        "name": "Valutazione del consumo economico di oggi"
       },
       "custom_lowest_price_time_today": {
-        "name": "Lowest price time today"
+        "name": "Ora del prezzo più basso di oggi"
       },
       "custom_lowest_price_time_tomorrow": {
-        "name": "Lowest price time tomorrow"
+        "name": "Ora del prezzo più basso di domani"
       },
       "custom_highest_price_time_today": {
-        "name": "Highest price time today"
+        "name": "Ora del prezzo più alto di oggi"
       },
       "custom_highest_price_time_tomorrow": {
-        "name": "Highest price time tomorrow"
+        "name": "Ora del prezzo più alto di domani"
       },
       "custom_import_price_percent_of_highest": {
-        "name": "Price as a share of today's highest"
+        "name": "Prezzo in rapporto al più alto di oggi"
       },
       "estimated_bill": {
-        "name": "Estimated bill"
+        "name": "Bolletta stimata"
       },
       "cost_today": {
         "name": "Costo, oggi"
@@ -1316,8 +1316,8 @@
           "gas_figure_from": "Questa energia vale dal",
           "history_start": "Inizio dello storico",
           "backfill_now": "Riempi lo storico ora",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh / m³ che può solo aumentare. Letto ogni minuto.",
@@ -1329,7 +1329,7 @@
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
           "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore. In kWh, come sulla bolletta.",
-          "typical_per": "The span the typical use is for."
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         },
         "submit": "Salva e torna indietro"
       },
@@ -1341,16 +1341,16 @@
           "import_history": "Acqua consumata, da uno storico senza sensore",
           "history_start": "Inizio dello storico",
           "backfill_now": "Riempi lo storico ora",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in m³ o litri che può solo aumentare. Letto ogni minuto.",
           "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
+          "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore.",
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         },
         "submit": "Salva e torna indietro"
       },
@@ -1415,7 +1415,7 @@
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
           "bill_from": "Va bene una bolletta qualsiasi. Le altre si contano da quella, prima e dopo.",
-          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
+          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata), come la potenza termica addebitata all'abitazione. La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
         },
         "submit": "Salva e torna indietro"
       },
@@ -1525,8 +1525,8 @@
           "base_rate_name": "Nome del prezzo principale",
           "base_rate": "Prezzo principale",
           "export_rate": "Prezzo di immissione",
-          "standing_charge": "Quota fissa",
-          "levy": "Onere mensile",
+          "standing_charge": "Quota fissa giornaliera",
+          "levy": "Quota fissa mensile",
           "discount_rate": "Sconto sull'energia",
           "discount_months": "Mesi di durata dello sconto",
           "vat_rate": "IVA",
@@ -1694,8 +1694,8 @@
           "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh / m³ che può solo aumentare. Letto ogni minuto.",
@@ -1712,7 +1712,7 @@
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore. In kWh, come sulla bolletta.",
-          "typical_per": "The span the typical use is for."
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         }
       },
       "new_options_water": {
@@ -1729,8 +1729,8 @@
           "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in m³ o litri che può solo aumentare. Letto ogni minuto.",
@@ -1743,8 +1743,8 @@
           "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
+          "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore.",
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         }
       },
       "plan_bills": {
@@ -1772,7 +1772,7 @@
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
           "bill_from": "Va bene una bolletta qualsiasi. Le altre si contano da quella, prima e dopo.",
-          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
+          "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata), come la potenza termica addebitata all'abitazione. La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
         }
       },
       "export": {
@@ -1862,16 +1862,16 @@
           "import_history": "Calore consumato, da uno storico senza sensore",
           "history_start": "Inizio dello storico",
           "backfill_now": "Riempi lo storico ora",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore di energia che può solo aumentare. Letto ogni minuto.",
           "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
+          "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore.",
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         },
         "submit": "Salva e torna indietro"
       },
@@ -1889,8 +1889,8 @@
           "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
+          "typical_amount": "Consumo tipico",
+          "typical_per": "Il consumo tipico è per ogni"
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore di energia che può solo aumentare. Letto ogni minuto.",
@@ -1903,8 +1903,8 @@
           "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
+          "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore.",
+          "typical_per": "Il periodo a cui si riferisce il consumo tipico."
         }
       }
     },
@@ -1970,8 +1970,8 @@
           "description": "La finestra deve terminare entro quest'ora."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         }
       }
     },
@@ -1988,8 +1988,8 @@
           "description": "Quale tariffa usare: elettricità, gas, acqua o riscaldamento. Elettricità se omesso."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         },
         "duration": {
           "name": "Durata",
@@ -2046,8 +2046,8 @@
           "description": "Quale tariffa usare: elettricità, gas, acqua o riscaldamento. Elettricità se omesso."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         },
         "first_day": {
           "name": "Primo giorno",
@@ -2088,8 +2088,8 @@
           "description": "Quale tariffa usare: elettricità, gas, acqua o riscaldamento. Elettricità se omesso."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         },
         "last_day": {
           "name": "Ultimo giorno",
@@ -2118,8 +2118,8 @@
           "description": "Quale tariffa usare: elettricità, gas, acqua o riscaldamento. Elettricità se omesso."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         },
         "last_day": {
           "name": "Ultimo giorno",
@@ -2140,8 +2140,8 @@
           "description": "Quale tariffa usare: elettricità, gas, acqua o riscaldamento. Elettricità se omesso."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         },
         "start": {
           "name": "Inizio",
@@ -2182,8 +2182,8 @@
           "description": "Quale tariffa usare: elettricità, gas, acqua o riscaldamento. Elettricità se omesso."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         },
         "start": {
           "name": "Inizio",
@@ -2204,8 +2204,8 @@
           "description": "Quale tariffa usare: elettricità, gas, acqua o riscaldamento. Elettricità se omesso."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         }
       }
     },
@@ -2230,8 +2230,8 @@
           "description": "La fine del periodo. Predefinito: 24 ore dopo l'inizio."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         }
       }
     },
@@ -2248,8 +2248,8 @@
           "description": "Quale tariffa usare: elettricità, gas, acqua o riscaldamento. Elettricità se omesso."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         }
       }
     },
@@ -2270,8 +2270,8 @@
           "description": "Facoltativo. Il primo giorno da cui riempire. Lascia vuoto per usare l'inizio dello storico delle opzioni."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         }
       }
     },
@@ -2288,8 +2288,8 @@
           "description": "Quale tariffa usare: elettricità, gas, acqua o riscaldamento. Elettricità se omesso."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         },
         "csv": {
           "name": "CSV",
@@ -2318,8 +2318,8 @@
           "description": "Il primo giorno da cui ricalcolare."
         },
         "utility": {
-          "name": "Utility name",
-          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture proprie, indicata per nome. Serve solo quando ne hai più di una."
         }
       }
     },
@@ -2356,11 +2356,11 @@
           "description": "Il prezzo pagato per ogni unità immessa in rete."
         },
         "standing_charge": {
-          "name": "Quota fissa",
+          "name": "Quota fissa giornaliera",
           "description": "Il costo per ogni giorno."
         },
         "levy": {
-          "name": "Costo mensile",
+          "name": "Quota fissa mensile",
           "description": "Il costo per ogni mese."
         },
         "vat_rate": {
@@ -2465,7 +2465,7 @@
         "electricity": "Elettricità",
         "gas": "Gas",
         "water": "Acqua",
-        "custom": "Your own utility",
+        "custom": "Una fornitura propria",
         "heating": "Riscaldamento"
       }
     },
@@ -2541,18 +2541,18 @@
     },
     "unit": {
       "options": {
-        "kwh": "Energy in kWh",
-        "m3": "Cubic metres",
-        "l": "Litres",
-        "kg": "Kilograms",
-        "unit": "Items counted"
+        "kwh": "Energia in kWh",
+        "m3": "Metri cubi",
+        "l": "Litri",
+        "kg": "Chilogrammi",
+        "unit": "Unità contate"
       }
     },
     "typical_per": {
       "options": {
-        "day": "Day",
-        "month": "Month",
-        "year": "Year"
+        "day": "Giorno",
+        "month": "Mese",
+        "year": "Anno"
       }
     },
     "slot_mode": {
@@ -2601,7 +2601,7 @@
       "message": "Non si segue alcuna tariffa {service}."
     },
     "utility_not_named": {
-      "message": "More than one tariff is of the service {service}. Give the utility's name."
+      "message": "Più di una tariffa appartiene al servizio {service}. Indica il nome della fornitura."
     },
     "change_exists": {
       "message": "Un cambio di prezzo inizia già quel giorno. Imposta replace su true per sostituirlo, oppure scegli un altro giorno."
@@ -2724,80 +2724,80 @@
   },
   "config_subentries": {
     "custom": {
-      "entry_type": "Custom utility",
+      "entry_type": "Fornitura propria",
       "initiate_flow": {
-        "user": "Add a custom utility",
-        "reconfigure": "Change this utility"
+        "user": "Aggiungi una fornitura propria",
+        "reconfigure": "Modifica questa fornitura"
       },
       "step": {
         "utility": {
-          "title": "Your own utility",
-          "description": "For a utility the store does not hold, such as LPG, heating oil or water. Prices stay in Home Assistant.",
+          "title": "Una fornitura propria",
+          "description": "Per una fornitura che l'archivio non contiene, come GPL, gasolio da riscaldamento o acqua. I prezzi restano in Home Assistant.",
           "data": {
-            "name": "Name",
-            "unit": "Counted in",
-            "icon": "Icon"
+            "name": "Nome",
+            "unit": "Misurata in",
+            "icon": "Icona"
           },
           "data_description": {
-            "name": "Shown as the device name. Each utility needs its own.",
-            "unit": "What one price is for. It cannot be changed later.",
-            "icon": "Optional. Leave empty for the icon of the unit."
+            "name": "Mostrato come nome del dispositivo. Ogni fornitura ha bisogno del proprio.",
+            "unit": "L'unità a cui si riferisce il prezzo. Non si può cambiare in seguito.",
+            "icon": "Facoltativa. Lascia vuoto per usare l'icona dell'unità."
           }
         },
         "utility_rates": {
-          "title": "Prices",
-          "description": "Prices are in the currency Home Assistant is set to.",
+          "title": "Prezzi",
+          "description": "I prezzi sono nella valuta impostata in Home Assistant.",
           "data": {
-            "base_rate_name": "Name of the rate",
-            "base_rate": "Price for one unit",
-            "standing_charge": "Standing charge",
-            "levy": "Monthly charge",
-            "vat_rate": "VAT or sales tax, percent",
-            "vat_included": "The prices already include the tax",
-            "bill_start_day": "Day of the month a bill starts"
+            "base_rate_name": "Nome della tariffa",
+            "base_rate": "Prezzo per unità",
+            "standing_charge": "Quota fissa giornaliera",
+            "levy": "Quota fissa mensile",
+            "vat_rate": "IVA o imposta sulle vendite, in percentuale",
+            "vat_included": "I prezzi includono già l'imposta",
+            "bill_start_day": "Giorno del mese in cui inizia una bolletta"
           }
         },
         "utility_more": {
-          "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
+          "title": "Prezzi a fascia oraria",
+          "description": "La maggior parte delle forniture ha un solo prezzo. Aggiungi un prezzo a fascia oraria solo se il prezzo cambia con l'ora del giorno, oppure uno scaglione di prezzo solo se cambia con il consumo di una bolletta. Un prezzo ha gli uni o gli altri.",
           "menu_options": {
-            "utility_period": "Add a timed rate",
-            "utility_clear": "Remove the timed rates",
-            "utility_tier": "Add a price step",
-            "utility_tier_clear": "Remove the price steps",
-            "utility_usage": "Continue",
+            "utility_period": "Aggiungi un prezzo a fascia oraria",
+            "utility_clear": "Rimuovi i prezzi a fascia oraria",
+            "utility_tier": "Aggiungi uno scaglione di prezzo",
+            "utility_tier_clear": "Rimuovi gli scaglioni di prezzo",
+            "utility_usage": "Continua",
             "rate_add": "Aggiungi una variazione di prezzo successiva"
           }
         },
         "utility_period": {
-          "title": "Timed rate",
+          "title": "Prezzo a fascia oraria",
           "data": {
-            "name": "Name",
-            "rate": "Price for one unit",
-            "start": "Starts",
-            "end": "Ends"
+            "name": "Nome",
+            "rate": "Prezzo per unità",
+            "start": "Inizia",
+            "end": "Finisce"
           }
         },
         "utility_tier": {
-          "title": "Price step",
-          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "title": "Scaglione di prezzo",
+          "description": "Il prezzo base vale per il consumo che precede il primo scaglione. Uno scaglione dà il prezzo da lì in poi.",
           "data": {
-            "after": "Starts after this much is used in the bill",
-            "rate": "Price for one unit"
+            "after": "Inizia dopo questo consumo in bolletta",
+            "rate": "Prezzo per unità"
           }
         },
         "utility_usage": {
-          "title": "How much is used",
-          "description": "Give a usage sensor, a typical use, or both. With no sensor, the bill is an estimate from the typical use.",
+          "title": "Quanto si consuma",
+          "description": "Indica un sensore di consumo, un consumo tipico o entrambi. Senza sensore la bolletta è una stima ricavata dal consumo tipico.",
           "data": {
-            "import_energy_entity": "Usage sensor",
-            "typical_amount": "Typical use",
-            "typical_per": "Typical use is for each"
+            "import_energy_entity": "Sensore di consumo",
+            "typical_amount": "Consumo tipico",
+            "typical_per": "Il consumo tipico è per ogni"
           },
           "data_description": {
-            "import_energy_entity": "A sensor that only rises as the utility is used, measured in what the price is for. The bill is read from it.",
-            "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-            "typical_per": "The span the typical use is for."
+            "import_energy_entity": "Un sensore che può solo crescere man mano che la fornitura viene usata, nell'unità a cui si riferisce il prezzo. La bolletta si ricava da questo sensore.",
+            "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore.",
+            "typical_per": "Il periodo a cui si riferisce il consumo tipico."
           }
         },
         "rate_changes": {
@@ -2816,8 +2816,8 @@
             "start": "Inizia il",
             "base_rate_name": "Nome della tariffa",
             "base_rate": "Prezzo per unità",
-            "standing_charge": "Quota fissa",
-            "levy": "Costo mensile",
+            "standing_charge": "Quota fissa giornaliera",
+            "levy": "Quota fissa mensile",
             "vat_rate": "IVA o imposta sulle vendite, in percentuale",
             "vat_included": "I prezzi includono già l'imposta",
             "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo",
@@ -2837,8 +2837,8 @@
             "start": "Inizia il",
             "base_rate_name": "Nome della tariffa",
             "base_rate": "Prezzo per unità",
-            "standing_charge": "Quota fissa",
-            "levy": "Costo mensile",
+            "standing_charge": "Quota fissa giornaliera",
+            "levy": "Quota fissa mensile",
             "vat_rate": "IVA o imposta sulle vendite, in percentuale",
             "vat_included": "I prezzi includono già l'imposta",
             "remove": "Rimuovi questa variazione di prezzo",
@@ -2896,18 +2896,18 @@
         }
       },
       "error": {
-        "invalid_tariff": "These rates cannot be used. Check the values.",
-        "empty_period": "The rate must start and end at different times.",
-        "timed_or_tiers": "A price has timed rates or price steps, not both.",
-        "name_used": "Give a name that no other utility of yours has.",
-        "usage_needed": "Give a usage sensor or a typical use.",
-        "wrong_unit": "This sensor does not measure the unit of the price.",
+        "invalid_tariff": "Questi prezzi non si possono usare. Controlla i valori.",
+        "empty_period": "La fascia deve iniziare e finire in orari diversi.",
+        "timed_or_tiers": "Un prezzo ha fasce orarie oppure scaglioni, non entrambi.",
+        "name_used": "Indica un nome che nessun'altra tua fornitura ha già.",
+        "usage_needed": "Indica un sensore di consumo o un consumo tipico.",
+        "wrong_unit": "Questo sensore non misura l'unità del prezzo.",
         "day_used": "Una variazione di prezzo inizia già in questo giorno. Modifica quella oppure scegli un altro giorno.",
         "too_many": "Hai raggiunto il limite di 100 variazioni di prezzo. Rimuovi prima quelle vecchie."
       },
       "abort": {
-        "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
-        "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+        "cannot_estimate": "Non si può stimare una bolletta da un consumo tipico: {reason}",
+        "reconfigure_successful": "L'offerta è stata modificata. I sensori mantengono nome e storico."
       }
     }
   },

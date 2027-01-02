@@ -1415,7 +1415,7 @@
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "bill_days": "Nur wenn dein Versorger nach Tagen abrechnet, zum Beispiel alle 28 Tage. Ersetzt den Tag des Monats und die Monate oben. Leer lassen bei Abrechnung nach Monaten.",
           "bill_from": "Irgendeine Abrechnung genügt. Die anderen werden davor und danach von ihr aus gezählt.",
-          "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
+          "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet, etwa für die Wärmeleistung der Wohnung. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
         },
         "submit": "Speichern und zurück"
       },
@@ -1772,7 +1772,7 @@
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "bill_days": "Nur wenn dein Versorger nach Tagen abrechnet, zum Beispiel alle 28 Tage. Ersetzt den Tag des Monats und die Monate oben. Leer lassen bei Abrechnung nach Monaten.",
           "bill_from": "Irgendeine Abrechnung genügt. Die anderen werden davor und danach von ihr aus gezählt.",
-          "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
+          "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet, etwa für die Wärmeleistung der Wohnung. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
         }
       },
       "export": {
