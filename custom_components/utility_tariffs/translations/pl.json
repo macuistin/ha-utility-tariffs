@@ -1417,7 +1417,7 @@
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "bill_days": "Tylko gdy dostawca liczy dni, na przykład rachunek co 28 dni. Zastępuje dzień miesiąca i liczbę miesięcy powyżej. Zostaw puste przy rachunkach miesięcznych.",
           "bill_from": "Wystarczy dowolny rachunek. Pozostałe są liczone od niego, wstecz i do przodu.",
-          "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej). Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
+          "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej), na przykład mocy cieplnej, za którą płaci mieszkanie. Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
         },
         "submit": "Zapisz i wróć"
       },
@@ -1774,7 +1774,7 @@
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "bill_days": "Tylko gdy dostawca liczy dni, na przykład rachunek co 28 dni. Zastępuje dzień miesiąca i liczbę miesięcy powyżej. Zostaw puste przy rachunkach miesięcznych.",
           "bill_from": "Wystarczy dowolny rachunek. Pozostałe są liczone od niego, wstecz i do przodu.",
-          "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej). Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
+          "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej), na przykład mocy cieplnej, za którą płaci mieszkanie. Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
         }
       },
       "export": {

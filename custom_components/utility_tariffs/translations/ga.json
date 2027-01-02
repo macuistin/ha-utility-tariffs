@@ -1417,7 +1417,7 @@
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "bill_days": "Ach amháin má chomhaireann do sholáthraí laethanta, mar shampla bille gach 28 lá. Glacann sé áit lá na míosa agus na míonna thuas. Fág folamh le haghaidh billí de réir míonna.",
           "bill_from": "Déanfaidh bille ar bith cúis. Comhairtear na cinn eile uaidh, roimhe agus ina dhiaidh.",
-          "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
+          "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin, ar nós an chumais teasa a ghearrtar ar an teach. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
         },
         "submit": "Sábháil agus téigh siar"
       },
@@ -1774,7 +1774,7 @@
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "bill_days": "Ach amháin má chomhaireann do sholáthraí laethanta, mar shampla bille gach 28 lá. Glacann sé áit lá na míosa agus na míonna thuas. Fág folamh le haghaidh billí de réir míonna.",
           "bill_from": "Déanfaidh bille ar bith cúis. Comhairtear na cinn eile uaidh, roimhe agus ina dhiaidh.",
-          "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
+          "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin, ar nós an chumais teasa a ghearrtar ar an teach. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
         }
       },
       "export": {

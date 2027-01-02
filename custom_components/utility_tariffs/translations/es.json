@@ -1417,7 +1417,7 @@
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "bill_days": "Solo si tu compañía cuenta días, por ejemplo una factura cada 28 días. Sustituye al día del mes y a los meses de arriba. Déjalo vacío si las facturas van por meses.",
           "bill_from": "Vale cualquier factura. Las demás se cuentan desde ella, hacia atrás y hacia delante.",
-          "connected_load_kw": "Solo para una tarifa que cobra por kW de potencia contratada (autorizada). La encuentras en tu factura o en el contrato de suministro. Sin ella, esa tarifa no muestra factura."
+          "connected_load_kw": "Solo para una tarifa que cobra por kW de potencia contratada (autorizada), como la potencia térmica que paga la vivienda. La encuentras en tu factura o en el contrato de suministro. Sin ella, esa tarifa no muestra factura."
         },
         "submit": "Guardar y volver"
       },
@@ -1774,7 +1774,7 @@
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "bill_days": "Solo si tu compañía cuenta días, por ejemplo una factura cada 28 días. Sustituye al día del mes y a los meses de arriba. Déjalo vacío si las facturas van por meses.",
           "bill_from": "Vale cualquier factura. Las demás se cuentan desde ella, hacia atrás y hacia delante.",
-          "connected_load_kw": "Solo para una tarifa que cobra por kW de potencia contratada (autorizada). La encuentras en tu factura o en el contrato de suministro. Sin ella, esa tarifa no muestra factura."
+          "connected_load_kw": "Solo para una tarifa que cobra por kW de potencia contratada (autorizada), como la potencia térmica que paga la vivienda. La encuentras en tu factura o en el contrato de suministro. Sin ella, esa tarifa no muestra factura."
         }
       },
       "export": {

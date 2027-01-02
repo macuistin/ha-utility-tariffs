@@ -94,6 +94,7 @@ from .const import (
     FUEL_TITLES,
     MAX_WINDOW_MINUTES,
     MIN_WINDOW_MINUTES,
+    NO_LOAD_SERVICES,
     ONE_METER_SERVICES,
     SERVICE_ELECTRICITY,
     SERVICE_GAS,
@@ -598,7 +599,7 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         self, step_id: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
         keys: tuple[str, ...] = _BILL_KEYS
-        if self._service not in ONE_METER_SERVICES:
+        if self._service not in NO_LOAD_SERVICES:
             keys = (*_BILL_KEYS, CONF_CONNECTED_LOAD)
         if user_input and user_input.get(CONF_BILL_DAYS) and not user_input.get(CONF_BILL_FROM):
             typed = {**self._options_of(self._service), **_answers(user_input, keys)}
@@ -612,7 +613,7 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
 
     def _bill_fields_for(self, service: str, options: dict[str, Any]) -> dict[Any, Any]:
         fields = {**_bill_fields(options), **_day_count_fields(options)}
-        if service not in ONE_METER_SERVICES:
+        if service not in NO_LOAD_SERVICES:
             fields[_suggest(CONF_CONNECTED_LOAD, options)] = _number("kW")
         return fields
 

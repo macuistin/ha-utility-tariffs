@@ -17,7 +17,7 @@ from homeassistant.helpers import entity_registry as er
 
 from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY, DOMAIN, SERVICE_ELECTRICITY
 from .cost_statistics import statistic_id
-from .energy_prefs import GAS, GRID, WATER, EnergyPrefs, energy_prefs, is_kind
+from .energy_prefs import GAS, GRID, WATER, FixedCostPrefs, fixed_cost_prefs, is_kind
 from .history_meter import is_history, statistic_unit
 from .standing import standing_charge
 from .units import GAS_VOLUME_UNITS
@@ -91,7 +91,7 @@ class EnergySetup:
         home, plan = self._hass.config.currency, self._coordinator.data.definition.currency
         if home != plan:
             raise CannotSetUp("energy_currency", home=home, plan=plan)
-        prefs = await energy_prefs(self._hass)
+        prefs = await fixed_cost_prefs(self._hass)
         sources = prefs.sources()
         source = self._source(sources)
         found = EnergyChange()
@@ -122,7 +122,7 @@ class EnergySetup:
 
     async def save(self) -> None:
         found = await self.change()
-        prefs = await energy_prefs(self._hass)
+        prefs = await fixed_cost_prefs(self._hass)
         if found.sources is not None:
             await prefs.save_sources(found.sources)
         if found.fixed_costs is not None:
@@ -189,7 +189,7 @@ class EnergySetup:
         source.update({name: None for name in fields if name in source or name == chosen})
         source[chosen] = ours
 
-    def _add_standing_cost(self, prefs: EnergyPrefs, found: EnergyChange) -> None:
+    def _add_standing_cost(self, prefs: FixedCostPrefs, found: EnergyChange) -> None:
         entity = self._sensor("standing_charge")
         if not standing_charge(self._coordinator.data) or entity is None:
             return
@@ -209,7 +209,7 @@ class EnergySetup:
             "number_amount": None, "entity_amount": entity, "period": "day",
         }]
 
-    def _drop_standing_cost(self, prefs: EnergyPrefs, found: EnergyChange) -> None:
+    def _drop_standing_cost(self, prefs: FixedCostPrefs, found: EnergyChange) -> None:
         """The import cost holds the standing charge, so our sensor beside it counts it twice."""
         entity = self._sensor("standing_charge")
         costs = prefs.fixed_costs()

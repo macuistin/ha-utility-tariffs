@@ -1417,7 +1417,7 @@
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "bill_days": "Kun hvis din leverandør regner i dage, for eksempel en regning hver 28. dag. Erstatter dagen i måneden og månederne ovenfor. Lad feltet stå tomt ved regninger pr. måned.",
           "bill_from": "En hvilken som helst regning kan bruges. De andre tælles derfra, både før og efter.",
-          "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
+          "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt, fx den varmeeffekt boligen betaler for. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
         },
         "submit": "Gem og gå tilbage"
       },
@@ -1774,7 +1774,7 @@
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "bill_days": "Kun hvis din leverandør regner i dage, for eksempel en regning hver 28. dag. Erstatter dagen i måneden og månederne ovenfor. Lad feltet stå tomt ved regninger pr. måned.",
           "bill_from": "En hvilken som helst regning kan bruges. De andre tælles derfra, både før og efter.",
-          "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
+          "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt, fx den varmeeffekt boligen betaler for. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
         }
       },
       "export": {
