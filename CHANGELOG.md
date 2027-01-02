@@ -3,10 +3,18 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## Unreleased
+
+**Added**
+
+- **A district heating plan can charge for each kW you are connected for.** Heating now has **Connected load (kW)** on its Bills page, as electricity does. Set it from your bill, or that plan shows prices and no bill.
+
 ## 1.12.2b2
 
 **Fixes**
 
+- **Italian: the pages of a utility of your own are translated.** They were still in English, with their sensors and a few fields of the other pages. The standing charge and the monthly charge now have one Italian name each on every page. Thank you to [@drake69](https://github.com/drake69) ([#432](https://github.com/macuistin/ha-utility-tariffs/pull/432)).
+- **The lines of a bill with typed-in rates are in your language.** Standing, Levy, VAT, Saving and the export payment were shown in English on the tile and the dashboard, whatever the language. The monthly charge is now called that, and no longer Levy. The export payment is now called Export, and no longer Credit or Export Export. Thank you to [@drake69](https://github.com/drake69) ([#433](https://github.com/macuistin/ha-utility-tariffs/pull/433)).
 - **A plan that ends is followed on in more places.** When the plan that takes over is sold by area, your area is now found from the one you were on. Before, you stayed on the old prices unless you had picked a region. The name of the new plan no longer says its area twice.
 
 ## 1.12.2b1
