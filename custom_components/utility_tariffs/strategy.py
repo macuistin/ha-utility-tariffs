@@ -8,8 +8,10 @@ A dashboard whose whole configuration is
 asks this integration for its cards each time it opens. The cards use the entity ids this install
 really has. The strategy is also listed under Community dashboards when a dashboard is added.
 
-The browser loads a small script from this integration. `utility_ha_lib.loading` puts it on the
-page and keeps its Lovelace resource.
+The browser loads a small script from this integration. It reaches the page in two ways, so a
+page served before the integration was ready still has it: Home Assistant adds it to every page,
+and it is kept as a Lovelace resource, which the page reads over the websocket on each load.
+Where the resource list is written by hand (YAML mode) nothing is added to it.
 
 The same script loads the tariff tile card (`tile.py`, `frontend/utility-tariffs-tile.js`) and the
 card the dashboard is drawn with (`board.py`, `frontend/utility-tariffs-dashboard.js`) with
@@ -21,12 +23,12 @@ so a page that has the one has the others. Their words in each language are the 
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
-from utility_ha_lib import loading
 
 from .bill_date_commands import register_commands as register_bill_date_commands
 from .board import register_commands as register_board_commands
@@ -40,6 +42,9 @@ from .year_commands import register_commands as register_year_commands
 
 if TYPE_CHECKING:
     from homeassistant.components.websocket_api.connection import ActiveConnection
+    from homeassistant.helpers.http import HomeAssistantView
+
+_LOGGER = logging.getLogger(__name__)
 
 WS_TYPE = f"{DOMAIN}/dashboard"
 STRATEGY_TYPE = "custom:utility-tariffs"
@@ -67,7 +72,7 @@ _REGISTERED_KEY = f"{DOMAIN}_strategy_registered"
 
 def script_url(version: str) -> str:
     """The address the page loads the script from. The version keeps an old copy out."""
-    return _script(version).url
+    return f"{SCRIPT_PATH}?v={version}"
 
 
 async def async_register_strategy(hass: HomeAssistant) -> None:
@@ -84,16 +89,28 @@ async def async_register_strategy(hass: HomeAssistant) -> None:
     register_use_commands(hass)
     register_year_commands(hass)
     register_budget_commands(hass)
-    await loading.async_load(hass, _script(version), _served())
+    if getattr(hass, "http", None) is None:
+        return
+    try:
+        for path, file, label in _served():
+            hass.http.register_view(_script_view(path, file, label))
+    except RuntimeError as err:
+        _LOGGER.warning("Could not serve the dashboard script: %s", err)
+        return
+    if "frontend_extra_module_url" in hass.data:
+        from homeassistant.components import frontend  # noqa: PLC0415
+
+        frontend.add_extra_js_url(hass, script_url(version))
+    await async_sync_resource(hass, version)
 
 
-def _served() -> list[loading.Served]:
-    """Every file the page loads."""
+def _served() -> list[tuple[str, Path, str]]:
+    """Every file the page loads: its address, where it is and a name for the route."""
     words = [
         (f"{WORDS_PATH}/{language}.json", WORDS_FOLDER / f"{language}.json", f"words_{language}")
         for language in WORD_LANGUAGES
     ]
-    files = [
+    return [
         (SCRIPT_PATH, SCRIPT_FILE, "strategy_script"),
         (TILE_PATH, TILE_FILE, "tile_script"),
         (POWER_PATH, POWER_FILE, "power_script"),
@@ -104,11 +121,6 @@ def _served() -> list[loading.Served]:
         (BOARD_PATH, BOARD_FILE, "dashboard_script"),
         *words,
     ]
-    return [loading.Served(path, file, f"{DOMAIN}:{label}") for path, file, label in files]
-
-
-def _script(version: str) -> loading.Script:
-    return loading.Script(SCRIPT_PATH, version)
 
 
 def _register_command(hass: HomeAssistant) -> None:
@@ -139,11 +151,71 @@ def _register_command(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_dashboard)
 
 
+def _script_view(path: str, file: Path, label: str) -> HomeAssistantView:
+    from aiohttp import web  # noqa: PLC0415
+    from homeassistant.helpers.http import HomeAssistantView  # noqa: PLC0415
+
+    class ScriptView(HomeAssistantView):
+        """One of the scripts. The browser checks its copy on each load."""
+
+        url = path
+        name = f"{DOMAIN}:{label}"
+        requires_auth = False
+
+        async def get(self, request: web.Request) -> web.StreamResponse:
+            return web.FileResponse(file, headers={"Cache-Control": "no-cache"})
+
+    return ScriptView()
+
+
+def _resources(hass: HomeAssistant) -> Any:
+    """The stored Lovelace resources, or None in YAML mode or before Lovelace is set up."""
+    data = hass.data.get("lovelace")
+    resources = (
+        data.get("resources") if isinstance(data, dict) else getattr(data, "resources", None)
+    )
+    needed = ("async_get_info", "async_items", "async_create_item", "async_delete_item")
+    if resources is None or not all(callable(getattr(resources, n, None)) for n in needed):
+        return None
+    return resources
+
+
 async def async_sync_resource(hass: HomeAssistant, version: str) -> None:
     """Keep one Lovelace resource for the script, at this version's address."""
-    await loading.async_sync_resource(hass, _script(version))
+    resources = _resources(hass)
+    if resources is None:
+        return
+    url = script_url(version)
+    try:
+        await resources.async_get_info()
+        mine = _mine(resources)
+        current = next((item for item in mine if item.get("url") == url), None)
+        for item in mine:
+            if item is not current:
+                await resources.async_delete_item(item["id"])
+        if current is None:
+            await resources.async_create_item({"res_type": "module", "url": url})
+    except Exception as err:  # noqa: BLE001 - the page still loads the script without the resource
+        _LOGGER.warning("Could not keep the dashboard script in the Lovelace resources: %s", err)
 
 
 async def async_remove_resource(hass: HomeAssistant) -> None:
     """Take the script out of the Lovelace resources, when the last config entry is removed."""
-    await loading.async_remove_resource(hass, SCRIPT_PATH)
+    resources = _resources(hass)
+    if resources is None:
+        return
+    try:
+        await resources.async_get_info()
+        for item in _mine(resources):
+            await resources.async_delete_item(item["id"])
+    except Exception as err:  # noqa: BLE001 - a leftover resource only fails to load
+        _LOGGER.warning("Could not remove the dashboard script from the resources: %s", err)
+
+
+def _mine(resources: Any) -> list[dict[str, Any]]:
+    """The resources that point at this integration's script, whatever their version."""
+    return [
+        item
+        for item in resources.async_items() or []
+        if str(item.get("url", "")).split("?", 1)[0] == SCRIPT_PATH
+    ]

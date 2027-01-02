@@ -24,12 +24,8 @@ one. To move the floor, change `X.Y.Z` in `manifest.json` and the `==X.Y.Z` line
 checks they match). Home
 Assistant glue (cache files, timers, repairs, storage, entities) is written here.
 
-Device tracking is shared with the GivEnergy integration, so it also comes from packages of
-`utility-tariffs`, each with its own range and floor: `utility_devices_lib` (the arithmetic) and
-`utility_ha_lib` (the device list, grouping, readings, weather, the Energy dashboard's settings and
-loading the dashboard script). `device_{costs,runs,types,advice,cars,groups,looks,weather,prefs}.py`
-and `energy_prefs.py` only re-export them, adding what belongs to this integration. Change the
-code in the library.
+The device code is the exception: it is written here (`device_*.py`, `energy_prefs.py`), so a
+change to it is one pull request in this repository.
 
 ## Layout
 
