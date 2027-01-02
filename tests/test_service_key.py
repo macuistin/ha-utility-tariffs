@@ -10,7 +10,8 @@ from tests.helpers import ROOT
 
 def test_the_newest_release_in_the_changelog_has_a_key_of_its_own() -> None:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    newest = re.search(r"^## (\S+)$", changelog, re.MULTILINE)
+    # "Unreleased" is not a version yet, so the first heading that is one counts.
+    newest = re.search(r"^## (\d\S*)$", changelog, re.MULTILINE)
     assert newest and newest.group(1) == SERVICE_APP_KEY_VERSION, (
         "make a new key: utility-tariffs `python3 -m scripts.tools.app_keys`"
     )
