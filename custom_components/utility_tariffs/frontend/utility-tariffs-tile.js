@@ -21,6 +21,9 @@ const SERVICES = {
   custom: { colour: "#c9b6f5", d: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2" },
 };
 
+// The lines a bill names in English whatever the language: those of a tariff with typed-in rates.
+const LINE_WORDS = { Standing: "line_standing", Levy: "line_levy", VAT: "line_vat", Saving: "line_saving", Export: "line_export", Credit: "line_export" };
+
 // Every word the tile shows. The other languages are the files in words/, read for the user's
 // language when the page opens. A word one of them lacks is shown in English.
 const WORDS = {
@@ -68,6 +71,7 @@ const WORDS = {
     saved_both: "Solar and the battery saved you {amount} today.", saved_solar: "Solar saved you {amount} today.",
     bill_day: "This bill, day {day} of {days}", this_bill: "This bill", so_far: "{amount} so far",
     heading_for: "heading for {amount}", last_was: "Last bill {amount}", total: "Total",
+    line_standing: "Standing charge", line_levy: "Monthly charge", line_vat: "VAT", line_saving: "Saving", line_export: "Export", line_export_rate: "Export {rate}",
     bill_less: "Heading for {amount}, {gap} less than your last bill.",
     bill_more: "Heading for {amount}, {gap} more than your last bill.",
     period_saved: "Solar and the battery have saved {amount} on this bill.",
@@ -102,6 +106,16 @@ class Voice {
   say(key, values = {}) {
     const text = this.words[key] ?? WORDS.en[key] ?? key;
     return text.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
+  }
+
+  /* A bill line by its name in the user's language. A line the bill names itself is left as it is. */
+  line(name) {
+    if (Object.hasOwn(LINE_WORDS, name)) return this.say(LINE_WORDS[name]);
+    // Selling by time of day has a line for each rate: "Export " and the rate's own name.
+    // The rate for all other times is itself named Export, so that line says the word once.
+    if (!name.startsWith("Export ")) return name;
+    const rate = name.slice(7);
+    return rate === "Export" ? this.say("line_export") : this.say("line_export_rate", { rate });
   }
 
   money(amount, digits = 2) {
@@ -780,7 +794,7 @@ function billTab(st, hass) {
   const { voice, tile } = st, say = (key, values) => voice.say(key, values);
   const bill = hass.states[tile.entities.bill_so_far], so = num(bill?.state), a = bill?.attributes || {};
   if (so === null) return `<p class="note">${esc(say("no_bill"))}</p>`;
-  const rows = (a.rows || []).map((row) => `<div class="row${row.total ? " total" : ""}"><span>${row.total ? `<b>${esc(say("total"))}</b>` : esc(row.line)}</span><span class="v">${row.total ? "<b>" : ""}${esc(voice.money(row.paid))}${row.total ? "</b>" : ""}</span></div>`).join("");
+  const rows = (a.rows || []).map((row) => `<div class="row${row.total ? " total" : ""}"><span>${row.total ? `<b>${esc(say("total"))}</b>` : esc(voice.line(row.line))}</span><span class="v">${row.total ? "<b>" : ""}${esc(voice.money(row.paid))}${row.total ? "</b>" : ""}</span></div>`).join("");
   const saved = savedNote(st, hass);
   return `<h3>${esc(billTitle(st, a))}</h3>${billBars(st, so)}${rows}${billNote(st)}${saved ? `<p class="note">${esc(saved)}</p>` : ""}`;
 }
@@ -796,7 +810,7 @@ function lastTab(st, hass) {
     const x0 = 40 + i * step + 7, x1 = 40 + (i + 1) * step - 7;
     return `<path d="M${r1(x0)} 150V${r1(Math.min(y(b.v) + 3, 150))}q0-3 3-3H${r1(x1 - 3)}q3 0 3 3V150Z" class="${b.coming ? "coming" : b.last ? "barfill" : "palefill"}" data-tip="${esc(b.coming ? say("coming", { amount: voice.money(b.v) }) : say("bill_to", { day: b.name, amount: voice.money(b.v) }))}"/><text x="${r1((x0 + x1) / 2)}" y="${r1(y(b.v) - 6)}" text-anchor="middle" class="ink${b.last ? " b" : ""}">${esc(voice.money(b.v, 0))}</text><text x="${r1((x0 + x1) / 2)}" y="168" text-anchor="middle" class="soft">${esc(b.name)}</text>`;
   }).join("");
-  const lines = (a.lines || []).filter((line) => !line.included).map((line) => `<div class="row"><span>${esc(line.line)}</span><span class="v">${esc(voice.money(line.paid))}</span></div>`).join("");
+  const lines = (a.lines || []).filter((line) => !line.included).map((line) => `<div class="row"><span>${esc(voice.line(line.line))}</span><span class="v">${esc(voice.money(line.paid))}</span></div>`).join("");
   const days = a.days_in_period || 0;
   const perDay = days ? `<div class="row"><span>${esc(say("a_day"))}<span class="soft"> ${esc(say("days", { n: days }))}</span></span><span class="v">${esc(voice.money(st.last / days))}</span></div>` : "";
   const bought = a.import_kwh ? `<div class="row"><span>${esc(say("bought"))}</span><span class="v">${esc(voice.amount(a.import_kwh, st.electricity ? "kWh" : st.per))}</span></div>` : "";

@@ -1415,7 +1415,7 @@
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "bill_days": "Only when your supplier counts days, such as a bill every 28 days. It replaces the day of the month and the months above. Leave empty for bills by the month.",
           "bill_from": "Any one bill will do. The others are counted from it, before and after.",
-          "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
+          "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load, such as the heat capacity a home is charged for. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
         },
         "submit": "Save and go back"
       },
@@ -1772,7 +1772,7 @@
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "bill_days": "Only when your supplier counts days, such as a bill every 28 days. It replaces the day of the month and the months above. Leave empty for bills by the month.",
           "bill_from": "Any one bill will do. The others are counted from it, before and after.",
-          "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
+          "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load, such as the heat capacity a home is charged for. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
         }
       },
       "export": {

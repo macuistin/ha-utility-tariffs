@@ -1415,7 +1415,7 @@
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "bill_days": "Seulement si votre fournisseur compte en jours, par exemple une facture tous les 28 jours. Remplace le jour du mois et les mois ci-dessus. Laissez vide pour des factures au mois.",
           "bill_from": "N'importe quelle facture convient. Les autres sont comptées à partir d'elle, avant et après.",
-          "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite). Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
+          "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite), comme la puissance de chauffage facturée au logement. Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
         },
         "submit": "Enregistrer et revenir"
       },
@@ -1772,7 +1772,7 @@
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "bill_days": "Seulement si votre fournisseur compte en jours, par exemple une facture tous les 28 jours. Remplace le jour du mois et les mois ci-dessus. Laissez vide pour des factures au mois.",
           "bill_from": "N'importe quelle facture convient. Les autres sont comptées à partir d'elle, avant et après.",
-          "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite). Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
+          "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite), comme la puissance de chauffage facturée au logement. Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
         }
       },
       "export": {

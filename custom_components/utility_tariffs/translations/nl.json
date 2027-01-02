@@ -1415,7 +1415,7 @@
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "bill_days": "Alleen als je leverancier in dagen rekent, zoals een rekening om de 28 dagen. Vervangt de dag van de maand en de maanden hierboven. Laat leeg bij rekeningen per maand.",
           "bill_from": "Elke rekening is goed. De andere worden vanaf die dag geteld, ervoor en erna.",
-          "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
+          "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent, zoals het warmtevermogen waarvoor een woning betaalt. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
         },
         "submit": "Opslaan en teruggaan"
       },
@@ -1772,7 +1772,7 @@
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "bill_days": "Alleen als je leverancier in dagen rekent, zoals een rekening om de 28 dagen. Vervangt de dag van de maand en de maanden hierboven. Laat leeg bij rekeningen per maand.",
           "bill_from": "Elke rekening is goed. De andere worden vanaf die dag geteld, ervoor en erna.",
-          "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
+          "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent, zoals het warmtevermogen waarvoor een woning betaalt. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
         }
       },
       "export": {
