@@ -23,13 +23,12 @@ from pytest_homeassistant_custom_component.components.recorder.common import (
 )
 from utility_tariffs_lib.tariff import PeriodRules, price_period
 
-from custom_components.utility_tariffs.backfill import Hour, spread_days
 from custom_components.utility_tariffs.const import (
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
 )
 from custom_components.utility_tariffs.energy_suggest import one_meter_dashboard_meter
-from custom_components.utility_tariffs.history_meter import is_history, spans_of
+from custom_components.utility_tariffs.history_meter import is_history
 from custom_components.utility_tariffs.tile import tile_of
 from tests.options_support import back_to_menu, configure, open_menu, open_page
 from tests.support.fuel import DATA, GAS, NOON, coordinator_of, options_of, setup_fuel
@@ -39,7 +38,6 @@ OPOWER = "opower:pge_elec_123_energy_consumption"
 OPOWER_GAS = "opower:pge_gas_123_energy_consumption"
 BILL = "sensor.electricity_tariff_bill_so_far"
 HOUR, DAY = timedelta(hours=1), timedelta(days=1)
-MONTH = timedelta(days=30)
 FLAT = {**DATA, "tariff": "flat", "area": "all"}
 
 
@@ -72,38 +70,6 @@ async def _pass_an_hour(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> 
     freezer.tick(timedelta(hours=1, seconds=1))
     async_fire_time_changed(hass)
     await hass.async_block_till_done(wait_background_tasks=True)
-
-
-def _starts(*gaps: timedelta) -> list[datetime]:
-    starts = [_utc(1)]
-    for gap in gaps:
-        starts.append(starts[-1] + gap)
-    return starts
-
-
-@pytest.mark.parametrize(("gaps", "spans"), [
-    pytest.param([HOUR, HOUR], [HOUR, HOUR, HOUR], id="hourly"),
-    pytest.param([DAY, DAY], [DAY, DAY, DAY], id="daily"),
-    pytest.param([DAY, HOUR, HOUR], [DAY, HOUR, HOUR, HOUR], id="daily, then hourly"),
-    pytest.param([DAY, 3 * DAY, DAY], [DAY, DAY, DAY, DAY], id="days missing after a day"),
-    pytest.param([HOUR, 9 * DAY, HOUR], [HOUR] * 4, id="days missing after an hour"),
-    pytest.param([DAY - HOUR, DAY + HOUR], [DAY - HOUR, DAY + HOUR, DAY + HOUR],
-                 id="the days the clocks change"),
-    pytest.param([MONTH, MONTH], [None, None, None], id="a bill at a time"),
-    pytest.param([], [None], id="one figure says nothing of its length"),
-])
-def test_how_long_each_figure_of_a_statistic_covers(
-    gaps: list[timedelta], spans: list[timedelta | None]
-) -> None:
-    assert spans_of(_starts(*gaps)) == spans
-
-
-def test_a_figure_for_a_day_is_spread_over_its_hours() -> None:
-    hours = spread_days([Hour(_utc(1), 24.0), Hour(_utc(2), 48.0)])
-
-    assert len(hours) == 48
-    assert hours[23] == Hour(_utc(1, 23), 1.0)
-    assert hours[24] == Hour(_utc(2), 2.0)
 
 
 def test_a_statistic_with_no_sensor_is_told_from_a_sensor_by_its_id() -> None:

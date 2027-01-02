@@ -11,14 +11,13 @@ from __future__ import annotations
 
 import csv
 import io
+from collections import defaultdict
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta, timezone, tzinfo
+from datetime import datetime, time, timedelta, tzinfo
 
-from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
-from utility_tariffs_lib.tariff.slots import local_midnight
+from utility_tariffs_lib.tariff import HalfHourKey, ReadHalfHour, half_hours_between
 from utility_tariffs_lib.timeutil import elapsed_seconds
 
-from .backfill import _new_slot, _Slot
 from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 
 MAX_ROWS = 5000
@@ -91,22 +90,11 @@ def parse_usage(text: str, tz: tzinfo) -> list[UsageRow]:
     return rows
 
 
-def usage_totals(rows: list[UsageRow], tz: tzinfo) -> dict[tuple[date, int], _Slot]:
+def usage_totals(rows: list[UsageRow], tz: tzinfo) -> dict[HalfHourKey, ReadHalfHour]:
     """The energy of each half hour by series, each row spread over the half hours it covers."""
-    slots: dict[tuple[date, int], _Slot] = {}
+    slots: dict[HalfHourKey, ReadHalfHour] = defaultdict(ReadHalfHour)
     for row in rows:
         total = elapsed_seconds(row.start, row.end)
-        cursor = row.start.astimezone(timezone.utc)
-        end = row.end.astimezone(timezone.utc)
-        while cursor < end:
-            day = cursor.astimezone(tz).date()
-            midnight = local_midnight(day, tz)
-            index = int(elapsed_seconds(midnight, cursor) // SLOT_SECONDS)
-            edge = midnight.astimezone(timezone.utc) + timedelta(seconds=(index + 1) * SLOT_SECONDS)
-            piece = min(end, edge)
-            seconds = elapsed_seconds(cursor, piece)
-            slot = slots.setdefault((day, index), _new_slot())
-            slot.kwh[row.series] += row.kwh * seconds / total
-            slot.covered[row.series] += seconds
-            cursor = piece
+        for key, seconds in half_hours_between(row.start, row.end, tz):
+            slots[key].add(row.series, row.kwh * seconds / total, seconds)
     return slots

@@ -17,9 +17,10 @@ from homeassistant.core import CALLBACK_TYPE, callback
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.start import async_at_started
 from homeassistant.util import dt as dt_util
+from utility_tariffs_lib.tariff import slot_totals
 from utility_tariffs_lib.tariff.slots import local_midnight
 
-from .backfill import async_read_hours, slot_totals
+from .backfill import async_read_hours
 from .const import CONF_BATTERY_CAPACITY, CONF_BATTERY_SOC, CONF_HOUSE_ENERGY
 from .energy_prefs import SOLAR, energy_prefs, is_kind
 from .solar_surplus import (

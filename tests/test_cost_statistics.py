@@ -128,7 +128,7 @@ async def test_export_credit_is_a_sensor_when_an_export_meter_is_set(
 
     state = hass.states.get(entity_id)
     assert state is not None
-    assert float(state.state) >= 0  # this plan pays nothing for export; the pricing is in test_cost_hours
+    assert float(state.state) >= 0  # this plan pays nothing for export; the pricing is tested in the library
     assert state.attributes["unit_of_measurement"] == "EUR"
 
 

@@ -19,17 +19,10 @@ from homeassistant.core import callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import SlotEnergy
+from utility_tariffs_lib.tariff import FillResult, HistoryFiller, MeterHour, SlotEnergy, slot_totals
 from utility_tariffs_lib.tariff.slots import local_midnight
 
-from .backfill import (
-    BackfillResult,
-    Filler,
-    Hour,
-    async_read_hours,
-    async_statistic_unit,
-    slot_totals,
-)
+from .backfill import async_read_hours, async_statistic_unit
 from .const import (
     CONF_BATTERY_CHARGE_ENERGY,
     CONF_BATTERY_SOC,
@@ -98,7 +91,7 @@ class EnergyAccountant:
         self.live = not any(map(is_history, self._meters.values()))
         live = self._meters if self.live else {}
         self._trackers = {key: RiseTracker(meters.max_kw) for key in live}
-        self._recent: dict[str, list[Hour]] = {}  # what the statistics last gave, to see news
+        self._recent: dict[str, list[MeterHour]] = {}  # what the statistics last gave, to see news
         self._on_booked = on_booked
         self._max_kw = meters.max_kw
         self._history_start = meters.history_start
@@ -109,7 +102,7 @@ class EnergyAccountant:
         # Whether the saved history is known to be counted with these figures.
         self._gas_settled = meters.gas is None
         self._lagging = False
-        self.last_backfill = BackfillResult()
+        self.last_backfill = FillResult()
 
     async def async_start(self) -> Callable[[], None]:
         """Read the saved history, take the first readings and start the minute timer."""
@@ -122,7 +115,7 @@ class EnergyAccountant:
 
         return async_track_time_interval(self._hass, tick, POLL)
 
-    async def async_backfill(self, first: date | None = None) -> BackfillResult:
+    async def async_backfill(self, first: date | None = None) -> FillResult:
         """Fill half hours nothing was booked for from the meters' hourly statistics.
 
         Runs from *first*, else the start day in the options, else a year back, up to the start of
@@ -136,7 +129,7 @@ class EnergyAccountant:
         hours = await self._async_read_since(start)
         totals = slot_totals(hours, tz, self._max_kw)
         history = self.store.history
-        filler = Filler(history, self.store.backfilled, METER_TARGETS, CONF_IMPORT_ENERGY)
+        filler = HistoryFiller(history, self.store.backfilled, METER_TARGETS, CONF_IMPORT_ENERGY)
         result = filler.fill(totals)
         if result.slots:
             self.last_backfill = result
@@ -154,7 +147,7 @@ class EnergyAccountant:
         self._recent = found
         return True
 
-    async def _async_read_since(self, start: datetime) -> dict[str, list[Hour]]:
+    async def _async_read_since(self, start: datetime) -> dict[str, list[MeterHour]]:
         """What the meters' statistics hold from *start* to the start of this hour."""
         end = dt_util.utcnow().replace(minute=0, second=0, microsecond=0)
         if start >= end:

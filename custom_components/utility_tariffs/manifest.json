@@ -26,7 +26,7 @@
   "requirements": [
     "utility-devices-lib>=0.1.0,<1.0",
     "utility-ha-lib>=0.1.0,<1.0",
-    "utility-tariffs-lib>=0.26.1,<1.0"
+    "utility-tariffs-lib>=0.27.0,<1.0"
   ],
   "single_config_entry": true,
   "version": "1.12.2b2"
