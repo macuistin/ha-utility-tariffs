@@ -24,8 +24,6 @@
   "issue_tracker": "https://github.com/macuistin/ha-utility-tariffs/issues",
   "quality_scale": "platinum",
   "requirements": [
-    "utility-devices-lib>=0.1.0,<1.0",
-    "utility-ha-lib>=0.1.0,<1.0",
     "utility-tariffs-lib>=0.27.0,<1.0"
   ],
   "single_config_entry": true,
