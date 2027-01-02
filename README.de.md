@@ -264,29 +264,13 @@ gestellt, damit du dieselben Daten dort durchstöbern kannst.
 
 ## Danke
 
-Danke an [@drake69](https://github.com/drake69). Von dort kam der Wunsch nach Tarifen für jede
-Versorgungsart, nicht nur für Strom und Gas
-([#153](https://github.com/macuistin/ha-utility-tariffs/issues/153)), und danach auch der Code für die
-Preisstufen: ein Preis für die ersten Einheiten einer Rechnung und danach ein anderer. Dieselbe
-Änderung behebt, dass eine Preisänderung ihre eigenen Preise verlor, wenn ihr Tag verschoben wurde
-([#331](https://github.com/macuistin/ha-utility-tariffs/pull/331)).
+Danke an:
 
-Danke an [@lordwizzard](https://github.com/lordwizzard). Von dort kam der Wunsch nach Tarifen in
-Michigan und dazu eine echte Rechnung, um sie zu prüfen
-([#315](https://github.com/macuistin/ha-utility-tariffs/issues/315)).
-
-Danke an [@BluThunder2k](https://github.com/BluThunder2k). Von dort kam der Wunsch nach Preisstufen
-und nach Duke Energy Florida, danach die Prüfung mit echten Rechnungen, die zu einer Korrektur bei
-der Wahl der Saison führte ([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)). Von dort kam auch der Hinweis,
-dass bei einem Preiswechsel mitten im Abrechnungszeitraum jede Seite ihre eigene Preisstufe bekam
-([#443](https://github.com/macuistin/ha-utility-tariffs/issues/443)).
-
-Danke an [@LKay](https://github.com/LKay). Von dort kamen die Quellen und Rechenwege für Strom, Gas,
-Wasser und Solar-Verkaufspreise in Japan, samt dem Vergleich mit echten Rechnungen ([im
-Forum](https://community.home-assistant.io/t/1037730/12)).
-
-Danke an BJReplay für den Hinweis auf die Lücken
-bei selbst eingegebenen Preisen ([im Forum](https://community.home-assistant.io/t/1037730/13)).
+- [@drake69](https://github.com/drake69): Tarife für jede Versorgungsart und der Code für die Preisstufen ([#153](https://github.com/macuistin/ha-utility-tariffs/issues/153), [#331](https://github.com/macuistin/ha-utility-tariffs/pull/331))
+- [@lordwizzard](https://github.com/lordwizzard): Tarife in Michigan und eine echte Rechnung zum Prüfen ([#315](https://github.com/macuistin/ha-utility-tariffs/issues/315))
+- [@BluThunder2k](https://github.com/BluThunder2k): Preisstufen, Duke Energy Florida und Prüfungen mit echten Rechnungen ([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237), [#443](https://github.com/macuistin/ha-utility-tariffs/issues/443))
+- [@LKay](https://github.com/LKay): Quellen und Rechenwege für Japan, mit echten Rechnungen verglichen ([Forum](https://community.home-assistant.io/t/1037730/12))
+- BJReplay: Lücken bei selbst eingegebenen Preisen ([Forum](https://community.home-assistant.io/t/1037730/13))
 
 ## Lizenz
 
