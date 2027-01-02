@@ -5,7 +5,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.2b2
 
-A test version with district heating and translation fixes.
+A test version with Energy dashboard setup, district heating and translation fixes.
 
 **Added**
 
