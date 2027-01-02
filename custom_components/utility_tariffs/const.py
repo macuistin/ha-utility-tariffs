@@ -73,8 +73,8 @@ SERVICE_FILES_URL = "https://ha-files.powercompare.org"
 # Tells the service which app and version is asking. It is random but not a secret: it opens nothing
 # and changes no limit. Each published version has its own, never used before
 # (utility-tariffs `scripts.tools.app_keys`).
-SERVICE_APP_KEY_VERSION = "1.12.2b2"
-SERVICE_APP_KEY = "app_86e2a9079c230a347dadf820e224b8185f645c9c4bd9d75f8d598e5d24132e9d"
+SERVICE_APP_KEY_VERSION = "1.12.2b3"
+SERVICE_APP_KEY = "app_7e9b9e09f5653107c588e6eddf518a6e4a5bf04582b71695f70873efaa515b59"
 # The half-hourly prices of a dynamic tariff, from the store's `prices` branch.
 PRICE_STORE_URL = "https://raw.githubusercontent.com/macuistin/utility-tariff-data/prices"
 # Where the files host keeps a copy of them, read when the store cannot be.
