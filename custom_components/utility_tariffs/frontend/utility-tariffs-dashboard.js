@@ -249,7 +249,7 @@ class View {
   /* A bill line as a person reads it: the library names the steps of a price tier_1, tier_2. */
   line(name) {
     const step = /^tier_(\d+)$/.exec(name);
-    return step ? this.say("step_line", { n: step[1] }) : name;
+    return step ? this.say("step_line", { n: step[1] }) : this.voice.line(name);
   }
 
   /* A time of day from its minutes past midnight, on the user's clock. */
