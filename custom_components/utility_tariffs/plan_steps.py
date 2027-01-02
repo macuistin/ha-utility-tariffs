@@ -94,14 +94,13 @@ def entry_data(plan: dict[str, Any], service: str, title: str, key: str) -> dict
 
 
 async def heating_offered(hass: HomeAssistant) -> bool:
-    """Whether the store holds district heating plans for the home's country. Few countries
-    publish them, so heating is offered only there."""
+    """Whether the store holds district heating plans for any country. The country step lists
+    the ones that have them, as it does for every other service."""
     try:
         rows = await store_access(hass, SERVICE_HEATING).async_countries()
     except STORE_ERRORS:
         return False
-    row = rows.get(hass.config.country or "", {})
-    return "path" in row and row.get("tariffs") != 0
+    return any("path" in row and row.get("tariffs") != 0 for row in rows.values())
 
 
 @dataclass(frozen=True)

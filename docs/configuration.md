@@ -244,9 +244,9 @@ A home cannot choose its water supplier, so water has no plan ranking or saving 
 
 ## District heating
 
-**Heating** is offered at setup, and as **Add heating** in Configure, where the store holds district
-heating plans for your home's country. Elsewhere, add your heat as a utility of your own, priced per
-kWh.
+**Heating** is offered at setup, and as **Add heating** in Configure. Pick the country of your heat
+network from the ones the store has district heating plans for. If yours is not there, add your heat
+as a utility of your own, priced per kWh.
 
 Pick your heat supplier and then your network. The meter is an energy sensor, such as in kWh, MWh or
 GJ, that only rises. A home cannot choose its heat network, so heating has no plan ranking.
