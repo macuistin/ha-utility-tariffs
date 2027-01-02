@@ -264,28 +264,13 @@ Assistant part that puts the results in your home. When I saw the data I had col
 
 ## Thanks
 
-Thank you to [@drake69](https://github.com/drake69), who asked for tariffs on any
-utility, not only electricity and gas ([#153](https://github.com/macuistin/ha-utility-tariffs/issues/153)),
-and then contributed the code for price steps: one price for the first units in a bill and another
-after that. The same change fixed a price change losing its own prices when its day moved
-([#331](https://github.com/macuistin/ha-utility-tariffs/pull/331)).
+Thank you to:
 
-Thank you to [@lordwizzard](https://github.com/lordwizzard), who asked for plans in Michigan and
-shared a real bill to check them against
-([#315](https://github.com/macuistin/ha-utility-tariffs/issues/315)).
-
-Thank you to [@BluThunder2k](https://github.com/BluThunder2k), who asked for tiered pricing and Duke
-Energy Florida, then checked it against real bills, which led to a fix for how its season is chosen
-([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)). They also found that a price change in
-the middle of a bill gave each side its own price step
-([#443](https://github.com/macuistin/ha-utility-tariffs/issues/443)).
-
-Thank you to [@LKay](https://github.com/LKay), who sent the sources and working for electricity,
-gas, water and solar selling prices in Japan, and compared the results with real bills ([on the
-forum](https://community.home-assistant.io/t/1037730/12)).
-
-Thank you to BJReplay, who reported the gaps in
-typed-in rates ([on the forum](https://community.home-assistant.io/t/1037730/13)).
+- [@drake69](https://github.com/drake69): tariffs for any utility, and the code for price steps ([#153](https://github.com/macuistin/ha-utility-tariffs/issues/153), [#331](https://github.com/macuistin/ha-utility-tariffs/pull/331))
+- [@lordwizzard](https://github.com/lordwizzard): Michigan plans, and a real bill to check them ([#315](https://github.com/macuistin/ha-utility-tariffs/issues/315))
+- [@BluThunder2k](https://github.com/BluThunder2k): tiered pricing, Duke Energy Florida, and checks against real bills ([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237), [#443](https://github.com/macuistin/ha-utility-tariffs/issues/443))
+- [@LKay](https://github.com/LKay): Japan's sources and working, checked against real bills ([forum](https://community.home-assistant.io/t/1037730/12))
+- BJReplay: gaps in typed-in rates ([forum](https://community.home-assistant.io/t/1037730/13))
 
 ## Licence
 
