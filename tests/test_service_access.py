@@ -26,7 +26,8 @@ from pytest_homeassistant_custom_component.common import async_fire_time_changed
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 from utility_tariffs_lib.tariffstore import AsyncFolderCache, Endpoints, Who, folder_reader
 
-from custom_components.utility_tariffs import coordinator
+from custom_components.utility_tariffs import coordinator, lifecycle
+from custom_components.utility_tariffs.const import SERVICE_APP_KEY
 from custom_components.utility_tariffs.helper import service_access, store_access
 from custom_components.utility_tariffs.helper.service_access import ServiceLink
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
@@ -178,6 +179,17 @@ async def test_who_is_made_once_from_the_instance_id_and_names_no_one(hass: Home
 
     assert who.install != await instance_id.async_get(hass)
     assert await service_access.async_prepare(hass, "1.11.0") is who
+
+
+async def test_setting_up_names_this_app_to_the_service(
+    hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch, use_store: Callable[[], Path]
+) -> None:
+    use_store()
+    monkeypatch.setattr(lifecycle, "SERVICE_URL", AT.service)
+    monkeypatch.setattr(lifecycle, "SERVICE_FILES_URL", AT.files)
+    await setup_fuel(hass, DATA)
+    link = service_access.link_for(hass, AT.service, AT.files)
+    assert link is not None and link.who.key == SERVICE_APP_KEY
 
 
 async def test_the_library_version_is_read_off_the_event_loop(

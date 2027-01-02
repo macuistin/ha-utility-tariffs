@@ -28,6 +28,7 @@ from .const import (
     DOMAIN,
     FUEL_TITLES,
     METER_TARGETS,
+    SERVICE_APP_KEY,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
     SERVICE_FILES_URL,
@@ -81,7 +82,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: TariffConfigEntry) -> bo
     _async_tidy(hass, entry)
     if SERVICE_URL and SERVICE_FILES_URL:
         integration = await async_get_integration(hass, DOMAIN)
-        await async_prepare(hass, str(integration.version))
+        await async_prepare(hass, str(integration.version), SERVICE_APP_KEY)
     coordinators = Coordinators()
     for subentry_id in entry.subentries:
         coordinator = TariffCoordinator(hass, entry, subentry_id)
